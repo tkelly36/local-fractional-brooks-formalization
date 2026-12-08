@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 72,
+"event_count": 75,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20774,7 +20774,7 @@
 "committed": {
 "$r": "e3507d5e220b6fb6"
 },
-"cycle": 18,
+"cycle": 19,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20935,9 +20935,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 18,
+"cycle": 19,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 18,
+"cycles_since_clean": 19,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21022,9 +21022,7 @@
 "gate_kind": "None",
 "global_repair_mode_enabled": true,
 "has_ever_been_clean": false,
-"held_target": {
-"$s": "d369e715b6caeb47"
-},
+"held_target": "NoSimplicialVertex",
 "human_input_outstanding": false,
 "in_flight_request": null,
 "invalid_attempt": false,
@@ -21068,7 +21066,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 18,
+"last_sound_response_cycle": 19,
 "last_stuck_math_audit_dispatched_cycle": 11,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21234,6 +21232,20 @@
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
 }
 },
+"OverweightSetDegreeBound": {
+"v1": {
+"comments": "",
+"node": {
+"$s": "d369e715b6caeb47"
+},
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The cited admissibility bound applies separately to Y, the remaining vertices other than u, and u itself. Subtracting the first two contributions gives the displayed positive lower bound: u outside Y implies m <= n - 1, so m/(n - 1/2) < 1. The common-denominator identity is correct, and reciprocating the positive quantities yields the claimed strict degree bound."
+},
+"summary": "The NL proof rigorously establishes the strict degree bound at the paper's level of detail."
+}
+},
 "SecondCycleEndpointList": {
 "v1": {
 "comments": "The initial minimum-degree bound follows directly from 1 <= |V_2| <= |V_0| and |V_0|+|V_2| <= delta in the cited blowup, restriction, and size statements; no extra minimum-degree theorem is needed.",
@@ -21329,7 +21341,7 @@
 "process_memory_seq": 4,
 "progress_history": {
 "last_dispatched_index": 9,
-"next_index": 18,
+"next_index": 19,
 "snapshots": [
 {
 "present": [
@@ -21838,6 +21850,65 @@
 "Turtle"
 ],
 "snapshot_index": 17
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 18
 }
 ]
 },
@@ -21846,13 +21917,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 55,
+"request_seq": 57,
 "retry_outcome_kind": "None",
-"reviewer_comments": "The degree bound isolates u from the overweight sum and applies the admissible vertex bounds to Y and the remaining vertices. Membership u in X minus Y gives |Y| <= |X|-1, so the denominator is positive and strictness survives taking reciprocals. This is reusable support for EssentialCycleBounds and the degree bound at a minimum-degree neighbor. No worker assignment or reset is warranted. Keep the separate classification proof-support task live.",
+"reviewer_comments": "NoSimplicialVertex uses the strict closed-neighborhood demand sum against the admissible clique bound, with an empty-coloring argument to establish nonemptiness. The degree-zero and degree-one cases would give a clique closed neighborhood. This argument precedes normalization and must not assume tight demands. No worker repair or reset is warranted. Keep the classification proof-support task open.",
 "reviewer_requested_sound_verifier_nodes": [
-{
-"$s": "d369e715b6caeb47"
-}
+"NoSimplicialVertex"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -21862,6 +21931,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"OverweightSetDegreeBound": {
+"$s": "48f60d08b6b816c7"
 },
 "SecondCycleEndpointList": {
 "$s": "2a0b6b0d5ad578e7"
@@ -21901,6 +21973,17 @@
 "MeasurableHall": {
 "fingerprints": {
 "$r": "d76af8077dba7b62"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"OverweightSetDegreeBound": {
+"fingerprints": {
+"$r": "368e4118fc48e2c2"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -22352,6 +22435,7 @@
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
 "MeasurableHall": "Pass",
+"OverweightSetDegreeBound": "Pass",
 "SecondCycleEndpointList": "Pass",
 "SinkCliqueArithmetic": "Pass",
 "SinkCliqueOverlap": "Pass",
