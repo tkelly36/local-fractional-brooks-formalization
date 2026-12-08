@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 195,
+"event_count": 198,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -12711,6 +12711,98 @@
 "Tablet.ExactPaletteSubset",
 "Tablet.FractionalColoring"
 ],
+"9567ca902ba7cd0c": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueListDeficit",
+"BaseCliqueNeighbors",
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+{
+"$s": "dc6feb6b4515b45d"
+},
+"BaseCliqueThroughVertex",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"DegreeTwoInTurtle",
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+{
+"$s": "f3e255c456b36ed0"
+},
+{
+"$s": "3c20cd26380b9c30"
+},
+"FinishingInequality",
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueColoringsOnClique",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"LostColorAverage",
+"LostPaletteSpecial",
+"LostPalettesDisjoint",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumDegreeThree",
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
 "958a0e139776dad1": [
 {
 "$r": "c8dbca8d7fec7a5e"
@@ -21479,17 +21571,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "BaseCliqueOvercoloring",
 "committed": {
 "$r": "7d1744bd36409dcc"
 },
-"cycle": 56,
+"cycle": 57,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "BaseCliqueOvercoloring",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -21613,9 +21705,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 56,
+"cycle": 57,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 56,
+"cycles_since_clean": 57,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21744,7 +21836,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 56,
+"last_sound_response_cycle": 57,
 "last_stuck_math_audit_dispatched_cycle": 43,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21864,8 +21956,43 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "BaseCliqueOvercoloring",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 48,
+"reason": "Definition 1.1 specifies the rational unit-interval codomain of a demand.",
+"start_line": 43
+},
+{
+"end_line": 831,
+"reason": "Section 6 defines the demand on the clique complement and invokes minimality for an overcoloring.",
+"start_line": 819
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "6882b0bcdde041c3"
+},
+"kind": "Soundness",
+"object": {
+"node": "BaseCliqueOvercoloring",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21934,6 +22061,18 @@
 "explanation": "If ell is zero, nonsimpliciality gives two nonadjacent dominators. The merged graph has fewer vertices and its demand is admissible: surviving degrees do not increase, old cliques retain their admissible sums, and the half-weight at z bounds the sum on every clique containing z. Trimming yields an exact coloring whose z-palette is contained in both endpoint lists."
 },
 "summary": "The zero-count case contradicts SinkCliqueOverlap, so the nonnegative outside-neighbor count is positive."
+}
+},
+"BaseCliqueOvercoloring": {
+"v1": {
+"comments": "1. At Tablet/BaseCliqueOvercoloring.tex:10-15, identify f_K as a demand by \\noderef{Demand} before applying \\noderef{AdmissibleBrooksDemand}, which presupposes a demand function. The vertex and clique bounds, smaller-order coloring, trimming, and both lower bounds otherwise follow from the cited statements.",
+"node": "BaseCliqueOvercoloring",
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The proof checks that f_K takes rational values in [0,1], then uses that fact to treat f_K as a demand for the admissibility and trimming steps. It never cites the Demand definition in the proof block."
+},
+"summary": "The mathematical argument meets the Section 6 detail floor, but one required dependency citation is missing."
 }
 },
 "BaseCliqueSize": {
@@ -22333,7 +22472,7 @@
 "process_memory_seq": 7,
 "progress_history": {
 "last_dispatched_index": 41,
-"next_index": 56,
+"next_index": 57,
 "snapshots": [
 {
 "present": [
@@ -24257,99 +24396,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"AvailablePaletteMeasure",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueListDeficit",
-"BaseCliqueNeighbors",
-{
-"$s": "0fec0b9239a8ea37"
+"progressed": {
+"$r": "9567ca902ba7cd0c"
 },
-"BaseCliqueSize",
-{
-"$s": "dc6feb6b4515b45d"
-},
-"BaseCliqueThroughVertex",
-{
-"$s": "be4a27bb68a9503d"
-},
-{
-"$s": "f73fdf2b26d03cb9"
-},
-"CycleCommonPalette",
-"CyclePartTwoList",
-"DangerousCycleBlowup",
-{
-"$s": "420ddbe3eb016637"
-},
-"DegreeTwoInTurtle",
-"Demand",
-"EssentialCycleBounds",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-{
-"$s": "f3e255c456b36ed0"
-},
-{
-"$s": "3c20cd26380b9c30"
-},
-"FinishingInequality",
-"FirstCycleEndpointList",
-"FractionalColoring",
-"GlueColoringsOnClique",
-"GlueFractionalColoring",
-{
-"$s": "3998f71e14de4860"
-},
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"LostColorAverage",
-"LostPaletteSpecial",
-"LostPalettesDisjoint",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumDegreeThree",
-"MinimumNeighborCount",
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 55
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "9567ca902ba7cd0c"
+},
+"snapshot_index": 56
 }
 ]
 },
@@ -24358,12 +24417,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 140,
+"request_seq": 142,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check that the overcolor demand is admissible on H = G-K before applying minimality, and that trimming produces exact masses. In the comparison f_K(u) >= f(u), distinguish admissibility of the original demand on G from admissibility of f_K on H. Check where the original vertex bound is obtained and where absence of simplicial vertices bounds clique size in G. For f_K(u) >= 1/(d_H(u)+1), use the separate neighbor count within H.",
-"reviewer_requested_sound_verifier_nodes": [
-"BaseCliqueOvercoloring"
-],
+"reviewer_comments": "Edit only the proof block of Tablet/BaseCliqueOvercoloring.tex. At lines 10-15, after establishing that each f_K(u) is rational and in [0,1], explicitly conclude that f_K is a demand on V(H) by \\noderef{Demand}. Then apply \\noderef{AdmissibleBrooksDemand} to the vertex and clique bounds on H. Preserve the smaller-order coloring, exact trimming, and both lower bounds. No statement, Lean, import, or other node changes are needed; recheck Sound on the repaired proof after it lands.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -24378,6 +24435,9 @@
 },
 "BaseCliqueOutsidePositive": {
 "$s": "1a816ab44ad87b36"
+},
+"BaseCliqueOvercoloring": {
+"$s": "6882b0bcdde041c3"
 },
 "BaseCliqueSize": {
 "$s": "2a84d838b27ab00e"
@@ -24518,6 +24578,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"BaseCliqueOvercoloring": {
+"fingerprints": {
+"$r": "4ad89aaa4ef1524b"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 },
 "BaseCliqueSize": {
 "fingerprints": {
@@ -25228,6 +25297,7 @@
 "BaseCliqueIncidences": "Pass",
 "BaseCliqueListDeficit": "Pass",
 "BaseCliqueOutsidePositive": "Pass",
+"BaseCliqueOvercoloring": "Fail",
 "BaseCliqueSize": "Pass",
 "BaseCliqueStructuralBounds": "Pass",
 "BaseCliqueThroughVertex": "Pass",
@@ -25554,7 +25624,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,

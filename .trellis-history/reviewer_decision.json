@@ -1,15 +1,16 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueStructuralBounds passed Sound. BaseCliqueOvercoloring is the only remaining listed Sound obligation, is the held target, and is dispatchable for its first check without a worker turn.",
-    "comments": "Check that the overcolor demand is admissible on H = G-K before applying minimality, and that trimming produces exact masses. In the comparison f_K(u) >= f(u), distinguish admissibility of the original demand on G from admissibility of f_K on H. Check where the original vertex bound is obtained and where absence of simplicial vertices bounds clique size in G. For f_K(u) >= 1/(d_H(u)+1), use the separate neighbor count within H.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "BaseCliqueOvercoloring"
+    "reason": "The current Sound verifier found one missing proof-block citation in BaseCliqueOvercoloring. The node is repair-ready and the gap is local to the NL proof.",
+    "comments": "Edit only the proof block of Tablet/BaseCliqueOvercoloring.tex. At lines 10-15, after establishing that each f_K(u) is rational and in [0,1], explicitly conclude that f_K is a demand on V(H) by \\noderef{Demand}. Then apply \\noderef{AdmissibleBrooksDemand} to the vertex and clique bounds on H. Preserve the smaller-order coloring, exact trimming, and both lower bounds. No statement, Lean, import, or other node changes are needed; recheck Sound on the repaired proof after it lands.",
+    "task_blocker_ids": [
+      "soundness:node:BaseCliqueOvercoloring:sound-v2:2f6f0de9576557f169cdb9df39fc8d2319e4e7f7632075df2f3f162e3c8018d4"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "BaseCliqueOvercoloring",
+    "next_mode": "targeted",
+    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,19 +18,19 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 819,
-        "end_line": 831,
-        "reason": "Section 6 defines the overcolor demand and uses minimality and demand domination."
+        "start_line": 43,
+        "end_line": 48,
+        "reason": "Definition 1.1 specifies the rational unit-interval codomain of a demand."
       },
       {
-        "start_line": 928,
-        "end_line": 932,
-        "reason": "The lower bound in terms of the induced degree is used in the lost-color average."
+        "start_line": 819,
+        "end_line": 831,
+        "reason": "Section 6 defines the demand on the clique complement and invokes minimality for an overcoloring."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 6 defines f_K by a maximum of the local clique size and a degree term on G-K, uses minimality for the overcoloring, and compares f_K with the original demand before reducing the palettes. The final average also needs f_K at least the reciprocal of one plus the degree in G-K, a separate bound from the clique-size estimate inside that induced graph."
+      "basis_summary": "Definition 1.1 requires a demand to take rational values in [0,1]. Section 6 uses the reciprocal of the local clique-size and degree maximum as a demand on G-K, then uses minimality to color the smaller graph. The tablet already checks the required codomain and admissibility bounds; citing Demand makes the transition explicit."
     }
   },
   "response": {
@@ -41,10 +42,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check that the overcolor demand is admissible on H = G-K before applying minimality, and that trimming produces exact masses. In the comparison f_K(u) >= f(u), distinguish admissibility of the original demand on G from admissibility of f_K on H. Check where the original vertex bound is obtained and where absence of simplicial vertices bounds clique size in G. For f_K(u) >= 1/(d_H(u)+1), use the separate neighbor count within H.",
+    "comments": "Edit only the proof block of Tablet/BaseCliqueOvercoloring.tex. At lines 10-15, after establishing that each f_K(u) is rational and in [0,1], explicitly conclude that f_K is a demand on V(H) by \\noderef{Demand}. Then apply \\noderef{AdmissibleBrooksDemand} to the vertex and clique bounds on H. Preserve the smaller-order coloring, exact trimming, and both lower bounds. No statement, Lean, import, or other node changes are needed; recheck Sound on the repaired proof after it lands.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 56,
+    "cycle": 57,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -52,39 +53,47 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "BaseCliqueOvercoloring",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 831,
-        "reason": "Section 6 defines the overcolor demand and uses minimality and demand domination.",
-        "start_line": 819
+        "end_line": 48,
+        "reason": "Definition 1.1 specifies the rational unit-interval codomain of a demand.",
+        "start_line": 43
       },
       {
-        "end_line": 932,
-        "reason": "The lower bound in terms of the induced degree is used in the lost-color average.",
-        "start_line": 928
+        "end_line": 831,
+        "reason": "Section 6 defines the demand on the clique complement and invokes minimality for an overcoloring.",
+        "start_line": 819
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 6 defines f_K by a maximum of the local clique size and a degree term on G-K, uses minimality for the overcoloring, and compares f_K with the original demand before reducing the palettes. The final average also needs f_K at least the reciprocal of one plus the degree in G-K, a separate bound from the clique-size estimate inside that induced graph.",
+      "basis_summary": "Definition 1.1 requires a demand to take rational values in [0,1]. Section 6 uses the reciprocal of the local clique-size and degree maximum as a demand on G-K, then uses minimality to color the smaller graph. The tablet already checks the required codomain and admissibility bounds; citing Demand makes the transition explicit.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueStructuralBounds passed Sound. BaseCliqueOvercoloring is the only remaining listed Sound obligation, is the held target, and is dispatchable for its first check without a worker turn.",
-    "request_id": 140,
-    "request_sound_verifier_nodes": [
-      "BaseCliqueOvercoloring"
-    ],
+    "reason": "The current Sound verifier found one missing proof-block citation in BaseCliqueOvercoloring. The node is repair-ready and the gap is local to the NL proof.",
+    "request_id": 142,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:2f6f0de9576557f169cdb9df39fc8d2319e4e7f7632075df2f3f162e3c8018d4",
+        "kind": "Soundness",
+        "object": {
+          "node": "BaseCliqueOvercoloring",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_140_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_142_decision.context.json"
 }
