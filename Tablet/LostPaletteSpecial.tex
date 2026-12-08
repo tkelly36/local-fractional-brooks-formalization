@@ -8,28 +8,65 @@ with a neighbor in $K$, the set $\psi(u)\setminus\phi(u)$ lies in the
 special palette of \noderef{SpecialPalette} except on a set of measure zero.
 \end{lemma}
 \begin{proof}
-Write $L(T)=\bigcup_{w\in T}L_\phi(w)$, $J=K\cap N_G(u)$ and $M=K\setminus J$.
-Suppose the part of the lost palette outside $L(J)\setminus L(M)$ has
-positive measure. Choose $v\in J$. By \noderef{SwitchablePalettePositive},
-using exactness from \noderef{OptimizedReduction}, the switchable palette
-at $u$ for $v$ has positive measure. All these sets are measurable by
-finite unions and differences of measurable palettes and lists
-(\noderef{AvailablePaletteMeasure}). By \noderef{ExactPaletteSubset},
-choose positive equal-mass sets $C$ in the nonspecial part of the lost
-palette and $C'$ in the switchable palette, using the smaller of the two
-positive measures as the common mass. Replace $\phi(u)$ by
-$(\phi(u)\setminus C')\cup C$, leaving all other palettes unchanged.
-This new coloring is exact (the added and retained sets are disjoint),
-and is still pointwise a reduction of $\psi$, so it retains literal
-edge disjointness from \noderef{FractionalColoring} for $\psi$.
+Write $S=V(G)\setminus K$, $L(T)=\bigcup_{w\in T}L_\phi(w)$,
+$J=K\cap N_G(u)$, and $M=K\setminus J=K\setminus N_G(u)$.
+By \noderef{SpecialPalette}, the special palette at $u$ is
+$L(J)\setminus L(M)$. Let $A$ be the lost palette
+$\psi(u)\setminus\phi(u)$ minus this special palette.
+Choose $v\in J$, which is nonempty by hypothesis, and let $B$ be the
+switchable palette at $u$ for $v$. Since $u\in S\cap N_G(v)$ and
+$\phi$ is exact for $f|_S$ by \noderef{OptimizedReduction},
+\noderef{SwitchablePalettePositive} gives $\mu(B)>0$.
 
-The lists of vertices in $M$ are unchanged. In the lists of vertices
-in $J$, an old available point can be lost only if in $C$, so the
-new union of lists contains $(L(J)\setminus C)\cup L(M)$. This is all
-of $L(K)$ because $C\cap(L(J)\setminus L(M))=\varnothing$. Moreover
-$C'$ becomes available at $v$: every point of $C'$ has been removed
-at $u$ and was absent from all the other outside neighbors of $v$ by
-\noderef{SwitchablePalette}. This $C'$ was disjoint from the old
-$L(K)$ by the same definition. The new union thus has strictly
-greater measure, contrary to \noderef{OptimizedReduction}.
+The minimum-counterexample hypothesis makes $G$ finite by
+\noderef{MinimumBrooksCounterexample}. Thus \noderef{AvailablePaletteMeasure}
+gives measurable lists and all unions defining $L(T)$ are finite.
+The palettes of $\psi$ and $\phi$ are measurable subsets of $[0,1]$
+by \noderef{FractionalColoring}, so $A$ is measurable. By
+\noderef{SwitchablePalette}, $B$ is $\phi(u)$ minus $L(K)$ and minus the
+finite union of the palettes of the other outside neighbors of $v$;
+thus $B$ is measurable as well. Both $A$ and $B$ are subsets of $[0,1]$.
+Suppose $\mu(A)>0$ and set $t=\min\{\mu(A),\mu(B)\}>0$. Apply
+\noderef{ExactPaletteSubset} to each of $A$ and $B$ at mass $t$ to get
+measurable sets $C\subseteq A$ and $C'\subseteq B$ with
+$\mu(C)=\mu(C')=t$.
+
+Define $\phi'$ by replacing $\phi(u)$ with
+$(\phi(u)\setminus C')\cup C$ and leaving every other palette unchanged.
+The new palette is measurable and lies in $\psi(u)$ because both
+$\phi(u)$ and $C$ do. Every palette is still contained in the
+corresponding palette of $\psi$, so edge disjointness follows from that
+of $\psi$ by \noderef{FractionalColoring}. Since $C'\subseteq\phi(u)$
+and $C\cap\phi(u)=\varnothing$, disjoint additivity gives
+$\mu(\phi'(u))=\mu(\phi(u))-\mu(C')+\mu(C)=f(u)$. All other palette
+measures are unchanged, hence $\phi'$ is an exact reduction of $\psi$.
+
+For $w\in K$ and $\chi$ equal to either $\phi$ or $\phi'$,
+\noderef{AvailablePalette} gives
+$L_\chi(w)=[0,1]\setminus\bigcup_{z\in S\cap N_G(w)}\chi(z)$.
+If $w\in M$, then $u$ is not among these vertices,
+so $L_{\phi'}(w)=L_\phi(w)$. If $w\in J$, every point of
+$L_\phi(w)\setminus C$ avoids all the unchanged palettes in this
+union, avoids the retained part of $\phi(u)$ since it avoided
+$\phi(u)$, and avoids the added set $C$. Thus
+$L_\phi(w)\setminus C\subseteq L_{\phi'}(w)$. The new list union
+therefore contains $(L(J)\setminus C)\cup L(M)$. By
+\noderef{SpecialPalette} and $C\subseteq A$, every point of $L(J)$
+that lies in $C$ must already lie in $L(M)$. Hence
+$(L(J)\setminus C)\cup L(M)=L(J)\cup L(M)=L(K)$.
+
+Each point of $C'$ is in $[0,1]$, is removed from $\phi(u)$, and
+is not added back because $C$ is disjoint from $\phi(u)$. It is
+absent from the palette of every outside neighbor of $v$ other than $u$ by
+\noderef{SwitchablePalette}, and those palettes are unchanged.
+The complement formula of \noderef{AvailablePalette} now puts
+$C'$ in $L_{\phi'}(v)$. By \noderef{SwitchablePalette}, $C'$ is
+disjoint from $L(K)$. Both sets are measurable, so monotonicity
+and disjoint additivity yield
+\[
+  \mu\!\left(\bigcup_{w\in K}L_{\phi'}(w)\right)
+    \ge \mu(L(K))+\mu(C') > \mu(L(K)).
+\]
+This contradicts the first maximization in \noderef{OptimizedReduction}.
+Therefore $\mu(A)=0$, as required.
 \end{proof}
