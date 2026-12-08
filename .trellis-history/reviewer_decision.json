@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The repaired ThreeVertexListExtension passed the kernel-scheduled Sound check. The newly held SwitchablePalettePositive is eligible and unverified, not failed. Request its Sound evaluation without a worker assignment or an evidence reset.",
-    "comments": "Retain the path lemma's Sound pass: the worker now bounds each mixed union by the residual middle list and separately uses the endpoint union for the triple. Submit SwitchablePalettePositive next. Its proof uses the strict union deficit, removes at most the repeated mass plus the mass of the nonneighbor lists outside L_phi(v), and uses the neighbor degree bound to leave positive mass. No repair is being assigned on the basis of an Unknown verdict. The separate classify-blowups audit task stays live; it does not block this lost-color branch.",
+    "reason": "Preserve the Sound pass on SwitchablePalettePositive and dispatch Sound for the held, eligible SmallLowDegreePalette. There is no current failure to repair.",
+    "comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "SwitchablePalettePositive"
+      "SmallLowDegreePalette"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,33 +17,32 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 835,
-        "end_line": 847,
-        "reason": "The strict union deficit supplies the loss budget"
+        "start_line": 495,
+        "end_line": 501,
+        "reason": "The shared small-set palette inequality and its parameter bounds."
       },
       {
-        "start_line": 852,
-        "end_line": 875,
-        "reason": "The definition and positive-measure proof for the switchable palette"
+        "start_line": 512,
+        "end_line": 520,
+        "reason": "Application to the first endpoint when |X| <= delta-1."
+      },
+      {
+        "start_line": 996,
+        "end_line": 1040,
+        "reason": "Appendix proof of the same inequality, for comparison with the tablet's exact polynomial endpoint argument."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 6 first bounds the total list union strictly below the clique demand. For a chosen outside neighbor of a base-clique vertex, it uses this deficit to bound the total measure removed from the palette and the degree estimate to show the remaining switchable measure is positive. The current proof should receive its own Sound assessment."
+      "basis_summary": "The source claim asks for q_delta(k,d_x) >= 0 with k between hat k/2 and delta-1 and with the displayed upper degree bound. Section 4 uses it to pay the first endpoint's demand in the small-|X| case. The appendix proves this same bound by calculus; the tablet gives an exact arithmetic argument for the integer parameters."
     },
     "stuck_math_audit": {
-      "notes": "The latest targeted repair passed Sound, and the held proof is an ordinary unverified obligation. A local advisory Lean probe checks the final positivity inequality from d(u)<=2 delta and the strict upper bound on the lost mass; it does not use or prove the open switchable-palette lemma.",
+      "notes": "The revised path lemma and SwitchablePalettePositive already have Sound passes. The shared arithmetic statement is in place and the diagnostic found no structural obstruction. The classification proof-support task is still open.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-12-request-42/probe.lean",
-        "diagnostic": "Advisory scratch checking passed for the final reciprocal comparison and strict positivity."
+        "path": ".trellis/stuck-math-audit/cycle-13-request-44/probe.lean",
+        "result": "Local scratch check passed for the three endpoint polynomial expansions and the interpolation identities in n and m. This checks the algebra only, not the full tablet theorem."
       }
-    },
-    "dismissed_tasks": [
-      {
-        "id": "repair-path-hall-pairs",
-        "reason": "Worker 40 explicitly repaired both mixed-pair Hall inequalities and preserved the separate triple check. Sound request 41 approved the revised proof."
-      }
-    ]
+    }
   },
   "response": {
     "allow_new_obligations": true,
@@ -54,19 +53,14 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Retain the path lemma's Sound pass: the worker now bounds each mixed union by the residual middle list and separately uses the endpoint union for the triple. Submit SwitchablePalettePositive next. Its proof uses the strict union deficit, removes at most the repeated mass plus the mass of the nonneighbor lists outside L_phi(v), and uses the neighbor degree bound to leave positive mass. No repair is being assigned on the basis of an Unknown verdict. The separate classify-blowups audit task stays live; it does not block this lost-color branch.",
+    "comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 12,
+    "cycle": 13,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [
-      {
-        "id": "repair-path-hall-pairs",
-        "reason": "Worker 40 explicitly repaired both mixed-pair Hall inequalities and preserved the separate triple check. Sound request 41 approved the revised proof."
-      }
-    ],
+    "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
@@ -76,39 +70,44 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 847,
-        "reason": "The strict union deficit supplies the loss budget",
-        "start_line": 835
+        "end_line": 501,
+        "reason": "The shared small-set palette inequality and its parameter bounds.",
+        "start_line": 495
       },
       {
-        "end_line": 875,
-        "reason": "The definition and positive-measure proof for the switchable palette",
-        "start_line": 852
+        "end_line": 520,
+        "reason": "Application to the first endpoint when |X| <= delta-1.",
+        "start_line": 512
+      },
+      {
+        "end_line": 1040,
+        "reason": "Appendix proof of the same inequality, for comparison with the tablet's exact polynomial endpoint argument.",
+        "start_line": 996
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 6 first bounds the total list union strictly below the clique demand. For a chosen outside neighbor of a base-clique vertex, it uses this deficit to bound the total measure removed from the palette and the degree estimate to show the remaining switchable measure is positive. The current proof should receive its own Sound assessment.",
+      "basis_summary": "The source claim asks for q_delta(k,d_x) >= 0 with k between hat k/2 and delta-1 and with the displayed upper degree bound. Section 4 uses it to pay the first endpoint's demand in the small-|X| case. The appendix proves this same bound by calculus; the tablet gives an exact arithmetic argument for the integer parameters.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The repaired ThreeVertexListExtension passed the kernel-scheduled Sound check. The newly held SwitchablePalettePositive is eligible and unverified, not failed. Request its Sound evaluation without a worker assignment or an evidence reset.",
-    "request_id": 42,
+    "reason": "Preserve the Sound pass on SwitchablePalettePositive and dispatch Sound for the held, eligible SmallLowDegreePalette. There is no current failure to repair.",
+    "request_id": 44,
     "request_sound_verifier_nodes": [
-      "SwitchablePalettePositive"
+      "SmallLowDegreePalette"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The latest targeted repair passed Sound, and the held proof is an ordinary unverified obligation. A local advisory Lean probe checks the final positivity inequality from d(u)<=2 delta and the strict upper bound on the lost mass; it does not use or prove the open switchable-palette lemma.",
+      "notes": "The revised path lemma and SwitchablePalettePositive already have Sound passes. The shared arithmetic statement is in place and the diagnostic found no structural obstruction. The classification proof-support task is still open.",
       "reviewer_lean_product": {
-        "diagnostic": "Advisory scratch checking passed for the final reciprocal comparison and strict positivity.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-12-request-42/probe.lean"
+        "path": ".trellis/stuck-math-audit/cycle-13-request-44/probe.lean",
+        "result": "Local scratch check passed for the three endpoint polynomial expansions and the interpolation identities in n and m. This checks the algebra only, not the full tablet theorem."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_42_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_44_decision.context.json"
 }

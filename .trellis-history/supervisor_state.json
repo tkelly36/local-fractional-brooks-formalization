@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 53,
+"event_count": 56,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20678,7 +20678,7 @@
 "committed": {
 "$r": "e4d39eb5deecd4c8"
 },
-"cycle": 12,
+"cycle": 13,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20839,9 +20839,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 12,
+"cycle": 13,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 12,
+"cycles_since_clean": 13,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -20926,9 +20926,7 @@
 "gate_kind": "None",
 "global_repair_mode_enabled": true,
 "has_ever_been_clean": false,
-"held_target": {
-"$s": "db8a74837e1356dd"
-},
+"held_target": "SmallLowDegreePalette",
 "human_input_outstanding": false,
 "in_flight_request": null,
 "invalid_attempt": false,
@@ -20972,7 +20970,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 12,
+"last_sound_response_cycle": 13,
 "last_stuck_math_audit_dispatched_cycle": 11,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21138,6 +21136,20 @@
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
 }
 },
+"SwitchablePalettePositive": {
+"v1": {
+"comments": "",
+"node": {
+"$s": "db8a74837e1356dd"
+},
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "Inclusion-exclusion strengthens the lower bound on the list at v by the repeated measure r. The cited union deficit then gives r plus the measure of Z strictly less than a/2. The available-palette definition confines the part of the palette of u lost to the clique lists to Z, so the total removed measure is less than a/2. The cited degree bound gives f(u) > a/2, leaving positive measure."
+},
+"summary": "The proof establishes positivity from the cited statements and makes the corrected Section 6 measure argument explicit."
+}
+},
 "ThreeVertexListExtension": {
 "v1": {
 "comments": "",
@@ -21169,7 +21181,7 @@
 "process_memory_seq": 4,
 "progress_history": {
 "last_dispatched_index": 9,
-"next_index": 12,
+"next_index": 13,
 "snapshots": [
 {
 "present": [
@@ -21437,6 +21449,56 @@
 "Turtle"
 ],
 "snapshot_index": 11
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SkewTurtle",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+"ThreeVertexListExtension",
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 12
 }
 ]
 },
@@ -21445,13 +21507,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 42,
+"request_seq": 44,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Retain the path lemma's Sound pass: the worker now bounds each mixed union by the residual middle list and separately uses the endpoint union for the triple. Submit SwitchablePalettePositive next. Its proof uses the strict union deficit, removes at most the repeated mass plus the mass of the nonneighbor lists outside L_phi(v), and uses the neighbor degree bound to leave positive mass. No repair is being assigned on the basis of an Unknown verdict. The separate classify-blowups audit task stays live; it does not block this lost-color branch.",
+"reviewer_comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
 "reviewer_requested_sound_verifier_nodes": [
-{
-"$s": "db8a74837e1356dd"
-}
+"SmallLowDegreePalette"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -21461,6 +21521,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"SwitchablePalettePositive": {
+"$s": "cab6d3e4e2fafdaa"
 },
 "ThreeVertexListExtension": {
 "$s": "3425c2f7a9e5e621"
@@ -21485,6 +21548,17 @@
 "MeasurableHall": {
 "fingerprints": {
 "$r": "d76af8077dba7b62"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"SwitchablePalettePositive": {
+"fingerprints": {
+"$r": "a3cf20efeddc6ef8"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -21881,6 +21955,7 @@
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
 "MeasurableHall": "Pass",
+"SwitchablePalettePositive": "Pass",
 "ThreeVertexListExtension": "Pass",
 "TightBrooksCounterexample": "Pass"
 },
