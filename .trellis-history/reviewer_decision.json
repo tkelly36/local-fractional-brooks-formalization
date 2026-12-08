@@ -1,15 +1,16 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "GlueColoringsOnClique passed Sound. With positivity, extraction, classification, and gluing verified, DegreeTwoInTurtle is ready for its first Sound review.",
-    "comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "DegreeTwoInTurtle"
+    "reason": "Sound rejected DegreeTwoInTurtle because the proof omits the defining essential restriction for X and leaves extraction and gluing dependencies implicit. The existing statements suffice for a targeted proof-only repair.",
+    "comments": "Edit only the proof block of Tablet/DegreeTwoInTurtle.tex. At lines 10-17 cite \\noderef{BaseCliqueNeighbors}: A is empty, so the unique outside neighbor of each member lies in U; u misses v and |K intersect N_G(u)|=1=ell, meeting the extraction hypothesis. At lines 21-29 choose the witness from \\noderef{SkewTurtle}; \\noderef{EssentialCycleRestriction} identifies the endpoints by singleton V4 and V2 and gives X={x in T : d_G(x)=|T|-1}. Cite \\noderef{DangerousCycleBlowup} for the disjoint parts and prescribed clique edges. The endpoint degrees bound |V3| by two, and if |V3|<=1 then neither endpoint lies in X and |X|<=1. Thus |V3|=2 and both endpoints exhaust X. Each member of V3 has three distinct prescribed neighbors and is not in X, hence has degree at least four. Count the prescribed edges exhausting the degrees of the other four vertices before concluding that there is an outside neighbor and no edge between the exclusive sides. Show that the two proper sides cover G and intersect in V3. At lines 37-41 cite \\noderef{MinimumBrooksCounterexample} for original admissibility, for smaller-order colorability after restricting, and for the contradiction after gluing the trimmed exact colorings. Do not assume agreement of the two input palettes or connectedness. Leave Lean, statements, imports, helpers, and downstream nodes unchanged. Return the revised proof for Sound review.",
+    "task_blocker_ids": [
+      "soundness:node:DegreeTwoInTurtle:sound-v2:a16468c6383fef5d66cdf0201bb82e59d758aafa8fedbd9c64ff1e14575d2ee7"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "DegreeTwoInTurtle",
+    "next_mode": "targeted",
+    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -19,18 +20,18 @@
       {
         "start_line": 794,
         "end_line": 801,
-        "reason": "Section 5 obtains the degree-two configuration, then excludes the skew-turtle by combining exact colorings across V3."
+        "reason": "Section 5 obtains the degree-two configuration and excludes the skew-turtle by gluing over the two vertices of V3."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "For minimum degree two, the paper obtains a two-vertex base clique with one nondominating outside neighbor per vertex. Extraction and classification give a turtle or skew-turtle. In the latter case V3 is a clique separator and the colorings of the two proper induced sides combine to contradict minimality."
+      "basis_summary": "The paper obtains a two-vertex base clique with one nondominating outside neighbor per member. In the skew-turtle case the prescribed degrees force two separator vertices with outside neighbors and no outside edge at the other four vertices. The two smaller colorings then combine along the separator."
     },
     "stuck_math_audit": {
-      "notes": "The gluing prerequisite passed. The separator proof itself has not yet been assessed by Sound; keep its audit task live and obtain a verdict on the current proof before assigning a repair.",
+      "notes": "The current Sound rejection confirms the live separator audit task. Existing extraction, classification, and gluing supports passed; no statement change or new support node is indicated. Keep the task live until the repair lands.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-41-request-105/probe.lean",
-        "result": "Scratch check passed: the skew-turtle endpoint and X counts force |V3|=2. The two induced domains cover the ambient vertex set and intersect exactly in V3. This does not verify citations, properness, or the graph edge conditions."
+        "path": ".trellis/stuck-math-audit/cycle-42-request-107/probe.lean",
+        "result": "Scratch check passed: prescribed neighbors exhausting a vertex's degree exclude further neighbors; a vertex of degree at least four with at most three eligible neighbors inside must have an outside neighbor. This checks the counting implications, not the graph premises or citations."
       }
     }
   },
@@ -43,10 +44,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
+    "comments": "Edit only the proof block of Tablet/DegreeTwoInTurtle.tex. At lines 10-17 cite \\noderef{BaseCliqueNeighbors}: A is empty, so the unique outside neighbor of each member lies in U; u misses v and |K intersect N_G(u)|=1=ell, meeting the extraction hypothesis. At lines 21-29 choose the witness from \\noderef{SkewTurtle}; \\noderef{EssentialCycleRestriction} identifies the endpoints by singleton V4 and V2 and gives X={x in T : d_G(x)=|T|-1}. Cite \\noderef{DangerousCycleBlowup} for the disjoint parts and prescribed clique edges. The endpoint degrees bound |V3| by two, and if |V3|<=1 then neither endpoint lies in X and |X|<=1. Thus |V3|=2 and both endpoints exhaust X. Each member of V3 has three distinct prescribed neighbors and is not in X, hence has degree at least four. Count the prescribed edges exhausting the degrees of the other four vertices before concluding that there is an outside neighbor and no edge between the exclusive sides. Show that the two proper sides cover G and intersect in V3. At lines 37-41 cite \\noderef{MinimumBrooksCounterexample} for original admissibility, for smaller-order colorability after restricting, and for the contradiction after gluing the trimmed exact colorings. Do not assume agreement of the two input palettes or connectedness. Leave Lean, statements, imports, helpers, and downstream nodes unchanged. Return the revised proof for Sound review.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 41,
+    "cycle": 42,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -54,40 +55,48 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "DegreeTwoInTurtle",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
         "end_line": 801,
-        "reason": "Section 5 obtains the degree-two configuration, then excludes the skew-turtle by combining exact colorings across V3.",
+        "reason": "Section 5 obtains the degree-two configuration and excludes the skew-turtle by gluing over the two vertices of V3.",
         "start_line": 794
       }
     ],
     "paper_grounding": {
-      "basis_summary": "For minimum degree two, the paper obtains a two-vertex base clique with one nondominating outside neighbor per vertex. Extraction and classification give a turtle or skew-turtle. In the latter case V3 is a clique separator and the colorings of the two proper induced sides combine to contradict minimality.",
+      "basis_summary": "The paper obtains a two-vertex base clique with one nondominating outside neighbor per member. In the skew-turtle case the prescribed degrees force two separator vertices with outside neighbors and no outside edge at the other four vertices. The two smaller colorings then combine along the separator.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "GlueColoringsOnClique passed Sound. With positivity, extraction, classification, and gluing verified, DegreeTwoInTurtle is ready for its first Sound review.",
-    "request_id": 105,
-    "request_sound_verifier_nodes": [
-      "DegreeTwoInTurtle"
-    ],
+    "reason": "Sound rejected DegreeTwoInTurtle because the proof omits the defining essential restriction for X and leaves extraction and gluing dependencies implicit. The existing statements suffice for a targeted proof-only repair.",
+    "request_id": 107,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The gluing prerequisite passed. The separator proof itself has not yet been assessed by Sound; keep its audit task live and obtain a verdict on the current proof before assigning a repair.",
+      "notes": "The current Sound rejection confirms the live separator audit task. Existing extraction, classification, and gluing supports passed; no statement change or new support node is indicated. Keep the task live until the repair lands.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-41-request-105/probe.lean",
-        "result": "Scratch check passed: the skew-turtle endpoint and X counts force |V3|=2. The two induced domains cover the ambient vertex set and intersect exactly in V3. This does not verify citations, properness, or the graph edge conditions."
+        "path": ".trellis/stuck-math-audit/cycle-42-request-107/probe.lean",
+        "result": "Scratch check passed: prescribed neighbors exhausting a vertex's degree exclude further neighbors; a vertex of degree at least four with at most three eligible neighbors inside must have an outside neighbor. This checks the counting implications, not the graph premises or citations."
       }
     },
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:a16468c6383fef5d66cdf0201bb82e59d758aafa8fedbd9c64ff1e14575d2ee7",
+        "kind": "Soundness",
+        "object": {
+          "node": "DegreeTwoInTurtle",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_105_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_107_decision.context.json"
 }

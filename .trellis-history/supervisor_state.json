@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 145,
+"event_count": 148,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -1517,6 +1517,85 @@
 "kind": "definition",
 "name": "BaseClique.casesOn"
 },
+"090db500fd30ec88": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+"BaseCliqueThroughVertex",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+{
+"$s": "3c20cd26380b9c30"
+},
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueColoringsOnClique",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
 "090eda92f9e0d7cb": {
 "level": "exported",
 "sha256": {
@@ -21034,17 +21113,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "DegreeTwoInTurtle",
 "committed": {
 "$r": "27b3fde758a2d6c2"
 },
-"cycle": 41,
+"cycle": 42,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "DegreeTwoInTurtle",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -21199,9 +21278,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 41,
+"cycle": 42,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 41,
+"cycles_since_clean": 42,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21330,7 +21409,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 41,
+"last_sound_response_cycle": 42,
 "last_stuck_math_audit_dispatched_cycle": 33,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21450,8 +21529,38 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "DegreeTwoInTurtle",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 801,
+"reason": "Section 5 obtains the degree-two configuration and excludes the skew-turtle by gluing over the two vertices of V3.",
+"start_line": 794
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "9a5817d1bfb87a55"
+},
+"kind": "Soundness",
+"object": {
+"node": "DegreeTwoInTurtle",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21584,6 +21693,18 @@
 "explanation": "The proof establishes the size and degree conclusions in the exceptional cases. In the remaining case it verifies the list-bound and Hall hypotheses, preserves the same measurable set C through the exact extensions and restriction, and checks the hypotheses of the strict sink-clique bound, which contradicts the mass of C. The argument meets the paper's detail floor."
 },
 "summary": "The classification proof is rigorous from the cited statements, and all four prior citation gaps are resolved."
+}
+},
+"DegreeTwoInTurtle": {
+"v1": {
+"comments": "1. Lines 10-17: cite \\noderef{BaseCliqueNeighbors} when using A and U. With A empty the unique outside neighbor of each member of K is in U; u misses v, so |K intersect N_G(u)| = 1 = ell, as required by extraction.\n2. Lines 21-29: cite \\noderef{SkewTurtle} and choose its witnessing essential restriction. Cite \\noderef{EssentialCycleRestriction} to identify u and w in V_4 and V_2 and to define X as the vertices of T with degree |T|-1; this supplies the membership test used in all three size cases.\n3. Lines 22-37: cite \\noderef{DangerousCycleBlowup} for disjointness and the consecutive-part clique edges. In particular, count the three distinct prescribed neighbors of each V_3 vertex before using its exclusion from X to infer degree at least four. The same edges give the saturation of the other vertices and the shared clique.\n4. Lines 37-41: cite \\noderef{MinimumBrooksCounterexample} for admissibility of the original demand before invoking restriction, for existence of colorings on both proper induced subgraphs, and for the contradiction after gluing.",
+"node": "DegreeTwoInTurtle",
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The skew-turtle case uses X without introducing the essential restriction that defines it. The counting argument is valid with the missing definitions, but the proof block does not cite them and also leaves dependencies implicit in the extraction and gluing steps."
+},
+"summary": "The degree count and clique-gluing argument work, but several cross-node dependencies are uncited."
 }
 },
 "EssentialCycleBounds": {
@@ -21807,7 +21928,7 @@
 "process_memory_seq": 6,
 "progress_history": {
 "last_dispatched_index": 31,
-"next_index": 41,
+"next_index": 42,
 "snapshots": [
 {
 "present": [
@@ -23264,86 +23385,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"AvailablePaletteMeasure",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-{
-"$s": "0fec0b9239a8ea37"
+"progressed": {
+"$r": "090db500fd30ec88"
 },
-"BaseCliqueSize",
-"BaseCliqueThroughVertex",
-{
-"$s": "be4a27bb68a9503d"
-},
-{
-"$s": "f73fdf2b26d03cb9"
-},
-"CycleCommonPalette",
-"CyclePartTwoList",
-"DangerousCycleBlowup",
-{
-"$s": "420ddbe3eb016637"
-},
-"Demand",
-"EssentialCycleBounds",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-{
-"$s": "3c20cd26380b9c30"
-},
-"FirstCycleEndpointList",
-"FractionalColoring",
-"GlueColoringsOnClique",
-"GlueFractionalColoring",
-{
-"$s": "3998f71e14de4860"
-},
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumNeighborCount",
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 40
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "090db500fd30ec88"
+},
+"snapshot_index": 41
 }
 ]
 },
@@ -23352,12 +23406,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 105,
+"request_seq": 107,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
-"reviewer_requested_sound_verifier_nodes": [
-"DegreeTwoInTurtle"
-],
+"reviewer_comments": "Edit only the proof block of Tablet/DegreeTwoInTurtle.tex. At lines 10-17 cite \\noderef{BaseCliqueNeighbors}: A is empty, so the unique outside neighbor of each member lies in U; u misses v and |K intersect N_G(u)|=1=ell, meeting the extraction hypothesis. At lines 21-29 choose the witness from \\noderef{SkewTurtle}; \\noderef{EssentialCycleRestriction} identifies the endpoints by singleton V4 and V2 and gives X={x in T : d_G(x)=|T|-1}. Cite \\noderef{DangerousCycleBlowup} for the disjoint parts and prescribed clique edges. The endpoint degrees bound |V3| by two, and if |V3|<=1 then neither endpoint lies in X and |X|<=1. Thus |V3|=2 and both endpoints exhaust X. Each member of V3 has three distinct prescribed neighbors and is not in X, hence has degree at least four. Count the prescribed edges exhausting the degrees of the other four vertices before concluding that there is an outside neighbor and no edge between the exclusive sides. Show that the two proper sides cover G and intersect in V3. At lines 37-41 cite \\noderef{MinimumBrooksCounterexample} for original admissibility, for smaller-order colorability after restricting, and for the contradiction after gluing the trimmed exact colorings. Do not assume agreement of the two input palettes or connectedness. Leave Lean, statements, imports, helpers, and downstream nodes unchanged. Return the revised proof for Sound review.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -23387,6 +23439,9 @@
 },
 "DangerousCycleClassification": {
 "$s": "4bc3cd12bd214e07"
+},
+"DegreeTwoInTurtle": {
+"$s": "9a5817d1bfb87a55"
 },
 "EssentialCycleBounds": {
 "$s": "fee57195976de2fb"
@@ -23540,6 +23595,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"DegreeTwoInTurtle": {
+"fingerprints": {
+"$r": "3a2528f77fc8e073"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 },
 "EssentialCycleBounds": {
 "fingerprints": {
@@ -24101,6 +24165,7 @@
 "CycleCommonPalette": "Pass",
 "CyclePartTwoList": "Pass",
 "DangerousCycleClassification": "Pass",
+"DegreeTwoInTurtle": "Fail",
 "EssentialCycleBounds": "Pass",
 "ExtractDangerousCycleBlowup": "Pass",
 "FirstCycleEndpointList": "Pass",
@@ -24423,7 +24488,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
