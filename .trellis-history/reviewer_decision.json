@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "LostColorAverage passed Sound. FinishingInequality is the held target and is dispatchable for its first Sound check. No repair or reset is warranted before that verdict.",
-    "comments": "Verify the positive-denominator reduction and the factorization of Phi(t)-Phi(T) for t >= T. Check the concavity reduction in x and both branches for the upper endpoint, especially the use of integrality to obtain k <= ell and then k = ell = (delta+1)/2. The comparison is made after clearing denominators; it does not replace d by delta+1 in the original rational summand.",
+    "reason": "FinishingInequality passed Sound. The held target ExistsOptimizedReduction is dispatchable for its first Sound check; no worker assignment or evidence reset is warranted.",
+    "comments": "Check both directions of the feasible-array characterization. Each row must be realized by disjoint measurable pieces inside its original palette cell, including the null remainder assigned to the empty retained pattern. Check that the marginals give exact demands and that pointwise containment preserves literal edge disjointness. Verify the two list objectives from the retained patterns and that the secondary maximum is attained on the compact set of primary maximizers.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "FinishingInequality"
+      "ExistsOptimizedReduction"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,19 +17,14 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 171,
-        "end_line": 182,
-        "reason": "The pointwise finishing claim and how summing it contradicts the strict lost-color average."
-      },
-      {
-        "start_line": 946,
-        "end_line": 982,
-        "reason": "The denominator reduction, comparison in t, and concave endpoint estimates."
+        "start_line": 824,
+        "end_line": 831,
+        "reason": "Definition of optimized reduction and compact-polytope justification of attainment."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper applies the pointwise claim at the actual outside degrees and sums with total incidence ell*k to contradict the strict average. The appendix proves the claim by comparing the cleared expression at t with its value at T and then checking the endpoints of a concave quadratic in x. The tablet uses a factored difference for the same comparison in t."
+      "basis_summary": "The paper first maximizes the measure of the union of the available lists, then their total measure among first-stage maximizers. Both are linear in the masses of the retained membership patterns inside each original cell. The tablet makes the compact feasible set and realization of its maximizing array explicit, so the proof must produce an actual exact reduction, not just a supremum."
     }
   },
   "response": {
@@ -41,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Verify the positive-denominator reduction and the factorization of Phi(t)-Phi(T) for t >= T. Check the concavity reduction in x and both branches for the upper endpoint, especially the use of integrality to obtain k <= ell and then k = ell = (delta+1)/2. The comparison is made after clearing denominators; it does not replace d by delta+1 in the original rational summand.",
+    "comments": "Check both directions of the feasible-array characterization. Each row must be realized by disjoint measurable pieces inside its original palette cell, including the null remainder assigned to the empty retained pattern. Check that the marginals give exact demands and that pointwise containment preserves literal edge disjointness. Verify the two list objectives from the retained patterns and that the secondary maximum is attained on the compact set of primary maximizers.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 53,
+    "cycle": 54,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -58,25 +53,20 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 182,
-        "reason": "The pointwise finishing claim and how summing it contradicts the strict lost-color average.",
-        "start_line": 171
-      },
-      {
-        "end_line": 982,
-        "reason": "The denominator reduction, comparison in t, and concave endpoint estimates.",
-        "start_line": 946
+        "end_line": 831,
+        "reason": "Definition of optimized reduction and compact-polytope justification of attainment.",
+        "start_line": 824
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper applies the pointwise claim at the actual outside degrees and sums with total incidence ell*k to contradict the strict average. The appendix proves the claim by comparing the cleared expression at t with its value at T and then checking the endpoints of a concave quadratic in x. The tablet uses a factored difference for the same comparison in t.",
+      "basis_summary": "The paper first maximizes the measure of the union of the available lists, then their total measure among first-stage maximizers. Both are linear in the masses of the retained membership patterns inside each original cell. The tablet makes the compact feasible set and realization of its maximizing array explicit, so the proof must produce an actual exact reduction, not just a supremum.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "LostColorAverage passed Sound. FinishingInequality is the held target and is dispatchable for its first Sound check. No repair or reset is warranted before that verdict.",
-    "request_id": 134,
+    "reason": "FinishingInequality passed Sound. The held target ExistsOptimizedReduction is dispatchable for its first Sound check; no worker assignment or evidence reset is warranted.",
+    "request_id": 136,
     "request_sound_verifier_nodes": [
-      "FinishingInequality"
+      "ExistsOptimizedReduction"
     ],
     "reset": "None",
     "reset_blockers": [],
@@ -86,5 +76,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_134_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_136_decision.context.json"
 }
