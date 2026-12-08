@@ -1,0 +1,29 @@
+\begin{lemma}[List measure at a sink-clique vertex]
+In a finite graph let $v$ belong to a clique $K$, let $d=d_G(v)$, and
+suppose every neighbor of $v$ outside $K$ has degree at least $d$.
+Let $u,w$ be two distinct neighbors of $v$ outside $K$. Suppose
+$\theta$ is a \noderef{FractionalColoring} of $G-K$ whose sets have
+mass $1/(d_G(x)+1/2)$ there. If $C$ is a measurable subset of $\theta(u)\cap\theta(w)$,
+then the list of \noderef{AvailablePalette} satisfies
+\[
+ \mu(L_\theta(v))\ge
+ \frac{|K|+3/2}{d+1/2}-\frac1{d_G(u)+1/2}-\frac1{d_G(w)+1/2}+\mu(C).
+\]
+\end{lemma}
+\begin{proof}
+Write $T=N_G(v)\setminus(K\cup\{u,w\})$. By looplessness and the
+clique property, $N_G(v)\cap K=K\setminus\{v\}$. The other
+neighbors split into $\{u,w\}$ and $T$. Thus
+$d=(|K|-1)+2+|T|=|K|+1+|T|$. For $y\in T$, the degree assumption
+gives $\mu(\theta(y))\le1/(d+1/2)$. Finite subadditivity bounds the
+measure of their union by $|T|/(d+1/2)$. Since the two endpoint
+palettes are measurable subsets of the unit interval by
+\noderef{FractionalColoring}, inclusion-exclusion bounds the measure
+of their union by the sum of their two masses minus $\mu(C)$: their
+intersection contains $C$, and measure is monotone.
+The union of all colors excluded at $v$ is contained in the union of
+these endpoint and $T$ palettes by \noderef{AvailablePalette}.
+Subtracting the resulting upper bound from the mass one of the unit
+interval gives the stated inequality since
+$1-|T|/(d+1/2)=(|K|+3/2)/(d+1/2)$.
+\end{proof}

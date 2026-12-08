@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "SinkCliqueArithmetic closed directly. Its dependent SinkCliqueOverlap is now ready for Lean closure and is needed by both BaseCliqueOutsidePositive and DangerousCycleClassification.",
-    "comments": "Close SinkCliqueOverlap with the existing statement. Derive u,w outside K by looplessness. Handle K empty using the two list bounds and endpoint nonadjacency, without assuming d <= degree u,degree w in that case. For K nonempty derive these degree bounds using a member of K; if the overlap meets the threshold c, choose one C of mass c with ExactPaletteSubset and fill each endpoint to its exact demand from its list minus C. Keep that very same C in both palettes. In the first gluing, identify the old colored domain in G-K with the original subtype and prove equality of the endpoint lists by their colored-neighbor union formulas. For a clique vertex, count the original colored neighbors via the disjoint decomposition of its neighbor finset into K.erase v, {u,w}, and the old colored neighbors; use the additive identity before casting. Bound the two endpoint palettes as one union, saving at least c, then use SinkCliqueArithmetic cast to the reals. The resulting lower bound k/(d+1/2) on every clique list gives Hall for every nonempty subfamily; the empty subfamily is immediate. Glue the resulting clique coloring back to contradict minimality.",
+    "reason": "SinkCliqueOverlap closed with two closed helpers that prove distinct paper steps: endpoint extension preserving a common set, and the per-vertex list estimate. Advance to SmallLowDegreePalette, a remaining prerequisite for BaseCliqueOutsidePositive and both cycle endpoint list bounds.",
+    "comments": "Close SmallLowDegreePalette using the tablet's exact polynomial argument. Derive delta >= 3 and m >= 2 in Nat before casting. Clear the positive denominators to reduce the bound on d to strict positivity of the displayed polynomial P. In both endpoint interpolations the quadratic coefficient is -8 (first in n, then in m at n = delta+1). Reuse a local identity for Q(z) = -8*z^2 + b*z + c: for L <= z <= R, (R-L)*Q(z) equals (R-z)*Q(L) + (z-L)*Q(R) + 8*(R-L)*(z-L)*(R-z). Handle L = R directly. Verify the three endpoint expansions by ring and their positivity by the stated nonnegative factors. Once d < delta+m holds over the rationals, cast back to Nat and use d+1 <= delta+m before bounding the original expression. Avoid the appendix's approximate coefficients.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "SinkCliqueOverlap",
-    "next_active_coarse": "SinkCliqueOverlap",
+    "next_active": "SmallLowDegreePalette",
+    "next_active_coarse": "SmallLowDegreePalette",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 322,
-        "end_line": 336,
-        "reason": "The endpoint overlap, intermediate coloring, and list bound with the overlap saving."
+        "start_line": 495,
+        "end_line": 501,
+        "reason": "The original small low-degree-set inequality and its degree bound."
       },
       {
-        "start_line": 347,
-        "end_line": 351,
-        "reason": "The Hall obstruction contradicted by the sink-clique arithmetic."
+        "start_line": 1017,
+        "end_line": 1037,
+        "reason": "The appendix's endpoint reduction; use the tablet's exact polynomial expansion for Lean."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The proof extends the same partial coloring to both endpoints while retaining common color; this saves mass in the neighbor union of every clique vertex and makes all Hall inequalities hold."
+      "basis_summary": "The paper reduces its small low-degree-set inequality to endpoint estimates. The tablet proves the same claim with positive-denominator algebra, two quadratic interpolations, and integrality of the degree."
     }
   },
   "response": {
@@ -40,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close SinkCliqueOverlap with the existing statement. Derive u,w outside K by looplessness. Handle K empty using the two list bounds and endpoint nonadjacency, without assuming d <= degree u,degree w in that case. For K nonempty derive these degree bounds using a member of K; if the overlap meets the threshold c, choose one C of mass c with ExactPaletteSubset and fill each endpoint to its exact demand from its list minus C. Keep that very same C in both palettes. In the first gluing, identify the old colored domain in G-K with the original subtype and prove equality of the endpoint lists by their colored-neighbor union formulas. For a clique vertex, count the original colored neighbors via the disjoint decomposition of its neighbor finset into K.erase v, {u,w}, and the old colored neighbors; use the additive identity before casting. Bound the two endpoint palettes as one union, saving at least c, then use SinkCliqueArithmetic cast to the reals. The resulting lower bound k/(d+1/2) on every clique list gives Hall for every nonempty subfamily; the empty subfamily is immediate. Glue the resulting clique coloring back to contradict minimality.",
+    "comments": "Close SmallLowDegreePalette using the tablet's exact polynomial argument. Derive delta >= 3 and m >= 2 in Nat before casting. Clear the positive denominators to reduce the bound on d to strict positivity of the displayed polynomial P. In both endpoint interpolations the quadratic coefficient is -8 (first in n, then in m at n = delta+1). Reuse a local identity for Q(z) = -8*z^2 + b*z + c: for L <= z <= R, (R-L)*Q(z) equals (R-z)*Q(L) + (z-L)*Q(R) + 8*(R-L)*(z-L)*(R-z). Handle L = R directly. Verify the three endpoint expansions by ring and their positivity by the stated nonnegative factors. Once d < delta+m holds over the rationals, cast back to Nat and use d+1 <= delta+m before bounding the original expression. Avoid the appendix's approximate coefficients.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 82,
+    "cycle": 83,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "SinkCliqueOverlap",
-    "next_active_coarse": "SinkCliqueOverlap",
+    "next_active": "SmallLowDegreePalette",
+    "next_active_coarse": "SmallLowDegreePalette",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 336,
-        "reason": "The endpoint overlap, intermediate coloring, and list bound with the overlap saving.",
-        "start_line": 322
+        "end_line": 501,
+        "reason": "The original small low-degree-set inequality and its degree bound.",
+        "start_line": 495
       },
       {
-        "end_line": 351,
-        "reason": "The Hall obstruction contradicted by the sink-clique arithmetic.",
-        "start_line": 347
+        "end_line": 1037,
+        "reason": "The appendix's endpoint reduction; use the tablet's exact polynomial expansion for Lean.",
+        "start_line": 1017
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The proof extends the same partial coloring to both endpoints while retaining common color; this saves mass in the neighbor union of every clique vertex and makes all Hall inequalities hold.",
+      "basis_summary": "The paper reduces its small low-degree-set inequality to endpoint estimates. The tablet proves the same claim with positive-denominator algebra, two quadratic interpolations, and integrality of the degree.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "SinkCliqueArithmetic closed directly. Its dependent SinkCliqueOverlap is now ready for Lean closure and is needed by both BaseCliqueOutsidePositive and DangerousCycleClassification.",
-    "request_id": 198,
+    "reason": "SinkCliqueOverlap closed with two closed helpers that prove distinct paper steps: endpoint extension preserving a common set, and the per-vertex list estimate. Advance to SmallLowDegreePalette, a remaining prerequisite for BaseCliqueOutsidePositive and both cycle endpoint list bounds.",
+    "request_id": 202,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_198_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_202_decision.context.json"
 }
