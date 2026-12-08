@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 91,
+"event_count": 94,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -6331,6 +6331,62 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"4e5368461473814d": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
 "4e55e843f9f55067": [
 "Init",
 "Tablet.BaseClique",
@@ -20829,17 +20885,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "EssentialCycleBounds",
 "committed": {
 "$r": "6d1e3cddabfd1532"
 },
-"cycle": 24,
+"cycle": 25,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "EssentialCycleBounds",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -21002,9 +21058,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 24,
+"cycle": 25,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 24,
+"cycles_since_clean": 25,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21133,7 +21189,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 24,
+"last_sound_response_cycle": 25,
 "last_stuck_math_audit_dispatched_cycle": 23,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21253,8 +21309,48 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "EssentialCycleBounds",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 369,
+"reason": "Disjoint parts, prescribed cliques and degrees, size comparison, and the overweight hypothesis.",
+"start_line": 361
+},
+{
+"end_line": 380,
+"reason": "Endpoint placement and the degree criterion defining X.",
+"start_line": 373
+},
+{
+"end_line": 434,
+"reason": "The proof of the degree and size bounds uses these defining facts at several distinct steps.",
+"start_line": 415
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "74f2e3dcbd39f39f"
+},
+"kind": "Soundness",
+"object": {
+"node": "EssentialCycleBounds",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21285,6 +21381,18 @@
 "explanation": "The cited definitions give the disjoint partition of each clique vertex's neighbors and both bounds on x_u. The degree identity gives the cardinality bound and the common U-neighbor count; double-counting the K-to-U adjacent pairs then gives the claimed sum."
 },
 "summary": "The NL proof establishes all conclusions from the cited definitions and meets the paper's detail floor."
+}
+},
+"EssentialCycleBounds": {
+"v1": {
+"comments": "1. Cite \\noderef{DangerousCycleBlowup} in the proof for the overweight sum, the disjoint consecutive-part cliques, the degree conditions, and |V_2| <= |V_0|.\n2. Cite \\noderef{EssentialCycleRestriction} in the proof for V_1 = {v}, V_4 = {u}, w in V_2, and the definition of X as the degree-(n-1) vertices of T.",
+"node": "EssentialCycleBounds",
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The proof uses the defining facts of DangerousCycleBlowup and EssentialCycleRestriction, but both \\noderef citations occur only in the lemma statement. The rubric requires citations in the proof block."
+},
+"summary": "The degree counts and inequalities establish the stated bounds once the two definitions are supplied. No independent mathematical gap was found."
 }
 },
 "MeasurableHall": {
@@ -21444,7 +21552,7 @@
 "process_memory_seq": 5,
 "progress_history": {
 "last_dispatched_index": 21,
-"next_index": 24,
+"next_index": 25,
 "snapshots": [
 {
 "present": [
@@ -22104,63 +22212,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-{
-"$s": "f73fdf2b26d03cb9"
+"progressed": {
+"$r": "4e5368461473814d"
 },
-"DangerousCycleBlowup",
-"Demand",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-"FractionalColoring",
-"GlueFractionalColoring",
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumNeighborCount",
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 23
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "4e5368461473814d"
+},
+"snapshot_index": 24
 }
 ]
 },
@@ -22169,17 +22233,18 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 68,
+"request_seq": 70,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Close the completed count repair. Start the Section 4 verification with EssentialCycleBounds, whose estimates feed the endpoint lists and CycleCommonPalette before classification. The audit points to proof-block uses of DangerousCycleBlowup for the overweight sum, adjacencies and degrees, and of EssentialCycleRestriction for the chosen endpoints and X. These are concrete citation concerns in the current text, not a recorded Sound failure. Do not reset or assign the held MinimumDegreeThree obligation; keep it live while its classification and turtle supports are checked. No worker assignment in this transition.",
-"reviewer_requested_sound_verifier_nodes": [
-"EssentialCycleBounds"
-],
+"reviewer_comments": "Carry out the EssentialCycleBounds part of classify-blowups. Edit only the proof block in Tablet/EssentialCycleBounds.tex. Cite \\noderef{DangerousCycleBlowup} for the overweight sum on T, disjointness and consecutive-part cliques used in neighbor counts, the minimum- and higher-degree part conditions, and |V2| <= |V0|. Cite \\noderef{EssentialCycleRestriction} where V1={v}, V4={u}, and w in V2 identify the vertices and where X is identified with the degree-(n-1) vertices in T. Cite these facts in the proof even though both definitions are named in the statement. Keep the existing estimates, Lean file, statement, and imports; add no nodes. Return the changed proof to Sound before moving to CycleCommonPalette and the classification. Leave the later audit tasks open.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
 "BaseCliqueIncidences": {
 "$s": "8911b5aabe0fa84a"
+},
+"EssentialCycleBounds": {
+"$s": "74f2e3dcbd39f39f"
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
@@ -22230,6 +22295,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"EssentialCycleBounds": {
+"fingerprints": {
+"$r": "72ea8fbfa2340edf"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 },
 "MeasurableHall": {
 "fingerprints": {
@@ -22728,6 +22802,7 @@
 },
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
+"EssentialCycleBounds": "Fail",
 "MeasurableHall": "Pass",
 "MinimumNeighborCount": "Pass",
 "MinimumNeighborDegree": "Pass",
@@ -23037,7 +23112,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
