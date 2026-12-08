@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ClosedNeighborhoodDemand closed by the one-vertex extension argument without new obligations. NoSimplicialVertex now has all prerequisites closed and is the remaining prerequisite for TightBrooksCounterexample.",
-    "comments": "Close the Lean proof body of NoSimplicialVertex. Obtain Nonempty V because an empty vertex type gives a vacuous fractional coloring (use empty palettes). For the clique contradiction, use insert v (G.neighborFinset v) with the admissible clique bound and rewrite the sum using Finset.sum_insert and looplessness, then contradict ClosedNeighborhoodDemand. For the minimum degree, show that degree at most one makes the neighbor set subsingleton via Finset.card_le_one_iff_subsingleton and coe_neighborFinset. That set is a clique, and inserting v preserves cliquehood by adjacency to all neighbors. Finish with le_minDegree_of_forall_le_degree. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "reason": "NoSimplicialVertex closed directly without new obligations. TightBrooksCounterexample has all prerequisites closed and establishes the demand normalization used in the rest of the paper's counterexample argument.",
+    "comments": "Close the Lean proof body of TightBrooksCounterexample. Build g(v) = 1/(degree(v)+1/2), using minimum degree at least two to justify its range. If v belongs to a clique K, then K is a proper subset of insert v (G.neighborFinset v): adjacency gives containment and equality would make v simplicial. Use Finset.card_lt_card and looplessness to obtain K.card <= G.degree v. Bound the clique sum of g by summing the constant reciprocal 1/(K.card+1/2) and show that the resulting ratio is at most one. The original vertex bounds give f <= g pointwise, so a coloring meeting g would meet f. Reuse h.smaller unchanged; it quantifies over every admissible demand on every smaller graph. Preserve the signature, TeX, and imports; no new node is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "NoSimplicialVertex",
-    "next_active_coarse": "NoSimplicialVertex",
+    "next_active": "TightBrooksCounterexample",
+    "next_active_coarse": "TightBrooksCounterexample",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 246,
-        "end_line": 253,
-        "reason": "The paper rules out simplicial vertices using the strict closed-neighborhood demand bound and deduces minimum degree at least two."
+        "start_line": 255,
+        "end_line": 259,
+        "reason": "The paper increases the demands only within the minimum-counterexample argument and proves that admissibility and minimality persist."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "A simplicial closed neighborhood is a clique, so its demand sum is at most one, contrary to the newly closed strict bound. Degree zero or one makes the closed neighborhood a clique, giving the minimum-degree corollary."
+      "basis_summary": "Absence of simplicial vertices makes the new reciprocal demands admissible on cliques. Increasing demands preserves uncolorability, and the smaller-order clause is unchanged. This is proof normalization, not a restriction on the main theorem's demands."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of NoSimplicialVertex. Obtain Nonempty V because an empty vertex type gives a vacuous fractional coloring (use empty palettes). For the clique contradiction, use insert v (G.neighborFinset v) with the admissible clique bound and rewrite the sum using Finset.sum_insert and looplessness, then contradict ClosedNeighborhoodDemand. For the minimum degree, show that degree at most one makes the neighbor set subsingleton via Finset.card_le_one_iff_subsingleton and coe_neighborFinset. That set is a clique, and inserting v preserves cliquehood by adjacency to all neighbors. Finish with le_minDegree_of_forall_le_degree. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "comments": "Close the Lean proof body of TightBrooksCounterexample. Build g(v) = 1/(degree(v)+1/2), using minimum degree at least two to justify its range. If v belongs to a clique K, then K is a proper subset of insert v (G.neighborFinset v): adjacency gives containment and equality would make v simplicial. Use Finset.card_lt_card and looplessness to obtain K.card <= G.degree v. Bound the clique sum of g by summing the constant reciprocal 1/(K.card+1/2) and show that the resulting ratio is at most one. The original vertex bounds give f <= g pointwise, so a coloring meeting g would meet f. Reuse h.smaller unchanged; it quantifies over every admissible demand on every smaller graph. Preserve the signature, TeX, and imports; no new node is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 62,
+    "cycle": 63,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "NoSimplicialVertex",
-    "next_active_coarse": "NoSimplicialVertex",
+    "next_active": "TightBrooksCounterexample",
+    "next_active_coarse": "TightBrooksCounterexample",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 253,
-        "reason": "The paper rules out simplicial vertices using the strict closed-neighborhood demand bound and deduces minimum degree at least two.",
-        "start_line": 246
+        "end_line": 259,
+        "reason": "The paper increases the demands only within the minimum-counterexample argument and proves that admissibility and minimality persist.",
+        "start_line": 255
       }
     ],
     "paper_grounding": {
-      "basis_summary": "A simplicial closed neighborhood is a clique, so its demand sum is at most one, contrary to the newly closed strict bound. Degree zero or one makes the closed neighborhood a clique, giving the minimum-degree corollary.",
+      "basis_summary": "Absence of simplicial vertices makes the new reciprocal demands admissible on cliques. Increasing demands preserves uncolorability, and the smaller-order clause is unchanged. This is proof normalization, not a restriction on the main theorem's demands.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ClosedNeighborhoodDemand closed by the one-vertex extension argument without new obligations. NoSimplicialVertex now has all prerequisites closed and is the remaining prerequisite for TightBrooksCounterexample.",
-    "request_id": 153,
+    "reason": "NoSimplicialVertex closed directly without new obligations. TightBrooksCounterexample has all prerequisites closed and establishes the demand normalization used in the rest of the paper's counterexample argument.",
+    "request_id": 155,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_153_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_155_decision.context.json"
 }

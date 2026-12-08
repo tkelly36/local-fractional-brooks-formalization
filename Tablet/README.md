@@ -45,7 +45,7 @@
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | open |
 | MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | open |
-| NoSimplicialVertex | proof | No simplicial vertex | open |
+| NoSimplicialVertex | proof | No simplicial vertex | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
 | OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | open |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 27/60 closed
+**Summary:** 28/60 closed

@@ -43,7 +43,7 @@
 | MinimumDegreeThree | lemma | proof | open | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle |
 | MinimumNeighborCount | lemma | proof | open | - | Number of higher-degree neighbors | ClosedNeighborhoodDemand |
 | MinimumNeighborDegree | lemma | proof | open | - | Degree of a neighbor of a minimum-degree vertex | ClosedNeighborhoodDemand, OverweightSetDegreeBound |
-| NoSimplicialVertex | lemma | proof | open | - | No simplicial vertex | ClosedNeighborhoodDemand |
+| NoSimplicialVertex | lemma | proof | closed | - | No simplicial vertex | ClosedNeighborhoodDemand |
 | OptimizedReduction | definition | definition | closed | - | Optimized reduction, Section 6 | AvailablePalette, Demand |
 | OvercoloringDemand | definition | definition | closed | - | Demand for overcoloring, Section 6 | Preamble |
 | OverweightSetDegreeBound | lemma | proof | open | - | Degree bound from an overweight vertex set | AdmissibleBrooksDemand |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 27 | **Open:** 33
+**Total:** 60 nodes | **Closed:** 28 | **Open:** 32
