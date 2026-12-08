@@ -60,7 +60,7 @@
 | SinkCliqueOverlap | proof | Sink-clique overlap obstruction | closed |
 | SinkEndpointExtension | proof | Extending the two sink-clique endpoints | closed |
 | SkewTurtle | definition | Skew-turtle | closed |
-| SmallLowDegreePalette | proof | Available color with a small low-degree set | open |
+| SmallLowDegreePalette | proof | Available color with a small low-degree set | closed |
 | SpecialPalette | definition | Special palette, Section 6 | closed |
 | SwitchablePalette | definition | Switchable palette, Section 6 | closed |
 | SwitchablePalettePositive | proof | Positive switchable measure | closed |
@@ -69,4 +69,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 51/64 closed
+**Summary:** 52/64 closed

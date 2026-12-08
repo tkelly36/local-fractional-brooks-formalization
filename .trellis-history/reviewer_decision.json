@@ -1,34 +1,39 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "SinkCliqueOverlap closed with two closed helpers that prove distinct paper steps: endpoint extension preserving a common set, and the per-vertex list estimate. Advance to SmallLowDegreePalette, a remaining prerequisite for BaseCliqueOutsidePositive and both cycle endpoint list bounds.",
-    "comments": "Close SmallLowDegreePalette using the tablet's exact polynomial argument. Derive delta >= 3 and m >= 2 in Nat before casting. Clear the positive denominators to reduce the bound on d to strict positivity of the displayed polynomial P. In both endpoint interpolations the quadratic coefficient is -8 (first in n, then in m at n = delta+1). Reuse a local identity for Q(z) = -8*z^2 + b*z + c: for L <= z <= R, (R-L)*Q(z) equals (R-z)*Q(L) + (z-L)*Q(R) + 8*(R-L)*(z-L)*(R-z). Handle L = R directly. Verify the three endpoint expansions by ring and their positivity by the stated nonnegative factors. Once d < delta+m holds over the rationals, cast back to Nat and use d+1 <= delta+m before bounding the original expression. Avoid the appendix's approximate coefficients.",
+    "reason": "SmallLowDegreePalette closed directly. Advance to BaseCliqueOutsidePositive, which now has its arithmetic and overlap prerequisites and whose proof can establish the endpoint-identification construction also needed by CycleCommonPalette.",
+    "comments": "Start with a Lean-closed helper for the shared identification step, and wire it into BaseCliqueOutsidePositive. For a finite survivor set S omitting distinct nonadjacent u,w, build the graph on Option S with the old induced edges and none adjacent to exactly the survivors adjacent to u or w. Take a rational M at least the cardinality of that union plus 1/2. Prove the survivor degree bound by mapping a new neighbor none to one old adjacent endpoint, separated from all survivor neighbors; count the degree of none by the union. Inherit f on S and request (1/2)/M at none. Check cliques avoiding none by transport, and cliques containing it by the half-weight bound and the other r-1 vertex bounds. Minimality and trimming then give an exact survivor coloring and one measurable set of mass (1/2)/M in both endpoint lists. Keep the cycle-specific and base-clique-specific degree bounds out of this helper. For the base-clique assembly, use ell = 0 and incidence counting to expose K union A as a closed neighborhood; take nonadjacent u,w in A and M = degree(u)+degree(w)-2*|K|+1/2. The endpoint list bounds use MinimumNeighborDegree and SmallLowDegreePalette. Finish with SinkCliqueOverlap and 2*|K| >= delta+1. Prefer full closure, but a closed and integrated identification step is worthwhile if the remaining assembly needs its own burst.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "SmallLowDegreePalette",
-    "next_active_coarse": "SmallLowDegreePalette",
+    "next_active": "BaseCliqueOutsidePositive",
+    "next_active_coarse": "BaseCliqueOutsidePositive",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": true,
+    "must_close_active": false,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 495,
-        "end_line": 501,
-        "reason": "The original small low-degree-set inequality and its degree bound."
+        "start_line": 735,
+        "end_line": 742,
+        "reason": "Base-clique identification graph, demands, and admissibility."
       },
       {
-        "start_line": 1017,
-        "end_line": 1037,
-        "reason": "The appendix's endpoint reduction; use the tablet's exact polynomial expansion for Lean."
+        "start_line": 744,
+        "end_line": 760,
+        "reason": "Individual list bounds and contradiction with the strict overlap bound."
+      },
+      {
+        "start_line": 444,
+        "end_line": 446,
+        "reason": "The cycle argument uses the same identification with a different bound on the new degree."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper reduces its small low-degree-set inequality to endpoint estimates. The tablet proves the same claim with positive-denominator algebra, two quadratic interpolations, and integrality of the degree."
+      "basis_summary": "The zero-ell proof identifies two outside dominators and uses the new palette as a common list subset. The cycle proof repeats the same graph construction; only the proof of the bound on the merged degree is specific to the configuration."
     }
   },
   "response": {
@@ -40,40 +45,45 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close SmallLowDegreePalette using the tablet's exact polynomial argument. Derive delta >= 3 and m >= 2 in Nat before casting. Clear the positive denominators to reduce the bound on d to strict positivity of the displayed polynomial P. In both endpoint interpolations the quadratic coefficient is -8 (first in n, then in m at n = delta+1). Reuse a local identity for Q(z) = -8*z^2 + b*z + c: for L <= z <= R, (R-L)*Q(z) equals (R-z)*Q(L) + (z-L)*Q(R) + 8*(R-L)*(z-L)*(R-z). Handle L = R directly. Verify the three endpoint expansions by ring and their positivity by the stated nonnegative factors. Once d < delta+m holds over the rationals, cast back to Nat and use d+1 <= delta+m before bounding the original expression. Avoid the appendix's approximate coefficients.",
+    "comments": "Start with a Lean-closed helper for the shared identification step, and wire it into BaseCliqueOutsidePositive. For a finite survivor set S omitting distinct nonadjacent u,w, build the graph on Option S with the old induced edges and none adjacent to exactly the survivors adjacent to u or w. Take a rational M at least the cardinality of that union plus 1/2. Prove the survivor degree bound by mapping a new neighbor none to one old adjacent endpoint, separated from all survivor neighbors; count the degree of none by the union. Inherit f on S and request (1/2)/M at none. Check cliques avoiding none by transport, and cliques containing it by the half-weight bound and the other r-1 vertex bounds. Minimality and trimming then give an exact survivor coloring and one measurable set of mass (1/2)/M in both endpoint lists. Keep the cycle-specific and base-clique-specific degree bounds out of this helper. For the base-clique assembly, use ell = 0 and incidence counting to expose K union A as a closed neighborhood; take nonadjacent u,w in A and M = degree(u)+degree(w)-2*|K|+1/2. The endpoint list bounds use MinimumNeighborDegree and SmallLowDegreePalette. Finish with SinkCliqueOverlap and 2*|K| >= delta+1. Prefer full closure, but a closed and integrated identification step is worthwhile if the remaining assembly needs its own burst.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 83,
+    "cycle": 84,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "SmallLowDegreePalette",
-    "next_active_coarse": "SmallLowDegreePalette",
+    "must_close_active": false,
+    "next_active": "BaseCliqueOutsidePositive",
+    "next_active_coarse": "BaseCliqueOutsidePositive",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 501,
-        "reason": "The original small low-degree-set inequality and its degree bound.",
-        "start_line": 495
+        "end_line": 742,
+        "reason": "Base-clique identification graph, demands, and admissibility.",
+        "start_line": 735
       },
       {
-        "end_line": 1037,
-        "reason": "The appendix's endpoint reduction; use the tablet's exact polynomial expansion for Lean.",
-        "start_line": 1017
+        "end_line": 760,
+        "reason": "Individual list bounds and contradiction with the strict overlap bound.",
+        "start_line": 744
+      },
+      {
+        "end_line": 446,
+        "reason": "The cycle argument uses the same identification with a different bound on the new degree.",
+        "start_line": 444
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper reduces its small low-degree-set inequality to endpoint estimates. The tablet proves the same claim with positive-denominator algebra, two quadratic interpolations, and integrality of the degree.",
+      "basis_summary": "The zero-ell proof identifies two outside dominators and uses the new palette as a common list subset. The cycle proof repeats the same graph construction; only the proof of the bound on the merged degree is specific to the configuration.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "SinkCliqueOverlap closed with two closed helpers that prove distinct paper steps: endpoint extension preserving a common set, and the per-vertex list estimate. Advance to SmallLowDegreePalette, a remaining prerequisite for BaseCliqueOutsidePositive and both cycle endpoint list bounds.",
-    "request_id": 202,
+    "reason": "SmallLowDegreePalette closed directly. Advance to BaseCliqueOutsidePositive, which now has its arithmetic and overlap prerequisites and whose proof can establish the endpoint-identification construction also needed by CycleCommonPalette.",
+    "request_id": 204,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +93,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_202_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_204_decision.context.json"
 }

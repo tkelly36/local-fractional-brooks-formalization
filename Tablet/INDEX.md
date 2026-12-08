@@ -59,7 +59,7 @@
 | SinkCliqueOverlap | lemma | proof | closed | - | Sink-clique overlap obstruction | MeasurableHall, NoSimplicialVertex, SinkCliqueArithmetic, SinkCliqueListEstimate, SinkEndpointExtension |
 | SinkEndpointExtension | lemma | proof | closed | - | Extending the two sink-clique endpoints | AvailablePaletteMeasure, Demand, ExactPaletteSubset, GlueFractionalColoring |
 | SkewTurtle | definition | definition | closed | - | Skew-turtle | EssentialCycleRestriction |
-| SmallLowDegreePalette | lemma | proof | open | - | Available color with a small low-degree set | Preamble |
+| SmallLowDegreePalette | lemma | proof | closed | - | Available color with a small low-degree set | Preamble |
 | SpecialPalette | definition | definition | closed | - | Special palette, Section 6 | AvailablePalette |
 | SwitchablePalette | definition | definition | closed | - | Switchable palette, Section 6 | AvailablePalette |
 | SwitchablePalettePositive | lemma | proof | closed | - | Positive switchable measure | BaseCliqueListDeficit, BaseCliqueThroughVertex, MinimumNeighborDegree, SwitchablePalette |
@@ -68,4 +68,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 64 nodes | **Closed:** 51 | **Open:** 13
+**Total:** 64 nodes | **Closed:** 52 | **Open:** 12
