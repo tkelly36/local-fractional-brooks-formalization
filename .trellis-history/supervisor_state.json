@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 66,
+"event_count": 69,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20774,7 +20774,7 @@
 "committed": {
 "$r": "e3507d5e220b6fb6"
 },
-"cycle": 16,
+"cycle": 17,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20935,9 +20935,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 16,
+"cycle": 17,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 16,
+"cycles_since_clean": 17,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21022,7 +21022,7 @@
 "gate_kind": "None",
 "global_repair_mode_enabled": true,
 "has_ever_been_clean": false,
-"held_target": "SinkCliqueArithmetic",
+"held_target": "SecondCycleEndpointList",
 "human_input_outstanding": false,
 "in_flight_request": null,
 "invalid_attempt": false,
@@ -21066,7 +21066,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 16,
+"last_sound_response_cycle": 17,
 "last_stuck_math_audit_dispatched_cycle": 11,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21232,6 +21232,18 @@
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
 }
 },
+"SinkCliqueArithmetic": {
+"v1": {
+"comments": "The proof is self-contained and uses no cross-node results.",
+"node": "SinkCliqueArithmetic",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The product identity gives the stated upper bound on the two subtracted reciprocals. Both entries of the maximum are positive and at most B, giving a lower bound of 1/(2B) for the added term. The expression is therefore at least 1/(2D) - 1/(2B), which is nonnegative since D <= B."
+},
+"summary": "The natural-language proof rigorously establishes the inequality at the detail level of Appendix A."
+}
+},
 "SinkCliqueOverlap": {
 "v1": {
 "comments": "",
@@ -21303,7 +21315,7 @@
 "process_memory_seq": 4,
 "progress_history": {
 "last_dispatched_index": 9,
-"next_index": 16,
+"next_index": 17,
 "snapshots": [
 {
 "present": [
@@ -21701,6 +21713,61 @@
 "Turtle"
 ],
 "snapshot_index": 15
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 16
 }
 ]
 },
@@ -21709,11 +21776,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 51,
+"request_seq": 53,
 "retry_outcome_kind": "None",
-"reviewer_comments": "SinkCliqueArithmetic follows the corrected Appendix A proof: expand the denominator product as DB+st, bound the sum of reciprocals by 1/D+1/B, and use max(B-1,delta+1/2) <= B together with D <= B. Scratch Lean confirms this normalized inequality over the rationals. Preserve the SinkCliqueOverlap pass. Do not assign or reset the unverified arithmetic blocker; the separate classification proof-support task remains open.",
+"reviewer_comments": "SecondCycleEndpointList uses the corrected choice x=w (the paper's u-prime) when neither endpoint lies in X and |V2|>=2. This makes the closed-neighborhood degree cap at v available and leaves the degree tie rule for |V2|=1. The other case is x=u in X with w outside X. Check the neighbor counts under the stated deletion domain and the final non-turtle tie case. Scratch Lean checked the numerical degree cutoff, the overweight implication delta=2, and the residual slack 29/315. No worker repair or reset is warranted on the current evidence. Keep the separate classification proof-support task open.",
 "reviewer_requested_sound_verifier_nodes": [
-"SinkCliqueArithmetic"
+"SecondCycleEndpointList"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -21723,6 +21790,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"SinkCliqueArithmetic": {
+"$s": "22ed77a4de2df89a"
 },
 "SinkCliqueOverlap": {
 "$s": "3da7ba7086f3e97b"
@@ -21756,6 +21826,17 @@
 "MeasurableHall": {
 "fingerprints": {
 "$r": "d76af8077dba7b62"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"SinkCliqueArithmetic": {
+"fingerprints": {
+"$r": "2dee8480d4a6247f"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -22185,6 +22266,7 @@
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
 "MeasurableHall": "Pass",
+"SinkCliqueArithmetic": "Pass",
 "SinkCliqueOverlap": "Pass",
 "SmallLowDegreePalette": "Pass",
 "SwitchablePalettePositive": "Pass",

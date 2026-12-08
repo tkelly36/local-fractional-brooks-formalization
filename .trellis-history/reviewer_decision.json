@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "SinkCliqueOverlap passed Sound after the citation repair. Request the first Sound review of the held and dispatch-eligible SinkCliqueArithmetic, which supplies the numerical list bound.",
-    "comments": "SinkCliqueArithmetic follows the corrected Appendix A proof: expand the denominator product as DB+st, bound the sum of reciprocals by 1/D+1/B, and use max(B-1,delta+1/2) <= B together with D <= B. Scratch Lean confirms this normalized inequality over the rationals. Preserve the SinkCliqueOverlap pass. Do not assign or reset the unverified arithmetic blocker; the separate classification proof-support task remains open.",
+    "reason": "Preserve the Sound pass on SinkCliqueArithmetic and request the first Sound review of the held, dispatch-eligible SecondCycleEndpointList.",
+    "comments": "SecondCycleEndpointList uses the corrected choice x=w (the paper's u-prime) when neither endpoint lies in X and |V2|>=2. This makes the closed-neighborhood degree cap at v available and leaves the degree tie rule for |V2|=1. The other case is x=u in X with w outside X. Check the neighbor counts under the stated deletion domain and the final non-turtle tie case. Scratch Lean checked the numerical degree cutoff, the overweight implication delta=2, and the residual slack 29/315. No worker repair or reset is warranted on the current evidence. Keep the separate classification proof-support task open.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "SinkCliqueArithmetic"
+      "SecondCycleEndpointList"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,25 +17,35 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 340,
-        "end_line": 351,
-        "reason": "The arithmetic claim and its use in the sink-clique Hall contradiction."
+        "start_line": 529,
+        "end_line": 550,
+        "reason": "Corrected endpoint order and the colored-neighbor counts when both endpoints are outside X."
       },
       {
-        "start_line": 984,
-        "end_line": 994,
-        "reason": "The corrected Appendix A denominator-product proof."
+        "start_line": 569,
+        "end_line": 585,
+        "reason": "Degree cap and the exceptional minimum-degree-two case."
+      },
+      {
+        "start_line": 587,
+        "end_line": 603,
+        "reason": "Second endpoint in X when the other endpoint is outside X."
+      },
+      {
+        "start_line": 1125,
+        "end_line": 1126,
+        "reason": "Why the large-V2 case must choose the paper's u-prime."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper bounds the sum of the endpoint reciprocals using a product inequality for their degree increments. Its last term is the minimum of two reciprocals with positive denominators, equivalently the reciprocal of the maximum used in the tablet. This is the numerical step in the sink-clique list estimate."
+      "basis_summary": "The corrected manuscript fixes the second endpoint when neither belongs to X and V2 has at least two vertices, so the neighbor-degree estimate at v applies. It treats the degree tie and non-turtle bound in the singleton-V2 case, and uses a separate list estimate when u belongs to X and the other endpoint does not. The tablet packages these two extension cases without broadening the deletion domain."
     },
     "stuck_math_audit": {
-      "notes": "The current Sound pass confirms the proof-only repair of SinkCliqueOverlap. There is no evidence of a new structural problem in its standalone arithmetic dependency. The classification proof-support task is unchanged.",
+      "notes": "The sink-clique support now has Sound passes for both the overlap proof and its standalone arithmetic. The endpoint diagnostic checked numerical steps, not graph counting or all proof dependencies. The classification proof-support task has not been completed.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-16-request-51/probe.lean",
-        "result": "Local scratch check passed for the normalized rational inequality with D=d+1/2, s=p-d, t=q-d, and e=delta+1/2. No tablet files were edited."
+        "path": ".trellis/stuck-math-audit/cycle-17-request-53/probe.lean",
+        "result": "Local scratch check passed for the degree upper bound 2*delta-1, the exceptional overweight bound forcing integral delta=2, and the exact slack 29/315."
       }
     }
   },
@@ -48,10 +58,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "SinkCliqueArithmetic follows the corrected Appendix A proof: expand the denominator product as DB+st, bound the sum of reciprocals by 1/D+1/B, and use max(B-1,delta+1/2) <= B together with D <= B. Scratch Lean confirms this normalized inequality over the rationals. Preserve the SinkCliqueOverlap pass. Do not assign or reset the unverified arithmetic blocker; the separate classification proof-support task remains open.",
+    "comments": "SecondCycleEndpointList uses the corrected choice x=w (the paper's u-prime) when neither endpoint lies in X and |V2|>=2. This makes the closed-neighborhood degree cap at v available and leaves the degree tie rule for |V2|=1. The other case is x=u in X with w outside X. Check the neighbor counts under the stated deletion domain and the final non-turtle tie case. Scratch Lean checked the numerical degree cutoff, the overweight implication delta=2, and the residual slack 29/315. No worker repair or reset is warranted on the current evidence. Keep the separate classification proof-support task open.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 16,
+    "cycle": 17,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -65,39 +75,49 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 351,
-        "reason": "The arithmetic claim and its use in the sink-clique Hall contradiction.",
-        "start_line": 340
+        "end_line": 550,
+        "reason": "Corrected endpoint order and the colored-neighbor counts when both endpoints are outside X.",
+        "start_line": 529
       },
       {
-        "end_line": 994,
-        "reason": "The corrected Appendix A denominator-product proof.",
-        "start_line": 984
+        "end_line": 585,
+        "reason": "Degree cap and the exceptional minimum-degree-two case.",
+        "start_line": 569
+      },
+      {
+        "end_line": 603,
+        "reason": "Second endpoint in X when the other endpoint is outside X.",
+        "start_line": 587
+      },
+      {
+        "end_line": 1126,
+        "reason": "Why the large-V2 case must choose the paper's u-prime.",
+        "start_line": 1125
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper bounds the sum of the endpoint reciprocals using a product inequality for their degree increments. Its last term is the minimum of two reciprocals with positive denominators, equivalently the reciprocal of the maximum used in the tablet. This is the numerical step in the sink-clique list estimate.",
+      "basis_summary": "The corrected manuscript fixes the second endpoint when neither belongs to X and V2 has at least two vertices, so the neighbor-degree estimate at v applies. It treats the degree tie and non-turtle bound in the singleton-V2 case, and uses a separate list estimate when u belongs to X and the other endpoint does not. The tablet packages these two extension cases without broadening the deletion domain.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "SinkCliqueOverlap passed Sound after the citation repair. Request the first Sound review of the held and dispatch-eligible SinkCliqueArithmetic, which supplies the numerical list bound.",
-    "request_id": 51,
+    "reason": "Preserve the Sound pass on SinkCliqueArithmetic and request the first Sound review of the held, dispatch-eligible SecondCycleEndpointList.",
+    "request_id": 53,
     "request_sound_verifier_nodes": [
-      "SinkCliqueArithmetic"
+      "SecondCycleEndpointList"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The current Sound pass confirms the proof-only repair of SinkCliqueOverlap. There is no evidence of a new structural problem in its standalone arithmetic dependency. The classification proof-support task is unchanged.",
+      "notes": "The sink-clique support now has Sound passes for both the overlap proof and its standalone arithmetic. The endpoint diagnostic checked numerical steps, not graph counting or all proof dependencies. The classification proof-support task has not been completed.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-16-request-51/probe.lean",
-        "result": "Local scratch check passed for the normalized rational inequality with D=d+1/2, s=p-d, t=q-d, and e=delta+1/2. No tablet files were edited."
+        "path": ".trellis/stuck-math-audit/cycle-17-request-53/probe.lean",
+        "result": "Local scratch check passed for the degree upper bound 2*delta-1, the exceptional overweight bound forcing integral delta=2, and the exact slack 29/315."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_51_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_53_decision.context.json"
 }
