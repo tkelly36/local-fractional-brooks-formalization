@@ -1,77 +1,106 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "TightBrooksCounterexample closed directly. MeasurableHall is a shared prerequisite of the clique and blowup arguments; its finite allocation and measurable realization are distinct proof tasks. This burst should close the realization work without creating new open nodes.",
-    "comments": "Factor out and fully prove the finite splitting of a null-measurable subset of [0,1] into pairwise literally disjoint measurable subpieces of prescribed nonnegative masses whose sum is at most its mass. Prove the helper by finite induction using ExactPaletteSubset and the additive measure identity for a cut and its remainder. Use the helper in MeasurableHall on each PaletteCell, indexed only by vertices eligible in that cell; a zero prescribed mass alone does not guarantee literal emptiness for an ineligible vertex. Assemble the per-vertex unions using PaletteCellPartition. If needed, leave the existence of the finite Hall allocation as a single local obligation in the active proof body, with row capacities and exact request sums stated explicitly. Do not add an open allocation node or a helper restating MeasurableHall. Preserve the vetted statement and TeX.",
-    "task_blocker_ids": [],
+    "reason": "Both helper proofs are useful, but their exported statements are subsumed by MeasurableHall: constant lists give the splitting claim, and scaled disjoint interval lists give the allocation claim. Preserve the completed proofs while removing the two redundant nodes.",
+    "comments": "In MeasurableHall.lean, internalize the existing finite allocation and palette splitting proofs as local `have` lemmas (or file-private implementation lemmas below the principal statement boundary). Keep the maximizing-allocation argument and successive exact cuts, including eligibility on each row and literal disjointness. Replace the two helper imports with the actual prerequisites, retaining access to ExactPaletteSubset and Mathlib.Order.Preorder.Finite. Then delete both Lean/TeX pairs for FiniteHallAllocation and FinitePaletteSplit and declare them in the worker result's deleted_nodes; MeasurableHall is their only importer. Keep the MeasurableHall signature and existing TeX unchanged and verify its proof remains mechanically closed. Do not re-export equivalent helpers or introduce new obligations.",
+    "task_blocker_ids": [
+      "substantiveness:node:FiniteHallAllocation:{\"own_tex\":\"6c5bacf1b7a1a10b1d228e4c96196628147d12c90855eefc05dbc113b76b19be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+      "substantiveness:node:FinitePaletteSplit:{\"own_tex\":\"1987dd8871ad01af21f7a131e7361fcc1a19c48e9833a320770d479447a9bc35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+    ],
     "reset_blocker_ids": [],
     "next_active": "MeasurableHall",
-    "next_active_coarse": "MeasurableHall",
-    "next_mode": "local",
+    "next_mode": "restructure",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": false,
-    "authorized_node_ids": [],
+    "must_close_active": true,
+    "authorized_node_ids": [
+      "MeasurableHall",
+      "FiniteHallAllocation",
+      "FinitePaletteSplit"
+    ],
     "paper_focus_ranges": [
       {
         "start_line": 221,
         "end_line": 228,
-        "reason": "The paper's Hall criterion for a fractional list coloring."
+        "reason": "The paper uses the single measurable Hall selection result to extend colorings on lists."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper invokes Hall's criterion to turn list-union measure bounds into a fractional list coloring. The tablet proof separates assigning masses to list-membership cells from realizing the assigned masses as actual disjoint subsets. The finite splitting step serves only the latter and does not repackage Hall."
+      "basis_summary": "The paper states one Hall criterion in terms of list-union measures. Allocation and finite splitting prove that criterion in Lean, but the exported forms are recoverable from the criterion itself and need not appear as separate tablet nodes."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
+    "authorized_nodes": [
+      "FiniteHallAllocation",
+      "FinitePaletteSplit",
+      "MeasurableHall"
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Factor out and fully prove the finite splitting of a null-measurable subset of [0,1] into pairwise literally disjoint measurable subpieces of prescribed nonnegative masses whose sum is at most its mass. Prove the helper by finite induction using ExactPaletteSubset and the additive measure identity for a cut and its remainder. Use the helper in MeasurableHall on each PaletteCell, indexed only by vertices eligible in that cell; a zero prescribed mass alone does not guarantee literal emptiness for an ineligible vertex. Assemble the per-vertex unions using PaletteCellPartition. If needed, leave the existence of the finite Hall allocation as a single local obligation in the active proof body, with row capacities and exact request sums stated explicitly. Do not add an open allocation node or a helper restating MeasurableHall. Preserve the vetted statement and TeX.",
+    "comments": "In MeasurableHall.lean, internalize the existing finite allocation and palette splitting proofs as local `have` lemmas (or file-private implementation lemmas below the principal statement boundary). Keep the maximizing-allocation argument and successive exact cuts, including eligibility on each row and literal disjointness. Replace the two helper imports with the actual prerequisites, retaining access to ExactPaletteSubset and Mathlib.Order.Preorder.Finite. Then delete both Lean/TeX pairs for FiniteHallAllocation and FinitePaletteSplit and declare them in the worker result's deleted_nodes; MeasurableHall is their only importer. Keep the MeasurableHall signature and existing TeX unchanged and verify its proof remains mechanically closed. Do not re-export equivalent helpers or introduce new obligations.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 64,
+    "cycle": 65,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
+    "must_close_active": true,
     "next_active": "MeasurableHall",
-    "next_active_coarse": "MeasurableHall",
-    "next_mode": "Local",
+    "next_active_coarse": null,
+    "next_mode": "Restructure",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
         "end_line": 228,
-        "reason": "The paper's Hall criterion for a fractional list coloring.",
+        "reason": "The paper uses the single measurable Hall selection result to extend colorings on lists.",
         "start_line": 221
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper invokes Hall's criterion to turn list-union measure bounds into a fractional list coloring. The tablet proof separates assigning masses to list-membership cells from realizing the assigned masses as actual disjoint subsets. The finite splitting step serves only the latter and does not repackage Hall.",
+      "basis_summary": "The paper states one Hall criterion in terms of list-union measures. Allocation and finite splitting prove that criterion in Lean, but the exported forms are recoverable from the criterion itself and need not appear as separate tablet nodes.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "TightBrooksCounterexample closed directly. MeasurableHall is a shared prerequisite of the clique and blowup arguments; its finite allocation and measurable realization are distinct proof tasks. This burst should close the realization work without creating new open nodes.",
-    "request_id": 157,
+    "reason": "Both helper proofs are useful, but their exported statements are subsumed by MeasurableHall: constant lists give the splitting claim, and scaled disjoint interval lists give the allocation claim. Preserve the completed proofs while removing the two redundant nodes.",
+    "request_id": 160,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"6c5bacf1b7a1a10b1d228e4c96196628147d12c90855eefc05dbc113b76b19be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "FiniteHallAllocation",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"1987dd8871ad01af21f7a131e7361fcc1a19c48e9833a320770d479447a9bc35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "FinitePaletteSplit",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_157_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_160_decision.context.json"
 }

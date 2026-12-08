@@ -30,6 +30,8 @@
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | open |
 | ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | open |
 | FinishingInequality | proof | Corrected finishing inequality | open |
+| FiniteHallAllocation | proof | Finite Hall allocation of cell capacities | closed |
+| FinitePaletteSplit | proof | Finite measurable splitting | closed |
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | open |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
@@ -40,7 +42,7 @@
 | LostColorAverage | proof | Corrected strict lost-color average | open |
 | LostPaletteSpecial | proof | Lost color is special up to measure zero | open |
 | LostPalettesDisjoint | proof | Lost colors intersect only in measure zero | open |
-| MeasurableHall | proof | Fractional Hall selection on measurable lists | open |
+| MeasurableHall | proof | Fractional Hall selection on measurable lists | closed |
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | open |
@@ -65,4 +67,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 29/60 closed
+**Summary:** 32/62 closed
