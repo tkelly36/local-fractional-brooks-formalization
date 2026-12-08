@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on NoSimplicialVertex and request the first Sound review of the held, dispatch-eligible MinimumNeighborDegree.",
-    "comments": "MinimumNeighborDegree applies OverweightSetDegreeBound with X the closed neighborhood of the minimum-degree vertex and Y its degree-delta vertices. The sharpened bound is used only when u is outside Y; in that case m <= delta and degree integrality gives the uniform cap. The equal-degree case needs no sharpened bound. The sharp estimate is used by SecondCycleEndpointList when the corrected endpoint choice is forced. No worker assignment or reset is warranted; keep the separate classification proof-support task open.",
+    "reason": "Preserve the Sound pass on MinimumNeighborDegree and request the first Sound review of the held, dispatch-eligible MinimumNeighborCount.",
+    "comments": "MinimumNeighborCount groups the delta+1 vertices of the closed neighborhood into r higher-degree vertices and delta+1-r degree-delta vertices; the center belongs to the latter group. The strict lower bound on total demand and admissibility's two upper bounds give r < (delta+3/2)/2. This count supports BaseCliqueSize once the minimum-degree vertices form the base clique. There is no evidence warranting a worker repair or reset. Keep the separate classification proof-support task open.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "MinimumNeighborDegree"
+      "MinimumNeighborCount"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,30 +17,25 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 261,
-        "end_line": 275,
-        "reason": "Overweight-set degree estimate and its minimum-degree neighbor corollary."
+        "start_line": 297,
+        "end_line": 317,
+        "reason": "The overweight-set count and its specialization to the closed neighborhood."
       },
       {
-        "start_line": 290,
-        "end_line": 292,
-        "reason": "Closed-neighborhood specialization and rounding the strict bound to an integer cap."
-      },
-      {
-        "start_line": 569,
-        "end_line": 573,
-        "reason": "Use of the sharpened degree bound for the corrected second endpoint choice."
+        "start_line": 714,
+        "end_line": 727,
+        "reason": "Application of the neighbor count to the base-clique size bound."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper uses the overweight closed neighborhood and counts the degree-delta vertices in it to bound the degree of a neighbor. At epsilon=1/2 the strict upper bound implies d(u) <= 2*delta by integrality, and a smaller count gives a sharper bound for the endpoint calculation."
+      "basis_summary": "The source bounds how many higher-degree vertices can be in an overweight set, and specializes to the closed neighborhood using the strict neighborhood demand bound. At epsilon=1/2 this gives the stated strict neighbor count, which is used with the minimum-degree clique lemma and integer rounding to bound the base-clique size."
     },
     "stuck_math_audit": {
-      "notes": "The no-simplicial-vertex result and the standalone overweight bound both have current Sound passes. The scratch diagnostic covers the degree cap arithmetic from the strict estimate; it does not independently verify the closed-neighborhood instantiation. The separate classification task remains open.",
+      "notes": "Scratch Lean confirmed the strict numerical estimate and the downstream rounding, conditional on the neighborhood partition. It does not independently verify the graph or demand argument. The classification proof-support task has not been completed.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-20-request-59/probe.lean",
-        "result": "Local scratch check passed for denominator positivity, the uniform reciprocal bound when m <= delta, and the integer conclusion d <= 2*delta."
+        "path": ".trellis/stuck-math-audit/cycle-21-request-61/probe.lean",
+        "result": "Local scratch check passed for the two-group count inequality over the rationals and for delta+1 <= 2*k from the natural-number identity k+r=delta+1."
       }
     }
   },
@@ -53,10 +48,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "MinimumNeighborDegree applies OverweightSetDegreeBound with X the closed neighborhood of the minimum-degree vertex and Y its degree-delta vertices. The sharpened bound is used only when u is outside Y; in that case m <= delta and degree integrality gives the uniform cap. The equal-degree case needs no sharpened bound. The sharp estimate is used by SecondCycleEndpointList when the corrected endpoint choice is forced. No worker assignment or reset is warranted; keep the separate classification proof-support task open.",
+    "comments": "MinimumNeighborCount groups the delta+1 vertices of the closed neighborhood into r higher-degree vertices and delta+1-r degree-delta vertices; the center belongs to the latter group. The strict lower bound on total demand and admissibility's two upper bounds give r < (delta+3/2)/2. This count supports BaseCliqueSize once the minimum-degree vertices form the base clique. There is no evidence warranting a worker repair or reset. Keep the separate classification proof-support task open.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 20,
+    "cycle": 21,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -70,44 +65,39 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 275,
-        "reason": "Overweight-set degree estimate and its minimum-degree neighbor corollary.",
-        "start_line": 261
+        "end_line": 317,
+        "reason": "The overweight-set count and its specialization to the closed neighborhood.",
+        "start_line": 297
       },
       {
-        "end_line": 292,
-        "reason": "Closed-neighborhood specialization and rounding the strict bound to an integer cap.",
-        "start_line": 290
-      },
-      {
-        "end_line": 573,
-        "reason": "Use of the sharpened degree bound for the corrected second endpoint choice.",
-        "start_line": 569
+        "end_line": 727,
+        "reason": "Application of the neighbor count to the base-clique size bound.",
+        "start_line": 714
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper uses the overweight closed neighborhood and counts the degree-delta vertices in it to bound the degree of a neighbor. At epsilon=1/2 the strict upper bound implies d(u) <= 2*delta by integrality, and a smaller count gives a sharper bound for the endpoint calculation.",
+      "basis_summary": "The source bounds how many higher-degree vertices can be in an overweight set, and specializes to the closed neighborhood using the strict neighborhood demand bound. At epsilon=1/2 this gives the stated strict neighbor count, which is used with the minimum-degree clique lemma and integer rounding to bound the base-clique size.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on NoSimplicialVertex and request the first Sound review of the held, dispatch-eligible MinimumNeighborDegree.",
-    "request_id": 59,
+    "reason": "Preserve the Sound pass on MinimumNeighborDegree and request the first Sound review of the held, dispatch-eligible MinimumNeighborCount.",
+    "request_id": 61,
     "request_sound_verifier_nodes": [
-      "MinimumNeighborDegree"
+      "MinimumNeighborCount"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The no-simplicial-vertex result and the standalone overweight bound both have current Sound passes. The scratch diagnostic covers the degree cap arithmetic from the strict estimate; it does not independently verify the closed-neighborhood instantiation. The separate classification task remains open.",
+      "notes": "Scratch Lean confirmed the strict numerical estimate and the downstream rounding, conditional on the neighborhood partition. It does not independently verify the graph or demand argument. The classification proof-support task has not been completed.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-20-request-59/probe.lean",
-        "result": "Local scratch check passed for denominator positivity, the uniform reciprocal bound when m <= delta, and the integer conclusion d <= 2*delta."
+        "path": ".trellis/stuck-math-audit/cycle-21-request-61/probe.lean",
+        "result": "Local scratch check passed for the two-group count inequality over the rationals and for delta+1 <= 2*k from the natural-number identity k+r=delta+1."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_59_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_61_decision.context.json"
 }
