@@ -8,7 +8,8 @@ and $A$ is the set of outside dominators from \noderef{BaseCliqueNeighbors}.
 Suppose $\ell=0$ and set $k=|K|$. By \noderef{BaseCliqueIncidences},
 $k+|A|\le\delta+1$ and each vertex of $K$ has exactly $\ell$ neighbors
 in the nondominating outside set. Thus $k+|A|=\delta+1$, and the
-closed neighborhood of each member of $K$ is $K\cup A$.
+closed neighborhood of each member of $K$ is $K\cup A$ by the clique
+property in \noderef{BaseClique} and the partition in \noderef{BaseCliqueNeighbors}.
 By \noderef{NoSimplicialVertex} this set is not a clique. Since $K$
 is a clique complete to $A$, there are distinct nonadjacent
 $u,w\in A$. In particular $k\le\delta-1$, while
@@ -19,32 +20,38 @@ surviving former neighbor of either, keeping all other edges.
 Put $s=d_G(u)+d_G(w)-2k\ge0$. The new vertex has degree at most
 $s$, since each endpoint loses its $k$ neighbors in $K$.
 Keep the rational demands of the other vertices and put
-$g(z)=(1/2)/(s+1/2)$, a rational in $[0,1]$. Each old vertex has
-degree at most its old degree, so the old degree inequalities
-hold, as does $g(z)\le(1/2)/(d(z)+1/2)$. A clique not containing
-$z$ is an old clique. In a clique of size $r$ containing $z$,
+$g(z)=(1/2)/(s+1/2)$, a rational in $[0,1]$. Each surviving vertex
+gains at most one neighbor $z$, and only if it loses at least one
+neighbor in $\{u,w\}$. Thus its old degree inequality holds, as does
+$g(z)\le(1/2)/(d(z)+1/2)$. A clique not containing $z$ is an old
+clique and has sum at most one. In a clique of size $r$ containing $z$,
 the other vertices have old degree at least $r-1$ and $d(z)\ge r-1$,
-so the sum is at most $(r-1)/(r-1/2)+(1/2)/(r-1/2)=1$.
-By the smaller-order assumption of
+so the sum is at most $(r-1)/(r-1/2)+(1/2)/(r-1/2)=1$. These are the
+admissibility conditions of \noderef{AdmissibleBrooksDemand}. Since
+$K$ is nonempty and two vertices were merged into one, the graph has
+strictly fewer vertices than $G$. By the smaller-order assumption of
 \noderef{MinimumBrooksCounterexample}, there is a coloring of this
 modified graph for these demands. Use \noderef{TrimFractionalColoring}
 to make it exact and restrict it to the old remaining vertices
 to obtain a coloring $\phi$ on $G-(K\cup\{u,w\})$.
-The palette of $z$ lies in $L_\phi(u)\cap L_\phi(w)$ by the
-definition of the new edges and \noderef{AvailablePalette}.
+The palette of $z$ is disjoint from the palette of every surviving
+neighbor of either $u$ or $w$ by \noderef{FractionalColoring} and the
+definition of the new edges, so it lies in $L_\phi(u)\cap L_\phi(w)$
+by \noderef{AvailablePalette}.
 
 For $x\in\{u,w\}$ of degree $d=d_G(x)$, the colored neighbors
 number at most $d-k$, and each demands at most $1/(\delta+1/2)$.
 Thus \noderef{AvailablePaletteMeasure} gives
 $\mu(L_\phi(x))\ge1-(d-k)/(\delta+1/2)$.
-Any $v\in K$ is a minimum-degree neighbor of $x$ and its closed
-neighborhood has exactly $k$ minimum-degree vertices, since all
-of $A$ have degree at least $\delta+1$ by
-\noderef{BaseCliqueIncidences}. Hence \noderef{MinimumNeighborDegree}
-gives $d<(\delta+3/2)/(3/2-k/(\delta+1/2))-1/2$.
-Since $\delta\ge2$ by \noderef{NoSimplicialVertex} and $d\ge\delta+1$
-by \noderef{BaseCliqueIncidences}, \noderef{SmallLowDegreePalette}
-applies with $n=\delta+1$ and $m=k$. Thus
+Choose $v\in K$, possible by \noderef{BaseClique}. Every vertex in
+$A$, in particular $x$, is an outside neighbor of this minimum-degree
+vertex. By \noderef{BaseCliqueThroughVertex}, the minimum-degree
+vertices in $N_G[v]$ form precisely $K$. Thus there are $k$ such
+vertices and $x$ has degree at least $\delta+1$.
+Now \noderef{MinimumNeighborDegree} gives
+$d<(\delta+3/2)/(3/2-k/(\delta+1/2))-1/2$. Since $\delta\ge2$ by
+\noderef{NoSimplicialVertex}, \noderef{SmallLowDegreePalette} applies
+with $n=\delta+1$ and $m=k$. Thus
 the lower bound for $\mu(L_\phi(x))$ is at least $1/(d+1/2)=f(x)$.
 
 The hypotheses of \noderef{SinkCliqueOverlap} hold for $K$ with

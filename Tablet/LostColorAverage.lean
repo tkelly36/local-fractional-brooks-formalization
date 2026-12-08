@@ -1,6 +1,8 @@
 import Tablet.LostPalettesDisjoint
 import Tablet.BaseCliqueOvercoloring
 import Tablet.ExistsOptimizedReduction
+import Tablet.BaseCliqueIncidences
+import Tablet.BaseCliqueThroughVertex
 
 open scoped BigOperators Classical
 

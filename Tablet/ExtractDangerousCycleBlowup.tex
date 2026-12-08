@@ -10,9 +10,11 @@ $\varnothing\ne V_2\subseteq N_G(v)\cap U$, and $V_4=\{u\}$.
 \end{lemma}
 \begin{proof}
 Put $a=1/(\delta+1/2)$, $X=(K\cap N_G(u))\cup\{v\}$, and choose
-$v'\in K\cap N_G(u)$, possible by $u\in U$. First consider any exact
-coloring $\phi$ of $G-X$ for the restricted $f$. Each $x\in X$ has
-$\delta+1-|X|$ outside neighbors of demand at most $a$, so
+$v'\in K\cap N_G(u)$, possible by $u\in U$ in \noderef{BaseCliqueNeighbors}.
+First consider any exact coloring $\phi$ of $G-X$ for the restricted
+$f$. By \noderef{BaseClique}, each $x\in X$ has degree $\delta$ and is
+adjacent to all $|X|-1$ other vertices of $X$. Its $\delta+1-|X|$
+outside neighbors each have demand at most $a$, so
 \noderef{AvailablePaletteMeasure} gives
 $\mu(L_\phi(x))\ge1-(\delta+1-|X|)a=(|X|-1/2)a$. Thus every proper
 subset of $X$ satisfies the Hall bound: for a nonempty one its union
@@ -28,9 +30,11 @@ from \noderef{BaseCliqueNeighbors} gives that the common part of color
 seen by $v$ and $v'$ is the union of the palettes on $(A\cup K)\setminus X$
 together with $C\cap C'$. Indeed the first union of palettes is seen
 by both, and each sees, besides it, precisely the indicated union on
-$U$. There are $|A|+|K|-|X|=\delta+1-\ell-|X|$ palettes in the first
-union, each of size at most $a$. Hence the union of the two available
-lists, the complement in $[0,1]$ of that common seen color, has mass
+$U$. By the cardinality bound in \noderef{BaseCliqueIncidences},
+$|A|+|K|=\delta+1-\ell$. There are thus $\delta+1-\ell-|X|$ palettes in
+the first union, each of size at most $a$. By \noderef{AvailablePalette},
+the union of the two available lists is the complement in $[0,1]$
+of that common seen color, so it has mass
 at least $1-(\delta+1-\ell-|X|)a-\mu(C\cap C')$. Comparing with the
 strict bound $|X|a$ proves $\mu(C\cap C')>(\ell-1/2)a$.
 
@@ -41,7 +45,8 @@ lost at least $\ell$ neighbors in $K\cap N_G(u)$. Other degrees do not
 increase either, so the old demands meet the new degree bounds. If
 this smaller graph were colorable at those demands, trim by
 \noderef{TrimFractionalColoring} to an exact coloring. It would be an
-exact coloring of $G-X$ in which $\phi(u)$ is disjoint from $C$.
+exact coloring of $G-X$ in which $\phi(u)$ is disjoint from $C$, by
+edge disjointness in \noderef{FractionalColoring} on the added graph.
 Since $u\in N_G(v')\cap U$, the intersection $C\cap C'$ would lie in
 the union of only the other $\ell-1$ palettes in $C'$, each of mass at
 most $a$, a contradiction. By the smaller-order property in
@@ -59,9 +64,12 @@ $V_0$. The union $V_1\cup V_2$ is a clique since $V_2$ is in $Q$ and
 all its members neighbor $v$; $V_2\cup V_3$ is a clique since no new
 edge has both endpoints different from $u$. No edge from $u$ to
 $V_3$ was added, so $V_3\cup V_4$ is an old clique as well.
-The first two parts have degree $\delta$ by \noderef{BaseClique}, and
-$V_2$ and $V_4$ lie in $U$ and have degrees at least $\delta+1$ by
-\noderef{BaseCliqueIncidences}. Finally the last three parts have union
-$Q$, so are overweight together. These are all the clauses of
+The first two parts have degree $\delta$ by \noderef{BaseClique}.
+Every vertex of $V_2$ is outside $K$ and adjacent to $v\in K$; the only
+vertex $u$ of $V_4$ is outside $K$ and adjacent to $v'\in K$. A vertex
+of minimum degree adjacent to either $v$ or $v'$ would belong to $K$
+by \noderef{BaseCliqueThroughVertex}, so the vertices of $V_2$ and $V_4$
+have degree at least $\delta+1$. Finally the last three parts have
+union $Q$, so are overweight together. These are all the clauses of
 \noderef{DangerousCycleBlowup}.
 \end{proof}

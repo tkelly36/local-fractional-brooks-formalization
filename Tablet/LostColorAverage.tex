@@ -15,11 +15,15 @@ Write $H=G-K$ and take the exact overcoloring $\psi$ from
 \noderef{BaseCliqueOvercoloring}. Its palette masses $f_K(u)$ as in
 \noderef{OvercoloringDemand} are at least $f(u)$. Thus
 \noderef{ExistsOptimizedReduction} gives an optimized reduction $\phi$
-for $f|_{V(H)}$. By \noderef{OptimizedReduction} and exactness of $\psi$,
-the lost palette at $u$ has mass $f_K(u)-f(u)$. For $v\in K$, every
-$u\in U\setminus N_G(v)$ has its lost palette contained up to measure
-zero in $L(K)\setminus L_\phi(v)$ by \noderef{LostPaletteSpecial} and
-\noderef{SpecialPalette}, where $L(K)=\bigcup_{w\in K}L_\phi(w)$.
+for $f|_{V(H)}$. By \noderef{OptimizedReduction}, $\phi(u)\subseteq\psi(u)$
+has mass $f(u)$, so $\psi(u)\setminus\phi(u)$ has mass $f_K(u)-f(u)$.
+All palettes are measurable by \noderef{FractionalColoring}, and all
+lists are measurable by \noderef{AvailablePaletteMeasure}. Fix $v\in K$
+and let $L(K)=\bigcup_{w\in K}L_\phi(w)$. Each $u\in U\setminus N_G(v)$
+is outside $K$ and has a neighbor in $K$ by \noderef{BaseCliqueNeighbors}.
+By \noderef{LostPaletteSpecial}, its lost palette lies up to a null set
+in the special palette, which lies in $L(K)\setminus L_\phi(v)$ since
+$v$ is a nonneighbor of $u$ (\noderef{SpecialPalette}).
 The lost palettes for these $u$ intersect one another only in measure
 zero by \noderef{LostPalettesDisjoint}, so finite additivity modulo
 null sets gives
@@ -33,10 +37,16 @@ term on the right. With $a=\delta+1/2$, this yields
  1-\sum_{u\in N_G(v)\setminus K} f(u)
      +\sum_{u\in U\setminus N_G(v)}(f_K(u)-f(u)) < k/a.
 \]
-Now $N_G(v)\setminus K=A\cup(U\cap N_G(v))$, a disjoint union. Move the
+By \noderef{BaseCliqueNeighbors}, $N_G(v)\setminus K$ is the disjoint
+union $A\cup(U\cap N_G(v))$. Move the
 terms to obtain $1-k/a-\sum_{u\in A}f(u)<\sum_{u\in U}f(u)-
-\sum_{u\in U\setminus N_G(v)}f_K(u)$. The degrees on $A$ are at least
-$\delta+1$ by \noderef{BaseCliqueIncidences}, so the left side is at least
+\sum_{u\in U\setminus N_G(v)}f_K(u)$. Choose any $v_0\in K$, which is
+nonempty by \noderef{BaseClique}. Every $u\in A$ is an outside neighbor
+of $v_0$, so if $d_G(u)=\delta$, \noderef{BaseCliqueThroughVertex} would
+put $u$ in $K$. Hence $d_G(u)\ge\delta+1$ for all $u\in A$, and their
+demands are at most $1/(a+1)$. Because $k+|A|\le\delta+1$ by
+\noderef{BaseCliqueIncidences}, we have $|A|=\delta+1-k-\ell$, so the
+left side is at least
 \[
   1-k/a-|A|/(a+1)= (\ell+1/2)/(a+1)-k/(a(a+1)).
 \]

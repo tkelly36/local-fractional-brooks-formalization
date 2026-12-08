@@ -1,5 +1,6 @@
 import Tablet.BaseCliqueIncidences
 import Tablet.BaseCliqueSize
+import Tablet.BaseCliqueThroughVertex
 import Tablet.SmallLowDegreePalette
 import Tablet.SinkCliqueOverlap
 import Tablet.MinimumNeighborDegree

@@ -1,5 +1,6 @@
 import Tablet.DangerousCycleBlowup
 import Tablet.BaseCliqueIncidences
+import Tablet.BaseCliqueThroughVertex
 import Tablet.MeasurableHall
 
 open scoped Classical

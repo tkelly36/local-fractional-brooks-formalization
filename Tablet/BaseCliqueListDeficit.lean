@@ -1,4 +1,4 @@
-import Tablet.BaseCliqueIncidences
+import Tablet.BaseCliqueThroughVertex
 import Tablet.MeasurableHall
 
 open MeasureTheory

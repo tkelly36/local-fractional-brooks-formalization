@@ -3,6 +3,8 @@ import Tablet.FractionalColoring
 import Tablet.SelectMinimumBrooksCounterexample
 import Tablet.TightBrooksCounterexample
 import Tablet.BaseCliqueOutsidePositive
+import Tablet.BaseCliqueThroughVertex
+import Tablet.BaseCliqueIncidences
 import Tablet.MinimumDegreeThree
 import Tablet.BaseCliqueStructuralBounds
 import Tablet.LostColorAverage
@@ -39,7 +41,7 @@ theorem LocalFractionalBrooks {V : Type*} [Fintype V] (G : SimpleGraph V) (f : D
   have hℓpos : 0 < ℓ := BaseCliqueOutsidePositive hj ht hK
   have hδ : 3 ≤ δ := MinimumDegreeThree hj ht
   obtain ⟨hℓ, _, hxℓ⟩ := BaseCliqueStructuralBounds hj ht hK hℓpos hδ
-  obtain ⟨hka, hdegs, _, hxs, hc⟩ := BaseCliqueIncidences hj hK
+  obtain ⟨hka, _, hxs, hc⟩ := BaseCliqueIncidences hK
   have hk := (BaseCliqueSize hj hK).2
   have hkl : k + ℓ ≤ δ + 1 := by
     change k + A.card ≤ δ + 1 at hka
@@ -48,7 +50,17 @@ theorem LocalFractionalBrooks {V : Type*} [Fintype V] (G : SimpleGraph V) (f : D
   have hsum : (∑ u ∈ U, x u) = ℓ * k := hc
   have hB : B < ∑ u ∈ U, F u := LostColorAverage hj ht hK
   have hpoint (u) (hu : u ∈ U) : F u ≤ (x u : ℚ) / (ℓ * (k : ℚ)) * B := by
-    have hd := hdegs u (Finset.mem_union_right A hu)
+    have hu' : u ∉ K ∧ (∃ w ∈ K, H.Adj u w) ∧ ∃ w ∈ K, ¬ H.Adj u w := by
+      simpa only [U, BaseCliqueNeighbors, Finset.mem_filter, Finset.mem_univ, true_and] using hu
+    obtain ⟨huK, ⟨w, hw, huw⟩, _⟩ := hu'
+    have hd : δ + 1 ≤ H.degree u := by
+      have hm : δ ≤ H.degree u := H.minDegree_le_degree u
+      by_contra hn
+      have he : H.degree u = δ := by omega
+      have hcanon := (BaseCliqueThroughVertex hj (hK.degree_eq w hw)).2 K hK hw
+      apply huK
+      rw [hcanon]
+      simp [H.mem_neighborFinset, huw.symm, he, δ]
     exact FinishingInequality δ ℓ k (x u) (H.degree u) hδ hℓ hk hkl
       (hxs u hu).1 (hxℓ u hu) (hxs u hu).2 hd
   have hs : (∑ u ∈ U, (x u : ℚ)) = (ℓ : ℚ) * (k : ℚ) := by exact_mod_cast hsum

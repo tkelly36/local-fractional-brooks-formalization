@@ -8,13 +8,17 @@ switchable palette of \noderef{SwitchablePalette} has positive measure.
 \begin{proof}
 Write $a=1/(\delta+1/2)$, $k=|K|$, and $L(T)=\bigcup_{w\in T}L_\phi(w)$.
 All sets involved are measurable since the graph is finite, the palettes
-are measurable, and the lists are measurable by \noderef{AvailablePaletteMeasure}.
+are measurable by \noderef{FractionalColoring}, and the lists are measurable
+by \noderef{AvailablePaletteMeasure}.
 Let $W$ be the union of the palettes of $v$'s other outside neighbors,
 and $r=\mu(\phi(u)\cap W)$. The union of $\phi(u)$ with $W$ has mass
 $\mu(\phi(u))+\mu(W)-r$, so by subadditivity on $W$ the total mass seen
 at $v$ is at most the sum of its outside-neighbor demands minus $r$.
-The outside-neighbor degrees are at least $\delta+1$ by
-\noderef{BaseCliqueIncidences}, and there are $\delta+1-k$ such neighbors.
+Since $K$ is a clique and $v$ has degree $\delta$ by \noderef{BaseClique},
+$v$ has $\delta+1-k$ outside neighbors. None has degree $\delta$:
+\noderef{BaseCliqueThroughVertex} puts all minimum-degree neighbors of
+$v$ in $K$. Thus each outside neighbor has degree at least $\delta+1$
+and demand at most $1/(\delta+3/2)$.
 Consequently $\mu(L_\phi(v))\ge(k+1/2)/(\delta+3/2)+r\ge(k-1/2)a+r$;
 the second inequality follows since the difference without $r$ is
 $(\delta+1-k)/((\delta+3/2)(\delta+1/2))\ge0$.
@@ -24,8 +28,10 @@ from $L_\phi(v)$, and together they lie in $L(K)$. By
 \noderef{BaseCliqueListDeficit}, $\mu(L(K))<ka$, so $r+\mu(Z)<a/2$.
 Every list of a neighbor of $u$ avoids $\phi(u)$ by
 \noderef{AvailablePalette}, and in particular $L_\phi(v)$ does, so
-$\phi(u)\cap L(K)\subseteq Z$. Thus the switchable palette, defined by
-removing $L(K)$ and $W$ from $\phi(u)$, has measure greater than
+$\phi(u)\cap L(K)\subseteq Z$. By \noderef{SwitchablePalette}, the
+switchable palette is obtained by removing $L(K)$ and $W$ from $\phi(u)$.
+The removed part has mass at most $\mu(Z)+r<a/2$, so its remainder
+has measure greater than
 $f(u)-a/2$. By \noderef{MinimumNeighborDegree}, $d_G(u)\le2\delta$,
 so $f(u)\ge1/(2\delta+1/2)>1/(2\delta+1)=a/2$.
 \end{proof}

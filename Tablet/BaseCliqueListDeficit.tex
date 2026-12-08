@@ -10,12 +10,15 @@ degree. For any exact $f|_{G-K}$-coloring $\phi$ of $G-K$, the lists of
 \]
 \end{lemma}
 \begin{proof}
-The vertices in $K$ have degree $\delta$, and each has $\delta+1-k$
-neighbors outside $K$. Those neighbors are in $A\cup U$ and have degree
-at least $\delta+1$ by \noderef{BaseCliqueIncidences}, so each used
-palette there has measure at most $1/(\delta+3/2)$ by exactness. Apply
-\noderef{AvailablePaletteMeasure} to get the first inequality after
-subtracting the total upper bound from one. Moreover
+Fix $v\in K$. By \noderef{BaseClique}, $d_G(v)=\delta$ and exactly $k-1$
+of its neighbors lie in $K$. If a neighbor $u$ outside $K$ also had
+degree $\delta$, it would belong to the base clique through $v$, which
+is $K$ by \noderef{BaseCliqueThroughVertex}. Thus each of the
+$\delta+1-k$ outside neighbors has degree at least $\delta+1$ and, by
+exactness and the demand formula, has palette measure at most
+$1/(\delta+3/2)$. By \noderef{AvailablePaletteMeasure},
+$\mu(L_\phi(v))\ge 1-(\delta+1-k)/(\delta+3/2)=(k+1/2)/(\delta+3/2)$.
+Moreover
 \[
  \frac{k+1/2}{\delta+3/2}-\frac{k-1/2}{\delta+1/2}
  =\frac{\delta+1-k}{(\delta+3/2)(\delta+1/2)}\ge0.
@@ -26,7 +29,8 @@ which is greater than its demand $|T|/(\delta+1/2)$. The empty subset
 also satisfies the Hall inequality. If $K$ satisfied it as well,
 \noderef{MeasurableHall} with requests $1/(\delta+1/2)$ would give
 disjoint palettes inside the lists, yielding a fractional coloring
-of $G[K]$ meeting those demands. By \noderef{GlueFractionalColoring}
+of $G[K]$ by \noderef{FractionalColoring}, meeting those demands.
+By \noderef{GlueFractionalColoring}
 it would extend $\phi$ to $G$, contradicting
 \noderef{MinimumBrooksCounterexample}. Thus the inequality fails at
 $K$, giving the asserted strict upper bound.

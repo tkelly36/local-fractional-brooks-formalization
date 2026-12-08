@@ -1,5 +1,6 @@
 import Tablet.SwitchablePalette
 import Tablet.BaseCliqueListDeficit
+import Tablet.BaseCliqueThroughVertex
 import Tablet.MinimumNeighborDegree
 
 open MeasureTheory
