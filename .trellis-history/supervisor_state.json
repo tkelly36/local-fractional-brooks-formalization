@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 105,
+"event_count": 108,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20966,7 +20966,7 @@
 "committed": {
 "$r": "3069b2d355ac02ee"
 },
-"cycle": 28,
+"cycle": 29,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21135,9 +21135,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 28,
+"cycle": 29,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 28,
+"cycles_since_clean": 29,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21266,7 +21266,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 28,
+"last_sound_response_cycle": 29,
 "last_stuck_math_audit_dispatched_cycle": 23,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21408,6 +21408,18 @@
 },
 "previous_paper_lane_findings": {},
 "previous_sound_lane_findings": {
+"AvailablePaletteMeasure": {
+"v1": {
+"comments": "",
+"node": "AvailablePaletteMeasure",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The cited FractionalColoring and AvailablePalette definitions give a finite union of measurable subsets of [0,1] and identify its relative complement with the palette. Disjoint additivity gives the complement's measure, and finite subadditivity gives the claimed bound, including for an empty neighborhood intersection."
+},
+"summary": "The proof establishes both measurability and the lower bound, with explicit citations and at least the detail of Section 3.1."
+}
+},
 "BaseCliqueIncidences": {
 "v1": {
 "comments": "",
@@ -21601,7 +21613,7 @@
 "process_memory_seq": 5,
 "progress_history": {
 "last_dispatched_index": 21,
-"next_index": 28,
+"next_index": 29,
 "snapshots": [
 {
 "present": [
@@ -22356,6 +22368,71 @@
 "Turtle"
 ],
 "snapshot_index": 27
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"DangerousCycleBlowup",
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 28
 }
 ]
 },
@@ -22364,15 +22441,18 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 78,
+"request_seq": 80,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check the finite-union estimate in AvailablePaletteMeasure before FirstCycleEndpointList and CyclePartTwoList. The only palettes counted are those of colored neighbors. They need not be disjoint from each other: subadditivity bounds the forbidden union, and subtracting its measure from one gives the available-list estimate, including the empty-union case. This also supports ClosedNeighborhoodDemand. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle audit tasks live. No worker assignment or reset is warranted.",
+"reviewer_comments": "Check the first-endpoint estimate on the original deletion domain, with both endpoints uncolored. If the chosen endpoint is in X then its prescribed neighbors exhaust its degree; if it is outside X, check the separate counts inside and outside the blowup and the small-X and large-X bounds. Keep this distinct from SecondCycleEndpointList, which is already Sound and is used after one endpoint is colored. Leave CyclePartTwoList for its own check and keep the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
 "reviewer_requested_sound_verifier_nodes": [
-"AvailablePaletteMeasure"
+"FirstCycleEndpointList"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
+"AvailablePaletteMeasure": {
+"$s": "bdfa63fe154e48d3"
+},
 "BaseCliqueIncidences": {
 "$s": "8911b5aabe0fa84a"
 },
@@ -22421,6 +22501,17 @@
 },
 "sound_assessment_schema_version": 1,
 "sound_assessments": {
+"AvailablePaletteMeasure": {
+"fingerprints": {
+"$r": "6f8bc8dfcdd8105a"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
 "BaseCliqueIncidences": {
 "fingerprints": {
 "$r": "73984ea313cbd5bd"
@@ -22950,6 +23041,7 @@
 }
 },
 "sound_status": {
+"AvailablePaletteMeasure": "Pass",
 "BaseCliqueIncidences": "Pass",
 "CycleCommonPalette": "Pass",
 "EssentialCycleBounds": "Pass",

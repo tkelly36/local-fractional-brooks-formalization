@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on the repaired CycleCommonPalette and request the first Sound review of AvailablePaletteMeasure, the shared support for both unverified list bounds in the classification.",
-    "comments": "Check the finite-union estimate in AvailablePaletteMeasure before FirstCycleEndpointList and CyclePartTwoList. The only palettes counted are those of colored neighbors. They need not be disjoint from each other: subadditivity bounds the forbidden union, and subtracting its measure from one gives the available-list estimate, including the empty-union case. This also supports ClosedNeighborhoodDemand. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle audit tasks live. No worker assignment or reset is warranted.",
+    "reason": "Preserve the Sound pass on AvailablePaletteMeasure and request the first Sound review of FirstCycleEndpointList, an eligible direct support for the classification.",
+    "comments": "Check the first-endpoint estimate on the original deletion domain, with both endpoints uncolored. If the chosen endpoint is in X then its prescribed neighbors exhaust its degree; if it is outside X, check the separate counts inside and outside the blowup and the small-X and large-X bounds. Keep this distinct from SecondCycleEndpointList, which is already Sound and is used after one endpoint is colored. Leave CyclePartTwoList for its own check and keep the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "AvailablePaletteMeasure"
+      "FirstCycleEndpointList"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,25 +17,25 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 196,
-        "end_line": 213,
-        "reason": "The available-list complement and the bound on color seen from colored neighbors."
+        "start_line": 477,
+        "end_line": 493,
+        "reason": "The original partial coloring, endpoint cases, and bounds on the palettes seen."
       },
       {
-        "start_line": 236,
-        "end_line": 244,
-        "reason": "Use of the estimate to extend a coloring to the one omitted vertex."
+        "start_line": 502,
+        "end_line": 523,
+        "reason": "The two arithmetic estimates for the first endpoint outside X."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper defines a list as the complement of the union of colored-neighbor palettes and bounds the seen color by the sum of their masses. The tablet states that shared measure estimate before using exact demands to replace the palette masses, so it supports both the deletion argument and the blowup list estimates."
+      "basis_summary": "The source proves a list bound for either endpoint before coloring either one. It uses the prescribed degree when the endpoint is in X, and separates the inside and outside neighbor counts otherwise, with distinct small-X and large-X arithmetic. This is the first extension in the classification, not the ordered second-endpoint step."
     },
     "stuck_math_audit": {
-      "notes": "The merged-palette repair has passed. Before checking the remaining list estimates, verify their common measure bound. Neither the classification task nor the skew-turtle task is complete.",
+      "notes": "The common measure bound has passed. The first-endpoint and part-two list arguments are still open; the classification and skew-turtle audit tasks are not complete.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-28-request-78/probe.lean",
-        "result": "Local scratch check passed for the real-valued complement lower bound for a finite family of null-measurable subsets of the unit interval, with no pairwise disjointness assumption. The graph-specific index identification was not tested."
+        "path": ".trellis/stuck-math-audit/cycle-29-request-80/probe.lean",
+        "result": "Local scratch check passed for the endpoint-in-X numerical comparison and the large-X boundary value Q1(delta,delta+2,2*delta), assuming a=delta+1/2 >= 5/2. It does not verify the neighbor counts or monotonicity reductions."
       }
     }
   },
@@ -48,10 +48,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check the finite-union estimate in AvailablePaletteMeasure before FirstCycleEndpointList and CyclePartTwoList. The only palettes counted are those of colored neighbors. They need not be disjoint from each other: subadditivity bounds the forbidden union, and subtracting its measure from one gives the available-list estimate, including the empty-union case. This also supports ClosedNeighborhoodDemand. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle audit tasks live. No worker assignment or reset is warranted.",
+    "comments": "Check the first-endpoint estimate on the original deletion domain, with both endpoints uncolored. If the chosen endpoint is in X then its prescribed neighbors exhaust its degree; if it is outside X, check the separate counts inside and outside the blowup and the small-X and large-X bounds. Keep this distinct from SecondCycleEndpointList, which is already Sound and is used after one endpoint is colored. Leave CyclePartTwoList for its own check and keep the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 28,
+    "cycle": 29,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -65,39 +65,39 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 213,
-        "reason": "The available-list complement and the bound on color seen from colored neighbors.",
-        "start_line": 196
+        "end_line": 493,
+        "reason": "The original partial coloring, endpoint cases, and bounds on the palettes seen.",
+        "start_line": 477
       },
       {
-        "end_line": 244,
-        "reason": "Use of the estimate to extend a coloring to the one omitted vertex.",
-        "start_line": 236
+        "end_line": 523,
+        "reason": "The two arithmetic estimates for the first endpoint outside X.",
+        "start_line": 502
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper defines a list as the complement of the union of colored-neighbor palettes and bounds the seen color by the sum of their masses. The tablet states that shared measure estimate before using exact demands to replace the palette masses, so it supports both the deletion argument and the blowup list estimates.",
+      "basis_summary": "The source proves a list bound for either endpoint before coloring either one. It uses the prescribed degree when the endpoint is in X, and separates the inside and outside neighbor counts otherwise, with distinct small-X and large-X arithmetic. This is the first extension in the classification, not the ordered second-endpoint step.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on the repaired CycleCommonPalette and request the first Sound review of AvailablePaletteMeasure, the shared support for both unverified list bounds in the classification.",
-    "request_id": 78,
+    "reason": "Preserve the Sound pass on AvailablePaletteMeasure and request the first Sound review of FirstCycleEndpointList, an eligible direct support for the classification.",
+    "request_id": 80,
     "request_sound_verifier_nodes": [
-      "AvailablePaletteMeasure"
+      "FirstCycleEndpointList"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The merged-palette repair has passed. Before checking the remaining list estimates, verify their common measure bound. Neither the classification task nor the skew-turtle task is complete.",
+      "notes": "The common measure bound has passed. The first-endpoint and part-two list arguments are still open; the classification and skew-turtle audit tasks are not complete.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-28-request-78/probe.lean",
-        "result": "Local scratch check passed for the real-valued complement lower bound for a finite family of null-measurable subsets of the unit interval, with no pairwise disjointness assumption. The graph-specific index identification was not tested."
+        "path": ".trellis/stuck-math-audit/cycle-29-request-80/probe.lean",
+        "result": "Local scratch check passed for the endpoint-in-X numerical comparison and the large-X boundary value Q1(delta,delta+2,2*delta), assuming a=delta+1/2 >= 5/2. It does not verify the neighbor counts or monotonicity reductions."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_78_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_80_decision.context.json"
 }
