@@ -1,160 +1,177 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The scoped repair removed the statement relationships behind all three remaining substantiveness failures. Their own statement fingerprints are unchanged, so the old Fail records still bind. Reset precisely those records for fresh adjudication of the repaired DAG, without assigning another worker edit.",
-    "comments": "Request 5 rejected BaseCliqueThroughVertex because of the equivalent MinDegreeNoInducedPath. The latter paired node and its references are now gone; the one retained node proves the path obstruction inside its proof of the canonical base clique. Request 5 rejected BaseCliqueOutsidePositive and MinimumDegreeThree because BaseCliqueStructuralBounds repeated or immediately implied their conclusions under the same premises. The structural node now requires ell>0 and delta>=3, and LocalFractionalBrooks supplies the two facts separately; the degree-two argument still uses the independent ell=0 exclusion. The restructuring did not change the three retained TeX statement blocks. The revised AvailablePalette and ExactPaletteSubset already passed substantiveness (request 13); the removed nodes need no action. Rerun the three stale substantiveness findings, then allow ordinary correspondence checks. Queue MeasurableHall for its revised repeated-cut proof once dispatch permits. Preserve both target claims and make no statement edits just to change hashes.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [
-      "substantiveness:node:BaseCliqueOutsidePositive:{\"own_tex\":\"7506fd3535a7bd999ca71bb1d4b24195e724a3da5b8a28141289d5c63d38d5ca\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:BaseCliqueThroughVertex:{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:MinimumDegreeThree:{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+    "reason": "Request 18 identifies a real remaining subsumption, not the stale duplicate finding from request 5. The outside-degree conjunct of BaseCliqueIncidences recovers all of BaseCliqueThroughVertex by maximal extension of a singleton. Retain the new Fail and assign a narrow restructure of the importer and the six consumers of that conjunct.",
+    "comments": "Keep BaseCliqueThroughVertex and its Section 5 path-coloring argument unchanged. In BaseCliqueIncidences remove the degree conjunct from both signatures and the proof; keep the nontruncation/cardinality bound, per-vertex count, bounds on x_u, and double-count identity. Drop its import of BaseCliqueThroughVertex if no longer used and import BaseClique explicitly as needed. Do not recreate an outside-degree theorem node: the universal version would again encode the entire base-clique-through-vertex claim. Indeed, every minimum-degree singleton extends in a finite graph to a maximal minimum-degree clique K; the current degree conjunct forces all of the singleton vertex's minimum-degree neighbors into K, while every other member of K is such a neighbor.\n\nWhere the old degree conjunct is actually used, derive it locally from BaseCliqueThroughVertex. If x is outside K and adjacent to v in K, then v has minimum degree. If x also had minimum degree, the canonical description of the base clique through v would place x in K. Since every vertex has degree at least delta, x has degree at least delta+1. For A choose any member of the nonempty K; for U use a witnessing neighbor in K. Use this in BaseCliqueOutsidePositive, BaseCliqueListDeficit, ExtractDangerousCycleBlowup (for V2 and V4), SwitchablePalettePositive, LostColorAverage (for the dominators), and LocalFractionalBrooks (for U). Repair the citations/imports on these actual uses and adapt the closed concluding Lean calculation to the smaller incidence tuple; its arithmetic still uses the actual degree of each u. Both covering statements and claim registrations stay unchanged. Leave count-only users alone. The diagnostic proof is in .trellis/stuck-math-audit/cycle-4-request-20/probe.lean.\n\nThe new substantiveness finding is supported by the live statements and should not be reset now. After the importer has genuinely stopped subsuming the retained lemma, review any still-binding unchanged-text failure in light of that repair. Leave Sound actions to a later transition; this is statement/dependency repair.",
+    "task_blocker_ids": [
+      "substantiveness:node:BaseCliqueThroughVertex:{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
     ],
-    "request_sound_verifier_node_ids": [
-      "MeasurableHall"
+    "reset_blocker_ids": [],
+    "next_active": "BaseCliqueIncidences",
+    "next_mode": "restructure",
+    "authorized_node_ids": [
+      "BaseCliqueIncidences",
+      "BaseCliqueOutsidePositive",
+      "BaseCliqueListDeficit",
+      "ExtractDangerousCycleBlowup",
+      "SwitchablePalettePositive",
+      "LostColorAverage",
+      "LocalFractionalBrooks"
     ],
-    "next_active": "",
-    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": true,
     "must_close_active": false,
+    "work_style_hint": "restructure",
     "paper_focus_ranges": [
+      {
+        "start_line": 135,
+        "end_line": 144,
+        "reason": "Definitions give the outside-neighbor partition and the meaning of ell"
+      },
+      {
+        "start_line": 169,
+        "end_line": 183,
+        "reason": "The finish takes the degree bound from the minimum-degree structure, separately from the incidence sum"
+      },
       {
         "start_line": 700,
         "end_line": 712,
-        "reason": "The path obstruction gives base-clique uniqueness; keeping a single statement still carries the reduction"
+        "reason": "The path extension establishes base-clique uniqueness and separation"
       },
       {
-        "start_line": 729,
-        "end_line": 735,
-        "reason": "The paper isolates the exclusion of ell=0 before the later arguments"
+        "start_line": 744,
+        "end_line": 754,
+        "reason": "The positive-ell proof's use of neighbor-degree estimates"
       },
       {
-        "start_line": 793,
-        "end_line": 814,
-        "reason": "Positive ell and the turtle exclusion feed the final structural proof, in that order"
+        "start_line": 787,
+        "end_line": 790,
+        "reason": "The modified graph and extraction use the count ell without conflating it with original outside degrees"
       },
       {
-        "start_line": 221,
-        "end_line": 228,
-        "reason": "Fractional Hall supplies the list-selection result whose revised proof is queued"
+        "start_line": 835,
+        "end_line": 848,
+        "reason": "The individual list lower bound uses the degree bound for outside neighbors"
+      },
+      {
+        "start_line": 865,
+        "end_line": 875,
+        "reason": "The positive switchable measure uses the individual list estimate"
+      },
+      {
+        "start_line": 918,
+        "end_line": 931,
+        "reason": "The strict average bounds the dominators, but keeps the actual degrees on U"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 5 derives base-clique uniqueness from the induced path reduction and proves ell>0 independently before the degree-two turtle argument. Its final structural proof uses positivity and minimum degree three as earlier facts. The repaired nodes expose exactly those dependencies. Section 3.1 supplies the fractional Hall interface used throughout."
+      "basis_summary": "The paper separates the definition and counting of base-clique incidences from the induced-path argument that makes minimum-degree neighbors stay in the same base clique. Section 2 explicitly uses that path argument to get the higher degree on U before the corrected finishing claim. Sections 5 and 6 also need the outside-degree fact, but it is a local consequence of the retained uniqueness interface, not an extra incidence-count conclusion."
     },
     "stuck_math_audit": {
-      "notes": "This is a contextual re-verification, not mathematical blockage. The local advisory Lean probe checked that the revised structural statement consumes BaseCliqueOutsidePositive and MinimumDegreeThree as separate arguments and that the deleted path statement follows locally from BaseCliqueThroughVertex. It relies only on imported interfaces for these checks and does not prove their open bodies.",
+      "notes": "The failure has a localized repair. A passing advisory Lean probe derives the degree lower bound for any outside neighbor from BaseCliqueThroughVertex alone, without importing BaseCliqueIncidences. It also certifies the relevant 4-cycle adjacencies and equal degrees, illustrating that the counting data alone do not force the higher degree. The example is not asserted to be a minimum Brooks counterexample.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-3-request-17/probe.lean",
-        "diagnostic": "Both interfaces elaborate with the revised tablet in local advisory scratch mode."
+        "probe_path": ".trellis/stuck-math-audit/cycle-4-request-20/probe.lean",
+        "diagnostic": "The first example gives the local replacement for the removed conjunct using degree lower bound, canonical-clique equality, and neighborFinset membership. It checks the interface and does not close the imported path lemma."
       }
-    },
-    "dismissed_tasks": [
-      {
-        "id": "palette-and-independence",
-        "reason": "The exact cut and trimming, finite membership cells, same-list specialization for splitting, and independent-set mass count are now represented and connected to the corollary. No duplicate splitting declaration remains."
-      },
-      {
-        "id": "partial-and-list",
-        "reason": "The finite list and gluing nodes, augmenting-path Hall proof with local repeated cuts, and three-vertex list argument are present. This construction task is superseded by ordinary verification."
-      },
-      {
-        "id": "structural-bounds",
-        "reason": "The distinct ell=0 and turtle steps, extraction, and final conditional structural bounds (allowing equality) are present and wired into the target. The remaining relation-sensitive verdicts are being returned to verification, not assigned as new construction."
-      },
-      {
-        "id": "optimized-reduction",
-        "reason": "The existing node realizes every feasible mass array inside its own original cells using same-list Hall, and attains the lexicographic pair of maxima on successive compact sets. It now has the dependency structure specified by the plan."
-      }
-    ]
+    }
   },
   "response": {
     "allow_new_obligations": true,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
+    "authorized_nodes": [
+      "BaseCliqueIncidences",
+      "BaseCliqueListDeficit",
+      "BaseCliqueOutsidePositive",
+      "ExtractDangerousCycleBlowup",
+      "LocalFractionalBrooks",
+      "LostColorAverage",
+      "SwitchablePalettePositive"
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Request 5 rejected BaseCliqueThroughVertex because of the equivalent MinDegreeNoInducedPath. The latter paired node and its references are now gone; the one retained node proves the path obstruction inside its proof of the canonical base clique. Request 5 rejected BaseCliqueOutsidePositive and MinimumDegreeThree because BaseCliqueStructuralBounds repeated or immediately implied their conclusions under the same premises. The structural node now requires ell>0 and delta>=3, and LocalFractionalBrooks supplies the two facts separately; the degree-two argument still uses the independent ell=0 exclusion. The restructuring did not change the three retained TeX statement blocks. The revised AvailablePalette and ExactPaletteSubset already passed substantiveness (request 13); the removed nodes need no action. Rerun the three stale substantiveness findings, then allow ordinary correspondence checks. Queue MeasurableHall for its revised repeated-cut proof once dispatch permits. Preserve both target claims and make no statement edits just to change hashes.",
+    "comments": "Keep BaseCliqueThroughVertex and its Section 5 path-coloring argument unchanged. In BaseCliqueIncidences remove the degree conjunct from both signatures and the proof; keep the nontruncation/cardinality bound, per-vertex count, bounds on x_u, and double-count identity. Drop its import of BaseCliqueThroughVertex if no longer used and import BaseClique explicitly as needed. Do not recreate an outside-degree theorem node: the universal version would again encode the entire base-clique-through-vertex claim. Indeed, every minimum-degree singleton extends in a finite graph to a maximal minimum-degree clique K; the current degree conjunct forces all of the singleton vertex's minimum-degree neighbors into K, while every other member of K is such a neighbor.\n\nWhere the old degree conjunct is actually used, derive it locally from BaseCliqueThroughVertex. If x is outside K and adjacent to v in K, then v has minimum degree. If x also had minimum degree, the canonical description of the base clique through v would place x in K. Since every vertex has degree at least delta, x has degree at least delta+1. For A choose any member of the nonempty K; for U use a witnessing neighbor in K. Use this in BaseCliqueOutsidePositive, BaseCliqueListDeficit, ExtractDangerousCycleBlowup (for V2 and V4), SwitchablePalettePositive, LostColorAverage (for the dominators), and LocalFractionalBrooks (for U). Repair the citations/imports on these actual uses and adapt the closed concluding Lean calculation to the smaller incidence tuple; its arithmetic still uses the actual degree of each u. Both covering statements and claim registrations stay unchanged. Leave count-only users alone. The diagnostic proof is in .trellis/stuck-math-audit/cycle-4-request-20/probe.lean.\n\nThe new substantiveness finding is supported by the live statements and should not be reset now. After the importer has genuinely stopped subsuming the retained lemma, review any still-binding unchanged-text failure in light of that repair. Leave Sound actions to a later transition; this is statement/dependency repair.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 3,
+    "cycle": 4,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [
-      {
-        "id": "palette-and-independence",
-        "reason": "The exact cut and trimming, finite membership cells, same-list specialization for splitting, and independent-set mass count are now represented and connected to the corollary. No duplicate splitting declaration remains."
-      },
-      {
-        "id": "partial-and-list",
-        "reason": "The finite list and gluing nodes, augmenting-path Hall proof with local repeated cuts, and three-vertex list argument are present. This construction task is superseded by ordinary verification."
-      },
-      {
-        "id": "structural-bounds",
-        "reason": "The distinct ell=0 and turtle steps, extraction, and final conditional structural bounds (allowing equality) are present and wired into the target. The remaining relation-sensitive verdicts are being returned to verification, not assigned as new construction."
-      },
-      {
-        "id": "optimized-reduction",
-        "reason": "The existing node realizes every feasible mass array inside its own original cells using same-list Hall, and attains the lexicographic pair of maxima on successive compact sets. It now has the dependency structure specified by the plan."
-      }
-    ],
+    "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "BaseCliqueIncidences",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Restructure",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
+        "end_line": 144,
+        "reason": "Definitions give the outside-neighbor partition and the meaning of ell",
+        "start_line": 135
+      },
+      {
+        "end_line": 183,
+        "reason": "The finish takes the degree bound from the minimum-degree structure, separately from the incidence sum",
+        "start_line": 169
+      },
+      {
         "end_line": 712,
-        "reason": "The path obstruction gives base-clique uniqueness; keeping a single statement still carries the reduction",
+        "reason": "The path extension establishes base-clique uniqueness and separation",
         "start_line": 700
       },
       {
-        "end_line": 735,
-        "reason": "The paper isolates the exclusion of ell=0 before the later arguments",
-        "start_line": 729
+        "end_line": 754,
+        "reason": "The positive-ell proof's use of neighbor-degree estimates",
+        "start_line": 744
       },
       {
-        "end_line": 814,
-        "reason": "Positive ell and the turtle exclusion feed the final structural proof, in that order",
-        "start_line": 793
+        "end_line": 790,
+        "reason": "The modified graph and extraction use the count ell without conflating it with original outside degrees",
+        "start_line": 787
       },
       {
-        "end_line": 228,
-        "reason": "Fractional Hall supplies the list-selection result whose revised proof is queued",
-        "start_line": 221
+        "end_line": 848,
+        "reason": "The individual list lower bound uses the degree bound for outside neighbors",
+        "start_line": 835
+      },
+      {
+        "end_line": 875,
+        "reason": "The positive switchable measure uses the individual list estimate",
+        "start_line": 865
+      },
+      {
+        "end_line": 931,
+        "reason": "The strict average bounds the dominators, but keeps the actual degrees on U",
+        "start_line": 918
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 5 derives base-clique uniqueness from the induced path reduction and proves ell>0 independently before the degree-two turtle argument. Its final structural proof uses positivity and minimum degree three as earlier facts. The repaired nodes expose exactly those dependencies. Section 3.1 supplies the fractional Hall interface used throughout.",
+      "basis_summary": "The paper separates the definition and counting of base-clique incidences from the induced-path argument that makes minimum-degree neighbors stay in the same base clique. Section 2 explicitly uses that path argument to get the higher degree on U before the corrected finishing claim. Sections 5 and 6 also need the outside-degree fact, but it is a local consequence of the retained uniqueness interface, not an extra incidence-count conclusion.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The scoped repair removed the statement relationships behind all three remaining substantiveness failures. Their own statement fingerprints are unchanged, so the old Fail records still bind. Reset precisely those records for fresh adjudication of the repaired DAG, without assigning another worker edit.",
-    "request_id": 17,
-    "request_sound_verifier_nodes": [
-      "MeasurableHall"
-    ],
+    "reason": "Request 18 identifies a real remaining subsumption, not the stale duplicate finding from request 5. The outside-degree conjunct of BaseCliqueIncidences recovers all of BaseCliqueThroughVertex by maximal extension of a singleton. Retain the new Fail and assign a narrow restructure of the importer and the six consumers of that conjunct.",
+    "request_id": 20,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
-    "reset_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"7506fd3535a7bd999ca71bb1d4b24195e724a3da5b8a28141289d5c63d38d5ca\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "BaseCliqueOutsidePositive",
-          "otype": "node"
-        }
-      },
+    "reset_blockers": [],
+    "reset_node": null,
+    "status": "Ok",
+    "stuck_math_audit": {
+      "notes": "The failure has a localized repair. A passing advisory Lean probe derives the degree lower bound for any outside neighbor from BaseCliqueThroughVertex alone, without importing BaseCliqueIncidences. It also certifies the relevant 4-cycle adjacencies and equal degrees, illustrating that the counting data alone do not force the higher degree. The example is not asserted to be a minimum Brooks counterexample.",
+      "reviewer_lean_product": {
+        "diagnostic": "The first example gives the local replacement for the removed conjunct using degree lower bound, canonical-clique equality, and neighborFinset membership. It checks the interface and does not close the imported path lemma.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-4-request-20/probe.lean"
+      }
+    },
+    "task_blockers": [
       {
         "deferred": false,
         "fingerprint": "{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -163,28 +180,9 @@
           "node": "BaseCliqueThroughVertex",
           "otype": "node"
         }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "MinimumDegreeThree",
-          "otype": "node"
-        }
       }
     ],
-    "reset_node": null,
-    "status": "Ok",
-    "stuck_math_audit": {
-      "notes": "This is a contextual re-verification, not mathematical blockage. The local advisory Lean probe checked that the revised structural statement consumes BaseCliqueOutsidePositive and MinimumDegreeThree as separate arguments and that the deleted path statement follows locally from BaseCliqueThroughVertex. It relies only on imported interfaces for these checks and does not prove their open bodies.",
-      "reviewer_lean_product": {
-        "diagnostic": "Both interfaces elaborate with the revised tablet in local advisory scratch mode.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-3-request-17/probe.lean"
-      }
-    },
-    "task_blockers": [],
-    "work_style_hint": "none"
+    "work_style_hint": "restructure"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_17_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_20_decision.context.json"
 }

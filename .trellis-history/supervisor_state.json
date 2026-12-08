@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 19,
+"event_count": 23,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -364,7 +364,6 @@
 "8ff9e88f4dfc46d8": "7958d6a171c5a7307135baa72bab4b17a82a3746bcb512e8481264ed82b51f41",
 "90bb6bc9f0657070": "40d0275a33b0989c4d143e8114dfc570431b4cfdd3e336c5b6ef12da443b9ce5",
 "90c0635b5a593c59": "2699af1c90fe5b8b8c8c82fbb03518dcfb8e8d79e24647e7e3e50ddf25444cd2",
-"90dbaa7c7c9d825c": "All four Lean signatures match their paired TeX statements.",
 "91559d6372d49fd7": "6c178749efb4e4747541a1c321d47f33e894d9e17d490482acf6c080f68e0ca3",
 "91c9204e5ad7f04f": "{\"own_tex\":\"9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c\",\"lean_semantic_closure\":\"3c29c52b19c491d68e27f7dda813350f741ac6d3d603723f1294e58d0576535a\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
 "92b32f7f9a7d49ff": "{\"own_tex\":\"2c8dda66aee2112744c96eee5e0921e95730bc1f8f6f48f2049f1ad0398231cd\",\"lean_semantic_closure\":\"b8747d630505adb99bded282a797c781cdb7076311536531dcb7eda97e367640\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
@@ -386,6 +385,7 @@
 "98be00c0bb677c2a": "f2f49ef09264a74c3436531e30055d6517d32ac53f82012ae6ef904f9da29535",
 "993ff572ddfb909f": "0c0aa24ccd96bc9c69f4146773f25b0254985cc1d410cdef1d7cdd1d663c2a68",
 "995c62447a1f5f61": "28cf03ca39a9408f0b1284bf3bee98da440be8a3e43c250968ff4a35ce3d71c2",
+"9a354be3836feb3f": "Both frontier nodes state the same claims in Lean and TeX under the finite simple graph, minimum counterexample, and pointwise tight demand hypotheses.",
 "9a5278ba55fc9ac0": "{\"own_tex\":\"4bde5559a888bd1bfcd83a0f2433bd821caf8880e8fdbe04d4a51273f38fd88d\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "9b285f955b5b2fb0": "{\"own_tex\":\"22a3de9ef9104b9b9137671cd8113a6d452b31a0a18f1eb38344849a0ebf2107\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "9b73bb1974161e11": "df1b248c1604d11c5bab402a4e5f08caceab5bf0173377fd896b9958f9f77102",
@@ -517,7 +517,6 @@
 "d01d29a2942d250e": "LocalFractionalBrooks._proof_1_2",
 "d03712cbe3837474": "{\"own_tex\":\"0daf5dd40c356212b6f0b28957564be5d08e1cf7f981bd08d72ef5a2b88d3f48\",\"lean_semantic_closure\":\"0145dc6c1d073d60c60ac845b2d9aed028fa8ce1e8bb08618a4278c35ced0d0c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"OvercoloringDemand\":\"8096af13b858d2f6d97d40f44f67b55265b640f1eeda12c378c60f150d9d60fa\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"OvercoloringDemand\"],\"preamble_tex\":\"\"}",
 "d0a1e54fa76ed34d": "{\"own_tex\":\"50c6a7c78e1913ed0b05a537500df16c53503d210d6a393187cc8fa0b8a22e14\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-"d0d78b94e858fd04": "The optimized reduction has the stated pointwise inclusion and exact masses, with union measure maximized first and the sum of list measures used as a tie-break. The exchange lemmas quantify over the stated outside vertices and clique incidences. The measured sets are contained in [0,1], so real-valued volume faithfully expresses their measures.",
 "d0e7dc8af145e5eb": "8fd91e973a6a17f3d60733ac7fd6412e3bbd4c02d89c2ebb4043c073e2bb53f9",
 "d1385b103c2a5934": "{\"own_tex\":\"a42781d98acdc6ac62574edbab66633871b9e4fe13c84d913069d27353f888c5\",\"lean_semantic_closure\":\"2121c8213af387c8c3bbabd7b783b033a6e7026adfd1f09c171bc8fc07d54d59\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
 "d2713065e35e482e": "5afb16c002aac3dda4b90a8b46df404fa3cad6adb4f9a037315c381507c91f3d",
@@ -593,6 +592,7 @@
 "f26d0f072d47c34e": "sound-v2:4ddd215e0b50763e2943ac109677a26d5689d642a7b9cb3f314be6bf3e52688f",
 "f309872740d4517a": "8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3",
 "f337857866debdd0": "dcf7236137c5499cb7c44b77789bd984feeebbad3351bb56d58e9ab9c4eb9e00",
+"f342dcda60c457aa": "For BaseCliqueOutsidePositive, the first projection counts exactly the outside dominators, and positivity of the natural-number subtraction is equivalent to |K| + |A| < delta + 1. For MinimumDegreeThree, the uncolorability hypothesis excludes the empty graph, so minDegree denotes the ordinary minimum vertex degree here.",
 "f392d1c4e21cfc41": "{\"own_tex\":\"da494245b23a41ee40ecadb1bd3188461e67cf31957b558f5b7f5f05303f52a1\",\"lean_semantic_closure\":\"bc3cc5110157be9b3207745dc9932c6703f2e34fd238cfa3812eccead0038f1b\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
 "f3b3ad9845f76698": "67f5ebc5fbec0bef71f95194f47664cb44b1558416217e22f2dfd43d201ea06f",
 "f519db1abfbce830": "{\"own_tex\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"lean_semantic_closure\":\"ee031ce01462ae2e274550473b97d63ba9cfb410436c95243a947311737fa396\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
@@ -20400,17 +20400,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "BaseCliqueIncidences",
 "committed": {
 "$r": "a36b725af2b2406a"
 },
-"cycle": 3,
+"cycle": 4,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "BaseCliqueIncidences",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -20580,6 +20580,9 @@
 "BaseCliqueNeighbors": {
 "$s": "7fc51d88806826d2"
 },
+"BaseCliqueOutsidePositive": {
+"$s": "21c19298ae98d2ce"
+},
 "BaseCliqueOvercoloring": {
 "$s": "d03712cbe3837474"
 },
@@ -20667,6 +20670,9 @@
 "MinimumBrooksCounterexample": {
 "$s": "f01ed6513bf50c7a"
 },
+"MinimumDegreeThree": {
+"$s": "ed16820c8c6fd973"
+},
 "MinimumNeighborCount": {
 "$s": "0ffff2965fb11dd1"
 },
@@ -20741,6 +20747,7 @@
 "BaseCliqueIncidences": "Pass",
 "BaseCliqueListDeficit": "Pass",
 "BaseCliqueNeighbors": "Pass",
+"BaseCliqueOutsidePositive": "Pass",
 "BaseCliqueOvercoloring": "Pass",
 "BaseCliqueSize": "Pass",
 "BaseCliqueStructuralBounds": "Pass",
@@ -20770,6 +20777,7 @@
 "LostPalettesDisjoint": "Pass",
 "MeasurableHall": "Pass",
 "MinimumBrooksCounterexample": "Pass",
+"MinimumDegreeThree": "Pass",
 "MinimumNeighborCount": "Pass",
 "MinimumNeighborDegree": "Pass",
 "NoSimplicialVertex": "Pass",
@@ -20797,9 +20805,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 3,
+"cycle": 4,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 3,
+"cycles_since_clean": 4,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "e743edc875dc5832"
@@ -21047,87 +21055,151 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [
+"BaseCliqueIncidences",
+"BaseCliqueListDeficit",
+{
+"$s": "0fec0b9239a8ea37"
+},
+{
+"$s": "3c20cd26380b9c30"
+},
+"LocalFractionalBrooks",
+"LostColorAverage",
+{
+"$s": "db8a74837e1356dd"
+}
+],
+"consumed_global_repair_grant": false,
+"mode": "Restructure",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "BaseCliqueIncidences",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 144,
+"reason": "Definitions give the outside-neighbor partition and the meaning of ell",
+"start_line": 135
+},
+{
+"end_line": 183,
+"reason": "The finish takes the degree bound from the minimum-degree structure, separately from the incidence sum",
+"start_line": 169
+},
+{
+"end_line": 712,
+"reason": "The path extension establishes base-clique uniqueness and separation",
+"start_line": 700
+},
+{
+"end_line": 754,
+"reason": "The positive-ell proof's use of neighbor-degree estimates",
+"start_line": 744
+},
+{
+"end_line": 790,
+"reason": "The modified graph and extraction use the count ell without conflating it with original outside degrees",
+"start_line": 787
+},
+{
+"end_line": 848,
+"reason": "The individual list lower bound uses the degree bound for outside neighbors",
+"start_line": 835
+},
+{
+"end_line": 875,
+"reason": "The positive switchable measure uses the individual list estimate",
+"start_line": 865
+},
+{
+"end_line": 931,
+"reason": "The strict average bounds the dominators, but keeps the actual degrees on U",
+"start_line": 918
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "ecdb60e9fa00dc54"
+},
+"kind": "Substantiveness",
+"object": {
+"node": "BaseCliqueThroughVertex",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "restructure"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
 "post_advance_routing_pending": false,
 "previous_corr_lane_findings": {
-"ExistsOptimizedReduction": {
+"BaseCliqueOutsidePositive": {
 "v1": {
 "comments": {
-"$s": "d0d78b94e858fd04"
-},
-"correspondence": {
-"decision": "PASS",
-"issues": []
-},
-"node": "ExistsOptimizedReduction",
-"overall": "APPROVE",
-"summary": {
-"$s": "90dbaa7c7c9d825c"
-}
-}
-},
-"LostPaletteSpecial": {
-"v1": {
-"comments": {
-"$s": "d0d78b94e858fd04"
-},
-"correspondence": {
-"decision": "PASS",
-"issues": []
-},
-"node": "LostPaletteSpecial",
-"overall": "APPROVE",
-"summary": {
-"$s": "90dbaa7c7c9d825c"
-}
-}
-},
-"LostPalettesDisjoint": {
-"v1": {
-"comments": {
-"$s": "d0d78b94e858fd04"
-},
-"correspondence": {
-"decision": "PASS",
-"issues": []
-},
-"node": "LostPalettesDisjoint",
-"overall": "APPROVE",
-"summary": {
-"$s": "90dbaa7c7c9d825c"
-}
-}
-},
-"SwitchablePalettePositive": {
-"v1": {
-"comments": {
-"$s": "d0d78b94e858fd04"
+"$s": "f342dcda60c457aa"
 },
 "correspondence": {
 "decision": "PASS",
 "issues": []
 },
 "node": {
-"$s": "db8a74837e1356dd"
+"$s": "0fec0b9239a8ea37"
 },
 "overall": "APPROVE",
 "summary": {
-"$s": "90dbaa7c7c9d825c"
+"$s": "9a354be3836feb3f"
+}
+}
+},
+"MinimumDegreeThree": {
+"v1": {
+"comments": {
+"$s": "f342dcda60c457aa"
+},
+"correspondence": {
+"decision": "PASS",
+"issues": []
+},
+"node": "MinimumDegreeThree",
+"overall": "APPROVE",
+"summary": {
+"$s": "9a354be3836feb3f"
 }
 }
 }
 },
 "previous_paper_lane_findings": {},
 "previous_sound_lane_findings": {},
-"previous_substantiveness_lane_findings": {},
+"previous_substantiveness_lane_findings": {
+"BaseCliqueThroughVertex": {
+"v1": {
+"comments": "",
+"overall": "REJECT",
+"paper_faithfulness": {
+"decision": "FAIL",
+"issues": [
+{
+"description": "The statement faithfully captures the paper's minimum-degree path exclusion, but fails Clause 2. Its direct importer BaseCliqueIncidences already states that every vertex of A union U has degree at least delta+1. For any minimum-degree v, a base clique through v exists by extending the singleton {v} to an inclusion-maximal clique of minimum-degree vertices. For any such clique K, a minimum-degree neighbor of v outside K would lie in A union U, so K is exactly v together with all its minimum-degree neighbors. This recovers both existence and uniqueness from the importer alone. Keep the path argument in BaseCliqueThroughVertex, remove the outside-degree conjunct from BaseCliqueIncidences so it states only the incidence counts, and derive the degree bound from BaseCliqueThroughVertex where it is needed.",
+"node": "BaseCliqueThroughVertex"
+}
+]
+},
+"summary": "The positivity and minimum-degree-three lemmas isolate distinct paper arguments. The base-clique-through-vertex lemma is paper-faithful in isolation, but its full content is recovered from the outside-degree conjunct in its direct importer BaseCliqueIncidences."
+}
+}
+},
 "process_memory_seq": 3,
 "progress_history": {
 "last_dispatched_index": null,
-"next_index": 3,
+"next_index": 4,
 "snapshots": [
 {
 "present": [
@@ -21239,6 +21311,15 @@
 "$r": "d0f087ffa7953874"
 },
 "snapshot_index": 2
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "d0f087ffa7953874"
+},
+"snapshot_index": 3
 }
 ]
 },
@@ -21247,9 +21328,9 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 17,
+"request_seq": 20,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Request 5 rejected BaseCliqueThroughVertex because of the equivalent MinDegreeNoInducedPath. The latter paired node and its references are now gone; the one retained node proves the path obstruction inside its proof of the canonical base clique. Request 5 rejected BaseCliqueOutsidePositive and MinimumDegreeThree because BaseCliqueStructuralBounds repeated or immediately implied their conclusions under the same premises. The structural node now requires ell>0 and delta>=3, and LocalFractionalBrooks supplies the two facts separately; the degree-two argument still uses the independent ell=0 exclusion. The restructuring did not change the three retained TeX statement blocks. The revised AvailablePalette and ExactPaletteSubset already passed substantiveness (request 13); the removed nodes need no action. Rerun the three stale substantiveness findings, then allow ordinary correspondence checks. Queue MeasurableHall for its revised repeated-cut proof once dispatch permits. Preserve both target claims and make no statement edits just to change hashes.",
+"reviewer_comments": "Keep BaseCliqueThroughVertex and its Section 5 path-coloring argument unchanged. In BaseCliqueIncidences remove the degree conjunct from both signatures and the proof; keep the nontruncation/cardinality bound, per-vertex count, bounds on x_u, and double-count identity. Drop its import of BaseCliqueThroughVertex if no longer used and import BaseClique explicitly as needed. Do not recreate an outside-degree theorem node: the universal version would again encode the entire base-clique-through-vertex claim. Indeed, every minimum-degree singleton extends in a finite graph to a maximal minimum-degree clique K; the current degree conjunct forces all of the singleton vertex's minimum-degree neighbors into K, while every other member of K is such a neighbor.\n\nWhere the old degree conjunct is actually used, derive it locally from BaseCliqueThroughVertex. If x is outside K and adjacent to v in K, then v has minimum degree. If x also had minimum degree, the canonical description of the base clique through v would place x in K. Since every vertex has degree at least delta, x has degree at least delta+1. For A choose any member of the nonempty K; for U use a witnessing neighbor in K. Use this in BaseCliqueOutsidePositive, BaseCliqueListDeficit, ExtractDangerousCycleBlowup (for V2 and V4), SwitchablePalettePositive, LostColorAverage (for the dominators), and LocalFractionalBrooks (for U). Repair the citations/imports on these actual uses and adapt the closed concluding Lean calculation to the smaller incidence tuple; its arithmetic still uses the actual degree of each u. Both covering statements and claim registrations stay unchanged. Leave count-only users alone. The diagnostic proof is in .trellis/stuck-math-audit/cycle-4-request-20/probe.lean.\n\nThe new substantiveness finding is supported by the live statements and should not be reset now. After the importer has genuinely stopped subsuming the retained lemma, review any still-binding unchanged-text failure in light of that repair. Leave Sound actions to a later transition; this is statement/dependency repair.",
 "reviewer_requested_sound_verifier_nodes": [
 "MeasurableHall"
 ],
@@ -21660,6 +21741,9 @@
 "BaseCliqueNeighbors": {
 "$s": "e9e1204657329047"
 },
+"BaseCliqueOutsidePositive": {
+"$s": "a7c69f8516627c83"
+},
 "BaseCliqueOvercoloring": {
 "$s": "2928565c4464c06b"
 },
@@ -21668,6 +21752,9 @@
 },
 "BaseCliqueStructuralBounds": {
 "$s": "f84e8a37fdfd1de9"
+},
+"BaseCliqueThroughVertex": {
+"$s": "ecdb60e9fa00dc54"
 },
 "ClosedNeighborhoodDemand": {
 "$s": "f776247039907567"
@@ -21747,6 +21834,9 @@
 "MinimumBrooksCounterexample": {
 "$s": "7b130936400ab772"
 },
+"MinimumDegreeThree": {
+"$s": "b32abf34c0205dc3"
+},
 "MinimumNeighborCount": {
 "$s": "32e55f995653e043"
 },
@@ -21820,11 +21910,11 @@
 "BaseCliqueIncidences": "Pass",
 "BaseCliqueListDeficit": "Pass",
 "BaseCliqueNeighbors": "Pass",
-"BaseCliqueOutsidePositive": "Unknown",
+"BaseCliqueOutsidePositive": "Pass",
 "BaseCliqueOvercoloring": "Pass",
 "BaseCliqueSize": "Pass",
 "BaseCliqueStructuralBounds": "Pass",
-"BaseCliqueThroughVertex": "Unknown",
+"BaseCliqueThroughVertex": "Fail",
 "ClosedNeighborhoodDemand": "Pass",
 "ColoringIndependentBound": "Pass",
 "CycleCommonPalette": "Pass",
@@ -21851,7 +21941,7 @@
 "LostPalettesDisjoint": "Pass",
 "MeasurableHall": "Pass",
 "MinimumBrooksCounterexample": "Pass",
-"MinimumDegreeThree": "Unknown",
+"MinimumDegreeThree": "Pass",
 "MinimumNeighborCount": "Pass",
 "MinimumNeighborDegree": "Pass",
 "NoSimplicialVertex": "Pass",
@@ -21879,7 +21969,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Restructure",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
