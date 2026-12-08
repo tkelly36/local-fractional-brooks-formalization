@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ExtractDangerousCycleBlowup passed Sound. Verify GlueColoringsOnClique before DegreeTwoInTurtle, which uses it to rule out the skew-turtle by combining colorings on the two proper induced sides.",
-    "comments": "Check that the common clique has the same membership-pattern masses on both sides from exact demands and edge disjointness, without assuming pointwise agreement of the input palettes. Check both marginals of the paired pattern masses, including the zero-total classes. The measurable pieces realize those masses; zero-mass pieces are made empty so no null-set overlap is allowed. A positive pair's union pattern is independent by agreement on the overlap and absence of cross edges. Leave the skew-turtle separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "reason": "GlueColoringsOnClique passed Sound. With positivity, extraction, classification, and gluing verified, DegreeTwoInTurtle is ready for its first Sound review.",
+    "comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "GlueColoringsOnClique"
+      "DegreeTwoInTurtle"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,20 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 798,
+        "start_line": 794,
         "end_line": 801,
-        "reason": "Section 5 uses extraction and classification, then combines the two colorings along the common clique to exclude a skew-turtle."
+        "reason": "Section 5 obtains the degree-two configuration, then excludes the skew-turtle by combining exact colorings across V3."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper aligns the palettes at the two adjacent vertices of V3 before combining the colorings. The gluing lemma supplies that step by coupling exact pattern masses and constructing a new coloring; it need not identify the input palettes as sets."
+      "basis_summary": "For minimum degree two, the paper obtains a two-vertex base clique with one nondominating outside neighbor per vertex. Extraction and classification give a turtle or skew-turtle. In the latter case V3 is a clique separator and the colorings of the two proper induced sides combine to contradict minimality."
     },
     "stuck_math_audit": {
-      "notes": "Extraction, classification, and positivity now pass. The gluing lemma is the outstanding direct support to check before the degree-two proof. The downstream separator task is not being dismissed or assigned this turn.",
+      "notes": "The gluing prerequisite passed. The separator proof itself has not yet been assessed by Sound; keep its audit task live and obtain a verdict on the current proof before assigning a repair.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-40-request-103/probe.lean",
-        "result": "Scratch check passed: summing paired product masses divided by the nonzero class total recovers the original marginal, and every nonnegative mass in a zero-total class is zero."
+        "path": ".trellis/stuck-math-audit/cycle-41-request-105/probe.lean",
+        "result": "Scratch check passed: the skew-turtle endpoint and X counts force |V3|=2. The two induced domains cover the ambient vertex set and intersect exactly in V3. This does not verify citations, properness, or the graph edge conditions."
       }
     }
   },
@@ -43,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check that the common clique has the same membership-pattern masses on both sides from exact demands and edge disjointness, without assuming pointwise agreement of the input palettes. Check both marginals of the paired pattern masses, including the zero-total classes. The measurable pieces realize those masses; zero-mass pieces are made empty so no null-set overlap is allowed. A positive pair's union pattern is independent by agreement on the overlap and absence of cross edges. Leave the skew-turtle separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 40,
+    "cycle": 41,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -61,33 +61,33 @@
     "paper_focus_ranges": [
       {
         "end_line": 801,
-        "reason": "Section 5 uses extraction and classification, then combines the two colorings along the common clique to exclude a skew-turtle.",
-        "start_line": 798
+        "reason": "Section 5 obtains the degree-two configuration, then excludes the skew-turtle by combining exact colorings across V3.",
+        "start_line": 794
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper aligns the palettes at the two adjacent vertices of V3 before combining the colorings. The gluing lemma supplies that step by coupling exact pattern masses and constructing a new coloring; it need not identify the input palettes as sets.",
+      "basis_summary": "For minimum degree two, the paper obtains a two-vertex base clique with one nondominating outside neighbor per vertex. Extraction and classification give a turtle or skew-turtle. In the latter case V3 is a clique separator and the colorings of the two proper induced sides combine to contradict minimality.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ExtractDangerousCycleBlowup passed Sound. Verify GlueColoringsOnClique before DegreeTwoInTurtle, which uses it to rule out the skew-turtle by combining colorings on the two proper induced sides.",
-    "request_id": 103,
+    "reason": "GlueColoringsOnClique passed Sound. With positivity, extraction, classification, and gluing verified, DegreeTwoInTurtle is ready for its first Sound review.",
+    "request_id": 105,
     "request_sound_verifier_nodes": [
-      "GlueColoringsOnClique"
+      "DegreeTwoInTurtle"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Extraction, classification, and positivity now pass. The gluing lemma is the outstanding direct support to check before the degree-two proof. The downstream separator task is not being dismissed or assigned this turn.",
+      "notes": "The gluing prerequisite passed. The separator proof itself has not yet been assessed by Sound; keep its audit task live and obtain a verdict on the current proof before assigning a repair.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-40-request-103/probe.lean",
-        "result": "Scratch check passed: summing paired product masses divided by the nonzero class total recovers the original marginal, and every nonnegative mass in a zero-total class is zero."
+        "path": ".trellis/stuck-math-audit/cycle-41-request-105/probe.lean",
+        "result": "Scratch check passed: the skew-turtle endpoint and X counts force |V3|=2. The two induced domains cover the ambient vertex set and intersect exactly in V3. This does not verify citations, properness, or the graph edge conditions."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_103_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_105_decision.context.json"
 }

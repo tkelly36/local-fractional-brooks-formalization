@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 142,
+"event_count": 145,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -21038,7 +21038,7 @@
 "committed": {
 "$r": "27b3fde758a2d6c2"
 },
-"cycle": 40,
+"cycle": 41,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21199,9 +21199,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 40,
+"cycle": 41,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 40,
+"cycles_since_clean": 41,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21330,7 +21330,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 40,
+"last_sound_response_cycle": 41,
 "last_stuck_math_audit_dispatched_cycle": 33,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21624,6 +21624,18 @@
 "summary": "The natural-language proof establishes the list bound for either endpoint from the cited statements and meets the paper's detail floor."
 }
 },
+"GlueColoringsOnClique": {
+"v1": {
+"comments": "The construction makes explicit the paper's color-permutation and gluing step in the exclusion of skew-turtles.",
+"node": "GlueColoringsOnClique",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The cited palette partition gives matching clique-pattern totals. The product weights give both cell-mass marginals, including for zero-total classes, and the cited measurable Hall lemma realizes them as disjoint measurable pieces. Discarding zero-mass pieces preserves the marginals, and each remaining piece is assigned to an independent union pattern. This proves exact vertex masses and literal edge disjointness."
+},
+"summary": "The proof rigorously glues the two exact fractional colorings along their common clique."
+}
+},
 "InducedAdmissibleBrooksDemand": {
 "v1": {
 "comments": "",
@@ -21795,7 +21807,7 @@
 "process_memory_seq": 6,
 "progress_history": {
 "last_dispatched_index": 31,
-"next_index": 40,
+"next_index": 41,
 "snapshots": [
 {
 "present": [
@@ -23247,6 +23259,91 @@
 "Turtle"
 ],
 "snapshot_index": 39
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+"BaseCliqueThroughVertex",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+{
+"$s": "3c20cd26380b9c30"
+},
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueColoringsOnClique",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 40
 }
 ]
 },
@@ -23255,11 +23352,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 103,
+"request_seq": 105,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check that the common clique has the same membership-pattern masses on both sides from exact demands and edge disjointness, without assuming pointwise agreement of the input palettes. Check both marginals of the paired pattern masses, including the zero-total classes. The measurable pieces realize those masses; zero-mass pieces are made empty so no null-set overlap is allowed. A positive pair's union pattern is independent by agreement on the overlap and absence of cross edges. Leave the skew-turtle separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+"reviewer_comments": "Review the degree-two argument through the exclusion of the skew-turtle. Check that the outside-neighbor choice and extraction yield singleton V2 and V4, identifying the endpoints of the skew-turtle witness. Check the proof-block support for the definition of X, for the bounds forcing |V3|=2, and for saturation of the four vertices off V3. On the two proper induced sides, check coverage, clique intersection and absence of cross edges, and the premises of smaller-order colorability, trimming, and GlueColoringsOnClique. The gluing statement does not require pre-existing palette equality or connectedness. No worker assignment or reset is warranted before the first verdict. Keep the separator task and the held MinimumDegreeThree obligation live.",
 "reviewer_requested_sound_verifier_nodes": [
-"GlueColoringsOnClique"
+"DegreeTwoInTurtle"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -23299,6 +23396,9 @@
 },
 "FirstCycleEndpointList": {
 "$s": "b4eef7038a8ef991"
+},
+"GlueColoringsOnClique": {
+"$s": "25c8b186df51255b"
 },
 "InducedAdmissibleBrooksDemand": {
 "$s": "72a3e6ffde55462f"
@@ -23466,6 +23566,17 @@
 "FirstCycleEndpointList": {
 "fingerprints": {
 "$r": "452ed761e677cb38"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"GlueColoringsOnClique": {
+"fingerprints": {
+"$r": "9b43287834bc9baf"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -23993,6 +24104,7 @@
 "EssentialCycleBounds": "Pass",
 "ExtractDangerousCycleBlowup": "Pass",
 "FirstCycleEndpointList": "Pass",
+"GlueColoringsOnClique": "Pass",
 "InducedAdmissibleBrooksDemand": "Pass",
 "MeasurableHall": "Pass",
 "MinimumNeighborCount": "Pass",
