@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 267,
+"event_count": 270,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -70,7 +70,6 @@
 "032815ee350d3248": "2cf896cd1feb05f6eee0033ed8200f006f3118830cdeba252121b5beeaa9a898",
 "0334ae7dfab6c459": "OverweightSetDegreeBound._proof_1_1",
 "033503d94d00575f": "d251b95be00e3ab57deaed8e1539840436500e7a9d2441866cc3a631bcb1d1f5",
-"033c7baf321c7573": "50d4b982aafebab8fa5cdbd5121b5f2975da2426a9a047e10bcccb689c7f7459",
 "036366a4f33a15a8": "6d24498d562ab96d3787285653eb9fd59114402cf109e884abc9c2396cca4d0a",
 "0389d746521d1d1d": "a78954293fadae913dc5ef75f5ca9146cf36a71ae07595ee8a103195aea909da",
 "03dc19e0a4085ff2": "617a4b9669cc9da10f93d9534bf69d840813f57a43366b1989369003e13672f9",
@@ -83,7 +82,6 @@
 "04cef3cedc23bbf4": "8cc7df3cfb0b5520d0be25630b0a20f30915d2f9534a43dcc07fe4bbe99a8256",
 "04eab6c654fec871": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "052d8ca2b68998c2": "b835b2ec8a461758f1e0cfc47d1aeff1f937ae322077848baa65efa42b3c701a",
-"0579d82be7644b2a": "c7a4d5841c4c0df6f3a3bd51f8e18c29712b46702b9b56b889552463b6a3a2bb",
 "05b9309104c32578": "d6d5ed6dd4f03ffaf78c1a60b9c61d19fd266d2b316ce7cac5cc44878d9a0b88",
 "05cb21f8f35bf9c6": "sound-v2:1b68d7e2c722cb4356d2f9e8dd262c91762fe82b7ff76e09045da864d1082e66",
 "05fe9f0afb5ce45f": "Tablet.EssentialCycleBounds",
@@ -107,7 +105,6 @@
 "099ce5eed23d0859": "6091d6a76946c385dc6d371f214f59ce78d83ff83f61f47c0d7015856d90e85f",
 "09aa0fdf7af0b5ec": "a805240caf2763a3be07d37d2e7fea364ba05181d8cff5dd327fe2cafbe8632c",
 "09c3108429150418": "020f05def4562adb90317111add546cffbfa9e523e56ab2caa818be9483bfe4f",
-"0a138345b1f509f5": "4e9e73340b3b12af3f9bbb7ce2c82d9c0460db267a02f52c24046290e98af6d9",
 "0a9692b0bd9e2ad8": "039eb3fdbfe64f6ccb3230239fc99747b8e8a78263eb3262fd6af283b2587af1",
 "0aaf7b6747a84d42": "fe577eb7d6bcdbdff9cafe5843cca7ce011a71b90ee346cd0d9be2fe075d3faf",
 "0abb46472ff380b2": "BaseCliqueListDeficit._proof_1_1",
@@ -149,6 +146,7 @@
 "119337d66b4a418a": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
 "125deeb1fba7bb67": "db6621cc66050a8ac638d2bb5c5d977bd52b14708d59eea620810490dca03eee",
 "1264fb7a26728129": "5c72e30b03eea177a855b802cfd1a1f1cc6b03d3b6d7f8bff4eafe9d6b6612cd",
+"1290bd1cb1140306": "7aaa14cc974a3ce53bd622f4bfe117cff32a408eaf349fea8ca3117d5c2f93d0",
 "12de8795c7160525": "sound-v2:4843dd5e920fd47bdc3c5092b98f89983044c4c3f31ede5d03ab9655e50a9c57",
 "131f2dd1d746bd87": "{\"own_tex\":\"6fcebdf65f9e323a41eedfe8decd0b5d9da9fc9f911d95bc895cb0efa06ab38b\",\"lean_semantic_closure\":\"5a4e4a15f83a3d7028b6c96541f5589dfec08661e9c1e7ac2efccf2250b199c1\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"Turtle\":\"8dd6969a3df2ca23cc9b5ee7c0fac8e939f6db54d60819eda55bded741f32926\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"Turtle\"],\"preamble_tex\":\"\"}",
 "13f2518c3139bcee": "00b3c315d52c32ccceccf2eea8148983575088cea4ee82dc1e753f0741d145ef",
@@ -173,6 +171,7 @@
 "181b4cb60f526b8f": "sound-v2:834dedd0d4f18c032982758263d5c12196542f4a777b396e38c4b4d8a208fc75",
 "189587000d720ddd": "ebaafaf850a726a8ba02fc75e9906d82d655378e49961d8540f2f8dd24d4a0a2",
 "18a46ea5675a5090": "4c1e3350adcad292e707d9cfb0b42b12fd1ff3b1b53bdb387392ed236c20e4af",
+"1900536bca750d8a": "c65aeb19615f0c691b19eef595181960331d25ee001321d9e505f571a18f2ee0",
 "1930d2ecf5f8a16c": "sound-v2:7cdb3e9cc8265b711517a3abbf1675c36717b9ab012a0e2f7e266fa05d0a1b57",
 "194c43e69977e3b2": "8d25e7882181756bf1a5c5046daf6379bb99ae36be7244c0c6f041c66ef8702c",
 "19cfe9c12f25294d": "2e804ff77b94d105e28f1e01dada345db778e4a9516ab16fb0b176807a68a587",
@@ -182,21 +181,19 @@
 "1a50e4373c2b8b56": "5057ee69d47d7174cd247118cb10da2fb320ea24565d95acb41eaf7900d968d9",
 "1a6e32e4d511b703": "5026786b5cbb1f3b5acdbad16a9eb6cb0cba1caaf0b8bcb774792e5a38fb04c1",
 "1a816ab44ad87b36": "sound-v2:c85d2d64db776188f550a456584445d2532f2b1a26ca0f02eaf20f52592f3b79",
+"1a96829de1813dde": "FinishingInequality._proof_1_2",
 "1aa5e20179bfe89f": "1fe93f9cf9328ef0ec4376fdea666223390814fb368ee6941f12578c62e3dfbc",
-"1ae2767a66137b57": "91700f692b0350e0bf5d5e8043ba1dd9769a4248f2aea381f3629e8052572a23",
 "1aefd8e80c847884": "ce12df122e677c4847e0ba4edaf055f57150a17424d7c8a808a7c833d405445e",
 "1b6ec8ed9b4cb093": "{\"own_tex\":\"bc089184fac4e123a601e0c41e874118f8555db0dbc7f48aff3168554b6cf25f\",\"lean_semantic_closure\":\"e3f6d84744b851a0e0ec956f342c5db4bde6cad07312eed93b1b70c9dd2c1be8\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
 "1b9bbb1452316b48": "4fbcfcb7dc7e316fa8d26de4538951c9a799c89ed5ad16e8e6db648c84094376",
 "1bb68b573b30fe7c": "6c24fd12c3b33a57e3661fdea1ebd900af7c9da5b703bb5bcd2ad47ac4c4f13a",
 "1c0576941773586d": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "1c57af40570a60c5": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196",
-"1c5fdc3651e94b4b": "c43d3b0266f04b19f363eb3cbee7df14121150a162f2fc27e85decb359416f0f",
 "1c6555752645e479": "{\"own_tex\":\"1fea9e41f321ba4056fb27f8e32cd2c247eda252a6abde057554eec96736aad4\",\"lean_semantic_closure\":\"1f254af00d2eafa93e86bafb7188f032b27dba41c5808ec7659d9c101b9a1542\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
 "1c715388078e039f": "c81fab0150597423f60ec839f3e4c07793dce8573803e36cd6ae8bcdd0300862",
 "1ca9b7084543423e": "f4d68bbcef686a80e636029836fb2e1babe9985d888b500a6132ca70e997e79f",
 "1cd2d2e43b357040": "35d23e989e8c4c77e55f7496fc0d3bbf01a2abad5448c1785540cf5dbd2cf357",
 "1d184756925c4a4c": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-"1d23cc22a27ef901": "759b8b5f619dcbecb8edc07493a3ce45bb4983b0e3c2dd6c8412d594079bdfe1",
 "1daf378fd7c63baa": "4ec3dd44e21c6483d85da27143be64a901d54598e2fb70847d646b112dbe5a4f",
 "1e48a9afa3d433c4": "aa0aef37d799db84182448b81098aa68bdda6110cb40dee2fabc4786ae6fb100",
 "1e5faa3e59d94281": "{\"own_tex\":\"8096af13b858d2f6d97d40f44f67b55265b640f1eeda12c378c60f150d9d60fa\",\"lean_semantic_closure\":\"7460bda44c2e86ef7a15b5c83041e4312c60ef92cffeba6fc68252c591142ece\",\"preamble_tex\":\"\"}",
@@ -209,7 +206,6 @@
 "1f78cae3fd04edc1": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
 "1f8002fd3f8c2530": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"lean_semantic_closure\":\"adb8944973cdbbabe5e5bfa0271b97ba79e8f6bbf012a9b7e61acc4020b4b24a\",\"preamble_tex\":\"\"}",
 "1fe8dcadc3973592": "52d395c35e88f679e495c1088fee0ce4e0c82bb16e4dd82309080634c739d32f",
-"203979ad755a0f4a": "83f8da4e7b0f3dea2b9e5f36abeeb8610e18a838f98bb3948ee9c3f5f923ade6",
 "2074bcdc41788d9e": "a60eed783bd3c6979d8260a9fce7995d974997fc167ee22e0b53135edbf392b4",
 "20bb1e339da702de": "16ce10c39a55fa57d479616c28fc03ace2bef1867ffd9ee491b4219bd0fa6fbe",
 "21024374581d5ca3": "BaseCliqueIncidences._simp_1_4",
@@ -241,11 +237,13 @@
 "25c8b186df51255b": "sound-v2:938fd68f60b065c0d801ea3795fa629cc28ec8d62d4dfe5a00a1deecca3b7dd4",
 "25e59410f032810a": "21e2e42405774da6d61175e368d8080744cd31b33ddc39271f34b3ca12f48ef8",
 "260654a3e27732cd": "e90bec1850837bd19363f2ea89395aed5b3182d3c591bb9d2478b4e4722bfe8a",
+"2631e52ad7eede71": "a8e958563bbe375354c66c325a1bb53f548b27207567cf5b3fca7231701c0e09",
 "26b922dac56c8354": "860196814ef310a78dd44077cd8a6863b0eddd3c695a07d5b458db2bf3dd3e1e",
 "26ecbf7efc378242": "ed1477c480e7a0cfb3ff5aedd997aa3b2090741900d00871a50eb72ba2993355",
 "2768eb99dee4c45d": "{\"own_tex\":\"67f5ebc5fbec0bef71f95194f47664cb44b1558416217e22f2dfd43d201ea06f\",\"lean_semantic_closure\":\"c245b908c35dd28e171164608c646fa58b8820774e1309c2f7f05580cb596d14\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"Turtle\":\"8dd6969a3df2ca23cc9b5ee7c0fac8e939f6db54d60819eda55bded741f32926\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"Turtle\"],\"preamble_tex\":\"\"}",
 "277649ea557b2fc9": "e202cdec03f4fe8ba3375a36a327dc399c3693addaab4b7bd51687fcafb2bb31",
 "2776a1338762873f": "ae6fb392d484b287b4a5cf5c462c0a87b363c8540c82e740fcea51fada54adfc",
+"277a2d9c914c9135": "b4742396100087f4ede56e7306558a1113d308b34fefa8df2ecfaeb3653a3c53",
 "279500bc5db50a17": "e5f45a2c8c691e4379d9e8af0a1276c67facd5830320700384d70dcb73879470",
 "27d3e2a12586d78a": "6067dca23302a276538be8c51bb8bee8141531ed481bcec86126c503c8e3ac72",
 "2863acb7c7e7447c": "{\"own_tex\":\"c3d2a1f4ea0676e45540039f2518d4696239d499690f905d5b482584e4b57f5f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -265,11 +263,14 @@
 "2b42b504a4a93749": "{\"own_tex\":\"78617a9dd74b37309c37f93cb8f7bbaec4c22705a27d6dd6e51aef5f49b53d0c\",\"lean_semantic_closure\":\"56b14257f87373ec3a6ab311806b0025d950992e00569c6a7eba9343869991b0\",\"lean_relevant_definition_descendants\":{\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\"},\"lean_relevant_dependencies\":[\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\"],\"preamble_tex\":\"\"}",
 "2b61716d40b21e18": "32ce24fa2f97450cb16ff996ed1643180ca8b75cecd042512b3486fb4f41a96b",
 "2b91b204f944b4ea": "{\"own_tex\":\"c2325b0fa1c1f4c9902d32220e107622377c01488517955c6af2f2fd34b95278\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+"2bbe50fb06163ba4": "FinishingInequality._simp_1_12",
+"2bbea9188b38bef9": "0464c4252350994e891cda77df839d9043f9cac50c50e9f0802f1ba1647bf890",
 "2bd6d2db80e32918": "805072df19ebc55c57fb619edb98154e4303e53c8309a4da4ba5675cf9a23016",
 "2c1c28c9ae947399": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "2c27620ca23697bb": "da494245b23a41ee40ecadb1bd3188461e67cf31957b558f5b7f5f05303f52a1",
 "2c5fcd9170867c3c": "c95137cb30e1b6395a22b13882d85b662196d9f953001f5fc24e6b14a9fc0d14",
 "2c6ba1ea9225c155": "076f697e6a681b825ffdb89b54e7263dff5fa5add5d1b976f649cf4d83a14fed",
+"2c6ed54f3db2b184": "FinishingInequality._simp_1_11",
 "2c8cd52b79fd4e77": "b63e9d2f782a64a1807d276fc129c1ad9afb4c6ddd63aeb495a4376fdeef3265",
 "2cd4df0e0966d8f6": "5f3160deee0c18b063c77a9c6fc428ccd191e958e864b3e44a24220894db6358",
 "2cdb7261e2af989c": "sound-v2:19d738ab599b88b43f577e18c8a9ae68d77317694e18fe68bafd014beba24b78",
@@ -323,7 +324,6 @@
 "366785f5a0612d87": "a60d1ab0a3c7e02ed016559d492bf998edadfa4cb801d37e299c93274d4f80ae",
 "36cf2afec65d726e": "9dfca5c7ecf5883326a1b169e51cf061f63fa5a73770b66872bcff94479d6bc5",
 "36eccc7038a1d625": "d026f6d3bde66a358c949bd6b01493fc52db4c0670cf9cf74e403eab40bf165b",
-"36fe1f399a653846": "ec7590d9bd3d3f2fa65c6d80fd141a9ddc04e370c98b04716daa276878a633fb",
 "3700d32a6644b1a4": "b92fa43374c39248734280ff9fe67331ad78f8f4dcae24e2a00316f4083376ee",
 "3782392a5d50b079": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "37aff3c73d6efe36": "{\"own_tex\":\"1fea9e41f321ba4056fb27f8e32cd2c247eda252a6abde057554eec96736aad4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -349,6 +349,7 @@
 "3b635f028f0852a5": "ab2d661e7f76913f6862e436ab8618509c3bcac28f23b0652eac035b712276cf",
 "3b742296bbfe70b6": "598ff2544716d6a288d33a15341f263ca6291d79f34d4a4fd45099dd76e1a515",
 "3bb0850568a7f657": "{\"own_tex\":\"f44ebfd02aae4c4a1d138e57176c980b8ba35eda882ed2264d986039409e063e\",\"lean_semantic_closure\":\"53f38d45ca89ef05114e4cc2bee22645ff222c35a1fd5fb0b70f3c272bb57414\",\"preamble_tex\":\"\"}",
+"3bc7deeb764630f4": "worker-result-local-closure-issuance-cycle-79",
 "3bd9c6d584e94be5": "5f058d2d440b8fb35afe057b412f82fb16e9b421071413bec888cd811f5879bb",
 "3c1231ce0d29b5c5": "4a965708574b0fa9b72b56d03b2f41ce1d90d12ed944dc875e53bba58d47ae9d",
 "3c20cd26380b9c30": "ExtractDangerousCycleBlowup",
@@ -401,7 +402,6 @@
 "4693e0900e10fddc": "26362a467dd3548d83711ec78dddec2660154f5958b7b958c1f3030606e74b79",
 "4781d70fc7068aa4": "PaletteCellPartition._simp_1_2",
 "479439b3288d5426": "95830d4d3f36a7be8267ef1ccfaf273d988481ec41062589ec1668b016e264c5",
-"47fb964337b8701e": "3527c46739a5b06f571481a09639b22391d29e243fc297451bb69c2b12e63ab7",
 "480368f9db433265": "57331fc734fd8d4da6256d3702eec7a641d3c97499321a0aa4df89b6ac686ae4",
 "48441ffbfc97dfcc": "de1a00224df6eca172877d1439b553f4103763c294551e69331e17c7a4f1224b",
 "4863421ce6a65877": "LocalFractionalBrooks._simp_1_3",
@@ -418,7 +418,6 @@
 "4a9695e602e92476": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
 "4ac2e805d762c545": "c3f6ee828c8a15bfbe929e55ec1daacf18e361c6598f45e53484887cdd058348",
 "4ac7b63fceea4cde": "6ea8fe698b2deddcc650354b37f26f37257364244a059bb05e81b720721eefbe",
-"4aef75728fd2bb0b": "f14139a3afdaaa242f44e9d342dc4d15af7868af401a8185b11de11c73491e5f",
 "4afe76729286fd9d": "5c15fc4d1728dee9bbb576db7061e7c67dffe9a7d1e2a7d914d1d2d8b7504ac8",
 "4b150ea93134afc5": "e013556865a6fbdc738495bcc2e9fa18ad7c79089ca288f5d18ec4fea13ec1d9",
 "4b256027dfb8f889": "479c56aa84266640bad90952c508dc10cb16fbce3ffa5115ac2155986544330c",
@@ -437,8 +436,10 @@
 "4de8a0c04ee3deaa": "{\"own_tex\":\"0dc69a2c2045de38461bafbaebb826f2dbe952b4b4991b1d4e9ec9748b336525\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "4deaa30a3c875411": "59837beeb828564506dd2f335e364b807bcc5d6ec3ba7a68e8a5b1ef2da92f1a",
 "4dfc4d58b88804f2": "7a8bbfe02e936391b2bf9163065b2057c7061c8b146d86bb1eca21918cca09eb",
+"4e13909f071d664c": "f36a56e1de64ba304506de6bab243930164b8671e61176ba9c6a6f9fa3324096",
 "4e5b98c6d6cca962": "ff2b2a86fad8ba99da5b0b8bb37c656353690ec201a78ef3e5cf58c94f3aae58",
 "4e771826b446ed5d": "395e7c49bd0c14c6ceabb01eea059535a4869a3e2220532bcc31eebedb961701",
+"4e97b2fb47d1951a": "FinishingInequality._simp_1_8",
 "4ede3868e28dff79": "sound-v2:de14bf22c670b283e3832df0d07bfa3fddd0e7dd2be6c9d16be949ee82d2e522",
 "4eed0b68d98ae94c": "AvailablePaletteMeasure._simp_1_2",
 "4f2984e7be95c778": "b1500593eb2cbf548a123e3dc9067fe0245abcc5fd59dcd233321a9d80b12b47",
@@ -457,6 +458,7 @@
 "51c76a7b095fe504": "sound-v2:37c5814071e705837e575fb92c689e43cd2c559aaccb7ad980ca659cb0edb10d",
 "51ea995bc8f98840": "7f6d1166610dc7d1c8d6912c8c36d035cb41dea7514be2f14d21be76dfe4f03a",
 "521f65681eac04b6": "b6388ca37627da204047cf05a622ac1496131f99ba8e4a2e2f3e2646fda8a168",
+"526d762448c53c1e": "FinishingInequality._simp_1_7",
 "52998a66b1c21265": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "52e700edfb3a3770": "{\"own_tex\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "530d786e26729c5c": "12f2990419d5cbff3de8677cce5ca447a7c84db75eb33faec98b53072a79b4d7",
@@ -489,6 +491,7 @@
 "5987f97721a43d49": "57b35b40a2c9fa82683d9b109cab2b2ffd2b2ae7c0e9b1f9df2b39a624f33771",
 "5a2778d0a0ed328c": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
 "5a2f2af5a4443ac5": "c147bc86559c9297e9f92848af3a9070e8c8f290d0734abb29c5c88153bcc84e",
+"5a8c767f09235966": "FinishingInequality._proof_1_5",
 "5ae81b6a5b75ef37": "b8183bf31a002569ccdd0169ab052f6f11db6797193378a4f092677d4d4cca8c",
 "5bce24df04f13566": "{\"own_tex\":\"c12fc8816dadf738fd9dc4eeb37a398cd1ee57aa3bc957fbee9536749a2b998d\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "5bfcb8ce51a61208": "3b8998ab7c7dcdc0bbec9c0d7cbece1c02981bbae179b31f19d3d93c97f1f977",
@@ -601,7 +604,6 @@
 "7274519fd7a78f77": "PaletteCellPartition._simp_1_4",
 "72a3e6ffde55462f": "sound-v2:5e4324ddd6fdb841ba9a24d8752bb592f9b340ce2abe35f9658bcc52772dd937",
 "72b8e0c979d7370a": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
-"72c9860f442acf8a": "7eeaaec59c0787cb797d79e42f80e72137baaa993f2ee889b7124dfdc4fc0ce3",
 "72e7b66c92eb42d0": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 "72fb89995bf84255": "9c0bd089d745b08779023d4df86cc9c83b95dae231b6e1cd9d7877c29699cfc1",
 "73ac2a695e7ec875": "{\"target\":\"local independence brooks\",\"covering_nodes\":{\"LocalIndependenceBrooks\":\"b86b8705d0a75a737ca24e3908210e2e0bafa7957f44c53c4056b003318bee65\"},\"lean_relevant_definition_descendants\":{\"Demand\":\"9fa85ec6aba9bdb971e3605262797a759e00f9e882fa0ec4ec41b6828355735a\"},\"preamble_definition_hashes\":[]}",
@@ -649,7 +651,6 @@
 "7c62eef0988a841a": "FractionalColoring.colors",
 "7cc606417e566c85": "2a00312f2383a4f111fe113f435c3cd74ba3e3c5e8c69df9214e2783065280f2",
 "7ce732af3b05b773": "FractionalColoring._sizeOf_1",
-"7d1f48ae58bf76d1": "78d4fcec06aa8fc5d1e2a918afdb33d0989fd0d25a177dc9cc96651f264c8c46",
 "7d3483ab8040d09d": "9bc74d100a3bfff4c9773896b84f613644e02bec1a01975f1aaa1b06564786dd",
 "7da415d807c52521": "300f7ca470c5fbe474a1ce875cad16da25663cfd2cf5bf1001aab356ca0169e8",
 "7ea9d02305f35ddc": "8e419430c41a701caa1d825613916205949934b0e9dc9e573172c907fa7ff688",
@@ -683,6 +684,7 @@
 "848bef75fcdf64bf": "6eedbfca5f52fcdf31283c0910c21dde09e59a30602a36f0e593fd881837edef",
 "8522020c26f02712": "74530708e1afc59c3bc5d8534e8bd12a27b096ae9d1606ae2b2ad9016e9b1c32",
 "858dc6dc613afa64": "110a739189ec68410737475a28537bb34c9c4f64b11eb8d55e52e18539d9a408",
+"8626d4cb9901cf43": "fab760c1ee6b4a8f3409796c577f7329a3340de28505d1c6fa1d84ecfbd58161",
 "86327c0e2daefe07": "54cebc871f02a0676c194344c95d277e1d859cfe64b8636d2e1a52f2f177be16",
 "864149a9823cef3e": "b5548ee6bb452bff5a1782bac5fa0b806852fda148b86b766aa15bbbb496e0be",
 "866350fd7450c818": "sound-v2:6f863ae849cff3e22250638fa0bd1ef6e9efb3cc43f6f01b9d53fb7558de3a5a",
@@ -727,12 +729,14 @@
 "8ee7b41fa2c2179d": "1c7e538e782d15dd3d1c34d79dd8826ae08e122fff3e7143780d73722153906a",
 "8f344c58c902e013": "c3b1d00b85eea175d019488495e656c66ec156991a1225f76ef30da14f133f6a",
 "8f5c1dbfc4126633": "bd4871d5a33c06547c38d10b886a2c51154e0c9a09734660de4c355bd05683cd",
+"8f645dd8cf775277": "fb6c5300209ccfed12a8ab87ffa7aa22b3eefb20f064e60cba5a2cd884cf4a2a",
 "8f7ad6f3f83b7904": "5dbd23da749ef2107aecdb0465e629d4411370164f59b7f6478f160a7671d490",
 "8f7fd1fb163bc0ea": "d01ad7501f5846827481ebf197f8c871a8e39599fef5abf0351300fdfe2aac77",
 "8fa5238621952640": "1a93189ea0be395bf0d8b46ff52e3566f8250d2189fa906c1a6107567131cf81",
 "8fa5f62b291e0904": "080e33d0d8a122d80223edd8eb737b6725bf6646cd79cb5c53c9c4ae7d866fc9",
 "8fae1bf8d9efb881": "587aed884b230e6fed4c57ca3405716064a3e6e1fa148c86b920958cb5816451",
 "8fbb7617de7ecfc1": "worker-result-local-closure-issuance-cycle-3",
+"8fc37fa81cc0fa03": "FinishingInequality._simp_1_9",
 "8fde1f25c97091a5": "d8e895db7d5d11d826e64c90e9c89f86fc9896f9d511f6081cb92f9800f5c618",
 "8ff9e88f4dfc46d8": "7958d6a171c5a7307135baa72bab4b17a82a3746bcb512e8481264ed82b51f41",
 "8ffe02a5123ef40b": "worker-result-local-closure-issuance-cycle-77",
@@ -806,6 +810,7 @@
 "9d97ce80d878a816": "ccdec45923da5acf46c2debabafe375fde0172aa716052c58f2214ac6ed26312",
 "9e4cdc584e0210a2": "{\"own_tex\":\"d7db1a3c5b90cff6fcb7687f0711f46abe86abf1b81734ba477ae013eabb306f\",\"lean_semantic_closure\":\"d21ebd5aa77eb22ff9cd3684d5750874f8f732005ab69f13c3e95f852936d7e2\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"SkewTurtle\":\"78617a9dd74b37309c37f93cb8f7bbaec4c22705a27d6dd6e51aef5f49b53d0c\",\"Turtle\":\"8dd6969a3df2ca23cc9b5ee7c0fac8e939f6db54d60819eda55bded741f32926\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"SkewTurtle\",\"Turtle\"],\"preamble_tex\":\"\"}",
 "9eaf2c73073665fb": "6cb6eda448c26107ef3ebed81cabdeab13e035f8ab2f477e89b39417a4624742",
+"9f17d35d547e3124": "87928b1e96c3e80d960981b71a28dab4fde3b482501a3c6ae75367f8a35881b8",
 "9f3dc9515fd5823f": "{\"own_tex\":\"50c6a7c78e1913ed0b05a537500df16c53503d210d6a393187cc8fa0b8a22e14\",\"lean_semantic_closure\":\"3d07e8f5881759cb6b897a20a786fea39eb981ec8d355d8f5e4e99ac6f8850a3\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
 "9f460241404a77ae": "3a56ef8c2ab3720a2ac3110b475085ea0ad53536224b4b48289f472415cf5c46",
 "9f61e73a06b098a7": "BaseCliqueStructuralBounds.match_1",
@@ -892,6 +897,7 @@
 "b03fd87afa4ce64e": "2693f5f4b67e4b3856dae9e2ef3124853eda79663c7e5e73cac28c7a8f984d32",
 "b08596a8ac8c3230": "{\"own_tex\":\"3e093ef3149394535f654f34a2dd713cb191ffd9aceb94d31dc69b906cc06ccb\",\"lean_semantic_closure\":\"c5ca99536b50187d0ed50e9131bf6b2551b4e8320fbcd2105a76cad9a314184d\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"SwitchablePalette\":\"0dc69a2c2045de38461bafbaebb826f2dbe952b4b4991b1d4e9ec9748b336525\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"SwitchablePalette\"],\"preamble_tex\":\"\"}",
 "b09f168cfc1fb258": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
+"b1001d8f7cc765ca": "FinishingInequality._proof_1_1",
 "b13520b1e8ce1be3": "ac203e4dc8f6d42b25637f4f219780a795b20138c1c6d935842772d9468264d2",
 "b1601b0d98418282": "95cd0be1d38778acc67dfa5f0ef75f9275025f7e8b8e0d28b10c6bcaf0009a2b",
 "b1ba61ccaa2781aa": "77df557ec7aac606be09e1f6f8508aeb92e108c7f823f754fc70f6764fc008f8",
@@ -935,6 +941,7 @@
 "baa38863c2639feb": "183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5",
 "bb2443a40a0571a5": "{\"own_tex\":\"c12fc8816dadf738fd9dc4eeb37a398cd1ee57aa3bc957fbee9536749a2b998d\",\"lean_semantic_closure\":\"0c5d31a61f0d6c3ef6657d782e3cea6a530e1fb8a5fc3b47ec5157c873c1e9dd\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
 "bb34d0b59f049198": "2ac557354904a951a5165e9d817476be689f7b77c0b821aee628a602d38d32bb",
+"bb57bc5ff1bfc706": "029f303c2dfdbf9dfbe893478cf1bcab88f364282abc76a256d6166462c89ba4",
 "bb6268a013bf880b": "e3c1abecb715f4ab131f8b273d4ade573f5963a387c5cd7fa2cc52609bd4468b",
 "bcb5a88bf275497d": "8313e46e6d6cb486e236228558ffdeb1985bfbafca2a460d01dcdb0bc65e89ea",
 "bccc8dd5a472ee78": "Tablet.FractionalColoring",
@@ -960,10 +967,13 @@
 "bfe62953bae69134": "7ada13b756bc17e5c21095f8463625c95906155f827167185f4c23c5dddfcfbd",
 "c0098168d0d5ab95": "{\"own_tex\":\"d904195d157521019c624a271294206f76e428ec996e1b62e9502b1138852ff0\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "c07090009e3a030f": "a95324ac16aa4d12979d8b1458d3930504e81ecf9782c9fa5ae8e91d5adffa72",
+"c08f01b8ddb49e31": "4bf6c3fab2267870c229d9162b32afd939b1813796577cce9fd0ab89ee3b9b43",
 "c0f11aea27ff8824": "a7aeb7d3063e763f20c7d8cce78894dfc4c9e3d8c712a9da861f094e7cdf7173",
+"c0f2f5f8aaccc689": "FinishingInequality._proof_1_4",
 "c0ff40c1a051232c": "ea08f7444b41e1de65cad1bd76d5b55c4445afd191bfe89bd729aebd0ef04f29",
 "c153316125c788bb": "d54c4fafa08f646c62ea475adfa7732f0cd5299653d63bbebbd3e159ee1c1fed",
 "c1b05a0be04463a0": "4c567b96853af316698a1e6dc3be5b5e2dbe599130b3c2f2061fdb3543e7feac",
+"c2394e9c0fc06c4d": "c5c4384a9cc02225e4fbeeaadb31d3b3ca9ba5df95085cd6ea462c391be8df47",
 "c266c6419370b028": "8bdfe661e5b92a91a569dcfb9e361e664c59a9c0742e9edd2df8abf1f53a40cb",
 "c2dcd423943c10fa": "48cd150b77fdc0c5e0c75995a0d50f981b0a0390e16ba43e0915ca99f394a294",
 "c30eaaf9171e45a6": "MinimumBrooksCounterexample.uncolorable",
@@ -984,6 +994,7 @@
 "c6a3a546c8917f6d": "MinimumBrooksCounterexample.recOn",
 "c6ee473b0a0f3287": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
 "c70b8bbf7b6116c1": "0afd629bdf0310fe9ed6e4b6a23e8a9d32aee0fe9fff77ce94a701ee7a0e77ec",
+"c79a07bd4af0b369": "74009cce8e6d12054c9b53f2a38caa7a17cf65a37d5cd1c0a8aaf7689867d459",
 "c7ad3f919599d6e3": "1ada499584f6308b5d4c83e24abfc58155b4736a571f3ad8ace84d2b70909dec",
 "c80df10189e71c46": "d464d5856f45cf4a0ba1a3942314663dc72f1f5c200fdb6eb4873e3b416844c9",
 "c856480d2ebe627e": "1d7814d850163b4a5427e2af7a895a52e02ede2fe6c84cc64149db4dc0ef7ac9",
@@ -1000,12 +1011,12 @@
 "cab6d3e4e2fafdaa": "sound-v2:550614d3a059fb609395078ea5bbe01bffea874858e282f44d05c12f96b1b037",
 "caef716ea64355ff": "182d67e15a808414a4800f920a98aef58badc7f67a985b94cf6c6e48c1210172",
 "cb31a26f2b4e5e73": "af17add315931b029bc2e8dd4a566a44abf57741948cd94994b883a4a398dea5",
-"cb65f81195ae3a03": "315bdece4901fb9b95440bc268f9d5f0e6bf039f3e9a3a9b79868209257f312b",
 "cbae2aeb3a5d97ff": "32aa3b5a8a99a7c4677ba1da237c92b06fc37dea95b6a601517c8b1c38c0d07f",
 "cbcdf5a79e41fa24": "832fab30b2686f653e8c77d116fc03ffb069db4173c7842bf2799c34f04d4279",
 "cc490a74bf9e5433": "0fc7097bfe6c3f9dac65c74abdd9fbebd45a3ac9f92940f351b1925cae7fa3f4",
 "cc6929701af7d3c7": "00ef630e2e8eac73bb7a85a3feca2404ba75b816567ba7ae5fc0d20c62397ea9",
 "cc80c93a2c526ab9": "{\"own_tex\":\"3e093ef3149394535f654f34a2dd713cb191ffd9aceb94d31dc69b906cc06ccb\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+"ccba69b5c891c7a8": "FinishingInequality._simp_1_6",
 "cd44c5b40d33862d": "81e58cc38aefd9b422889254d63b6d11084a9b5c377f23f0ffb9b9a57cc6fe74",
 "cd54b98e0378e32b": "sound-v2:dd4f6aea2c7634ce350de8eace1cb3071e1658e67766aa68801697f06311241a",
 "cd65a2c23e03bff6": "42cc10ba1bf0964b4c49e7e1fb1dc456e4e96d033a56ef498014eee03007011a",
@@ -1050,7 +1061,6 @@
 "d4180f66d6ff515e": "c19699adb58bef372801874abbefa74665f0f4053ad4d3e41459fdda788b8a3a",
 "d44b7b945dc3bb5f": "ff15218571f53b5f1497a486feed773ea7503193b04323beaae41ba2cb725b28",
 "d48c93b4aeece311": "3f5a21533f93bb4b93ff0c8afcb5d1ec6ff87c5d1db97cdd111ff4201be807d1",
-"d4a8f2479424b378": "91a33c18d436ed449494cd4729f5cf1429e523be400d5eb34777a66d191e717d",
 "d4ca78699e132c42": "1f023030fd1118d19e8026a6f8b017f07df6cb38a3295a8e0802544a3163d4a5",
 "d4f197ab30ca00c5": "f8a68e8fa6c614900bc805d85435cde49619856ec0b66e8dc19cedad0fdafe77",
 "d4ff478eb8f106ee": "787a51950759cd598d9933c320d68e2fbae76eac52dbe86f5ef2fe18ea0bd06f",
@@ -1065,6 +1075,7 @@
 "d626ee2c131a223e": "04a02082a7a4789c880ce157f6e3fe2fbaf94680bbd3d0006c5519a3e1481887",
 "d68bbef9ad73c59a": "35ac242ead21bb749b53d4a3b247569adb17424e31c4bdeb0ce4c5019af0243b",
 "d6de2fb19d513bda": "ff315f3b38714ca12a7a264b5bf0d94f309c54753e608bac34fa46085f65036f",
+"d710c09bd2f583b7": "FinishingInequality._proof_1_3",
 "d78475c4305d165c": "c1f83162f292c55a31ad72a81a9811a053c2ec8cfd25ad87f1b9ed40c7bd706a",
 "d7f004abd6898e61": "8d5c54b75116037166408bb40674f931228c25aefa0e6479f7746e8fc5e4fd6b",
 "d841aee6776a079c": "569b2ce28a4a2bd105e8ff33f3888248a19d654fbdc1594ca77dbf63d8575b33",
@@ -1130,7 +1141,6 @@
 "e46ceb7dc5fbff7e": "22a3de9ef9104b9b9137671cd8113a6d452b31a0a18f1eb38344849a0ebf2107",
 "e492b44dbb3900e3": "d99244d7ffc7d80c74af3c73f99d3267feb3d187bb7eb10254d5af4c718c5bb4",
 "e4b93c706ebbf22a": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
-"e4d1d023fea956f4": "333f1004e457ade7ea692e496bb0a99235ae1d813d24faae82daf727daf41035",
 "e522cf528a4e5533": "ebfc0a6b6540a8548a01b2eba49295a5b60de1052e2b2a405562b1322c76337c",
 "e53d5f55156d3331": "20e95e1ea5001f657e5c8e202c9cd1d318c1850ae87a91e30d422dd169c7b57d",
 "e5789979fc1fbbbf": "ed389f30c611087b9f2dee565fa21c9daa4ed7a28db57c6edfba3571388a2513",
@@ -1142,8 +1152,10 @@
 "e67f8aac1f0deafb": "699e37ef2b3d9743ed799eb605d2d46410188c340836cd93e7da1452691f4ee7",
 "e6ad69c8ff7600c6": "999207c060d814f19a80dbd7f5992eaaf554208497be039f2d3c44868e66aa33",
 "e6e494a43824ad75": "d37470a4c58bb06511d7c6c558d624ac67e9f3c2acb90d5e3054dc15871a130f",
+"e6ee08fc29aac616": "FinishingInequality._simp_1_10",
 "e754ba75b6f57997": "1b52639d47c5c2893a4536c6187859f901b7954475f39edd7c53336cd79a07aa",
 "e7726ac3fb526666": "BaseCliqueListDeficit._simp_1_4",
+"e778b22f95fbcb48": "67c14b146afe8c2121e2975fde356b61578f141be5ecca590b717191d34fcd10",
 "e797d43cbe9f44dc": "{\"own_tex\":\"322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328\",\"lean_semantic_closure\":\"70b5fd128c22c86cecb0fb0289db385b69a3305f81959d83a0acdd477bf2c6c2\",\"preamble_tex\":\"\"}",
 "e7e39c4b00da03ca": "worker-result-local-closure-issuance-cycle-2",
 "e86ce999a7af99fa": "da20f8d9444a3b4b6602c655fe402b3bfc8cdf3edaa333366a834954f3a94152",
@@ -1152,6 +1164,7 @@
 "e92bdd200a4ce9f7": "b23008b779af3632e89f6df085910310a1b426f00a2d951bc652158455719aec",
 "e937c6dcae5db585": "56be14ca6fddba7e84563b73c0e97065e580b822ae3b4c27f69d498d8a755256",
 "e951c457f090347c": "81cc8a2c01dbb306bb0c650c320739a0762a286c788f8e0a0631140a7ad14357",
+"e95e32d7412590a0": "86126352b142a795fdc6cb96759fb9e0cd4b9c7000d3b7311150b5d5853d5c1f",
 "e9847d08c97f6d84": "b908263fe5c6e3e512a2d4c49da92b22d506d15abaed4b502e31c8363469b3e3",
 "e99e563613805057": "worker-result-local-closure-issuance-cycle-62",
 "e9e1204657329047": "{\"own_tex\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
@@ -1165,6 +1178,7 @@
 "ec5e0cca6b86e389": "cbadf91da52697da8cbbb0a37fd952201020e91f7999fa3a9894ffaabfedba9f",
 "ecdb60e9fa00dc54": "{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "ece130daad061367": "f56babc15d41b626721460baccd31d48df3fd302c9dfecee20d73195cf65953b",
+"ed13011f8426a8f7": "ce916bb76fe4b1eb70327d633b4c8fed546a0c82b48245a441e9f5da2d1362e4",
 "ed16820c8c6fd973": "{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"lean_semantic_closure\":\"cdf6536a3cf4a18008538e34741e56a404cd370b2f1e9b758c06b3823834be53\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
 "ed43e70540487d8f": "EssentialCycleRestriction.part_one",
 "ed8168597a2d0877": "BaseCliqueListDeficit._proof_1_7",
@@ -1174,7 +1188,6 @@
 "ee826adefff6843b": "0dd387505660c12265cec9bf06a441d63274e7b8829af34d7021ebd662c99ea3",
 "eea3e8267b6bacef": "322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328",
 "eeac476fdf59f606": "sound-v2:29bf09fddfa9c869cbfc1223b9f7be803040c259a51543e98d8de9fb8a8634c4",
-"eec22b18cb32f6f4": "c53953467034b6738996d97833077b76091ac4f5a970e22e068368c5b6c277cb",
 "eeed8ec892f0c12a": "{\"own_tex\":\"916db948e9c61d6bdf53b151acc1a903bbcdc554f25808ad05f4eed94d82127e\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "ef03cefeb57ef325": "83eb441db0abaff5fce956f19cc13cae9b43bc502fe3829d07a49e6aad18d966",
 "ef349a22bd03d371": "{\"own_tex\":\"397ce847cbf6e89ba9847895dd846639a754f4fbdf5d9bd490ea5c104b8a870b\",\"lean_semantic_closure\":\"562007c1de2928c743637c28c9ecc2d7005e9a0dd86d4f956c2fcaad01097b86\",\"preamble_tex\":\"\"}",
@@ -2022,6 +2035,64 @@
 "dep_statement_hashes": {},
 "own_tex_hash": {
 "$s": "e3ad34c2b1b31f5f"
+}
+},
+"05e87d48f6ae2d4b": {
+"artifact_bundle": {
+"$r": "6738a0ec7211ce07"
+},
+"artifact_bundle_root": {
+"$s": "279500bc5db50a17"
+},
+"axiom_policy_root": {
+"$s": "7b67735588a1364f"
+},
+"build_root": {
+"$s": "8f645dd8cf775277"
+},
+"certified_node_root": {
+"$s": "e778b22f95fbcb48"
+},
+"declaration_manifest": {
+"$r": "ded4643d8d2f5b93"
+},
+"declaration_manifest_root": {
+"$s": "09717f4999b7e656"
+},
+"dependency_certificate_roots": {
+"$r": "17a291c27603189d"
+},
+"exact_use_witnesses": {
+"$r": "0f77365bd21cdb12"
+},
+"local_module_root": {
+"$s": "a7611110637fa589"
+},
+"logic_root": {
+"$s": "1290bd1cb1140306"
+},
+"module_name": "Tablet.LocalFractionalBrooks",
+"module_owner": false,
+"node": "LocalFractionalBrooks",
+"observed_declaration_uses": {
+"$r": "d9164a4896533e6a"
+},
+"principal_declaration": "LocalFractionalBrooks",
+"semantic_root": {
+"$s": "5ec3417032775ce7"
+},
+"source_sha256": {
+"$s": "60dc380bc0e74246"
+},
+"toolchain_root": {
+"$s": "b09f168cfc1fb258"
+},
+"version": "node-certificate-v2",
+"visibility_manifest_roots": {
+"$r": "d19308bfeea0f67a"
+},
+"visibility_manifests": {
+"$r": "29dc268a3c894de0"
 }
 },
 "05f9f10f7f3aa9a7": [
@@ -2928,6 +2999,197 @@
 "Demand",
 "LocalFractionalBrooks"
 ],
+"0f5bb55a7f820d7f": {
+"AdmissibleBrooksDemand": {
+"$r": "d2d46eb8588de991"
+},
+"AvailablePalette": {
+"$r": "2bffa48ff420fa2a"
+},
+"AvailablePaletteMeasure": {
+"$r": "17dff52df09ae0b8"
+},
+"BaseClique": {
+"$r": "605f90085c3eeb68"
+},
+"BaseCliqueIncidences": {
+"$r": "89a2f77a36b36df5"
+},
+"BaseCliqueListDeficit": {
+"$r": "c6216ccd9c187f26"
+},
+"BaseCliqueNeighbors": {
+"$r": "87d6c066eaec4a1f"
+},
+"BaseCliqueOutsidePositive": {
+"$r": "df5fe5f57dfcb071"
+},
+"BaseCliqueOvercoloring": {
+"$r": "37ffa8299523aded"
+},
+"BaseCliqueSize": {
+"$r": "8ab97e1d31a0dd51"
+},
+"BaseCliqueStructuralBounds": {
+"$r": "dfb91df977e6edfa"
+},
+"BaseCliqueThroughVertex": {
+"$r": "135c86dd352481e4"
+},
+"ClosedNeighborhoodDemand": {
+"$r": "24c9fd371e35dc0d"
+},
+"ColoringIndependentBound": {
+"$r": "ede55eaa032ff82c"
+},
+"CycleCommonPalette": {
+"$r": "17b672e9f52569f2"
+},
+"CyclePartTwoList": {
+"$r": "0cbc769604c4fa13"
+},
+"DangerousCycleBlowup": {
+"$r": "906268fa412154eb"
+},
+"DangerousCycleClassification": {
+"$r": "4988029c2f63b6bd"
+},
+"DegreeTwoInTurtle": {
+"$r": "3e59dc496972b96f"
+},
+"Demand": {
+"$r": "58393b5a7f30f801"
+},
+"EssentialCycleBounds": {
+"$r": "7729497282fdb799"
+},
+"EssentialCycleRestriction": {
+"$r": "51fe27c760e9bab4"
+},
+"ExactPaletteSubset": {
+"$r": "f7c8d10b5163e919"
+},
+"ExistsOptimizedReduction": {
+"$r": "a674d55eea3cd3f2"
+},
+"ExtractDangerousCycleBlowup": {
+"$r": "3dd0b55f184910ee"
+},
+"FinishingInequality": {
+"$r": "7c7706521e481d3e"
+},
+"FirstCycleEndpointList": {
+"$r": "1051fba5f26c8112"
+},
+"FractionalColoring": {
+"$r": "5ca801403b402ccb"
+},
+"GlueColoringsOnClique": {
+"$r": "c0a8df899a9aad42"
+},
+"GlueFractionalColoring": {
+"$r": "4f4b78209f36c513"
+},
+"InducedAdmissibleBrooksDemand": {
+"$r": "7e8a946850f6a50a"
+},
+"LocalFractionalBrooks": {
+"$r": "77ce247e70187f4e"
+},
+"LocalIndependenceBrooks": {
+"$r": "12318defd1e15c8f"
+},
+"LostColorAverage": {
+"$r": "bf110c95a4839970"
+},
+"LostMassListBound": {
+"$r": "ac3d11accb4a4611"
+},
+"LostPaletteSpecial": {
+"$r": "70cd1942af1a8296"
+},
+"LostPalettesDisjoint": {
+"$r": "8f25c2ca8469cfa6"
+},
+"MeasurableHall": {
+"$r": "bdfc7445e0cda699"
+},
+"MinimumBrooksCounterexample": {
+"$r": "fd2d15edeaf71753"
+},
+"MinimumDegreeThree": {
+"$r": "68293a609e519cc1"
+},
+"MinimumNeighborCount": {
+"$r": "b58e596c1474b3b7"
+},
+"MinimumNeighborDegree": {
+"$r": "8e97a7da431aa996"
+},
+"NoSimplicialVertex": {
+"$r": "f2e5e9ce22c73f0f"
+},
+"OptimizedReduction": {
+"$r": "b9755d7368a460c0"
+},
+"OvercoloringDemand": {
+"$r": "7bb7b0eac1f12de3"
+},
+"OverweightSetDegreeBound": {
+"$r": "225a4a47d12550ad"
+},
+"PaletteCell": {
+"$r": "505de8e529e7b73f"
+},
+"PaletteCellPartition": {
+"$r": "740b6b6b4ef48468"
+},
+"Preamble": {
+"$r": "07c4bc7e92540f59"
+},
+"RealizeReductionMasses": {
+"$r": "a97e3dcbdfcb416a"
+},
+"SecondCycleEndpointList": {
+"$r": "a6a325731c2beec3"
+},
+"SelectMinimumBrooksCounterexample": {
+"$r": "c0abe172a3edffe8"
+},
+"SinkCliqueArithmetic": {
+"$r": "ac219db0673902fb"
+},
+"SinkCliqueOverlap": {
+"$r": "fb14b1edc29ded66"
+},
+"SkewTurtle": {
+"$r": "a97956648307065c"
+},
+"SmallLowDegreePalette": {
+"$r": "3871001c77dd48df"
+},
+"SpecialPalette": {
+"$r": "ea61010230fb656d"
+},
+"SwitchablePalette": {
+"$r": "332f49da3157fca3"
+},
+"SwitchablePalettePositive": {
+"$r": "5d305c8438abf7da"
+},
+"ThreeVertexListExtension": {
+"$r": "96028b78c305ce0b"
+},
+"TightBrooksCounterexample": {
+"$r": "3e00b06c268eb305"
+},
+"TrimFractionalColoring": {
+"$r": "c1f238b7c12b38d9"
+},
+"Turtle": {
+"$r": "fe42733c447a6d5d"
+}
+},
 "0f6f0f7d48caa6d1": {
 "BaseClique": "d841fc2f2178d2b7",
 "BaseCliqueIncidences": "e908bb3a57eaad26",
@@ -2937,6 +3199,68 @@
 "FractionalColoring": "fdba1f4b760bebc2",
 "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
 },
+"0f77365bd21cdb12": [
+{
+"$r": "f479137215764688"
+},
+{
+"$r": "ee0b6e232971ed6c"
+},
+{
+"$r": "a01071ccaaa8fbcf"
+},
+{
+"$r": "102d3a0b097517e2"
+},
+{
+"$r": "ac026c87dee69a28"
+},
+{
+"$r": "f21143d89c0ed3c3"
+},
+{
+"$r": "97079fa19bd1679d"
+},
+{
+"$r": "67407cb3fa6da9c3"
+},
+{
+"$r": "2958d37141aa6a86"
+},
+{
+"$r": "423f85dbf5dd629f"
+},
+{
+"$r": "0b741de5804ca301"
+},
+{
+"$r": "433d8571849fe2a5"
+},
+{
+"$r": "52745f80efa0e6f5"
+},
+{
+"$r": "efbdcd9a1a1060e5"
+},
+{
+"$r": "56fbfa5a98b5b91e"
+},
+{
+"$r": "5211d2a34cf502ef"
+},
+{
+"$r": "9d585ffcf293745c"
+},
+{
+"$r": "8da87c11f392bec2"
+},
+{
+"$r": "b7863252b38938e2"
+},
+{
+"$r": "f67fc19530951c7c"
+}
+],
 "0fbf449f1fa599f7": {
 "artifact_bundle": {
 "$r": "0cba0561db13d77e"
@@ -3472,6 +3796,63 @@
 "$r": "5962d3732a63ff0f"
 }
 ],
+"12318defd1e15c8f": {
+"accepted_at_snapshot_id": {
+"$s": "3bc7deeb764630f4"
+},
+"active_decl_hash": {
+"$s": "541d0b4d51b44e93"
+},
+"active_statement_hash": {
+"$s": "0fa85ffd60c8f032"
+},
+"approved_axioms_hash": {
+"$s": "dcbabda85544c6d2"
+},
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": {
+"$s": "4a9695e602e92476"
+},
+"closure_version": "patch_c_v1",
+"kernel_axioms": {
+"$r": "542d9542ea4180a9"
+},
+"kernel_semantic_hashes": {
+"$r": "f286cf700c9fffd4"
+},
+"lake_executable_hash": {
+"$s": "6eb9202e934e0861"
+},
+"lake_manifest_hash": {
+"$s": "bf3ed8814aacccc4"
+},
+"lean_executable_hash": {
+"$s": "5a2778d0a0ed328c"
+},
+"node": "LocalIndependenceBrooks",
+"node_certificate": {
+"$r": "b98741a20cffc3da"
+},
+"node_certificate_evidence": {
+"$r": "4abb10692b2000e2"
+},
+"preamble_hash": {
+"$s": "8b68d1347c3b475e"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {
+"$r": "f353d5fa128a6f9a"
+},
+"strict_theorem_deps": {
+"$r": "d0f83b2ca53e9b88"
+},
+"toolchain_hash": {
+"$s": "da4fc0388adf0949"
+}
+},
 "1262bee18b043898": {
 "consumer": "CyclePartTwoList",
 "declaration_kind": "inductive",
@@ -4008,6 +4389,61 @@
 "$r": "450b5cbbdde191ee"
 }
 ],
+"179c30df1741c2eb": [
+{
+"$r": "4d3cfb062b72e807"
+}
+],
+"17a291c27603189d": {
+"BaseClique": {
+"$s": "c6ee473b0a0f3287"
+},
+"BaseCliqueIncidences": {
+"$s": "65f3565cc61cc0bc"
+},
+"BaseCliqueNeighbors": {
+"$s": "1d184756925c4a4c"
+},
+"BaseCliqueOutsidePositive": {
+"$s": "fe46c16769ba05d2"
+},
+"BaseCliqueSize": {
+"$s": "feba10432e0c3fd1"
+},
+"BaseCliqueStructuralBounds": {
+"$s": "0f9bb022e042b7b0"
+},
+"BaseCliqueThroughVertex": {
+"$s": "075ece57bd805322"
+},
+"Demand": {
+"$s": "23a0b39562792a15"
+},
+"FinishingInequality": {
+"$s": "c79a07bd4af0b369"
+},
+"FractionalColoring": {
+"$s": "119337d66b4a418a"
+},
+"LostColorAverage": {
+"$s": "e951c457f090347c"
+},
+"MinimumBrooksCounterexample": {
+"$s": "7940925076487957"
+},
+"MinimumDegreeThree": {
+"$s": "8782b179fd92d280"
+},
+"NoSimplicialVertex": {
+"$s": "b917c3144ae8140a"
+},
+"SelectMinimumBrooksCounterexample": {
+"$s": "eaffb4e8acbb119a"
+},
+"TightBrooksCounterexample": {
+"$s": "e6e494a43824ad75"
+}
+},
 "17b672e9f52569f2": {
 "accepted_at_snapshot_id": {
 "$s": "4373094cf8ca3b91"
@@ -7678,6 +8114,64 @@
 "$s": "f01ed6513bf50c7a"
 }
 },
+"3959f1d16c42c50e": [
+{
+"$r": "a58908f8480d0319"
+},
+{
+"$r": "4e75dd1cb26ce208"
+},
+{
+"$r": "4163c74f06d28b25"
+},
+{
+"$r": "8255a7943c30db31"
+},
+{
+"$r": "976140af52cb982d"
+},
+{
+"$r": "7a1a395e7aedc88b"
+},
+{
+"$r": "5d487425becf5998"
+},
+{
+"$r": "3ea278bac5f82844"
+},
+{
+"$r": "cbab8dba3c9e39cb"
+},
+{
+"$r": "f3441446d8fda337"
+},
+{
+"$r": "d18289d59bb1f0c8"
+},
+{
+"$r": "7095fda9087134b1"
+},
+{
+"$r": "6a3de23a600a8e61"
+}
+],
+"39678ec427d18f15": [
+{
+"$r": "d7c07f8df65490b7"
+},
+{
+"$r": "669a838ae9a40127"
+},
+{
+"$r": "838fc72cdeffe76f"
+},
+{
+"$r": "21b5fc72c38fe7de"
+},
+{
+"$r": "99f1697d26c3c3ef"
+}
+],
 "3a019c0415d55750": {
 "kind": "theorem",
 "name": "MeasurableHall._proof_1_7"
@@ -8149,6 +8643,12 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"3ea278bac5f82844": {
+"kind": "theorem",
+"name": {
+"$s": "2c6ed54f3db2b184"
+}
+},
 "3ec83cdf374fa51c": {
 "AvailablePaletteMeasure": "10fcd2b8f8c2019e",
 "ExactPaletteSubset": "785ad93c8851f858",
@@ -8323,6 +8823,12 @@
 "$s": "5d84f4dfdd502c71"
 }
 },
+"4163c74f06d28b25": {
+"kind": "theorem",
+"name": {
+"$s": "1a96829de1813dde"
+}
+},
 "417bbb0c8ad5df23": {
 "consumer": "BaseCliqueIncidences",
 "declaration_kind": "theorem",
@@ -8416,6 +8922,20 @@
 "visibility_manifests": {
 "$r": "dbd424469cde3e25"
 }
+},
+"433d8571849fe2a5": {
+"consumer": "LocalFractionalBrooks",
+"declaration_kind": "theorem",
+"membership_witness": {
+"$s": "bb57bc5ff1bfc706"
+},
+"owner": "FinishingInequality",
+"owner_root": {
+"$s": "c79a07bd4af0b369"
+},
+"reached_declaration": "FinishingInequality",
+"semantics": "principal_assumption",
+"visibility": "exported"
 },
 "435344cc7514bafb": {
 "consumer": {
@@ -9198,6 +9718,12 @@
 "Demand": "851cbaa9a414efe0",
 "FractionalColoring": "fdba1f4b760bebc2"
 },
+"4d3cfb062b72e807": {
+"declarations": {
+"$r": "3959f1d16c42c50e"
+},
+"level": "exported"
+},
 "4d5cc89e288d80b4": {
 "consumer": "LostColorAverage",
 "declaration_kind": "theorem",
@@ -9346,6 +9872,12 @@
 "$s": "0ecc4de41c99f16d"
 }
 ],
+"4e75dd1cb26ce208": {
+"kind": "theorem",
+"name": {
+"$s": "b1001d8f7cc765ca"
+}
+},
 "4e814174d3abdcce": {
 "consumer": "LostPaletteSpecial",
 "declaration_kind": "definition",
@@ -9879,68 +10411,6 @@
 "$r": "4908f52c1d226298"
 }
 ],
-"5257f07ae20ae0e9": [
-{
-"$r": "f479137215764688"
-},
-{
-"$r": "ee0b6e232971ed6c"
-},
-{
-"$r": "a01071ccaaa8fbcf"
-},
-{
-"$r": "102d3a0b097517e2"
-},
-{
-"$r": "ac026c87dee69a28"
-},
-{
-"$r": "f21143d89c0ed3c3"
-},
-{
-"$r": "97079fa19bd1679d"
-},
-{
-"$r": "67407cb3fa6da9c3"
-},
-{
-"$r": "2958d37141aa6a86"
-},
-{
-"$r": "423f85dbf5dd629f"
-},
-{
-"$r": "0b741de5804ca301"
-},
-{
-"$r": "6c6901dd53457a18"
-},
-{
-"$r": "52745f80efa0e6f5"
-},
-{
-"$r": "efbdcd9a1a1060e5"
-},
-{
-"$r": "56fbfa5a98b5b91e"
-},
-{
-"$r": "5211d2a34cf502ef"
-},
-{
-"$r": "9d585ffcf293745c"
-},
-{
-"$r": "8da87c11f392bec2"
-},
-{
-"$r": "b7863252b38938e2"
-},
-{
-"$r": "f67fc19530951c7c"
-}
-],
 "52745f80efa0e6f5": {
 "consumer": "LocalFractionalBrooks",
 "declaration_kind": "inductive",
@@ -10370,11 +10840,6 @@
 "$s": "c50894e8f1d78901"
 },
 "size_bytes": 43120
-},
-"57afd6e40f6fedb3": {
-"exported": {
-"$s": "0579d82be7644b2a"
-}
 },
 "57c2fa19faa23721": {
 "artifact_bundle": {
@@ -10890,12 +11355,6 @@
 "$r": "eadbae46e33ed153"
 }
 ],
-"5b503440fa92bf5f": {
-"declarations": {
-"$r": "deb774b43369b152"
-},
-"level": "exported"
-},
 "5b68ae147cd15ac2": {
 "artifact_bundle": {
 "$r": "a9d650ffe9b67672"
@@ -11218,6 +11677,12 @@
 },
 "toolchain_hash": {
 "$s": "da4fc0388adf0949"
+}
+},
+"5d487425becf5998": {
+"kind": "theorem",
+"name": {
+"$s": "e6ee08fc29aac616"
 }
 },
 "5d5d3ff61fc22cea": {
@@ -11943,64 +12408,6 @@
 },
 "visibility": "exported"
 },
-"65588a63a0ae67f7": {
-"artifact_bundle": {
-"$r": "6738a0ec7211ce07"
-},
-"artifact_bundle_root": {
-"$s": "279500bc5db50a17"
-},
-"axiom_policy_root": {
-"$s": "7b67735588a1364f"
-},
-"build_root": {
-"$s": "cb65f81195ae3a03"
-},
-"certified_node_root": {
-"$s": "d4a8f2479424b378"
-},
-"declaration_manifest": {
-"$r": "ded4643d8d2f5b93"
-},
-"declaration_manifest_root": {
-"$s": "09717f4999b7e656"
-},
-"dependency_certificate_roots": {
-"$r": "65f4cc507f6f2dc4"
-},
-"exact_use_witnesses": {
-"$r": "5257f07ae20ae0e9"
-},
-"local_module_root": {
-"$s": "a7611110637fa589"
-},
-"logic_root": {
-"$s": "36fe1f399a653846"
-},
-"module_name": "Tablet.LocalFractionalBrooks",
-"module_owner": false,
-"node": "LocalFractionalBrooks",
-"observed_declaration_uses": {
-"$r": "d9164a4896533e6a"
-},
-"principal_declaration": "LocalFractionalBrooks",
-"semantic_root": {
-"$s": "5ec3417032775ce7"
-},
-"source_sha256": {
-"$s": "60dc380bc0e74246"
-},
-"toolchain_root": {
-"$s": "b09f168cfc1fb258"
-},
-"version": "node-certificate-v2",
-"visibility_manifest_roots": {
-"$r": "d19308bfeea0f67a"
-},
-"visibility_manifests": {
-"$r": "29dc268a3c894de0"
-}
-},
 "65e351a5ddc36181": {
 "exported": {
 "$s": "b9b4420cfcdbea29"
@@ -12009,56 +12416,6 @@
 "65eb94013d4fd0c2": {
 "Demand": {
 "$s": "1f78cae3fd04edc1"
-}
-},
-"65f4cc507f6f2dc4": {
-"BaseClique": {
-"$s": "c6ee473b0a0f3287"
-},
-"BaseCliqueIncidences": {
-"$s": "65f3565cc61cc0bc"
-},
-"BaseCliqueNeighbors": {
-"$s": "1d184756925c4a4c"
-},
-"BaseCliqueOutsidePositive": {
-"$s": "fe46c16769ba05d2"
-},
-"BaseCliqueSize": {
-"$s": "feba10432e0c3fd1"
-},
-"BaseCliqueStructuralBounds": {
-"$s": "0f9bb022e042b7b0"
-},
-"BaseCliqueThroughVertex": {
-"$s": "075ece57bd805322"
-},
-"Demand": {
-"$s": "23a0b39562792a15"
-},
-"FinishingInequality": {
-"$s": "1d23cc22a27ef901"
-},
-"FractionalColoring": {
-"$s": "119337d66b4a418a"
-},
-"LostColorAverage": {
-"$s": "e951c457f090347c"
-},
-"MinimumBrooksCounterexample": {
-"$s": "7940925076487957"
-},
-"MinimumDegreeThree": {
-"$s": "8782b179fd92d280"
-},
-"NoSimplicialVertex": {
-"$s": "b917c3144ae8140a"
-},
-"SelectMinimumBrooksCounterexample": {
-"$s": "eaffb4e8acbb119a"
-},
-"TightBrooksCounterexample": {
-"$s": "e6e494a43824ad75"
 }
 },
 "662d26c7b1d2e01e": [
@@ -12579,6 +12936,12 @@
 "$r": "17be8b01eb579711"
 }
 ],
+"6a3de23a600a8e61": {
+"kind": "theorem",
+"name": {
+"$s": "8fc37fa81cc0fa03"
+}
+},
 "6a5c25c6138d691b": [
 {
 "$r": "9953bd3127caadf7"
@@ -12744,20 +13107,6 @@
 "$r": "72cb68b7e5e448a7"
 }
 ],
-"6c6901dd53457a18": {
-"consumer": "LocalFractionalBrooks",
-"declaration_kind": "theorem",
-"membership_witness": {
-"$s": "1ae2767a66137b57"
-},
-"owner": "FinishingInequality",
-"owner_root": {
-"$s": "1d23cc22a27ef901"
-},
-"reached_declaration": "FinishingInequality",
-"semantics": "principal_assumption",
-"visibility": "exported"
-},
 "6c76a6aa7b576a2b": {
 "AvailablePalette": {
 "$s": "01329a1f65fc5280"
@@ -12877,64 +13226,6 @@
 "$r": "5962d3732a63ff0f"
 }
 ],
-"6d6940a8ec797430": {
-"artifact_bundle": {
-"$r": "1ace30c4cc339652"
-},
-"artifact_bundle_root": {
-"$s": "4693e0900e10fddc"
-},
-"axiom_policy_root": {
-"$s": "7b67735588a1364f"
-},
-"build_root": {
-"$s": "47fb964337b8701e"
-},
-"certified_node_root": {
-"$s": "72c9860f442acf8a"
-},
-"declaration_manifest": {
-"$r": "8634fb1e0f0666e6"
-},
-"declaration_manifest_root": {
-"$s": "81604c80a35f57de"
-},
-"dependency_certificate_roots": {
-"$r": "87fbffb39386e486"
-},
-"exact_use_witnesses": {
-"$r": "b10e54e311570e19"
-},
-"local_module_root": {
-"$s": "0fb579e29a65b39e"
-},
-"logic_root": {
-"$s": "e4d1d023fea956f4"
-},
-"module_name": "Tablet.LocalIndependenceBrooks",
-"module_owner": false,
-"node": "LocalIndependenceBrooks",
-"observed_declaration_uses": {
-"$r": "87fd44bf312f700b"
-},
-"principal_declaration": "LocalIndependenceBrooks",
-"semantic_root": {
-"$s": "30ba5ed7689a0cd1"
-},
-"source_sha256": {
-"$s": "541d0b4d51b44e93"
-},
-"toolchain_root": {
-"$s": "b09f168cfc1fb258"
-},
-"version": "node-certificate-v2",
-"visibility_manifest_roots": {
-"$r": "463e7186658c7582"
-},
-"visibility_manifests": {
-"$r": "72531f76a64a1f6c"
-}
-},
 "6d7209d133142758": {
 "consumer": {
 "$s": "3b39cc520ef03555"
@@ -13200,6 +13491,12 @@
 "reached_declaration": "FractionalColoring.mk",
 "semantics": "semantic_definition_use",
 "visibility": "exported"
+},
+"7095fda9087134b1": {
+"kind": "theorem",
+"name": {
+"$s": "4e97b2fb47d1951a"
+}
 },
 "70ade90cfed7c38f": {
 "consumer": "MinimumNeighborCount",
@@ -14073,6 +14370,63 @@
 "AvailablePaletteMeasure",
 "EssentialCycleBounds"
 ],
+"77ce247e70187f4e": {
+"accepted_at_snapshot_id": {
+"$s": "3bc7deeb764630f4"
+},
+"active_decl_hash": {
+"$s": "60dc380bc0e74246"
+},
+"active_statement_hash": {
+"$s": "cbae2aeb3a5d97ff"
+},
+"approved_axioms_hash": {
+"$s": "dcbabda85544c6d2"
+},
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": {
+"$s": "4a9695e602e92476"
+},
+"closure_version": "patch_c_v1",
+"kernel_axioms": {
+"$r": "542d9542ea4180a9"
+},
+"kernel_semantic_hashes": {
+"$r": "b49571c85eb432bf"
+},
+"lake_executable_hash": {
+"$s": "6eb9202e934e0861"
+},
+"lake_manifest_hash": {
+"$s": "bf3ed8814aacccc4"
+},
+"lean_executable_hash": {
+"$s": "5a2778d0a0ed328c"
+},
+"node": "LocalFractionalBrooks",
+"node_certificate": {
+"$r": "05e87d48f6ae2d4b"
+},
+"node_certificate_evidence": {
+"$r": "d5bf2799030f2df5"
+},
+"preamble_hash": {
+"$s": "8b68d1347c3b475e"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {
+"$r": "0f6f0f7d48caa6d1"
+},
+"strict_theorem_deps": {
+"$r": "8489e496f8e44af0"
+},
+"toolchain_hash": {
+"$s": "da4fc0388adf0949"
+}
+},
 "77e0c667ea00f902": {
 "declaration_kind": "inductive",
 "owner": "BaseClique",
@@ -14247,6 +14601,12 @@
 "reached_declaration": "SwitchablePalette",
 "semantics": "principal_assumption",
 "visibility": "exported"
+},
+"7a1a395e7aedc88b": {
+"kind": "theorem",
+"name": {
+"$s": "5a8c767f09235966"
+}
 },
 "7a2889ddd277e5b8": {
 "consumer": {
@@ -14477,6 +14837,57 @@
 },
 "visibility_manifests": {
 "$r": "d1b7624f2389df33"
+}
+},
+"7c7706521e481d3e": {
+"accepted_at_snapshot_id": {
+"$s": "3bc7deeb764630f4"
+},
+"active_decl_hash": {
+"$s": "1900536bca750d8a"
+},
+"active_statement_hash": {
+"$s": "2074bcdc41788d9e"
+},
+"approved_axioms_hash": {
+"$s": "dcbabda85544c6d2"
+},
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": {
+"$s": "4a9695e602e92476"
+},
+"closure_version": "patch_c_v1",
+"kernel_axioms": {
+"$r": "542d9542ea4180a9"
+},
+"kernel_semantic_hashes": {},
+"lake_executable_hash": {
+"$s": "6eb9202e934e0861"
+},
+"lake_manifest_hash": {
+"$s": "bf3ed8814aacccc4"
+},
+"lean_executable_hash": {
+"$s": "5a2778d0a0ed328c"
+},
+"node": "FinishingInequality",
+"node_certificate": {
+"$r": "a26385e24daca149"
+},
+"node_certificate_evidence": {
+"$r": "ea7f8c92e621b356"
+},
+"preamble_hash": {
+"$s": "8b68d1347c3b475e"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {},
+"strict_theorem_deps": {},
+"toolchain_hash": {
+"$s": "da4fc0388adf0949"
 }
 },
 "7cbe0cd2d5c84ab5": {
@@ -15007,6 +15418,41 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"80b988277ae3812f": {
+"corr_current_fingerprints": {
+"$r": "9b6378d70aa4f87f"
+},
+"coverage": {
+"$r": "3f9c4f2f17640f43"
+},
+"deviation_current_fingerprints": {},
+"open_nodes": {
+"$r": "84b118fabc8d1daa"
+},
+"paper_current_fingerprints": {
+"$r": "f20b6a99cc336967"
+},
+"placeholder_definition_nodes": [],
+"present_nodes": {
+"$r": "7455c07272d91aa4"
+},
+"protected_closure_nodes_per_target": {
+"$r": "4499d443cc5587dc"
+},
+"sketch_proof_nodes": [],
+"sound_current_fingerprint_parts": {
+"$r": "2cd9ffa09201fe7b"
+},
+"sound_current_fingerprints": {
+"$r": "01fc90dba6851d78"
+},
+"substantiveness_current_fingerprints": {
+"$r": "2a7cac5099ed3472"
+},
+"target_fingerprints": {
+"$r": "9b6378d70aa4f87f"
+}
+},
 "80bceb4e436f3c1d": {
 "consumer": {
 "$s": "98afb9eda73c5d54"
@@ -15179,19 +15625,11 @@
 "FractionalColoring": "fdba1f4b760bebc2",
 "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
 },
-"8273a6d238118526": {
-"consumer": "LocalIndependenceBrooks",
-"declaration_kind": "theorem",
-"membership_witness": {
-"$s": "456ea2d5105ee9f8"
-},
-"owner": "LocalFractionalBrooks",
-"owner_root": {
-"$s": "d4a8f2479424b378"
-},
-"reached_declaration": "LocalFractionalBrooks",
-"semantics": "principal_assumption",
-"visibility": "exported"
+"8255a7943c30db31": {
+"kind": "theorem",
+"name": {
+"$s": "d710c09bd2f583b7"
+}
 },
 "82b3df8751e447e7": {
 "exported": {
@@ -15389,6 +15827,33 @@
 "$s": "f9b0cc768d708c7e"
 }
 },
+"84b118fabc8d1daa": [
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+{
+"$s": "dc6feb6b4515b45d"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+{
+"$s": "420ddbe3eb016637"
+},
+"DegreeTwoInTurtle",
+"EssentialCycleBounds",
+{
+"$s": "3c20cd26380b9c30"
+},
+"FirstCycleEndpointList",
+"GlueColoringsOnClique",
+"MinimumDegreeThree",
+"MinimumNeighborCount",
+"SecondCycleEndpointList",
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SmallLowDegreePalette"
+],
 "84bc3279e3dffa37": [
 {
 "$r": "18c3b0c86d2a33d1"
@@ -15804,20 +16269,6 @@
 "$s": "da4fc0388adf0949"
 }
 },
-"87fbffb39386e486": {
-"ColoringIndependentBound": {
-"$s": "23142d65d2ebc373"
-},
-"Demand": {
-"$s": "23a0b39562792a15"
-},
-"FractionalColoring": {
-"$s": "119337d66b4a418a"
-},
-"LocalFractionalBrooks": {
-"$s": "d4a8f2479424b378"
-}
-},
 "87fd44bf312f700b": [
 {
 "$r": "6ea3f879ee3cc3b1"
@@ -16094,11 +16545,6 @@
 "$s": "da4fc0388adf0949"
 }
 },
-"89d49f5e71027da0": [
-{
-"$r": "c0e55a22fdf5c999"
-}
-],
 "8a4c74baaa9bebf7": {
 "consumer": "LostMassListBound",
 "declaration_kind": "definition",
@@ -16322,58 +16768,6 @@
 "semantics": "semantic_definition_use",
 "visibility": "exported"
 },
-"8c9d839eff7e928f": {
-"artifact_bundle": {
-"$r": "89d49f5e71027da0"
-},
-"artifact_bundle_root": {
-"$s": "203979ad755a0f4a"
-},
-"axiom_policy_root": {
-"$s": "7b67735588a1364f"
-},
-"build_root": {
-"$s": "0a138345b1f509f5"
-},
-"certified_node_root": {
-"$s": "1d23cc22a27ef901"
-},
-"declaration_manifest": {
-"$r": "deb774b43369b152"
-},
-"declaration_manifest_root": {
-"$s": "1c5fdc3651e94b4b"
-},
-"dependency_certificate_roots": {},
-"exact_use_witnesses": [],
-"local_module_root": {
-"$s": "eec22b18cb32f6f4"
-},
-"logic_root": {
-"$s": "4aef75728fd2bb0b"
-},
-"module_name": "Tablet.FinishingInequality",
-"module_owner": false,
-"node": "FinishingInequality",
-"observed_declaration_uses": [],
-"principal_declaration": "FinishingInequality",
-"semantic_root": {
-"$s": "fba7c059fdbd262c"
-},
-"source_sha256": {
-"$s": "033c7baf321c7573"
-},
-"toolchain_root": {
-"$s": "b09f168cfc1fb258"
-},
-"version": "node-certificate-v2",
-"visibility_manifest_roots": {
-"$r": "57afd6e40f6fedb3"
-},
-"visibility_manifests": {
-"$r": "e98ffd56613d831d"
-}
-},
 "8ce81a6f0dc11d0c": [
 {
 "$r": "66b655594e120ee2"
@@ -16387,63 +16781,6 @@
 },
 "Tablet.MeasurableHall"
 ],
-"8d2d8733ff134c5c": {
-"accepted_at_snapshot_id": {
-"$s": "58920c9e0ecceae8"
-},
-"active_decl_hash": {
-"$s": "541d0b4d51b44e93"
-},
-"active_statement_hash": {
-"$s": "0fa85ffd60c8f032"
-},
-"approved_axioms_hash": {
-"$s": "dcbabda85544c6d2"
-},
-"axcheck_status": "Agreed",
-"boundary_theorems": {},
-"checker_script_hash": {
-"$s": "4a9695e602e92476"
-},
-"closure_version": "patch_c_v1",
-"kernel_axioms": {
-"$r": "542d9542ea4180a9"
-},
-"kernel_semantic_hashes": {
-"$r": "f286cf700c9fffd4"
-},
-"lake_executable_hash": {
-"$s": "6eb9202e934e0861"
-},
-"lake_manifest_hash": {
-"$s": "bf3ed8814aacccc4"
-},
-"lean_executable_hash": {
-"$s": "5a2778d0a0ed328c"
-},
-"node": "LocalIndependenceBrooks",
-"node_certificate": {
-"$r": "6d6940a8ec797430"
-},
-"node_certificate_evidence": {
-"$r": "4abb10692b2000e2"
-},
-"preamble_hash": {
-"$s": "8b68d1347c3b475e"
-},
-"seed_support_definition_deps": {},
-"seed_support_evidence_root": null,
-"seed_support_file_hashes": {},
-"strict_definition_deps": {
-"$r": "f353d5fa128a6f9a"
-},
-"strict_theorem_deps": {
-"$r": "d0f83b2ca53e9b88"
-},
-"toolchain_hash": {
-"$s": "da4fc0388adf0949"
-}
-},
 "8d599541ab3d70eb": {
 "artifact_bundle": {
 "$r": "8dc890b874bbd374"
@@ -17687,6 +18024,12 @@
 "kind": "definition",
 "name": "FractionalColoring.casesOn"
 },
+"976140af52cb982d": {
+"kind": "theorem",
+"name": {
+"$s": "c0f2f5f8aaccc689"
+}
+},
 "9764beebc79af95d": {
 "consumer": "RealizeReductionMasses",
 "declaration_kind": "theorem",
@@ -17927,6 +18270,20 @@
 "exported": {
 "$s": "aa3679503fbe0b85"
 }
+},
+"99f1697d26c3c3ef": {
+"consumer": "LocalIndependenceBrooks",
+"declaration_kind": "theorem",
+"membership_witness": {
+"$s": "456ea2d5105ee9f8"
+},
+"owner": "LocalFractionalBrooks",
+"owner_root": {
+"$s": "e778b22f95fbcb48"
+},
+"reached_declaration": "LocalFractionalBrooks",
+"semantics": "principal_assumption",
+"visibility": "exported"
 },
 "9a03cdf4c4d36452": {
 "artifact_bundle": {
@@ -18811,6 +19168,11 @@
 },
 "size_bytes": 97312
 },
+"9ef5cf1fd833691c": [
+{
+"$r": "e57975117cfec042"
+}
+],
 "9fbf8078fb82d66f": {
 "kind": "theorem",
 "name": "MeasurableHall._simp_1_3"
@@ -19051,6 +19413,58 @@
 "$s": "a083b2d833d93ff0"
 },
 "size_bytes": 203952
+},
+"a26385e24daca149": {
+"artifact_bundle": {
+"$r": "9ef5cf1fd833691c"
+},
+"artifact_bundle_root": {
+"$s": "ed13011f8426a8f7"
+},
+"axiom_policy_root": {
+"$s": "7b67735588a1364f"
+},
+"build_root": {
+"$s": "277a2d9c914c9135"
+},
+"certified_node_root": {
+"$s": "c79a07bd4af0b369"
+},
+"declaration_manifest": {
+"$r": "3959f1d16c42c50e"
+},
+"declaration_manifest_root": {
+"$s": "8626d4cb9901cf43"
+},
+"dependency_certificate_roots": {},
+"exact_use_witnesses": [],
+"local_module_root": {
+"$s": "e95e32d7412590a0"
+},
+"logic_root": {
+"$s": "2bbea9188b38bef9"
+},
+"module_name": "Tablet.FinishingInequality",
+"module_owner": false,
+"node": "FinishingInequality",
+"observed_declaration_uses": [],
+"principal_declaration": "FinishingInequality",
+"semantic_root": {
+"$s": "fba7c059fdbd262c"
+},
+"source_sha256": {
+"$s": "1900536bca750d8a"
+},
+"toolchain_root": {
+"$s": "b09f168cfc1fb258"
+},
+"version": "node-certificate-v2",
+"visibility_manifest_roots": {
+"$r": "dc972f749b29c647"
+},
+"visibility_manifests": {
+"$r": "179c30df1741c2eb"
+}
 },
 "a26688e84b7618ab": {
 "consumer": "Turtle",
@@ -20503,63 +20917,6 @@
 },
 "Tablet.Turtle"
 ],
-"aec56380b09e4dda": {
-"accepted_at_snapshot_id": {
-"$s": "58920c9e0ecceae8"
-},
-"active_decl_hash": {
-"$s": "60dc380bc0e74246"
-},
-"active_statement_hash": {
-"$s": "cbae2aeb3a5d97ff"
-},
-"approved_axioms_hash": {
-"$s": "dcbabda85544c6d2"
-},
-"axcheck_status": "Agreed",
-"boundary_theorems": {},
-"checker_script_hash": {
-"$s": "4a9695e602e92476"
-},
-"closure_version": "patch_c_v1",
-"kernel_axioms": {
-"$r": "542d9542ea4180a9"
-},
-"kernel_semantic_hashes": {
-"$r": "b49571c85eb432bf"
-},
-"lake_executable_hash": {
-"$s": "6eb9202e934e0861"
-},
-"lake_manifest_hash": {
-"$s": "bf3ed8814aacccc4"
-},
-"lean_executable_hash": {
-"$s": "5a2778d0a0ed328c"
-},
-"node": "LocalFractionalBrooks",
-"node_certificate": {
-"$r": "65588a63a0ae67f7"
-},
-"node_certificate_evidence": {
-"$r": "d5bf2799030f2df5"
-},
-"preamble_hash": {
-"$s": "8b68d1347c3b475e"
-},
-"seed_support_definition_deps": {},
-"seed_support_evidence_root": null,
-"seed_support_file_hashes": {},
-"strict_definition_deps": {
-"$r": "0f6f0f7d48caa6d1"
-},
-"strict_theorem_deps": {
-"$r": "8489e496f8e44af0"
-},
-"toolchain_hash": {
-"$s": "da4fc0388adf0949"
-}
-},
 "aecdcc5a39de9bfa": {
 "artifact_bundle": {
 "$r": "9b1fd93e331d7274"
@@ -20636,41 +20993,6 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
-"aff13a63c3bc4341": {
-"corr_current_fingerprints": {
-"$r": "9b6378d70aa4f87f"
-},
-"coverage": {
-"$r": "3f9c4f2f17640f43"
-},
-"deviation_current_fingerprints": {},
-"open_nodes": {
-"$r": "e737c3ae7a8d2585"
-},
-"paper_current_fingerprints": {
-"$r": "f20b6a99cc336967"
-},
-"placeholder_definition_nodes": [],
-"present_nodes": {
-"$r": "7455c07272d91aa4"
-},
-"protected_closure_nodes_per_target": {
-"$r": "4499d443cc5587dc"
-},
-"sketch_proof_nodes": [],
-"sound_current_fingerprint_parts": {
-"$r": "2cd9ffa09201fe7b"
-},
-"sound_current_fingerprints": {
-"$r": "01fc90dba6851d78"
-},
-"substantiveness_current_fingerprints": {
-"$r": "2a7cac5099ed3472"
-},
-"target_fingerprints": {
-"$r": "9b6378d70aa4f87f"
-}
-},
 "b05edca46e5baf98": {
 "level": "exported",
 "sha256": {
@@ -20724,27 +21046,24 @@
 },
 "visibility": "exported"
 },
+"b0b0f58708092e35": {
+"ColoringIndependentBound": {
+"$s": "23142d65d2ebc373"
+},
+"Demand": {
+"$s": "23a0b39562792a15"
+},
+"FractionalColoring": {
+"$s": "119337d66b4a418a"
+},
+"LocalFractionalBrooks": {
+"$s": "e778b22f95fbcb48"
+}
+},
 "b0e0a434679bee54": {
 "kind": "constructor",
 "name": "Turtle.mk"
 },
-"b10e54e311570e19": [
-{
-"$r": "d7c07f8df65490b7"
-},
-{
-"$r": "669a838ae9a40127"
-},
-{
-"$r": "838fc72cdeffe76f"
-},
-{
-"$r": "21b5fc72c38fe7de"
-},
-{
-"$r": "8273a6d238118526"
-}
-],
 "b1c3c44c2d69d3cf": {
 "combined_sound_fp": {
 "$s": "5de5468a9c5f1179"
@@ -21602,6 +21921,64 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"b98741a20cffc3da": {
+"artifact_bundle": {
+"$r": "1ace30c4cc339652"
+},
+"artifact_bundle_root": {
+"$s": "4693e0900e10fddc"
+},
+"axiom_policy_root": {
+"$s": "7b67735588a1364f"
+},
+"build_root": {
+"$s": "9f17d35d547e3124"
+},
+"certified_node_root": {
+"$s": "c08f01b8ddb49e31"
+},
+"declaration_manifest": {
+"$r": "8634fb1e0f0666e6"
+},
+"declaration_manifest_root": {
+"$s": "81604c80a35f57de"
+},
+"dependency_certificate_roots": {
+"$r": "b0b0f58708092e35"
+},
+"exact_use_witnesses": {
+"$r": "39678ec427d18f15"
+},
+"local_module_root": {
+"$s": "0fb579e29a65b39e"
+},
+"logic_root": {
+"$s": "4e13909f071d664c"
+},
+"module_name": "Tablet.LocalIndependenceBrooks",
+"module_owner": false,
+"node": "LocalIndependenceBrooks",
+"observed_declaration_uses": {
+"$r": "87fd44bf312f700b"
+},
+"principal_declaration": "LocalIndependenceBrooks",
+"semantic_root": {
+"$s": "30ba5ed7689a0cd1"
+},
+"source_sha256": {
+"$s": "541d0b4d51b44e93"
+},
+"toolchain_root": {
+"$s": "b09f168cfc1fb258"
+},
+"version": "node-certificate-v2",
+"visibility_manifest_roots": {
+"$r": "463e7186658c7582"
+},
+"visibility_manifests": {
+"$r": "72531f76a64a1f6c"
+}
+},
 "b9d5005cbbbc8a71": {
 "Demand": {
 "$s": "23a0b39562792a15"
@@ -21708,197 +22085,6 @@
 },
 "semantics": "certified_module_use",
 "visibility": "exported"
-},
-"bb32a26e7d207a59": {
-"AdmissibleBrooksDemand": {
-"$r": "d2d46eb8588de991"
-},
-"AvailablePalette": {
-"$r": "2bffa48ff420fa2a"
-},
-"AvailablePaletteMeasure": {
-"$r": "17dff52df09ae0b8"
-},
-"BaseClique": {
-"$r": "605f90085c3eeb68"
-},
-"BaseCliqueIncidences": {
-"$r": "89a2f77a36b36df5"
-},
-"BaseCliqueListDeficit": {
-"$r": "c6216ccd9c187f26"
-},
-"BaseCliqueNeighbors": {
-"$r": "87d6c066eaec4a1f"
-},
-"BaseCliqueOutsidePositive": {
-"$r": "df5fe5f57dfcb071"
-},
-"BaseCliqueOvercoloring": {
-"$r": "37ffa8299523aded"
-},
-"BaseCliqueSize": {
-"$r": "8ab97e1d31a0dd51"
-},
-"BaseCliqueStructuralBounds": {
-"$r": "dfb91df977e6edfa"
-},
-"BaseCliqueThroughVertex": {
-"$r": "135c86dd352481e4"
-},
-"ClosedNeighborhoodDemand": {
-"$r": "24c9fd371e35dc0d"
-},
-"ColoringIndependentBound": {
-"$r": "ede55eaa032ff82c"
-},
-"CycleCommonPalette": {
-"$r": "17b672e9f52569f2"
-},
-"CyclePartTwoList": {
-"$r": "0cbc769604c4fa13"
-},
-"DangerousCycleBlowup": {
-"$r": "906268fa412154eb"
-},
-"DangerousCycleClassification": {
-"$r": "4988029c2f63b6bd"
-},
-"DegreeTwoInTurtle": {
-"$r": "3e59dc496972b96f"
-},
-"Demand": {
-"$r": "58393b5a7f30f801"
-},
-"EssentialCycleBounds": {
-"$r": "7729497282fdb799"
-},
-"EssentialCycleRestriction": {
-"$r": "51fe27c760e9bab4"
-},
-"ExactPaletteSubset": {
-"$r": "f7c8d10b5163e919"
-},
-"ExistsOptimizedReduction": {
-"$r": "a674d55eea3cd3f2"
-},
-"ExtractDangerousCycleBlowup": {
-"$r": "3dd0b55f184910ee"
-},
-"FinishingInequality": {
-"$r": "da62c69efc2a8627"
-},
-"FirstCycleEndpointList": {
-"$r": "1051fba5f26c8112"
-},
-"FractionalColoring": {
-"$r": "5ca801403b402ccb"
-},
-"GlueColoringsOnClique": {
-"$r": "c0a8df899a9aad42"
-},
-"GlueFractionalColoring": {
-"$r": "4f4b78209f36c513"
-},
-"InducedAdmissibleBrooksDemand": {
-"$r": "7e8a946850f6a50a"
-},
-"LocalFractionalBrooks": {
-"$r": "aec56380b09e4dda"
-},
-"LocalIndependenceBrooks": {
-"$r": "8d2d8733ff134c5c"
-},
-"LostColorAverage": {
-"$r": "bf110c95a4839970"
-},
-"LostMassListBound": {
-"$r": "ac3d11accb4a4611"
-},
-"LostPaletteSpecial": {
-"$r": "70cd1942af1a8296"
-},
-"LostPalettesDisjoint": {
-"$r": "8f25c2ca8469cfa6"
-},
-"MeasurableHall": {
-"$r": "bdfc7445e0cda699"
-},
-"MinimumBrooksCounterexample": {
-"$r": "fd2d15edeaf71753"
-},
-"MinimumDegreeThree": {
-"$r": "68293a609e519cc1"
-},
-"MinimumNeighborCount": {
-"$r": "b58e596c1474b3b7"
-},
-"MinimumNeighborDegree": {
-"$r": "8e97a7da431aa996"
-},
-"NoSimplicialVertex": {
-"$r": "f2e5e9ce22c73f0f"
-},
-"OptimizedReduction": {
-"$r": "b9755d7368a460c0"
-},
-"OvercoloringDemand": {
-"$r": "7bb7b0eac1f12de3"
-},
-"OverweightSetDegreeBound": {
-"$r": "225a4a47d12550ad"
-},
-"PaletteCell": {
-"$r": "505de8e529e7b73f"
-},
-"PaletteCellPartition": {
-"$r": "740b6b6b4ef48468"
-},
-"Preamble": {
-"$r": "07c4bc7e92540f59"
-},
-"RealizeReductionMasses": {
-"$r": "a97e3dcbdfcb416a"
-},
-"SecondCycleEndpointList": {
-"$r": "a6a325731c2beec3"
-},
-"SelectMinimumBrooksCounterexample": {
-"$r": "c0abe172a3edffe8"
-},
-"SinkCliqueArithmetic": {
-"$r": "ac219db0673902fb"
-},
-"SinkCliqueOverlap": {
-"$r": "fb14b1edc29ded66"
-},
-"SkewTurtle": {
-"$r": "a97956648307065c"
-},
-"SmallLowDegreePalette": {
-"$r": "3871001c77dd48df"
-},
-"SpecialPalette": {
-"$r": "ea61010230fb656d"
-},
-"SwitchablePalette": {
-"$r": "332f49da3157fca3"
-},
-"SwitchablePalettePositive": {
-"$r": "5d305c8438abf7da"
-},
-"ThreeVertexListExtension": {
-"$r": "96028b78c305ce0b"
-},
-"TightBrooksCounterexample": {
-"$r": "3e00b06c268eb305"
-},
-"TrimFractionalColoring": {
-"$r": "c1f238b7c12b38d9"
-},
-"Turtle": {
-"$r": "fe42733c447a6d5d"
-}
 },
 "bb55c08e6a32117a": {
 "consumer": "SinkCliqueOverlap",
@@ -22517,13 +22703,6 @@
 "toolchain_hash": {
 "$s": "da4fc0388adf0949"
 }
-},
-"c0e55a22fdf5c999": {
-"level": "exported",
-"sha256": {
-"$s": "7d1f48ae58bf76d1"
-},
-"size_bytes": 19336
 },
 "c0e8f97a21e4cca3": {
 "artifact_bundle": {
@@ -23317,30 +23496,6 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
-"c8f211871f391d3f": {
-"artifact_bundle": {
-"$r": "89d49f5e71027da0"
-},
-"declaration_manifest": {
-"$r": "deb774b43369b152"
-},
-"direct_imports": [
-"Init",
-"Tablet.Preamble"
-],
-"exact_declaration_uses": [],
-"premise_owners": [],
-"principal_declaration": "FinishingInequality",
-"replay_declaration_manifest": {
-"$r": "deb774b43369b152"
-},
-"source_sha256": {
-"$s": "033c7baf321c7573"
-},
-"visibility_manifests": {
-"$r": "e98ffd56613d831d"
-}
-},
 "c91fe0704afba57c": {
 "consumer": "GlueFractionalColoring",
 "declaration_kind": "constructor",
@@ -23472,6 +23627,12 @@
 },
 "semantics": "principal_assumption",
 "visibility": "exported"
+},
+"cbab8dba3c9e39cb": {
+"kind": "theorem",
+"name": {
+"$s": "2bbe50fb06163ba4"
+}
 },
 "cbbc947445d7cdf6": {
 "declaration_kind": "theorem",
@@ -24249,6 +24410,12 @@
 "reached_declaration": "Demand",
 "semantics": "principal_assumption",
 "visibility": "exported"
+},
+"d18289d59bb1f0c8": {
+"kind": "theorem",
+"name": {
+"$s": "526d762448c53c1e"
+}
 },
 "d18e9bdf66cb7455": {
 "kind": "theorem",
@@ -25132,57 +25299,6 @@
 "$r": "057d310613551a6e"
 }
 ],
-"da62c69efc2a8627": {
-"accepted_at_snapshot_id": {
-"$s": "e7e39c4b00da03ca"
-},
-"active_decl_hash": {
-"$s": "033c7baf321c7573"
-},
-"active_statement_hash": {
-"$s": "2074bcdc41788d9e"
-},
-"approved_axioms_hash": {
-"$s": "dcbabda85544c6d2"
-},
-"axcheck_status": "Agreed",
-"boundary_theorems": {},
-"checker_script_hash": {
-"$s": "4a9695e602e92476"
-},
-"closure_version": "patch_c_v1",
-"kernel_axioms": {
-"$r": "1980968932da883d"
-},
-"kernel_semantic_hashes": {},
-"lake_executable_hash": {
-"$s": "6eb9202e934e0861"
-},
-"lake_manifest_hash": {
-"$s": "bf3ed8814aacccc4"
-},
-"lean_executable_hash": {
-"$s": "5a2778d0a0ed328c"
-},
-"node": "FinishingInequality",
-"node_certificate": {
-"$r": "8c9d839eff7e928f"
-},
-"node_certificate_evidence": {
-"$r": "c8f211871f391d3f"
-},
-"preamble_hash": {
-"$s": "8b68d1347c3b475e"
-},
-"seed_support_definition_deps": {},
-"seed_support_evidence_root": null,
-"seed_support_file_hashes": {},
-"strict_definition_deps": {},
-"strict_theorem_deps": {},
-"toolchain_hash": {
-"$s": "da4fc0388adf0949"
-}
-},
 "da65e4397743470a": {
 "AvailablePalette": {
 "$s": "01329a1f65fc5280"
@@ -25326,6 +25442,11 @@
 },
 "semantics": "principal_assumption",
 "visibility": "exported"
+},
+"dc972f749b29c647": {
+"exported": {
+"$s": "2631e52ad7eede71"
+}
 },
 "dcb07355d6afc821": {
 "Demand": {
@@ -25638,11 +25759,6 @@
 "kind": "definition",
 "name": "SwitchablePalette"
 },
-"deb774b43369b152": [
-{
-"$r": "a58908f8480d0319"
-}
-],
 "dec2cf4aef7f67df": {
 "BaseCliqueIncidences": {
 "$s": "e8e81aa4bb48ae2c"
@@ -26504,6 +26620,13 @@
 "SinkCliqueOverlap",
 "SmallLowDegreePalette"
 ],
+"e57975117cfec042": {
+"level": "exported",
+"sha256": {
+"$s": "c2394e9c0fc06c4d"
+},
+"size_bytes": 2449784
+},
 "e59a5aeb35ad353f": {
 "AdmissibleBrooksDemand": {
 "$s": "f752299d186d72fc"
@@ -26639,34 +26762,6 @@
 "reached_declaration": "OvercoloringDemand",
 "visibility": "exported"
 },
-"e737c3ae7a8d2585": [
-{
-"$s": "0fec0b9239a8ea37"
-},
-"BaseCliqueSize",
-{
-"$s": "dc6feb6b4515b45d"
-},
-"CycleCommonPalette",
-"CyclePartTwoList",
-{
-"$s": "420ddbe3eb016637"
-},
-"DegreeTwoInTurtle",
-"EssentialCycleBounds",
-{
-"$s": "3c20cd26380b9c30"
-},
-"FinishingInequality",
-"FirstCycleEndpointList",
-"GlueColoringsOnClique",
-"MinimumDegreeThree",
-"MinimumNeighborCount",
-"SecondCycleEndpointList",
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SmallLowDegreePalette"
-],
 "e74884461fe232ad": {
 "AvailablePaletteMeasure": "4394077b8e9b4f7a",
 "BaseClique": "c62995036880b6e9",
@@ -26823,11 +26918,6 @@
 "$s": "3c378937c5f650f2"
 }
 },
-"e98ffd56613d831d": [
-{
-"$r": "5b503440fa92bf5f"
-}
-],
 "e99c6cdf6461cd91": {
 "consumer": "CycleCommonPalette",
 "declaration_kind": "definition",
@@ -26911,6 +27001,30 @@
 "strict_theorem_deps": {},
 "toolchain_hash": {
 "$s": "da4fc0388adf0949"
+}
+},
+"ea7f8c92e621b356": {
+"artifact_bundle": {
+"$r": "9ef5cf1fd833691c"
+},
+"declaration_manifest": {
+"$r": "3959f1d16c42c50e"
+},
+"direct_imports": [
+"Init",
+"Tablet.Preamble"
+],
+"exact_declaration_uses": [],
+"premise_owners": [],
+"principal_declaration": "FinishingInequality",
+"replay_declaration_manifest": {
+"$r": "3959f1d16c42c50e"
+},
+"source_sha256": {
+"$s": "1900536bca750d8a"
+},
+"visibility_manifests": {
+"$r": "179c30df1741c2eb"
 }
 },
 "eaa87fdbe89f1175": [
@@ -27645,6 +27759,12 @@
 },
 "toolchain_hash": {
 "$s": "da4fc0388adf0949"
+}
+},
+"f3441446d8fda337": {
+"kind": "theorem",
+"name": {
+"$s": "ccba69b5c891c7a8"
 }
 },
 "f3528a7259769b43": {
@@ -29001,17 +29121,17 @@
 }
 },
 "checkpoint": {
-"active_node": "FinishingInequality",
+"active_node": "MinimumNeighborCount",
 "committed": {
-"$r": "aff13a63c3bc4341"
+"$r": "80b988277ae3812f"
 },
-"cycle": 78,
+"cycle": 79,
 "gate_kind": "None",
 "phase": "ProofFormalization"
 },
 "state": {
-"active_coarse_node": "FinishingInequality",
-"active_node": "FinishingInequality",
+"active_coarse_node": "MinimumNeighborCount",
+"active_node": "MinimumNeighborCount",
 "approved_targets": {
 "configured_targets": [
 "local fractional brooks",
@@ -29068,6 +29188,10 @@
 "closed_by": "worker",
 "cycle": 75
 },
+"FinishingInequality": {
+"closed_by": "worker",
+"cycle": 79
+},
 "InducedAdmissibleBrooksDemand": {
 "closed_by": "worker",
 "cycle": 61
@@ -29118,7 +29242,7 @@
 },
 "coarse_task_retention_enabled": true,
 "committed": {
-"$r": "aff13a63c3bc4341"
+"$r": "80b988277ae3812f"
 },
 "committed_deps": {
 "$r": "fa4277af776ac667"
@@ -29126,7 +29250,7 @@
 "committed_deviation_files": {},
 "committed_local_closure_failures": {},
 "committed_local_closure_records": {
-"$r": "bb32a26e7d207a59"
+"$r": "0f5bb55a7f820d7f"
 },
 "committed_local_closure_unverified_nodes": [],
 "committed_node_deviation_claims": {},
@@ -29159,7 +29283,7 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 78,
+"cycle": 79,
 "cycles_in_coarse_repair_mode": 0,
 "cycles_since_clean": 0,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
@@ -29265,6 +29389,7 @@
 {
 "$s": "f3e255c456b36ed0"
 },
+"FinishingInequality",
 "FractionalColoring",
 "GlueFractionalColoring",
 {
@@ -29321,7 +29446,7 @@
 "in_flight_request": null,
 "invalid_attempt": false,
 "last_audit_request_cycle": null,
-"last_clean_commit": "107c445e5d1b758b975f6e33d3a7d4ca2153a371",
+"last_clean_commit": "591d0e80f1bcc7c0d072bd5d7ae09afa061bce59",
 "last_clean_corr_approved_fingerprints": {
 "$r": "9b6378d70aa4f87f"
 },
@@ -29335,12 +29460,12 @@
 "last_clean_deviation_files": {},
 "last_clean_deviation_status": {},
 "last_clean_live": {
-"$r": "aff13a63c3bc4341"
+"$r": "80b988277ae3812f"
 },
 "last_clean_local_closure_failures": {},
 "last_clean_local_closure_mirror_ready": true,
 "last_clean_local_closure_records": {
-"$r": "bb32a26e7d207a59"
+"$r": "0f5bb55a7f820d7f"
 },
 "last_clean_local_closure_unverified_nodes": [],
 "last_clean_node_deviation_claims": {},
@@ -29393,19 +29518,19 @@
 "latest_stuck_math_audit_rejection_reason": "",
 "latest_substantiveness_review_nodes": [],
 "latest_substantiveness_reviewer_evidence": {},
-"latest_worker_comments": "The proof transfers the strict list deficit to rational demands, partitions the outside neighbors, and double counts the nonneighbors in the clique. Mapping induced neighbors back to G gives the additive degree identity, so each final summand retains its actual degree. The helper correspondence and proof dependency audit is recorded in .trellis/scratch/LostMassListBound-187-audit.md.",
+"latest_worker_comments": "Only the active Lean proof body changed. The upper endpoint split uses the integer hypotheses before casting, and the proof retains the actual degree d. No new imports, nodes, or proof obligations were needed.",
 "latest_worker_needs_restructure_suggested_nodes": [],
-"latest_worker_summary": "Closed LostColorAverage with its signature and TeX unchanged. The new closed helper LostMassListBound proves the paper's per-vertex lost-mass estimate by finite additivity modulo null sets.",
+"latest_worker_summary": "Closed FinishingInequality over the rationals by factoring the degree difference and proving the concave quadratic nonnegative at both endpoints.",
 "latest_worker_under_model_disproof": "",
 "latest_worker_under_model_reasoning": "",
 "latest_worker_under_model_route_opinion": "",
 "lean_statement_transforms_enabled": true,
 "live": {
-"$r": "aff13a63c3bc4341"
+"$r": "80b988277ae3812f"
 },
 "local_closure_failures": {},
 "local_closure_records": {
-"$r": "bb32a26e7d207a59"
+"$r": "0f5bb55a7f820d7f"
 },
 "local_closure_unverified_nodes": [],
 "max_theorem_invalid_attempt": 2,
@@ -29506,18 +29631,18 @@
 "mode": "Local",
 "must_close_active": true,
 "next_worker_context_mode": "resume",
-"node": "FinishingInequality",
+"node": "MinimumNeighborCount",
 "orphan_cleanup_nodes": [],
 "paper_focus_ranges": [
 {
-"end_line": 963,
-"reason": "Positive denominator reduction, comparison with T, and concavity.",
-"start_line": 946
+"end_line": 316,
+"reason": "Demand-sum split and its specialization to a closed neighborhood.",
+"start_line": 298
 },
 {
-"end_line": 981,
-"reason": "Lower endpoint and the two upper endpoint cases.",
-"start_line": 965
+"end_line": 726,
+"reason": "The neighbor count supplies the base-clique size bound.",
+"start_line": 722
 }
 ],
 "protected_semantic_change_nodes": [],
@@ -30003,61 +30128,8 @@
 "process_memory_seq": 7,
 "progress_history": {
 "last_dispatched_index": 41,
-"next_index": 78,
+"next_index": 79,
 "snapshots": [
-{
-"present": {
-"$r": "4e82a2db97bea865"
-},
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-{
-"$s": "f73fdf2b26d03cb9"
-},
-"DangerousCycleBlowup",
-"Demand",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-"FractionalColoring",
-"GlueFractionalColoring",
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"OptimizedReduction",
-"OvercoloringDemand",
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-{
-"$s": "3b39cc520ef03555"
-},
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
-"snapshot_index": 14
-},
 {
 "present": {
 "$r": "4e82a2db97bea865"
@@ -31839,6 +31911,15 @@
 "$r": "7455c07272d91aa4"
 },
 "snapshot_index": 77
+},
+{
+"present": {
+"$r": "7455c07272d91aa4"
+},
+"progressed": {
+"$r": "7455c07272d91aa4"
+},
+"snapshot_index": 78
 }
 ]
 },
@@ -31847,12 +31928,12 @@
 "proof_nodes": {
 "$r": "94981dec7868e3ac"
 },
-"request_seq": 190,
+"request_seq": 192,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Close FinishingInequality in place over the rationals. Name T = delta + 3/2, t = d + 1/2 and c = ell + 1/2 - k/(T-1), establish denominator positivity, and clear denominators. Use the factored difference Phi(t)-Phi(T) in the tablet proof to reduce to T without calculus. For the concave quadratic Psi, set m = min(ell,k-1); handle m = 1 directly and otherwise use the identity (m-1)*Psi(x) = (m-x)*Psi(1) + (x-1)*Psi(m) + c*(m-1)*(x-1)*(m-x). Split the upper endpoint on the natural-number comparison ell <= k-1; the other branch gives k = ell and delta + 1 = 2*k by omega before casting. Prove the endpoint identities separately from the sign inequalities. Keep the actual d in the statement and do not replace degrees inside LostColorAverage.",
+"reviewer_comments": "Close MinimumNeighborCount in place. Split neighborFinset v by degree v < degree u and its negation; the minimum-degree hypothesis makes the second class exactly degree v. Use the filter cardinality identity before casting and count v separately in that second class, since v is not its own neighbor. Bound the two demand sums from h.admissible.1, with positive reciprocal denominators, and use ClosedNeighborhoodDemand for the strict lower bound. With a = degree v + 1/2 and r the higher-degree count, rewrite the upper bound as ((degree v + 1)*(a + 1) - r)/(a*(a + 1)), entirely over the rationals. Clearing that positive denominator gives r < (a + 1)/2. No tight-demand hypothesis is needed.",
 "reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
-"shallow_coarse_closed_count": 43,
+"shallow_coarse_closed_count": 44,
 "sound_approved_fingerprints": {
 "$r": "9cca30a32b2e18e0"
 },

@@ -27,7 +27,7 @@
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
 | ExistsOptimizedReduction | lemma | proof | closed | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, RealizeReductionMasses, TrimFractionalColoring |
 | ExtractDangerousCycleBlowup | lemma | proof | open | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, MeasurableHall |
-| FinishingInequality | lemma | proof | open | - | Corrected finishing inequality | Preamble |
+| FinishingInequality | lemma | proof | closed | - | Corrected finishing inequality | Preamble |
 | FirstCycleEndpointList | lemma | proof | open | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
 | GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
@@ -66,4 +66,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 62 nodes | **Closed:** 44 | **Open:** 18
+**Total:** 62 nodes | **Closed:** 45 | **Open:** 17
