@@ -1,15 +1,16 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueListDeficit passed Sound after its Hall citation repair. Verify LostPaletteSpecial next, since it is direct support for the held LostPalettesDisjoint proof.",
-    "comments": "Check the equal-positive-mass exchange in LostPaletteSpecial. Both changes are within the same overcoloring and preserve exact masses. Use the special and switchable palette definitions and the colored-neighbor complement formula to check that the old union of lists is retained and the removed switchable set becomes available at v, disjoint from that old union. This contradicts the first optimization objective alone. The conclusion is containment up to measure zero. Leave the held LostPalettesDisjoint obligation live until this support is checked. No worker assignment or reset is warranted.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "LostPaletteSpecial"
+    "reason": "Sound rejected LostPaletteSpecial for three missing proof-block definition citations. The existing statements suffice for the exchange, so assign a targeted proof-only repair.",
+    "comments": "Edit only the proof block of Tablet/LostPaletteSpecial.tex. At lines 11-12 and 29 cite \\noderef{SpecialPalette} to identify the special palette as L(J) minus L(M). Before the measurability argument at lines 15-17 cite \\noderef{MinimumBrooksCounterexample} for finiteness of G, which makes the list unions finite and allows AvailablePaletteMeasure. At lines 26-33 invoke \\noderef{AvailablePalette}'s complement-of-colored-neighbor-union formula: nonneighbor lists are unchanged, neighbor lists can lose only points of C, and C' becomes available at v because its points are removed at u, absent from every other outside neighbor, and not added back by C. Keep the old-union containment and the strict gain in the first optimization objective. Keep the measure-zero conclusion, statement, Lean, imports, and other nodes unchanged. Return the revised proof for Sound review before proceeding to the held LostPalettesDisjoint proof.",
+    "task_blocker_ids": [
+      "soundness:node:LostPaletteSpecial:sound-v2:e22492a3319c7f6d8f15d17eb843f6b74bfc200c991529efc5b4a9d36d96ee9f"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "LostPaletteSpecial",
+    "next_mode": "targeted",
+    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,19 +18,14 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 852,
-        "end_line": 863,
-        "reason": "Section 6 defines lost, special, and switchable color."
-      },
-      {
         "start_line": 877,
         "end_line": 891,
-        "reason": "The exchange ruling out a positive-measure nonspecial part of the lost palette."
+        "reason": "Section 6's exchange preserves the old list union and adds formerly switchable color to it."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. Nonspeciality prevents loss from the previous total list union, while the switchable color adds positive mass there. Maximality of the union implies that nonspecial lost color has measure zero."
+      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. The first adds no net loss from the old list union, and removing the second makes new color available at v, contradicting maximality. The three citations support these set and measurability steps without changing the argument."
     }
   },
   "response": {
@@ -41,10 +37,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check the equal-positive-mass exchange in LostPaletteSpecial. Both changes are within the same overcoloring and preserve exact masses. Use the special and switchable palette definitions and the colored-neighbor complement formula to check that the old union of lists is retained and the removed switchable set becomes available at v, disjoint from that old union. This contradicts the first optimization objective alone. The conclusion is containment up to measure zero. Leave the held LostPalettesDisjoint obligation live until this support is checked. No worker assignment or reset is warranted.",
+    "comments": "Edit only the proof block of Tablet/LostPaletteSpecial.tex. At lines 11-12 and 29 cite \\noderef{SpecialPalette} to identify the special palette as L(J) minus L(M). Before the measurability argument at lines 15-17 cite \\noderef{MinimumBrooksCounterexample} for finiteness of G, which makes the list unions finite and allows AvailablePaletteMeasure. At lines 26-33 invoke \\noderef{AvailablePalette}'s complement-of-colored-neighbor-union formula: nonneighbor lists are unchanged, neighbor lists can lose only points of C, and C' becomes available at v because its points are removed at u, absent from every other outside neighbor, and not added back by C. Keep the old-union containment and the strict gain in the first optimization objective. Keep the measure-zero conclusion, statement, Lean, imports, and other nodes unchanged. Return the revised proof for Sound review before proceeding to the held LostPalettesDisjoint proof.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 48,
+    "cycle": 49,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -52,39 +48,42 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "LostPaletteSpecial",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 863,
-        "reason": "Section 6 defines lost, special, and switchable color.",
-        "start_line": 852
-      },
-      {
         "end_line": 891,
-        "reason": "The exchange ruling out a positive-measure nonspecial part of the lost palette.",
+        "reason": "Section 6's exchange preserves the old list union and adds formerly switchable color to it.",
         "start_line": 877
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. Nonspeciality prevents loss from the previous total list union, while the switchable color adds positive mass there. Maximality of the union implies that nonspecial lost color has measure zero.",
+      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. The first adds no net loss from the old list union, and removing the second makes new color available at v, contradicting maximality. The three citations support these set and measurability steps without changing the argument.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueListDeficit passed Sound after its Hall citation repair. Verify LostPaletteSpecial next, since it is direct support for the held LostPalettesDisjoint proof.",
-    "request_id": 122,
-    "request_sound_verifier_nodes": [
-      "LostPaletteSpecial"
-    ],
+    "reason": "Sound rejected LostPaletteSpecial for three missing proof-block definition citations. The existing statements suffice for the exchange, so assign a targeted proof-only repair.",
+    "request_id": 124,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:e22492a3319c7f6d8f15d17eb843f6b74bfc200c991529efc5b4a9d36d96ee9f",
+        "kind": "Soundness",
+        "object": {
+          "node": "LostPaletteSpecial",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_122_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_124_decision.context.json"
 }

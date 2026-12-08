@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 169,
+"event_count": 172,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -14324,6 +14324,88 @@
 "MinimumBrooksCounterexample": "ea0d4d07299a2c4a",
 "Turtle": "55c2d9afc4e1ce30"
 },
+"a86b2e5d6a20a90e": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueListDeficit",
+"BaseCliqueNeighbors",
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+"BaseCliqueThroughVertex",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"DegreeTwoInTurtle",
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+{
+"$s": "3c20cd26380b9c30"
+},
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueColoringsOnClique",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumDegreeThree",
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
 "a8b9e81bb3a4710b": {
 "consumer": "OptimizedReduction",
 "declaration_kind": "inductive",
@@ -21300,17 +21382,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "LostPaletteSpecial",
 "committed": {
 "$r": "ddee31b802319848"
 },
-"cycle": 48,
+"cycle": 49,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "LostPaletteSpecial",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -21434,9 +21516,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 48,
+"cycle": 49,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 48,
+"cycles_since_clean": 49,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21565,7 +21647,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 48,
+"last_sound_response_cycle": 49,
 "last_stuck_math_audit_dispatched_cycle": 43,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21685,8 +21767,38 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "LostPaletteSpecial",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 891,
+"reason": "Section 6's exchange preserves the old list union and adds formerly switchable color to it.",
+"start_line": 877
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "ff913fefc4aa29ae"
+},
+"kind": "Soundness",
+"object": {
+"node": "LostPaletteSpecial",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21909,6 +22021,18 @@
 "summary": "The NL proof establishes all conditions for admissibility on the induced subgraph."
 }
 },
+"LostPaletteSpecial": {
+"v1": {
+"comments": "1. The list update at lines 26-33 uses \\noderef{AvailablePalette}: lists at nonneighbors are unchanged, lists at neighbors can lose only points of C, and C' becomes available at v after removal from its only outside neighbor carrying it.\n2. Lines 11-12 and 29 use \\noderef{SpecialPalette} to identify the special palette with the difference L(J) minus L(M). The citation appears only in the statement.\n3. Lines 15-17 use finiteness of G for the finite unions and for applying AvailablePaletteMeasure. The proof block does not cite \\noderef{MinimumBrooksCounterexample}, whose definition supplies that finiteness.",
+"node": "LostPaletteSpecial",
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The exchange argument is mathematically valid, but the proof block does not cite the available-palette definition that justifies how changing the color at u affects the lists. The cited AvailablePaletteMeasure statement gives measurability and a lower bound, not the colored-neighbor complement formula used in the exchange."
+},
+"summary": "The exchange preserves the old union of lists and adds a disjoint set of positive measure, but the proof omits required citations for three defining facts."
+}
+},
 "MeasurableHall": {
 "v1": {
 "comments": "",
@@ -22078,7 +22202,7 @@
 "process_memory_seq": 7,
 "progress_history": {
 "last_dispatched_index": 41,
-"next_index": 48,
+"next_index": 49,
 "snapshots": [
 {
 "present": [
@@ -23598,89 +23722,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"AvailablePaletteMeasure",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueListDeficit",
-"BaseCliqueNeighbors",
-{
-"$s": "0fec0b9239a8ea37"
+"progressed": {
+"$r": "a86b2e5d6a20a90e"
 },
-"BaseCliqueSize",
-"BaseCliqueThroughVertex",
-{
-"$s": "be4a27bb68a9503d"
-},
-{
-"$s": "f73fdf2b26d03cb9"
-},
-"CycleCommonPalette",
-"CyclePartTwoList",
-"DangerousCycleBlowup",
-{
-"$s": "420ddbe3eb016637"
-},
-"DegreeTwoInTurtle",
-"Demand",
-"EssentialCycleBounds",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-{
-"$s": "3c20cd26380b9c30"
-},
-"FirstCycleEndpointList",
-"FractionalColoring",
-"GlueColoringsOnClique",
-"GlueFractionalColoring",
-{
-"$s": "3998f71e14de4860"
-},
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumDegreeThree",
-"MinimumNeighborCount",
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 47
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "a86b2e5d6a20a90e"
+},
+"snapshot_index": 48
 }
 ]
 },
@@ -23689,12 +23743,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 122,
+"request_seq": 124,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check the equal-positive-mass exchange in LostPaletteSpecial. Both changes are within the same overcoloring and preserve exact masses. Use the special and switchable palette definitions and the colored-neighbor complement formula to check that the old union of lists is retained and the removed switchable set becomes available at v, disjoint from that old union. This contradicts the first optimization objective alone. The conclusion is containment up to measure zero. Leave the held LostPalettesDisjoint obligation live until this support is checked. No worker assignment or reset is warranted.",
-"reviewer_requested_sound_verifier_nodes": [
-"LostPaletteSpecial"
-],
+"reviewer_comments": "Edit only the proof block of Tablet/LostPaletteSpecial.tex. At lines 11-12 and 29 cite \\noderef{SpecialPalette} to identify the special palette as L(J) minus L(M). Before the measurability argument at lines 15-17 cite \\noderef{MinimumBrooksCounterexample} for finiteness of G, which makes the list unions finite and allows AvailablePaletteMeasure. At lines 26-33 invoke \\noderef{AvailablePalette}'s complement-of-colored-neighbor-union formula: nonneighbor lists are unchanged, neighbor lists can lose only points of C, and C' becomes available at v because its points are removed at u, absent from every other outside neighbor, and not added back by C. Keep the old-union containment and the strict gain in the first optimization objective. Keep the measure-zero conclusion, statement, Lean, imports, and other nodes unchanged. Return the revised proof for Sound review before proceeding to the held LostPalettesDisjoint proof.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -23745,6 +23797,9 @@
 },
 "InducedAdmissibleBrooksDemand": {
 "$s": "72a3e6ffde55462f"
+},
+"LostPaletteSpecial": {
+"$s": "ff913fefc4aa29ae"
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
@@ -23963,6 +24018,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"LostPaletteSpecial": {
+"fingerprints": {
+"$r": "1274301da4faf3c3"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 },
 "MeasurableHall": {
 "fingerprints": {
@@ -24487,6 +24551,7 @@
 "FirstCycleEndpointList": "Pass",
 "GlueColoringsOnClique": "Pass",
 "InducedAdmissibleBrooksDemand": "Pass",
+"LostPaletteSpecial": "Fail",
 "MeasurableHall": "Pass",
 "MinimumDegreeThree": "Pass",
 "MinimumNeighborCount": "Pass",
@@ -24795,7 +24860,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
