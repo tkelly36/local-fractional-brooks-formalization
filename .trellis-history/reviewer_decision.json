@@ -1,16 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The current Sound verifier found two missing proof-block citations in LostPalettesDisjoint and no other blocking gap. A targeted NL proof repair can address both without changing the statement or support structure.",
-    "comments": "Edit only the proof block of Tablet/LostPalettesDisjoint.tex. At lines 16-18 cite \\noderef{MinimumBrooksCounterexample} to obtain finiteness of G: a finite union of null intersections cannot cover the positive-measure overlap, so one common neighbor's list meets it in positive measure. Use the same finiteness at lines 24-25 for the finite palette unions. At lines 35-39 cite \\noderef{AvailablePalette} and apply the colored-neighbor complement formula to both claims: outside C no changed assignment adds a color, so the new union contains the old union minus C; each removed switchable piece was carried by only its own outside neighbor of v and is disjoint from C, so both pieces enter the new list at v. AvailablePaletteMeasure supplies measurability, not the pointwise update. Keep the exact equal-measure exchange and the measure-zero conclusion. No statement, Lean, import, or other node changes are needed. Recheck Sound on the repaired proof after the edit.",
-    "task_blocker_ids": [
-      "soundness:node:LostPalettesDisjoint:sound-v2:c9ae607f211417d093fa3507b5ba561ff62404850a883fd23b8d50358fb60afe"
-    ],
+    "reason": "LostPalettesDisjoint passed Sound after the proof repair. The held target LostColorAverage uses it directly, has no current failure, and is dispatchable for a first Sound check without a worker turn.",
+    "comments": "Check that for each v in K the lost palettes of outside nonneighbors contribute their full masses to the list union without double counting, using LostPaletteSpecial and LostPalettesDisjoint. Then check the strict list-deficit bound and averaging: each u contributes its overcolor demand at exactly k-x_u clique vertices, and the final estimate retains the actual degree d_G(u). Leave all blocker IDs unassigned and do not reset any evidence.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "LostPalettesDisjoint",
-    "next_mode": "targeted",
-    "next_worker_context_mode": "resume",
+    "request_sound_verifier_node_ids": [
+      "LostColorAverage"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -18,14 +17,14 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 893,
-        "end_line": 903,
-        "reason": "The lost-color intersection lemma and its equal-measure exchange proof."
+        "start_line": 905,
+        "end_line": 934,
+        "reason": "The lost-color union bound and its average over the base clique."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper restricts a positive overlap to the list of one common neighbor and then swaps that piece for two disjoint switchable pieces of equal measure. The union loses at most one piece and gains two outside the old union, contradicting optimality. The tablet already follows this argument; its uses of finiteness and the pointwise list update need explicit proof-block citations."
+      "basis_summary": "The paper adds the lost masses for nonneighbors to each vertex's available-list mass, bounds that sum strictly by the clique list deficit, and averages using the exact nonneighbor counts. The final summand uses the original degree of each outside vertex. The newly verified disjointness supplies the no-double-counting step in this argument."
     }
   },
   "response": {
@@ -37,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/LostPalettesDisjoint.tex. At lines 16-18 cite \\noderef{MinimumBrooksCounterexample} to obtain finiteness of G: a finite union of null intersections cannot cover the positive-measure overlap, so one common neighbor's list meets it in positive measure. Use the same finiteness at lines 24-25 for the finite palette unions. At lines 35-39 cite \\noderef{AvailablePalette} and apply the colored-neighbor complement formula to both claims: outside C no changed assignment adds a color, so the new union contains the old union minus C; each removed switchable piece was carried by only its own outside neighbor of v and is disjoint from C, so both pieces enter the new list at v. AvailablePaletteMeasure supplies measurability, not the pointwise update. Keep the exact equal-measure exchange and the measure-zero conclusion. No statement, Lean, import, or other node changes are needed. Recheck Sound on the repaired proof after the edit.",
+    "comments": "Check that for each v in K the lost palettes of outside nonneighbors contribute their full masses to the list union without double counting, using LostPaletteSpecial and LostPalettesDisjoint. Then check the strict list-deficit bound and averaging: each u contributes its overcolor demand at exactly k-x_u clique vertices, and the final estimate retains the actual degree d_G(u). Leave all blocker IDs unassigned and do not reset any evidence.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 51,
+    "cycle": 52,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -48,42 +47,34 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "LostPalettesDisjoint",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 903,
-        "reason": "The lost-color intersection lemma and its equal-measure exchange proof.",
-        "start_line": 893
+        "end_line": 934,
+        "reason": "The lost-color union bound and its average over the base clique.",
+        "start_line": 905
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper restricts a positive overlap to the list of one common neighbor and then swaps that piece for two disjoint switchable pieces of equal measure. The union loses at most one piece and gains two outside the old union, contradicting optimality. The tablet already follows this argument; its uses of finiteness and the pointwise list update need explicit proof-block citations.",
+      "basis_summary": "The paper adds the lost masses for nonneighbors to each vertex's available-list mass, bounds that sum strictly by the clique list deficit, and averages using the exact nonneighbor counts. The final summand uses the original degree of each outside vertex. The newly verified disjointness supplies the no-double-counting step in this argument.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The current Sound verifier found two missing proof-block citations in LostPalettesDisjoint and no other blocking gap. A targeted NL proof repair can address both without changing the statement or support structure.",
-    "request_id": 129,
-    "request_sound_verifier_nodes": [],
+    "reason": "LostPalettesDisjoint passed Sound after the proof repair. The held target LostColorAverage uses it directly, has no current failure, and is dispatchable for a first Sound check without a worker turn.",
+    "request_id": 132,
+    "request_sound_verifier_nodes": [
+      "LostColorAverage"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:c9ae607f211417d093fa3507b5ba561ff62404850a883fd23b8d50358fb60afe",
-        "kind": "Soundness",
-        "object": {
-          "node": "LostPalettesDisjoint",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_129_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_132_decision.context.json"
 }

@@ -8,35 +8,73 @@ with a neighbor in $K$, then the intersection of their lost palettes
 $\psi(u)\setminus\phi(u)$ and $\psi(w)\setminus\phi(w)$ has measure zero.
 \end{lemma}
 \begin{proof}
-If the intersection has positive measure, intersect it with the two
-special palettes. The result still has positive measure by
-\noderef{LostPaletteSpecial}. By \noderef{SpecialPalette}, every point
-of this result belongs to the list of some neighbor $v\in K$ of $u$;
-that $v$ must also be a neighbor of $w$, since a list of a nonneighbor
-of $w$ is excluded from the special palette of $w$. There are only
-finitely many such $v$, so at least one of their lists meets the
-result in positive measure. Fix such a $v$ and call that intersection $B$.
+Put $S=V(G)\setminus K$. The graph is finite by
+\noderef{MinimumBrooksCounterexample}, so in particular all unions over
+clique vertices or outside neighbors below are finite. The lists of
+$\phi$ are measurable by \noderef{AvailablePaletteMeasure}, and the
+palettes of $\phi$ and $\psi$ are measurable subsets of $[0,1]$ by
+\noderef{FractionalColoring}. Thus the lost palettes are measurable.
+The two special palettes are also measurable, since they are differences
+of finite list unions by \noderef{SpecialPalette}.
 
-Both switchable palettes for $u,w$ at $v$ have positive measure by
-\noderef{SwitchablePalettePositive}, using reduction exactness. They
-are disjoint because each forbids all the colors of the other outside
-neighbors of $v$ by \noderef{SwitchablePalette}. They also lie outside
-the old union of lists. These sets and $B$ are measurable by the
-definitions, the finiteness of $G$, and \noderef{AvailablePaletteMeasure}.
-By \noderef{ExactPaletteSubset} choose subsets $C_u,C_w$ of their
+Suppose the intersection of the lost palettes has positive measure,
+and let $A$ be its intersection with both special palettes. The removed
+part lies in the union of the two null exceptions from
+\noderef{LostPaletteSpecial}, so $\mu(A)>0$. Every point of $A$ lies in
+some $L_\phi(v)$ with $v\in K\cap N_G(u)$ by \noderef{SpecialPalette}.
+Since that point also lies in the special palette of $w$, it lies in no
+list of a vertex of $K\setminus N_G(w)$; thus this $v$ is a common
+neighbor. The sets $A\cap L_\phi(v)$ for common neighbors $v$ in $K$
+therefore cover $A$. If each were null, their finite union would be null
+by subadditivity, contrary to $\mu(A)>0$. Fix such a common neighbor $v$
+with $\mu(A\cap L_\phi(v))>0$, and write $B=A\cap L_\phi(v)$.
+
+By \noderef{OptimizedReduction}, $\phi$ is exact for $f|_S$, so both
+switchable palettes for $u,w$ at $v$ have positive measure by
+\noderef{SwitchablePalettePositive}. By \noderef{SwitchablePalette},
+each is the palette of its own vertex minus the old union of lists
+and minus the union of the palettes of the other outside neighbors of
+$v$. These unions are finite by the finiteness just established, so
+both switchable palettes are measurable subsets of $[0,1]$. They are
+disjoint since the switchable palette at $u$ excludes $\phi(w)$ and
+the one at $w$ is contained in $\phi(w)$. Both lie outside the old
+union of lists.
+By \noderef{ExactPaletteSubset} choose measurable subsets $C_u,C_w$ of their
 respective switchable palettes and $C\subseteq B$ of a common positive
-mass $m$, the minimum of the three available positive measures. Replace
-$\phi(u)$ by $(\phi(u)\setminus C_u)\cup C$ and similarly $\phi(w)$ by
-$(\phi(w)\setminus C_w)\cup C$. The new palettes are exact, since $C$
-was absent from both and has the mass of each removed piece. They
-are measurable subsets of their original $\psi$ palettes, so retain
-edge disjointness by \noderef{FractionalColoring}.
+mass $m$, the minimum of the three available positive measures. Define
+$\phi'$ by replacing $\phi(i)$ by $(\phi(i)\setminus C_i)\cup C$ for
+$i\in\{u,w\}$ and leaving all other palettes unchanged. Since
+$C_i\subseteq\phi(i)$ and $C\subseteq B\subseteq\psi(i)\setminus\phi(i)$,
+disjoint additivity gives
+$\mu(\phi'(i))=\mu(\phi(i))-m+m=f(i)$. All other measures are unchanged.
+The new palettes are measurable and still lie in their respective
+$\psi$ palettes, so they retain edge disjointness by
+\noderef{FractionalColoring}. Thus $\phi'$ is an exact reduction of $\psi$.
 
-The new union of lists contains the old union minus $C$, since outside
-$C$ assignments have only been removed. Moreover it contains both
-$C_u,C_w$ in the list at $v$: each was removed from its only outside
-neighbor of $v$ carrying it, and neither meets $C$, which was in the
-old list at $v$. The two new pieces of mass $m$ are disjoint and outside
-the old union, while removing $C$ loses at most $m$. This strict
-increase contradicts \noderef{OptimizedReduction}.
+For $z\in K$ and $\chi\in\{\phi,\phi'\}$, \noderef{AvailablePalette}
+gives $L_\chi(z)=[0,1]\setminus\bigcup_{y\in S\cap N_G(z)}\chi(y)$.
+If a point is in $L_\phi(z)\setminus C$, it is absent from all the old
+palettes in this formula. It therefore also avoids all the unchanged
+palettes and the retained parts of the changed palettes, as well as the
+only addition $C$. The formula puts the point in $L_{\phi'}(z)$.
+Writing $L=\bigcup_{z\in K}L_\phi(z)$ and
+$L'=\bigcup_{z\in K}L_{\phi'}(z)$, we obtain $L\setminus C\subseteq L'$.
+
+For $i\in\{u,w\}$, each point of $C_i$ was carried by $i$ and by no
+other outside neighbor of $v$, by \noderef{SwitchablePalette}. It is
+removed from the palette at $i$ and is not added to either changed
+palette, because $C_i$ is disjoint from $L$ while
+$C\subseteq B\subseteq L_\phi(v)\subseteq L$. Thus the point is in none
+of the new palettes of the outside neighbors of $v$, and the same
+complement formula puts it in $L_{\phi'}(v)$. Consequently $L'$ contains
+the three pairwise disjoint measurable sets $L\setminus C$, $C_u$, and
+$C_w$. The lists of $\phi'$ are measurable by
+\noderef{AvailablePaletteMeasure}, hence so is their finite union. Since
+$C\subseteq L$ and all measures are finite, we have
+\[
+  \mu(L')\ge \mu(L\setminus C)+\mu(C_u)+\mu(C_w)
+          =\mu(L)-m+2m>\mu(L).
+\]
+This contradicts the first maximization in \noderef{OptimizedReduction},
+so the measurable intersection of the lost palettes has measure zero.
 \end{proof}
