@@ -1,14 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Worker 21 removed the exact outside-degree conjunct that caused request 18's subsumption finding. The unchanged BaseCliqueThroughVertex statement still carries that contextual Fail, so reset only its allowed record for fresh verification of the repaired package, without another worker edit.",
-    "comments": "BaseCliqueIncidences now requires only a finite simple graph and a base clique and concludes the size bound, per-vertex incidence count, pointwise incidence bounds, and double-count sum. It no longer imports BaseCliqueThroughVertex and passed substantiveness and correspondence in requests 22 and 23. The six consumers of the former degree conjunct now derive the bound locally from the canonical base clique through a minimum-degree neighbor; none re-exports that conjunct. An edge of a four-cycle is a base clique with ordinary incidence counts and an outside neighbor of the same degree, illustrating why the counting data are not a substitute for the path extension. Both target statements are unchanged. Re-adjudicate BaseCliqueThroughVertex against the current statements, then let normal correspondence proceed. Queue eligible soundness work on the revised incidence proof and the foundational Hall proof; do not assign a worker or reset any other evidence.",
+    "reason": "The statement lanes are clear and BaseCliqueIncidences passed Sound. The held TightBrooksCounterexample proof is still Unknown, not failed, and the contract permits Sound dispatch without a worker. Continue with verification only.",
+    "comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
     "task_blocker_ids": [],
-    "reset_blocker_ids": [
-      "substantiveness:node:BaseCliqueThroughVertex:{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
-    ],
+    "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "BaseCliqueIncidences",
+      "TightBrooksCounterexample",
       "MeasurableHall"
     ],
     "next_active": "",
@@ -20,45 +18,31 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 135,
-        "end_line": 144,
-        "reason": "Definition and interpretation of base-clique incidence counts"
-      },
-      {
-        "start_line": 169,
-        "end_line": 183,
-        "reason": "The finish uses the incidence sum and the original outside degrees as separate inputs"
-      },
-      {
         "start_line": 221,
         "end_line": 228,
-        "reason": "Hall list selection is a foundational proof obligation"
+        "reason": "Fractional Hall supplies the list selection used by both branches"
       },
       {
-        "start_line": 700,
-        "end_line": 712,
-        "reason": "The substantive coloring reduction establishing minimum-degree clique structure"
+        "start_line": 246,
+        "end_line": 259,
+        "reason": "The held proof replaces demands only after excluding simplicial vertices"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The numerical incidence identity is a double count from the base-clique and neighbor-set definitions. The minimum-degree path coloring supplies the separate statement that a minimum-degree neighbor lies in the same base clique. The finish invokes both, and the repaired tablet keeps those roles separate."
+      "basis_summary": "Section 3.2 obtains degree at least the clique size for each vertex in a nonempty clique before increasing demands. Its new clique bound is strict and the graph order does not change. Section 3.1 provides the separate measurable Hall selection result. Both current proofs should be assessed as written rather than changed in response to an Unknown status."
     },
     "stuck_math_audit": {
-      "notes": "Advisory scratch Lean checks the nontruncation identity from the revised graph-only incidence signature. Independently it proves a four-cycle edge is a base clique and identifies an outside minimum-degree neighbor. This is a separation of the two mathematical steps, not a counterexample to Brooks or a closure of the incidence lemma.",
+      "notes": "The advisory Lean probe independently checks the clique-sum inequality once each degree bounds clique size, and checks that the raw tight demand at degree zero exceeds one. The proof's no-simplicial-vertex hypothesis supplies the necessary restriction. This is an arithmetic diagnostic, not a Sound verdict or a closure of the held theorem.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-5-request-24/probe.lean",
-        "diagnostic": "Both local advisory checks passed. The four-cycle example does not use an open tablet proof. The arithmetic use of BaseCliqueIncidences checks its new interface only."
+        "probe_path": ".trellis/stuck-math-audit/cycle-6-request-28/probe.lean",
+        "diagnostic": "The finite rational sum comparison and the isolated-vertex boundary case passed local advisory scratch checking."
       }
     },
     "dismissed_tasks": [
       {
-        "id": "base-and-degrees",
-        "reason": "The size and incidence estimates and the path reduction now have distinct statements, both argument branches derive the outside-degree fact where used, and the earlier neighbor and sink bounds are already represented. Ordinary verification remains, not additional construction."
-      },
-      {
-        "id": "finish-targets",
-        "reason": "The corrected pointwise arithmetic is a separate paired node, the concluding proof uses each actual degree and the incidence identity, and the corollary is wired through the independent-palette bound. The planned decomposition and join are present; this does not certify the open proofs."
+        "id": "lost-color-average",
+        "reason": "The planned Hall deficit, switchable mass, two exchange steps, and strict average at the actual degrees are present as paired nodes in the target cone. The recent repair also supplies the dominator degree step separately. The construction task is complete; ordinary proof verification still applies."
       }
     ]
   },
@@ -71,21 +55,17 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "BaseCliqueIncidences now requires only a finite simple graph and a base clique and concludes the size bound, per-vertex incidence count, pointwise incidence bounds, and double-count sum. It no longer imports BaseCliqueThroughVertex and passed substantiveness and correspondence in requests 22 and 23. The six consumers of the former degree conjunct now derive the bound locally from the canonical base clique through a minimum-degree neighbor; none re-exports that conjunct. An edge of a four-cycle is a base clique with ordinary incidence counts and an outside neighbor of the same degree, illustrating why the counting data are not a substitute for the path extension. Both target statements are unchanged. Re-adjudicate BaseCliqueThroughVertex against the current statements, then let normal correspondence proceed. Queue eligible soundness work on the revised incidence proof and the foundational Hall proof; do not assign a worker or reset any other evidence.",
+    "comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 5,
+    "cycle": 6,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [
       {
-        "id": "base-and-degrees",
-        "reason": "The size and incidence estimates and the path reduction now have distinct statements, both argument branches derive the outside-degree fact where used, and the earlier neighbor and sink bounds are already represented. Ordinary verification remains, not additional construction."
-      },
-      {
-        "id": "finish-targets",
-        "reason": "The corrected pointwise arithmetic is a separate paired node, the concluding proof uses each actual degree and the incidence identity, and the corollary is wired through the independent-palette bound. The planned decomposition and join are present; this does not certify the open proofs."
+        "id": "lost-color-average",
+        "reason": "The planned Hall deficit, switchable mass, two exchange steps, and strict average at the actual degrees are present as paired nodes in the target cone. The recent repair also supplies the dominator degree step separately. The construction task is complete; ordinary proof verification still applies."
       }
     ],
     "global_repair_request": null,
@@ -97,60 +77,40 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 144,
-        "reason": "Definition and interpretation of base-clique incidence counts",
-        "start_line": 135
-      },
-      {
-        "end_line": 183,
-        "reason": "The finish uses the incidence sum and the original outside degrees as separate inputs",
-        "start_line": 169
-      },
-      {
         "end_line": 228,
-        "reason": "Hall list selection is a foundational proof obligation",
+        "reason": "Fractional Hall supplies the list selection used by both branches",
         "start_line": 221
       },
       {
-        "end_line": 712,
-        "reason": "The substantive coloring reduction establishing minimum-degree clique structure",
-        "start_line": 700
+        "end_line": 259,
+        "reason": "The held proof replaces demands only after excluding simplicial vertices",
+        "start_line": 246
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The numerical incidence identity is a double count from the base-clique and neighbor-set definitions. The minimum-degree path coloring supplies the separate statement that a minimum-degree neighbor lies in the same base clique. The finish invokes both, and the repaired tablet keeps those roles separate.",
+      "basis_summary": "Section 3.2 obtains degree at least the clique size for each vertex in a nonempty clique before increasing demands. Its new clique bound is strict and the graph order does not change. Section 3.1 provides the separate measurable Hall selection result. Both current proofs should be assessed as written rather than changed in response to an Unknown status.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Worker 21 removed the exact outside-degree conjunct that caused request 18's subsumption finding. The unchanged BaseCliqueThroughVertex statement still carries that contextual Fail, so reset only its allowed record for fresh verification of the repaired package, without another worker edit.",
-    "request_id": 24,
+    "reason": "The statement lanes are clear and BaseCliqueIncidences passed Sound. The held TightBrooksCounterexample proof is still Unknown, not failed, and the contract permits Sound dispatch without a worker. Continue with verification only.",
+    "request_id": 28,
     "request_sound_verifier_nodes": [
-      "BaseCliqueIncidences",
-      "MeasurableHall"
+      "MeasurableHall",
+      "TightBrooksCounterexample"
     ],
     "reset": "None",
-    "reset_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "BaseCliqueThroughVertex",
-          "otype": "node"
-        }
-      }
-    ],
+    "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Advisory scratch Lean checks the nontruncation identity from the revised graph-only incidence signature. Independently it proves a four-cycle edge is a base clique and identifies an outside minimum-degree neighbor. This is a separation of the two mathematical steps, not a counterexample to Brooks or a closure of the incidence lemma.",
+      "notes": "The advisory Lean probe independently checks the clique-sum inequality once each degree bounds clique size, and checks that the raw tight demand at degree zero exceeds one. The proof's no-simplicial-vertex hypothesis supplies the necessary restriction. This is an arithmetic diagnostic, not a Sound verdict or a closure of the held theorem.",
       "reviewer_lean_product": {
-        "diagnostic": "Both local advisory checks passed. The four-cycle example does not use an open tablet proof. The arithmetic use of BaseCliqueIncidences checks its new interface only.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-5-request-24/probe.lean"
+        "diagnostic": "The finite rational sum comparison and the isolated-vertex boundary case passed local advisory scratch checking.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-6-request-28/probe.lean"
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_24_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_28_decision.context.json"
 }

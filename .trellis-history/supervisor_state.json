@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 28,
+"event_count": 33,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -8,6 +8,7 @@
 "corr",
 "paper",
 "review:theorem_stating",
+"sound",
 "stuck_math_audit",
 "worker:theorem_stating"
 ],
@@ -20541,7 +20542,7 @@
 "committed": {
 "$r": "5dd6fd87b7884222"
 },
-"cycle": 5,
+"cycle": 6,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20632,9 +20633,9 @@
 },
 {
 "body": "Section 6: Hall failure gives a strict upper bound on the union of lists on K because every proper subset already has enough color. Define lost, special, repeated, and switchable color for the optimized reduction. Prove positive switchable measure using the corrected set difference, then use equal-mass swaps to obtain almost-everywhere inclusion of lost in special and null intersections for distinct lost sets. For u in U its lost mass is f_K(u)-f(u) by exactness. Sum the list inequality first at v in K, then average over v, counting k-x_u nonneighbors. Use f_K(u)>=1/(d_G(u)+1-x_u) to obtain precisely B < sum_U F(x_u,d_G(u)) from the report, retaining strictness.",
-"dismissed": false,
-"dismissed_at_cycle": null,
-"dismissed_reason": "",
+"dismissed": true,
+"dismissed_at_cycle": 6,
+"dismissed_reason": "The planned Hall deficit, switchable mass, two exchange steps, and strict average at the actual degrees are present as paired nodes in the target cone. The recent repair also supplies the dominator degree step separately. The construction task is complete; ordinary proof verification still applies.",
 "id": "lost-color-average",
 "title": "Derive the strict lost-color inequality"
 },
@@ -20696,184 +20697,7 @@
 "consecutive_transport_failure_halt_threshold": 5,
 "consecutive_transport_failure_node": null,
 "corr_approved_fingerprints": {
-"AdmissibleBrooksDemand": {
-"$s": "07ed1390624727e8"
-},
-"AvailablePalette": {
-"$s": "01329a1f65fc5280"
-},
-"AvailablePaletteMeasure": {
-"$s": "d1385b103c2a5934"
-},
-"BaseClique": {
-"$s": "df3ba84d7c752300"
-},
-"BaseCliqueIncidences": {
-"$s": "d5487edcc247e77a"
-},
-"BaseCliqueListDeficit": {
-"$s": "51ade10f2e956d8e"
-},
-"BaseCliqueNeighbors": {
-"$s": "7fc51d88806826d2"
-},
-"BaseCliqueOutsidePositive": {
-"$s": "21c19298ae98d2ce"
-},
-"BaseCliqueOvercoloring": {
-"$s": "d03712cbe3837474"
-},
-"BaseCliqueSize": {
-"$s": "00f6823c7abf05d6"
-},
-"BaseCliqueStructuralBounds": {
-"$s": "9be6c6b9aeb2a4d1"
-},
-"ClosedNeighborhoodDemand": {
-"$s": "b22844d26fe3b528"
-},
-"ColoringIndependentBound": {
-"$s": "bf866103196b9f50"
-},
-"CycleCommonPalette": {
-"$s": "b6fcac2b19da37c8"
-},
-"CyclePartTwoList": {
-"$s": "34caf70caa8584f8"
-},
-"DangerousCycleBlowup": {
-"$s": "f519db1abfbce830"
-},
-"DangerousCycleClassification": {
-"$s": "9e4cdc584e0210a2"
-},
-"DegreeTwoInTurtle": {
-"$s": "131f2dd1d746bd87"
-},
-"Demand": {
-"$s": "1f78cae3fd04edc1"
-},
-"EssentialCycleBounds": {
-"$s": "bb2443a40a0571a5"
-},
-"EssentialCycleRestriction": {
-"$s": "7b2bfcd1f1338c57"
-},
-"ExactPaletteSubset": {
-"$s": "ef349a22bd03d371"
-},
-"ExistsOptimizedReduction": {
-"$s": "a0b27bd5587be08a"
-},
-"ExtractDangerousCycleBlowup": {
-"$s": "e0ec6741308527b7"
-},
-"FinishingInequality": {
-"$s": "e797d43cbe9f44dc"
-},
-"FirstCycleEndpointList": {
-"$s": "b58dab3680a2e1d2"
-},
-"FractionalColoring": {
-"$s": "3c378937c5f650f2"
-},
-"GlueColoringsOnClique": {
-"$s": "f392d1c4e21cfc41"
-},
-"GlueFractionalColoring": {
-"$s": "10109071fd374198"
-},
-"InducedAdmissibleBrooksDemand": {
-"$s": "07d46e1a2a35b37c"
-},
-"LocalFractionalBrooks": {
-"$s": "ae05a7821ed933f1"
-},
-"LocalIndependenceBrooks": {
-"$s": "1c6555752645e479"
-},
-"LostColorAverage": {
-"$s": "dcfc493b6b3c67ec"
-},
-"LostPaletteSpecial": {
-"$s": "231853bcb29d19ad"
-},
-"LostPalettesDisjoint": {
-"$s": "b4da0b545ebd16e2"
-},
-"MeasurableHall": {
-"$s": "3bb0850568a7f657"
-},
-"MinimumBrooksCounterexample": {
-"$s": "f01ed6513bf50c7a"
-},
-"MinimumDegreeThree": {
-"$s": "ed16820c8c6fd973"
-},
-"MinimumNeighborCount": {
-"$s": "0ffff2965fb11dd1"
-},
-"MinimumNeighborDegree": {
-"$s": "df44238fcd5b0f37"
-},
-"NoSimplicialVertex": {
-"$s": "9f3dc9515fd5823f"
-},
-"OptimizedReduction": {
-"$s": "cee1ce137c27af1f"
-},
-"OvercoloringDemand": {
-"$s": "1e5faa3e59d94281"
-},
-"OverweightSetDegreeBound": {
-"$s": "d5ca287b4a27a63f"
-},
-"PaletteCell": {
-"$s": "b2e45c5d918c9f74"
-},
-"PaletteCellPartition": {
-"$s": "d9b4f20bfbab97cc"
-},
-"Preamble": "",
-"SecondCycleEndpointList": {
-"$s": "2768eb99dee4c45d"
-},
-"SelectMinimumBrooksCounterexample": {
-"$s": "1b6ec8ed9b4cb093"
-},
-"SinkCliqueArithmetic": {
-"$s": "1f8002fd3f8c2530"
-},
-"SinkCliqueOverlap": {
-"$s": "9743fc66dc6bda22"
-},
-"SkewTurtle": {
-"$s": "2b42b504a4a93749"
-},
-"SmallLowDegreePalette": {
-"$s": "50bc06d57527d451"
-},
-"SpecialPalette": {
-"$s": "6958b2bb685590fe"
-},
-"SwitchablePalette": {
-"$s": "ce9c52d288a200f1"
-},
-"SwitchablePalettePositive": {
-"$s": "b08596a8ac8c3230"
-},
-"ThreeVertexListExtension": {
-"$s": "17c8fe2b823d5005"
-},
-"TightBrooksCounterexample": {
-"$s": "9329f9fc97c3e04f"
-},
-"TrimFractionalColoring": {
-"$s": "91c9204e5ad7f04f"
-},
-"Turtle": {
-"$s": "a0699f9561fb5baa"
-}
+"$r": "01718cdc8bab22d5"
 },
 "corr_fingerprint_schema_version": 5,
 "corr_status": {
@@ -20888,6 +20712,7 @@
 "BaseCliqueOvercoloring": "Pass",
 "BaseCliqueSize": "Pass",
 "BaseCliqueStructuralBounds": "Pass",
+"BaseCliqueThroughVertex": "Pass",
 "ClosedNeighborhoodDemand": "Pass",
 "ColoringIndependentBound": "Pass",
 "CycleCommonPalette": "Pass",
@@ -20942,9 +20767,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 5,
+"cycle": 6,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 5,
+"cycles_since_clean": 6,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21029,7 +20854,9 @@
 "gate_kind": "None",
 "global_repair_mode_enabled": true,
 "has_ever_been_clean": false,
-"held_target": null,
+"held_target": {
+"$s": "98afb9eda73c5d54"
+},
 "human_input_outstanding": false,
 "in_flight_request": null,
 "invalid_attempt": false,
@@ -21073,6 +20900,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
+"last_sound_response_cycle": 6,
 "last_stuck_math_audit_dispatched_cycle": 1,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21199,26 +21027,39 @@
 "plan_review_cadence_enabled": true,
 "post_advance_routing_pending": false,
 "previous_corr_lane_findings": {
-"BaseCliqueIncidences": {
+"BaseCliqueThroughVertex": {
 "v1": {
-"comments": "The imported definitions give the same nonempty maximal clique of minimum-degree vertices and the same two outside neighbor sets. The size bound and nonemptiness of K ensure Lean's natural-number subtractions agree with the TeX formulas for ell and |K|-1.",
+"comments": "The Lean conclusion asserts both existence and uniqueness: the inserted vertex belongs to the displayed finset, and every base clique containing it equals that finset. BaseClique uses inclusion maximality among cliques of minimum-degree vertices. The smaller-order hypothesis is unchanged in mathematical scope by the Lean universe choice, since any finite graph and its demand can be relabeled on a finite type in that universe.",
 "correspondence": {
 "decision": "PASS",
 "issues": []
 },
-"node": "BaseCliqueIncidences",
+"node": "BaseCliqueThroughVertex",
 "overall": "APPROVE",
-"summary": "BaseCliqueIncidences matches the TeX lemma's hypotheses and all four conclusions."
+"summary": "BaseCliqueThroughVertex matches its TeX statement: in a minimum counterexample, a minimum-degree vertex and all its minimum-degree neighbors form the unique base clique through that vertex."
 }
 }
 },
 "previous_paper_lane_findings": {},
-"previous_sound_lane_findings": {},
+"previous_sound_lane_findings": {
+"BaseCliqueIncidences": {
+"v1": {
+"comments": "",
+"node": "BaseCliqueIncidences",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The cited definitions give the disjoint partition of each clique vertex's neighbors and both bounds on x_u. The degree identity gives the cardinality bound and the common U-neighbor count; double-counting the K-to-U adjacent pairs then gives the claimed sum."
+},
+"summary": "The NL proof establishes all conclusions from the cited definitions and meets the paper's detail floor."
+}
+}
+},
 "previous_substantiveness_lane_findings": {},
 "process_memory_seq": 3,
 "progress_history": {
 "last_dispatched_index": null,
-"next_index": 5,
+"next_index": 6,
 "snapshots": [
 {
 "present": [
@@ -21348,6 +21189,48 @@
 "$r": "d0f087ffa7953874"
 },
 "snapshot_index": 4
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SkewTurtle",
+"SpecialPalette",
+"SwitchablePalette",
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 5
 }
 ]
 },
@@ -21356,18 +21239,36 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 24,
+"request_seq": 28,
 "retry_outcome_kind": "None",
-"reviewer_comments": "BaseCliqueIncidences now requires only a finite simple graph and a base clique and concludes the size bound, per-vertex incidence count, pointwise incidence bounds, and double-count sum. It no longer imports BaseCliqueThroughVertex and passed substantiveness and correspondence in requests 22 and 23. The six consumers of the former degree conjunct now derive the bound locally from the canonical base clique through a minimum-degree neighbor; none re-exports that conjunct. An edge of a four-cycle is a base clique with ordinary incidence counts and an outside neighbor of the same degree, illustrating why the counting data are not a substitute for the path extension. Both target statements are unchanged. Re-adjudicate BaseCliqueThroughVertex against the current statements, then let normal correspondence proceed. Queue eligible soundness work on the revised incidence proof and the foundational Hall proof; do not assign a worker or reset any other evidence.",
+"reviewer_comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
 "reviewer_requested_sound_verifier_nodes": [
-"BaseCliqueIncidences",
-"MeasurableHall"
+"MeasurableHall",
+{
+"$s": "98afb9eda73c5d54"
+}
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
-"sound_approved_fingerprints": {},
+"sound_approved_fingerprints": {
+"BaseCliqueIncidences": {
+"$s": "8911b5aabe0fa84a"
+}
+},
 "sound_assessment_schema_version": 1,
-"sound_assessments": {},
+"sound_assessments": {
+"BaseCliqueIncidences": {
+"fingerprints": {
+"$r": "73984ea313cbd5bd"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+}
+},
 "sound_backlog_stability": {
 "AdmissibleBrooksDemand": {
 "own_tex_fingerprint": {
@@ -21730,7 +21631,9 @@
 "stable_since_snapshot_index": 1
 }
 },
-"sound_status": {},
+"sound_status": {
+"BaseCliqueIncidences": "Pass"
+},
 "stage": "Start",
 "stuck_math_audit": {
 "active": true,
@@ -21781,6 +21684,9 @@
 },
 "BaseCliqueStructuralBounds": {
 "$s": "f84e8a37fdfd1de9"
+},
+"BaseCliqueThroughVertex": {
+"$s": "ecdb60e9fa00dc54"
 },
 "ClosedNeighborhoodDemand": {
 "$s": "f776247039907567"
@@ -21940,7 +21846,7 @@
 "BaseCliqueOvercoloring": "Pass",
 "BaseCliqueSize": "Pass",
 "BaseCliqueStructuralBounds": "Pass",
-"BaseCliqueThroughVertex": "Unknown",
+"BaseCliqueThroughVertex": "Pass",
 "ClosedNeighborhoodDemand": "Pass",
 "ColoringIndependentBound": "Pass",
 "CycleCommonPalette": "Pass",
