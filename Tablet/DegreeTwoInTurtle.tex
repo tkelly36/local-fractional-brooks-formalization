@@ -4,41 +4,81 @@ for all vertices. Each degree-two vertex lies in $V_0\cup V_1$
 for some turtle $(V_i)_{i=0}^4$.
 \end{lemma}
 \begin{proof}
-If a vertex has degree two, the minimum degree is two by
-\noderef{NoSimplicialVertex}. Choose its base clique $K$ by
-\noderef{BaseCliqueThroughVertex}. By \noderef{BaseCliqueSize},
-$|K|\ge2$. By \noderef{BaseCliqueOutsidePositive} and
-\noderef{BaseCliqueIncidences}, $|K|+|A|+\ell=3$ with $\ell\ge1$,
-so $|K|=2$, $A=\varnothing$ and $\ell=1$. Choose the sole
-outside neighbor $u$ of one member $a$ of $K$, and let $v$ be
-the other member of $K$; $u$ misses $v$ as $A$ is empty.
-By \noderef{ExtractDangerousCycleBlowup}, there is a dangerous
-blowup with $V_0=\{a\}$, $V_1=\{v\}$, $V_4=\{u\}$ and $V_2$
-a nonempty subset of the single outside neighbor of $v$.
-By \noderef{DangerousCycleClassification} this is a turtle or
-a skew-turtle.
+Fix a vertex $v$ of degree two. Then the minimum degree $\delta$
+is two, since it is at least two by \noderef{NoSimplicialVertex}.
+Choose a base clique $K$ through $v$ by \noderef{BaseCliqueThroughVertex},
+and let $(A,U)$ be the sets of outside dominators and partial outside
+neighbors from \noderef{BaseCliqueNeighbors}. By \noderef{BaseCliqueSize},
+$2|K|\ge\delta+1=3$, so $|K|\ge2$. By \noderef{BaseCliqueOutsidePositive},
+$\ell=\delta+1-|K|-|A|$ is positive. Thus $|K|+|A|+\ell=3$ with
+$\ell\ge1$, forcing $|K|=2$, $A=\varnothing$ and $\ell=1$.
 
-If it is a skew-turtle, then its endpoints $u,w$ have degree three.
-These are adjacent to their respective degree-two neighbors
-and all of $V_3$, so $|V_3|\le2$. Since $|X|=2$ and all
-degrees on $T=V_2\cup V_3\cup V_4$ are at least two, $|V_3|$
-cannot be zero; if it were one, the endpoints would both be
-outside $X$ (whose members then have degree two), so
-$|X|\le1$. Thus $|V_3|=2$, both endpoints belong to $X$,
-and each member of $V_3$ has degree at least four because the
-only two degree-three vertices of $T$ are $u,w$. Its prescribed
-neighbors within the blowup are its mate and $u,w$; the
-degree-two vertices have their neighbors already specified, so
-there is no fourth neighbor inside. In particular there are vertices
-outside the union $S=\bigcup_i V_i$. Every vertex of $S\setminus V_3$
-has all its neighbors inside $S$ by its degree and the specified
-edges. The sets $S$ and $V(G)\setminus(S\setminus V_3)$ are both
-proper; their intersection $V_3$ is a clique and there are no
-edges between their exclusive sides. Their induced graphs have
-admissible restricted demands by \noderef{InducedAdmissibleBrooksDemand},
-and thus colorings by minimality, exact by
-\noderef{TrimFractionalColoring}. Apply \noderef{GlueColoringsOnClique}
-to obtain a coloring of $G$, a contradiction. So the extracted
-configuration is a turtle containing both members of $K$
-in its low-degree pair.
+Write $K=\{a,v\}$. Since $A$ is empty, any neighbor of a member of $K$
+lying outside $K$ belongs to $U$: it sees at least that member but cannot
+see all of $K$, by \noderef{BaseCliqueNeighbors}. By
+\noderef{BaseCliqueIncidences} each member of $K$ has exactly one neighbor
+in $U$. Let $u$ be the sole outside neighbor of $a$, and $w$ the sole
+outside neighbor of $v$. Then $u\in U$ and $u$ misses $v$, since otherwise
+$u$ would lie in $A$. Hence $v\in K\setminus N_G(u)$ and
+$K\cap N_G(u)=\{a\}$ has size $1=\ell$. These are the premises of
+\noderef{ExtractDangerousCycleBlowup}, which gives a dangerous blowup with
+$V_0=\{a\}$, $V_1=\{v\}$, $V_4=\{u\}$ and
+$\varnothing\ne V_2\subseteq N_G(v)\cap U=\{w\}$. Thus $V_2=\{w\}$.
+By \noderef{DangerousCycleClassification} this blowup is a turtle or a
+skew-turtle.
+
+Suppose it is a skew-turtle and choose the essential restriction witnessing
+\noderef{SkewTurtle}. By \noderef{EssentialCycleRestriction}, its vertices
+in $V_1,V_4,V_2$ are respectively $v,u,w$, since these parts are singletons.
+Put $T=V_2\cup V_3\cup V_4$ and $n=|T|$. In this restriction
+$X=\{x\in T:d_G(x)=n-1\}$, and the skew-turtle witness has $|X|=2$
+and $d_G(u)=d_G(w)=3$.
+
+By \noderef{DangerousCycleBlowup} the parts are pairwise disjoint and
+consecutive parts, including $V_4,V_0$, have clique union. Thus $u$ is
+adjacent to $a$ and all of $V_3$, while $w$ is adjacent to $v$ and all
+of $V_3$. These are $1+|V_3|$ distinct neighbors of each endpoint, so
+$|V_3|\le2$. Disjointness also gives $n=|V_3|+2$. If $n\le3$, then
+$n-1\le2$ excludes the degree-three endpoints $u,w$ from $X$.
+This would give $X\subseteq V_3$ with $|V_3|\le1$, contrary to $|X|=2$.
+Therefore $n=4$ and $V_3=\{p,q\}$ for distinct vertices $p,q$.
+Now $n-1=3$, so $u,w$ both belong to $X$ and exhaust it. Each of $p,q$
+is adjacent to its mate and to $u,w$, three distinct neighbors by
+disjointness. Since neither $p$ nor $q$ belongs to $X$, neither has
+degree three. Thus both have degree at least four.
+
+The consecutive-part edges give two distinct neighbors of each of $a,v$,
+which exhaust their degrees of two, and three distinct neighbors of each
+of $u,w$, which exhaust their degrees of three. Explicitly,
+\[
+  N_G(a)=\{v,u\},\qquad N_G(v)=\{a,w\},\qquad
+  N_G(u)=\{a,p,q\},\qquad N_G(w)=\{v,p,q\}.
+\]
+Let $S=\bigcup_{i=0}^4 V_i$. These equalities exclude all edges from
+$S\setminus V_3$ to $V(G)\setminus S$, as well as edges from $a$ or $v$
+to $p$ or $q$. Hence the only neighbors in $S$ of each of $p,q$ are
+its mate and $u,w$. Since each has degree at least four, each has a
+neighbor outside $S$, so $S$ is proper.
+
+Set $R=V(G)\setminus(S\setminus V_3)=(V(G)\setminus S)\cup V_3$.
+The set $R$ is proper because it omits $a$. The sets $S,R$ cover
+$V(G)$ and intersect in $V_3$, which is a clique since $V_2\cup V_3$
+is a clique. Their exclusive sides are $S\setminus V_3$ and
+$V(G)\setminus S$, and there is no edge between them by the
+neighborhood equalities above.
+
+By \noderef{MinimumBrooksCounterexample}, $f$ is admissible on $G$.
+Thus $f|_S$ and $f|_R$ are admissible on $G[S]$ and $G[R]$, respectively,
+by \noderef{InducedAdmissibleBrooksDemand}. These induced graphs have
+strictly fewer vertices than $G$ because $S$ and $R$ are proper and
+$G$ is finite. The smaller-order clause of \noderef{MinimumBrooksCounterexample}
+therefore gives a coloring meeting the restricted demands on each side.
+Trim each coloring to exact masses by \noderef{TrimFractionalColoring}.
+The cover, clique intersection and absence of edges between the exclusive
+sides allow us to apply \noderef{GlueColoringsOnClique}, with no assumption
+that the two exact colorings already agree on $V_3$. It gives an exact
+coloring of $G$, contradicting the noncolorability clause of
+\noderef{MinimumBrooksCounterexample}, since exact masses meet the demands.
+Hence the extracted blowup is a turtle, and the original vertex $v$
+lies in $V_1\subseteq V_0\cup V_1$.
 \end{proof}
