@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ExistsOptimizedReduction passed Sound. BaseCliqueStructuralBounds is the held target and is dispatchable for its first Sound check, with no worker assignment or reset warranted.",
-    "comments": "Check the incidence and clique-size hypotheses, then the extraction and classification for a vertex u in U with at least ell neighbors in K. The classified parts give ell <= |V_0| = |V_2| <= ell and 2|V_0| = delta. When ell = 1, use nonemptiness of K and the incidence count to produce such a u, so the same equality contradicts delta >= 3. Treat ell > 0 and delta >= 3 as hypotheses of this node, not claims it must prove.",
+    "reason": "BaseCliqueStructuralBounds passed Sound. BaseCliqueOvercoloring is the only remaining listed Sound obligation, is the held target, and is dispatchable for its first check without a worker turn.",
+    "comments": "Check that the overcolor demand is admissible on H = G-K before applying minimality, and that trimming produces exact masses. In the comparison f_K(u) >= f(u), distinguish admissibility of the original demand on G from admissibility of f_K on H. Check where the original vertex bound is obtained and where absence of simplicial vertices bounds clique size in G. For f_K(u) >= 1/(d_H(u)+1), use the separate neighbor count within H.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "BaseCliqueStructuralBounds"
+      "BaseCliqueOvercoloring"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,14 +17,19 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 812,
-        "end_line": 814,
-        "reason": "The final base-clique structural argument from extraction and classification."
+        "start_line": 819,
+        "end_line": 831,
+        "reason": "Section 6 defines the overcolor demand and uses minimality and demand domination."
+      },
+      {
+        "start_line": 928,
+        "end_line": 932,
+        "reason": "The lower bound in terms of the induced degree is used in the lost-color average."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper uses the clique-size bound for the upper bound on ell. If the largest outside neighbor count is at least ell, the extracted blowup forces that count to equal the size of V_2, which is at most ell, and both equal delta/2. The same equality excludes ell = 1 after the separate positive-ell and minimum-degree lemmas. The tablet uses the pointwise version of that argument."
+      "basis_summary": "Section 6 defines f_K by a maximum of the local clique size and a degree term on G-K, uses minimality for the overcoloring, and compares f_K with the original demand before reducing the palettes. The final average also needs f_K at least the reciprocal of one plus the degree in G-K, a separate bound from the clique-size estimate inside that induced graph."
     }
   },
   "response": {
@@ -36,10 +41,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check the incidence and clique-size hypotheses, then the extraction and classification for a vertex u in U with at least ell neighbors in K. The classified parts give ell <= |V_0| = |V_2| <= ell and 2|V_0| = delta. When ell = 1, use nonemptiness of K and the incidence count to produce such a u, so the same equality contradicts delta >= 3. Treat ell > 0 and delta >= 3 as hypotheses of this node, not claims it must prove.",
+    "comments": "Check that the overcolor demand is admissible on H = G-K before applying minimality, and that trimming produces exact masses. In the comparison f_K(u) >= f(u), distinguish admissibility of the original demand on G from admissibility of f_K on H. Check where the original vertex bound is obtained and where absence of simplicial vertices bounds clique size in G. For f_K(u) >= 1/(d_H(u)+1), use the separate neighbor count within H.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 55,
+    "cycle": 56,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -53,20 +58,25 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 814,
-        "reason": "The final base-clique structural argument from extraction and classification.",
-        "start_line": 812
+        "end_line": 831,
+        "reason": "Section 6 defines the overcolor demand and uses minimality and demand domination.",
+        "start_line": 819
+      },
+      {
+        "end_line": 932,
+        "reason": "The lower bound in terms of the induced degree is used in the lost-color average.",
+        "start_line": 928
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper uses the clique-size bound for the upper bound on ell. If the largest outside neighbor count is at least ell, the extracted blowup forces that count to equal the size of V_2, which is at most ell, and both equal delta/2. The same equality excludes ell = 1 after the separate positive-ell and minimum-degree lemmas. The tablet uses the pointwise version of that argument.",
+      "basis_summary": "Section 6 defines f_K by a maximum of the local clique size and a degree term on G-K, uses minimality for the overcoloring, and compares f_K with the original demand before reducing the palettes. The final average also needs f_K at least the reciprocal of one plus the degree in G-K, a separate bound from the clique-size estimate inside that induced graph.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ExistsOptimizedReduction passed Sound. BaseCliqueStructuralBounds is the held target and is dispatchable for its first Sound check, with no worker assignment or reset warranted.",
-    "request_id": 138,
+    "reason": "BaseCliqueStructuralBounds passed Sound. BaseCliqueOvercoloring is the only remaining listed Sound obligation, is the held target, and is dispatchable for its first check without a worker turn.",
+    "request_id": 140,
     "request_sound_verifier_nodes": [
-      "BaseCliqueStructuralBounds"
+      "BaseCliqueOvercoloring"
     ],
     "reset": "None",
     "reset_blockers": [],
@@ -76,5 +86,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_138_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_140_decision.context.json"
 }
