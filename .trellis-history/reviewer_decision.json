@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueThroughVertex passed Sound. Verify BaseCliqueSize next: it combines the now-verified clique description with the bound on higher-degree neighbors.",
-    "comments": "Check BaseCliqueSize at a vertex v of K. The other members of K are exactly v's minimum-degree neighbors, so k+r=delta+1 where r counts its strictly higher-degree neighbors. Apply the strict bound from MinimumNeighborCount before rounding to the integer bound 2k>=delta+1. Neither estimate needs a tight-demand hypothesis. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "reason": "BaseCliqueSize passed Sound. Verify BaseCliqueOutsidePositive next; its positive outside-neighbor count is needed for the degree-two argument and the later base-clique bounds.",
+    "comments": "Check the ell=0 contradiction. The closed neighborhood of each base-clique vertex is then K union A, so nonsimpliciality yields two distinct nonadjacent dominators. Check that the merged rational demand is admissible, including the original admissibility used for unchanged vertices and cliques, and that the new vertex's palette really lies in both endpoint lists. Check the individual list estimates via SmallLowDegreePalette with n=delta+1 and m=|K|, and then the strict SinkCliqueOverlap bound at d=delta, whose threshold is at most the merged palette mass by 2|K|>=delta+1. No worker assignment or reset. Leave the downstream skew-turtle separator task and held MinimumDegreeThree obligation live.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "BaseCliqueSize"
+      "BaseCliqueOutsidePositive"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,20 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 714,
-        "end_line": 729,
-        "reason": "The Section 5 base-clique size estimate, its integer consequence, and its use before proving positivity of the outside-neighbor count."
+        "start_line": 731,
+        "end_line": 761,
+        "reason": "Section 5's proof of positive ell: identification of nonadjacent dominators, admissibility on the modified graph, and the sink-clique contradiction."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper subtracts the higher-degree-neighbor bound from delta+1, using the description of the base clique through a minimum-degree vertex. Specializing to epsilon=1/2 gives the strict size estimate, and integrality gives the second bound."
+      "basis_summary": "When ell=0 the paper merges two nonadjacent dominators after deleting the base clique. Smaller-order colorability produces shared available color, and the degree estimates give enough color in each individual list to apply the strict sink bound."
     },
     "stuck_math_audit": {
-      "notes": "Continue verifying the dependencies of the degree-two argument in the audit's order. The path-clique proof now passes, while the separator task remains live.",
+      "notes": "The size bound is verified. Continue with positivity before extraction and the degree-two argument; the separator audit task is not yet complete.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-37-request-97/probe.lean",
-        "result": "Scratch check passed: k+r=delta+1 and 4r<2delta+3 imply both 2delta+1<4k and delta+1<=2k. This checks the exact arithmetic after clearing denominators."
+        "path": ".trellis/stuck-math-audit/cycle-38-request-99/probe.lean",
+        "result": "Scratch check passed. The strict sink threshold is bounded above by the merged demand when 2k>=delta+1. The normalized clique bound at the merged vertex sums to one for every clique size at least one, including a singleton."
       }
     }
   },
@@ -43,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check BaseCliqueSize at a vertex v of K. The other members of K are exactly v's minimum-degree neighbors, so k+r=delta+1 where r counts its strictly higher-degree neighbors. Apply the strict bound from MinimumNeighborCount before rounding to the integer bound 2k>=delta+1. Neither estimate needs a tight-demand hypothesis. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "comments": "Check the ell=0 contradiction. The closed neighborhood of each base-clique vertex is then K union A, so nonsimpliciality yields two distinct nonadjacent dominators. Check that the merged rational demand is admissible, including the original admissibility used for unchanged vertices and cliques, and that the new vertex's palette really lies in both endpoint lists. Check the individual list estimates via SmallLowDegreePalette with n=delta+1 and m=|K|, and then the strict SinkCliqueOverlap bound at d=delta, whose threshold is at most the merged palette mass by 2|K|>=delta+1. No worker assignment or reset. Leave the downstream skew-turtle separator task and held MinimumDegreeThree obligation live.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 37,
+    "cycle": 38,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -60,34 +60,34 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 729,
-        "reason": "The Section 5 base-clique size estimate, its integer consequence, and its use before proving positivity of the outside-neighbor count.",
-        "start_line": 714
+        "end_line": 761,
+        "reason": "Section 5's proof of positive ell: identification of nonadjacent dominators, admissibility on the modified graph, and the sink-clique contradiction.",
+        "start_line": 731
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper subtracts the higher-degree-neighbor bound from delta+1, using the description of the base clique through a minimum-degree vertex. Specializing to epsilon=1/2 gives the strict size estimate, and integrality gives the second bound.",
+      "basis_summary": "When ell=0 the paper merges two nonadjacent dominators after deleting the base clique. Smaller-order colorability produces shared available color, and the degree estimates give enough color in each individual list to apply the strict sink bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueThroughVertex passed Sound. Verify BaseCliqueSize next: it combines the now-verified clique description with the bound on higher-degree neighbors.",
-    "request_id": 97,
+    "reason": "BaseCliqueSize passed Sound. Verify BaseCliqueOutsidePositive next; its positive outside-neighbor count is needed for the degree-two argument and the later base-clique bounds.",
+    "request_id": 99,
     "request_sound_verifier_nodes": [
-      "BaseCliqueSize"
+      "BaseCliqueOutsidePositive"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Continue verifying the dependencies of the degree-two argument in the audit's order. The path-clique proof now passes, while the separator task remains live.",
+      "notes": "The size bound is verified. Continue with positivity before extraction and the degree-two argument; the separator audit task is not yet complete.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-37-request-97/probe.lean",
-        "result": "Scratch check passed: k+r=delta+1 and 4r<2delta+3 imply both 2delta+1<4k and delta+1<=2k. This checks the exact arithmetic after clearing denominators."
+        "path": ".trellis/stuck-math-audit/cycle-38-request-99/probe.lean",
+        "result": "Scratch check passed. The strict sink threshold is bounded above by the merged demand when 2k>=delta+1. The normalized clique bound at the merged vertex sums to one for every clique size at least one, including a singleton."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_97_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_99_decision.context.json"
 }
