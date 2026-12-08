@@ -44,7 +44,7 @@
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | open |
-| MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | open |
+| MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | closed |
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 34/60 closed
+**Summary:** 35/60 closed

@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "OverweightSetDegreeBound closed directly without new nodes. MinimumNeighborDegree now has both prerequisites closed and supplies the degree cap used in SwitchablePalettePositive and EssentialCycleBounds.",
-    "comments": "Close the Lean proof body of MinimumNeighborDegree. Separate equal-degree neighbors, for which the integer bound is immediate, from the strictly higher-degree case. In the latter case take X = insert v (G.neighborFinset v) and Y its filter of degree-delta vertices. Looplessness gives X.card = delta+1; u belongs to X but not Y, so Y.card <= delta. Rewrite the X-sum using Finset.sum_insert and ClosedNeighborhoodDemand, then apply OverweightSetDegreeBound using h.admissible from the specific minimum counterexample. On X outside Y, minimum degree and integrality give degree >= delta+1. For the numerical cap, over the rationals bound q = 3/2 - Y.card/(delta+1/2) below by (delta+3/2)/(2*(delta+1/2)) > 0. Clear positive denominators to show (delta+3/2)/q <= 2*(delta+1/2), so degree(u) < 2*delta+1/2; use integrality to conclude. Preserve the signature, TeX, and imports, with no new nodes.",
+    "reason": "MinimumNeighborDegree closed directly. SwitchablePalettePositive now has all prerequisites closed, including the full-clique list deficit and the degree cap, and supplies the positive-measure palette for the later exchanges.",
+    "comments": "Close the Lean proof body of SwitchablePalettePositive. Let A be the palette of u, W the union over the other colored neighbors of v, r the mass of A intersect W, and a = 1/(delta+1/2). Identify the palette union seen at v with A union W by erasing u from the filtered neighbor finset. Use finite subadditivity and the union/intersection identity to subtract r from the upper bound on seen mass. Reuse the outside-neighbor count and degree estimate pattern from the proof of BaseCliqueListDeficit to get mass(L(v)) >= (k-1/2)*a+r. For the removed mass it suffices to use Z = L(K) minus L(v): the strict full-union deficit gives r + mass(Z) < a/2, and A is disjoint from L(v) by adjacency, so A intersect (L(K) union W) is contained in Z union (A intersect W). Use containment in [0,1] for finite-measure side conditions. Exactness and MinimumNeighborDegree give mass(A) >= 1/(2*delta+1/2) > a/2. Preserve the signature, TeX, and imports; keep the measure bookkeeping local.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "MinimumNeighborDegree",
-    "next_active_coarse": "MinimumNeighborDegree",
+    "next_active": "SwitchablePalettePositive",
+    "next_active_coarse": "SwitchablePalettePositive",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 267,
-        "end_line": 275,
-        "reason": "The overweight-set inequality and the specialized degree bound for neighbors of minimum-degree vertices."
-      },
-      {
-        "start_line": 292,
-        "end_line": 293,
-        "reason": "The proof specializes to a closed neighborhood and rounds the strict rational estimate using integer degrees."
+        "start_line": 852,
+        "end_line": 875,
+        "reason": "Repeated color, the full-clique list deficit, and the neighbor-degree bound imply strictly positive switchable mass."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper takes X to be the closed neighborhood and applies the overweight-set estimate to a vertex outside the minimum-degree part. This also supplies the cardinal bound on that part. At epsilon = 1/2 the strict bound by 2*delta+1/2 rounds to 2*delta; equal-degree neighbors already satisfy that conclusion."
+      "basis_summary": "Repeated color is counted twice in the naive seen-mass sum and improves the individual list bound. The deficient full union then bounds the mass removed from the outside neighbor, and the degree cap makes its original palette larger than that bound. This argument only uses exactness of the coloring at this step."
     }
   },
   "response": {
@@ -40,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of MinimumNeighborDegree. Separate equal-degree neighbors, for which the integer bound is immediate, from the strictly higher-degree case. In the latter case take X = insert v (G.neighborFinset v) and Y its filter of degree-delta vertices. Looplessness gives X.card = delta+1; u belongs to X but not Y, so Y.card <= delta. Rewrite the X-sum using Finset.sum_insert and ClosedNeighborhoodDemand, then apply OverweightSetDegreeBound using h.admissible from the specific minimum counterexample. On X outside Y, minimum degree and integrality give degree >= delta+1. For the numerical cap, over the rationals bound q = 3/2 - Y.card/(delta+1/2) below by (delta+3/2)/(2*(delta+1/2)) > 0. Clear positive denominators to show (delta+3/2)/q <= 2*(delta+1/2), so degree(u) < 2*delta+1/2; use integrality to conclude. Preserve the signature, TeX, and imports, with no new nodes.",
+    "comments": "Close the Lean proof body of SwitchablePalettePositive. Let A be the palette of u, W the union over the other colored neighbors of v, r the mass of A intersect W, and a = 1/(delta+1/2). Identify the palette union seen at v with A union W by erasing u from the filtered neighbor finset. Use finite subadditivity and the union/intersection identity to subtract r from the upper bound on seen mass. Reuse the outside-neighbor count and degree estimate pattern from the proof of BaseCliqueListDeficit to get mass(L(v)) >= (k-1/2)*a+r. For the removed mass it suffices to use Z = L(K) minus L(v): the strict full-union deficit gives r + mass(Z) < a/2, and A is disjoint from L(v) by adjacency, so A intersect (L(K) union W) is contained in Z union (A intersect W). Use containment in [0,1] for finite-measure side conditions. Exactness and MinimumNeighborDegree give mass(A) >= 1/(2*delta+1/2) > a/2. Preserve the signature, TeX, and imports; keep the measure bookkeeping local.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 70,
+    "cycle": 71,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "MinimumNeighborDegree",
-    "next_active_coarse": "MinimumNeighborDegree",
+    "next_active": "SwitchablePalettePositive",
+    "next_active_coarse": "SwitchablePalettePositive",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 275,
-        "reason": "The overweight-set inequality and the specialized degree bound for neighbors of minimum-degree vertices.",
-        "start_line": 267
-      },
-      {
-        "end_line": 293,
-        "reason": "The proof specializes to a closed neighborhood and rounds the strict rational estimate using integer degrees.",
-        "start_line": 292
+        "end_line": 875,
+        "reason": "Repeated color, the full-clique list deficit, and the neighbor-degree bound imply strictly positive switchable mass.",
+        "start_line": 852
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper takes X to be the closed neighborhood and applies the overweight-set estimate to a vertex outside the minimum-degree part. This also supplies the cardinal bound on that part. At epsilon = 1/2 the strict bound by 2*delta+1/2 rounds to 2*delta; equal-degree neighbors already satisfy that conclusion.",
+      "basis_summary": "Repeated color is counted twice in the naive seen-mass sum and improves the individual list bound. The deficient full union then bounds the mass removed from the outside neighbor, and the degree cap makes its original palette larger than that bound. This argument only uses exactness of the coloring at this step.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "OverweightSetDegreeBound closed directly without new nodes. MinimumNeighborDegree now has both prerequisites closed and supplies the degree cap used in SwitchablePalettePositive and EssentialCycleBounds.",
-    "request_id": 170,
+    "reason": "MinimumNeighborDegree closed directly. SwitchablePalettePositive now has all prerequisites closed, including the full-clique list deficit and the degree cap, and supplies the positive-measure palette for the later exchanges.",
+    "request_id": 172,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_170_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_172_decision.context.json"
 }
