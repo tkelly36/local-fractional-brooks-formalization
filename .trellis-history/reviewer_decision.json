@@ -1,15 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on MinimumNeighborDegree and request the first Sound review of the held, dispatch-eligible MinimumNeighborCount.",
-    "comments": "MinimumNeighborCount groups the delta+1 vertices of the closed neighborhood into r higher-degree vertices and delta+1-r degree-delta vertices; the center belongs to the latter group. The strict lower bound on total demand and admissibility's two upper bounds give r < (delta+3/2)/2. This count supports BaseCliqueSize once the minimum-degree vertices form the base clique. There is no evidence warranting a worker repair or reset. Keep the separate classification proof-support task open.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "MinimumNeighborCount"
+    "reason": "The current Sound failure on MinimumNeighborCount is a missing proof-block citation that supplies admissibility. Assign the eligible blocker for a targeted proof-only repair.",
+    "comments": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the existing upper-bound step (lines 10-11), explicitly derive that f is admissible for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then use the vertex inequality of \\noderef{AdmissibleBrooksDemand} on the two degree classes. The citation in the statement does not supply this proof step, and the definition of admissibility alone does not assert that this f is admissible. Retain the strict lower bound from ClosedNeighborhoodDemand, the two class counts, and the algebra. Both definitions are already in the import closure. Do not edit statements, imports, or Lean, and do not add nodes. Return the changed proof to Sound, leaving the separate classification task open.",
+    "task_blocker_ids": [
+      "soundness:node:MinimumNeighborCount:sound-v2:96c5ba013f387e79db4133ee2115ba001545c1e26db8b80a0c67313d982adde1"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "MinimumNeighborCount",
+    "next_mode": "targeted",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,25 +17,25 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 297,
-        "end_line": 317,
-        "reason": "The overweight-set count and its specialization to the closed neighborhood."
+        "start_line": 232,
+        "end_line": 240,
+        "reason": "The counterexample's vertex and clique bounds and its strict neighborhood demand."
       },
       {
-        "start_line": 714,
-        "end_line": 727,
-        "reason": "Application of the neighbor count to the base-clique size bound."
+        "start_line": 298,
+        "end_line": 317,
+        "reason": "The degree-group count and closed-neighborhood specialization."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The source bounds how many higher-degree vertices can be in an overweight set, and specializes to the closed neighborhood using the strict neighborhood demand bound. At epsilon=1/2 this gives the stated strict neighbor count, which is used with the minimum-degree clique lemma and integer rounding to bound the base-clique size."
+      "basis_summary": "The source makes admissible vertex demands an ambient hypothesis before applying those bounds to the two degree groups in the overweight neighborhood. The repair names the corresponding defining clause in the proof without changing the count or its strictness."
     },
     "stuck_math_audit": {
-      "notes": "Scratch Lean confirmed the strict numerical estimate and the downstream rounding, conditional on the neighborhood partition. It does not independently verify the graph or demand argument. The classification proof-support task has not been completed.",
+      "notes": "The verifier found no quantitative gap. Scratch Lean confirmed that the existing minimum-counterexample definition supplies the vertex bound through its admissibility field, so a citation and explicit inference suffice. The separate classification proof-support task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-21-request-61/probe.lean",
-        "result": "Local scratch check passed for the two-group count inequality over the rationals and for delta+1 <= 2*k from the natural-number identity k+r=delta+1."
+        "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
+        "result": "Local scratch check passed for the exact dependency chain h.admissible.1 v. This is not a proof of the full node."
       }
     }
   },
@@ -48,10 +48,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "MinimumNeighborCount groups the delta+1 vertices of the closed neighborhood into r higher-degree vertices and delta+1-r degree-delta vertices; the center belongs to the latter group. The strict lower bound on total demand and admissibility's two upper bounds give r < (delta+3/2)/2. This count supports BaseCliqueSize once the minimum-degree vertices form the base clique. There is no evidence warranting a worker repair or reset. Keep the separate classification proof-support task open.",
+    "comments": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the existing upper-bound step (lines 10-11), explicitly derive that f is admissible for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then use the vertex inequality of \\noderef{AdmissibleBrooksDemand} on the two degree classes. The citation in the statement does not supply this proof step, and the definition of admissibility alone does not assert that this f is admissible. Retain the strict lower bound from ClosedNeighborhoodDemand, the two class counts, and the algebra. Both definitions are already in the import closure. Do not edit statements, imports, or Lean, and do not add nodes. Return the changed proof to Sound, leaving the separate classification task open.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 21,
+    "cycle": 22,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -59,45 +59,53 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "MinimumNeighborCount",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 317,
-        "reason": "The overweight-set count and its specialization to the closed neighborhood.",
-        "start_line": 297
+        "end_line": 240,
+        "reason": "The counterexample's vertex and clique bounds and its strict neighborhood demand.",
+        "start_line": 232
       },
       {
-        "end_line": 727,
-        "reason": "Application of the neighbor count to the base-clique size bound.",
-        "start_line": 714
+        "end_line": 317,
+        "reason": "The degree-group count and closed-neighborhood specialization.",
+        "start_line": 298
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The source bounds how many higher-degree vertices can be in an overweight set, and specializes to the closed neighborhood using the strict neighborhood demand bound. At epsilon=1/2 this gives the stated strict neighbor count, which is used with the minimum-degree clique lemma and integer rounding to bound the base-clique size.",
+      "basis_summary": "The source makes admissible vertex demands an ambient hypothesis before applying those bounds to the two degree groups in the overweight neighborhood. The repair names the corresponding defining clause in the proof without changing the count or its strictness.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on MinimumNeighborDegree and request the first Sound review of the held, dispatch-eligible MinimumNeighborCount.",
-    "request_id": 61,
-    "request_sound_verifier_nodes": [
-      "MinimumNeighborCount"
-    ],
+    "reason": "The current Sound failure on MinimumNeighborCount is a missing proof-block citation that supplies admissibility. Assign the eligible blocker for a targeted proof-only repair.",
+    "request_id": 63,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Scratch Lean confirmed the strict numerical estimate and the downstream rounding, conditional on the neighborhood partition. It does not independently verify the graph or demand argument. The classification proof-support task has not been completed.",
+      "notes": "The verifier found no quantitative gap. Scratch Lean confirmed that the existing minimum-counterexample definition supplies the vertex bound through its admissibility field, so a citation and explicit inference suffice. The separate classification proof-support task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-21-request-61/probe.lean",
-        "result": "Local scratch check passed for the two-group count inequality over the rationals and for delta+1 <= 2*k from the natural-number identity k+r=delta+1."
+        "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
+        "result": "Local scratch check passed for the exact dependency chain h.admissible.1 v. This is not a proof of the full node."
       }
     },
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:96c5ba013f387e79db4133ee2115ba001545c1e26db8b80a0c67313d982adde1",
+        "kind": "Soundness",
+        "object": {
+          "node": "MinimumNeighborCount",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_61_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_63_decision.context.json"
 }

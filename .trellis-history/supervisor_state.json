@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 81,
+"event_count": 84,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -998,6 +998,61 @@
 {
 "$r": "369a368db097b430"
 }
+],
+"0221f1328571f330": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
 ],
 "022a54ddd2df0531": {
 "AvailablePalette": {
@@ -20770,17 +20825,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "MinimumNeighborCount",
 "committed": {
 "$r": "e3507d5e220b6fb6"
 },
-"cycle": 21,
+"cycle": 22,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "MinimumNeighborCount",
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -20935,9 +20990,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 21,
+"cycle": 22,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 21,
+"cycles_since_clean": 22,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21066,7 +21121,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 21,
+"last_sound_response_cycle": 22,
 "last_stuck_math_audit_dispatched_cycle": 11,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21186,8 +21241,43 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "MinimumNeighborCount",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 240,
+"reason": "The counterexample's vertex and clique bounds and its strict neighborhood demand.",
+"start_line": 232
+},
+{
+"end_line": 317,
+"reason": "The degree-group count and closed-neighborhood specialization.",
+"start_line": 298
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "baaef43daeb71373"
+},
+"kind": "Soundness",
+"object": {
+"node": "MinimumNeighborCount",
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21230,6 +21320,18 @@
 "explanation": "The compact allocation problem attains a maximum. From a deficient request, a reachable row with slack permits a feasible increase along a simple path. If there is no such row, the reachable indices receive exactly the mass of their list union by \\noderef{PaletteCellPartition}, contradicting the Hall bound. Successive applications of \\noderef{ExactPaletteSubset} to measurable remainders realize the allocation with literal disjointness and the requested masses."
 },
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
+}
+},
+"MinimumNeighborCount": {
+"v1": {
+"comments": "1. At lines 10-11, explicitly obtain admissibility of f from \\noderef{MinimumBrooksCounterexample} before applying the vertex bounds in \\noderef{AdmissibleBrooksDemand}. No other blocking gap was found: the loopless closed neighborhood has delta+1 vertices, the center has degree delta, and the two degree classes give the displayed bound. Clearing positive denominators gives the stated strict inequality at the paper's detail level.",
+"node": "MinimumNeighborCount",
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The upper bound uses the admissibility of f, which follows from the definition in \\noderef{MinimumBrooksCounterexample}. That definition is cited only in the statement. The proof cites the definition of admissibility, but that alone does not supply the admissibility of this pair."
+},
+"summary": "The counting argument and strict inequality check out, but the proof block omits a required definition citation."
 }
 },
 "MinimumNeighborDegree": {
@@ -21365,7 +21467,7 @@
 "process_memory_seq": 4,
 "progress_history": {
 "last_dispatched_index": 9,
-"next_index": 21,
+"next_index": 22,
 "snapshots": [
 {
 "present": [
@@ -21998,62 +22100,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-{
-"$s": "f73fdf2b26d03cb9"
+"progressed": {
+"$r": "0221f1328571f330"
 },
-"DangerousCycleBlowup",
-"Demand",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-"FractionalColoring",
-"GlueFractionalColoring",
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 20
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "0221f1328571f330"
+},
+"snapshot_index": 21
 }
 ]
 },
@@ -22062,12 +22121,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 61,
+"request_seq": 63,
 "retry_outcome_kind": "None",
-"reviewer_comments": "MinimumNeighborCount groups the delta+1 vertices of the closed neighborhood into r higher-degree vertices and delta+1-r degree-delta vertices; the center belongs to the latter group. The strict lower bound on total demand and admissibility's two upper bounds give r < (delta+3/2)/2. This count supports BaseCliqueSize once the minimum-degree vertices form the base clique. There is no evidence warranting a worker repair or reset. Keep the separate classification proof-support task open.",
-"reviewer_requested_sound_verifier_nodes": [
-"MinimumNeighborCount"
-],
+"reviewer_comments": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the existing upper-bound step (lines 10-11), explicitly derive that f is admissible for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then use the vertex inequality of \\noderef{AdmissibleBrooksDemand} on the two degree classes. The citation in the statement does not supply this proof step, and the definition of admissibility alone does not assert that this f is admissible. Retain the strict lower bound from ClosedNeighborhoodDemand, the two class counts, and the algebra. Both definitions are already in the import closure. Do not edit statements, imports, or Lean, and do not add nodes. Return the changed proof to Sound, leaving the separate classification task open.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -22076,6 +22133,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"MinimumNeighborCount": {
+"$s": "baaef43daeb71373"
 },
 "MinimumNeighborDegree": {
 "$s": "5eff6777dee0dab4"
@@ -22131,6 +22191,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"MinimumNeighborCount": {
+"fingerprints": {
+"$r": "d46df173995345fb"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 },
 "MinimumNeighborDegree": {
 "fingerprints": {
@@ -22608,6 +22677,7 @@
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
 "MeasurableHall": "Pass",
+"MinimumNeighborCount": "Fail",
 "MinimumNeighborDegree": "Pass",
 "NoSimplicialVertex": "Pass",
 "OverweightSetDegreeBound": "Pass",
@@ -22979,7 +23049,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
