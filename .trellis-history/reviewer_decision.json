@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The current Sound failure on MinimumNeighborCount is a missing proof-block citation that supplies admissibility. Assign the eligible blocker for a targeted proof-only repair.",
-    "comments": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the existing upper-bound step (lines 10-11), explicitly derive that f is admissible for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then use the vertex inequality of \\noderef{AdmissibleBrooksDemand} on the two degree classes. The citation in the statement does not supply this proof step, and the definition of admissibility alone does not assert that this f is admissible. Retain the strict lower bound from ClosedNeighborhoodDemand, the two class counts, and the algebra. Both definitions are already in the import closure. Do not edit statements, imports, or Lean, and do not add nodes. Return the changed proof to Sound, leaving the separate classification task open.",
+    "reason": "The intervening audit did not edit MinimumNeighborCount. Its pinned Sound failure still applies to the unchanged proof, and the node is eligible for the audit's targeted proof-only repair.",
+    "comments": "Carry out repair-minimum-neighbor-count in the proof block of Tablet/MinimumNeighborCount.tex only. At lines 10-11 derive that f is admissible for G by citing the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand} separately to the delta+1-r vertices of degree delta and the r vertices of degree at least delta+1. ClosedNeighborhoodDemand provides the strict lower bound, not the admissibility needed for the upper bound. Retain the existing denominator calculation and arbitrary admissible demand. Leave the theorem statement, Lean file, and imports unchanged. Send the changed proof to Sound; do not reset the recorded failure or check the unchanged text again. Leave classify-blowups and support-skew-turtle-gluing open for their respective dependencies.",
     "task_blocker_ids": [
       "soundness:node:MinimumNeighborCount:sound-v2:96c5ba013f387e79db4133ee2115ba001545c1e26db8b80a0c67313d982adde1"
     ],
@@ -18,24 +18,24 @@
     "paper_focus_ranges": [
       {
         "start_line": 232,
-        "end_line": 240,
-        "reason": "The counterexample's vertex and clique bounds and its strict neighborhood demand."
+        "end_line": 232,
+        "reason": "Admissible vertex and clique demands in the minimum-counterexample setup."
       },
       {
         "start_line": 298,
         "end_line": 317,
-        "reason": "The degree-group count and closed-neighborhood specialization."
+        "reason": "The two-group demand estimate and the strict higher-degree neighbor count."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The source makes admissible vertex demands an ambient hypothesis before applying those bounds to the two degree groups in the overweight neighborhood. The repair names the corresponding defining clause in the proof without changing the count or its strictness."
+      "basis_summary": "The manuscript supplies admissible demands in the Section 3.2 setup and uses their vertex bounds to estimate the two degree groups. The strict lower bound comes from the closed-neighborhood proposition. The audit's repair makes the first dependency explicit and leaves the stated inequality unchanged."
     },
     "stuck_math_audit": {
-      "notes": "The verifier found no quantitative gap. Scratch Lean confirmed that the existing minimum-counterexample definition supplies the vertex bound through its admissibility field, so a citation and explicit inference suffice. The separate classification proof-support task remains open.",
+      "notes": "The new audit confirms the earlier local finding. Burst history shows an audit, not a worker attempt, since the previous review; the live proof and blocker fingerprint are unchanged. None of the three current audit tasks is complete.",
       "reviewer_lean_product": {
         "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
-        "result": "Local scratch check passed for the exact dependency chain h.admissible.1 v. This is not a proof of the full node."
+        "result": "Reran the local scratch check successfully: h.admissible.1 v derives the required bound from the existing definitions. This is not a Sound verdict or a proof of the full node."
       }
     }
   },
@@ -48,10 +48,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the existing upper-bound step (lines 10-11), explicitly derive that f is admissible for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then use the vertex inequality of \\noderef{AdmissibleBrooksDemand} on the two degree classes. The citation in the statement does not supply this proof step, and the definition of admissibility alone does not assert that this f is admissible. Retain the strict lower bound from ClosedNeighborhoodDemand, the two class counts, and the algebra. Both definitions are already in the import closure. Do not edit statements, imports, or Lean, and do not add nodes. Return the changed proof to Sound, leaving the separate classification task open.",
+    "comments": "Carry out repair-minimum-neighbor-count in the proof block of Tablet/MinimumNeighborCount.tex only. At lines 10-11 derive that f is admissible for G by citing the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand} separately to the delta+1-r vertices of degree delta and the r vertices of degree at least delta+1. ClosedNeighborhoodDemand provides the strict lower bound, not the admissibility needed for the upper bound. Retain the existing denominator calculation and arbitrary admissible demand. Leave the theorem statement, Lean file, and imports unchanged. Send the changed proof to Sound; do not reset the recorded failure or check the unchanged text again. Leave classify-blowups and support-skew-turtle-gluing open for their respective dependencies.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 22,
+    "cycle": 23,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -65,33 +65,33 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 240,
-        "reason": "The counterexample's vertex and clique bounds and its strict neighborhood demand.",
+        "end_line": 232,
+        "reason": "Admissible vertex and clique demands in the minimum-counterexample setup.",
         "start_line": 232
       },
       {
         "end_line": 317,
-        "reason": "The degree-group count and closed-neighborhood specialization.",
+        "reason": "The two-group demand estimate and the strict higher-degree neighbor count.",
         "start_line": 298
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The source makes admissible vertex demands an ambient hypothesis before applying those bounds to the two degree groups in the overweight neighborhood. The repair names the corresponding defining clause in the proof without changing the count or its strictness.",
+      "basis_summary": "The manuscript supplies admissible demands in the Section 3.2 setup and uses their vertex bounds to estimate the two degree groups. The strict lower bound comes from the closed-neighborhood proposition. The audit's repair makes the first dependency explicit and leaves the stated inequality unchanged.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The current Sound failure on MinimumNeighborCount is a missing proof-block citation that supplies admissibility. Assign the eligible blocker for a targeted proof-only repair.",
-    "request_id": 63,
+    "reason": "The intervening audit did not edit MinimumNeighborCount. Its pinned Sound failure still applies to the unchanged proof, and the node is eligible for the audit's targeted proof-only repair.",
+    "request_id": 65,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The verifier found no quantitative gap. Scratch Lean confirmed that the existing minimum-counterexample definition supplies the vertex bound through its admissibility field, so a citation and explicit inference suffice. The separate classification proof-support task remains open.",
+      "notes": "The new audit confirms the earlier local finding. Burst history shows an audit, not a worker attempt, since the previous review; the live proof and blocker fingerprint are unchanged. None of the three current audit tasks is complete.",
       "reviewer_lean_product": {
         "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
-        "result": "Local scratch check passed for the exact dependency chain h.admissible.1 v. This is not a proof of the full node."
+        "result": "Reran the local scratch check successfully: h.admissible.1 v derives the required bound from the existing definitions. This is not a Sound verdict or a proof of the full node."
       }
     },
     "task_blockers": [
@@ -107,5 +107,5 @@
     ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_63_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_65_decision.context.json"
 }
