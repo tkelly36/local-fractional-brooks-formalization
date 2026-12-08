@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 117,
+"event_count": 120,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -69,7 +69,6 @@
 "0c2b0b322022c9fb": "{\"own_tex\":\"4dafb8c3e9cd6729fb42d287fe585ce139867004ddf2a7fa1ec0ee724c1f6464\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "0c83ad92c7f9a0b3": "{\"own_tex\":\"d7db1a3c5b90cff6fcb7687f0711f46abe86abf1b81734ba477ae013eabb306f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "0d7e36fb25b59937": "worker-result-local-closure-issuance-cycle-26",
-"0ddf448ac24f05ac": "plan review: the live plan was written at cycle 11 and has 1 task(s) still open \u2014 assess it against the Tablet as it stands and write the plan that fits",
 "0e959b2bbd683003": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
 "0ecc4de41c99f16d": "Tablet.TrimFractionalColoring",
 "0fec0b9239a8ea37": "BaseCliqueOutsidePositive",
@@ -199,6 +198,7 @@
 "3cebfd7a0c092330": "aaf94bf9170f1203f797697ee9a774da06c9501a72995d1f3137fe46b6175c52",
 "3da7ba7086f3e97b": "sound-v2:8a68007746f9f4d32a5b9893ea3993c3807e8c0b074e94f61f806c5570847515",
 "3dc0fd7e57c1d059": "93e71116af13a8c97119e2d743b64c9a02723c373ce45ea2f475c38b9cdbcffa",
+"3e336cf43186c3e2": "plan review: the live plan was written at cycle 23 and has 2 task(s) still open \u2014 assess it against the Tablet as it stands and write the plan that fits",
 "3e3f4ef97e71ccf1": "06584a356916f617e2048013cd84b7538f5a507055b49f924eccfd8ae8bdf312",
 "40dbcd91d84c1ff7": "fc7eda50a95c70af2b29ba408529f6bb37d4e5a8cd156f4144ab0237ade2b934",
 "40fe367ee6fc6514": "30f5ea8a123169cec009fc33104f5b412b29cd3d83f0100c7355ce2e1e6b9ce9",
@@ -21029,7 +21029,7 @@
 "committed": {
 "$r": "3069b2d355ac02ee"
 },
-"cycle": 32,
+"cycle": 33,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21052,40 +21052,32 @@
 "initial_plan": true,
 "need_input_audit": false,
 "probe_paths": [],
-"report": "## Claim being audited\nNeither configured target is uncovered. `LocalFractionalBrooks` states Theorem 1.2 for the original rational demand under both the vertex and clique bounds, with measurable palettes of at least the demanded mass and literal edge disjointness. Tightening the demand and trimming palettes are proof steps, not target hypotheses. `LocalIndependenceBrooks` obtains Corollary 1.3 from that coloring and `ColoringIndependentBound`. Both target bodies are locally Lean-closed; their dependencies are not. No new statement, attachment or change of target registration is needed.\n\n**Progress since cycle 11.** Of 44 proof nodes, eight are locally closed. Among the other 36, the Sound count has moved from 3 passes, 1 fail and 32 unknowns to 12 passes, 1 fail and 23 unknowns. Correspondence and substantiveness pass throughout. Drop the dismissed path task: `ThreeVertexListExtension` now checks each mixed pair against its full request and has passed Sound. The latest worker's induced-graph and gluing repair in `SinkCliqueOverlap` has also passed. Keep both, as well as the passes on `SecondCycleEndpointList`, `SmallLowDegreePalette` and `SinkCliqueArithmetic`.\n\n**Immediate repair.** The sole recorded fail is `MinimumNeighborCount.tex:10-11`. The strict lower bound on the closed-neighborhood sum comes from `ClosedNeighborhoodDemand`; the upper bound needs the admissibility of this particular pair, not just the definition of an admissible demand. With r higher-degree neighbors, the two bounds give 1 < (delta+1-r)/(delta+1/2) + r/(delta+3/2), hence r < (delta+3/2)/2. The missing step is a projection from `MinimumBrooksCounterexample`. No tightness assumption or general counting lemma is needed. `BaseCliqueSize` uses the count together with `BaseCliqueThroughVertex`.\n\n**Carry forward `classify-blowups` as proof work only.** The Section 4 statements and the corrected Appendix B.1(2)-(3) endpoint cases are present. `EssentialCycleBounds` still uses the blowup and restriction definitions without citing them in its proof. `CycleCommonPalette` needs them at the deleted-neighbor count and needs the demand definitions for the merged instance. `DangerousCycleClassification.tex:23,74` still uses the definitions of the exceptional configurations without proof-block citations. Keep one actual common set C through the successive extensions and the strict sink bound with d = |V2 union V3 union V4|-1. The conclusion is two size equalities and a degree-two alternative, not that all dangerous blowups are impossible. At the Section 5 caller, `DegreeTwoInTurtle.tex:21-41` also needs to unpack the skew-turtle witness and invoke minimality for both proper induced graphs before gluing. These are findings on unassessed proofs, not further recorded fails.\n\n**Remaining order.** `InducedAdmissibleBrooksDemand` and `AvailablePaletteMeasure` support deletion and the path argument. Extraction and classification meet at `DegreeTwoInTurtle`, together with `BaseCliqueOutsidePositive` and `GlueColoringsOnClique`; this gives `MinimumDegreeThree`. The fractional target supplies both positive ell and minimum degree at least three to `BaseCliqueStructuralBounds`. Section 6 need not wait for classification: use the attained `ExistsOptimizedReduction`, `BaseCliqueListDeficit` and the exchange lemmas for `LostColorAverage`. The fractional target already compares that strict bound with `FinishingInequality` at each actual outside degree and sums using the incidence identity sum(x_u) = k*ell. The independence target comes last. Let the other unknown proofs receive ordinary Sound review; an unknown verdict is not a request to rewrite a proof.",
+"report": "## Claim being audited\nBoth targets are covered. `LocalFractionalBrooks` states Theorem 1.2 for the original rational demand under the vertex and clique bounds; its conclusion gives measurable palettes of at least the demanded mass, literally disjoint on edges. Tight demands and exact palettes are proof steps, not target hypotheses. `LocalIndependenceBrooks` proves Corollary 1.3 from that coloring and `ColoringIndependentBound`. Both target bodies are locally Lean-closed, but their dependencies are not. No new statement, DAG attachment, or change of coverage is needed.\n\n**Progress since cycle 23.** Correspondence and substantiveness pass on all 61 nodes. Of 44 proof nodes, eight remain locally closed. On the 36 open proofs, Sound has moved from 12 passes, one fail and 23 unknowns to 18 passes, one fail and 17 unknowns. The fail is on a different node. Drop the dismissed neighborhood-count task: `MinimumNeighborCount` passed after the proof supplied admissibility of the particular pair. The two prerequisite repairs in `classify-blowups` are also complete: `EssentialCycleBounds` and `CycleCommonPalette` both passed. The latter now checks the merged demand even when both endpoints belong to X, and puts the new vertex's actual palette in both original lists. Leave those proofs and the passing endpoint and sink lemmas unchanged.\n\n**Immediate obstruction.** The sole recorded failure is now `DangerousCycleClassification` (ReviewerPinnedFail). Its statement matches Section 4: two size equalities and, when the minimum degree is two, a turtle or skew-turtle. The four missing proof-block citations support two inferences: recognition or exclusion of a named configuration, and preservation of one measurable set C through partial extensions. Individual lower bounds on the list measures do not imply that C is still in either list. The existing definitions and gluing lemma suffice; the first task narrows the prior classification task to this proof alone.\n\n**Next consumer.** Keep `support-skew-turtle-gluing`. Section 5 combines `ExtractDangerousCycleBlowup` (the nonempty V2 is the intersection of the overweight clique with the outside neighbors, not necessarily all those neighbors) with the classification at `DegreeTwoInTurtle`. At minimum degree two the outside neighbor is unique, so V2 is a singleton. Lines 21-41 of that proof use a skew-turtle witness and smaller-order colorability without citing their defining nodes there. This is an inspected gap in an unassessed proof, not a second recorded fail. The needed gluing statement already exists and does not require the two input colorings to agree pointwise.\n\n**Remaining order.** Review the existing deletion and path supports through `ClosedNeighborhoodDemand` and `BaseCliqueThroughVertex`, then `BaseCliqueSize`, `BaseCliqueOutsidePositive` and extraction. Extraction, classification and `GlueColoringsOnClique` support the degree-two argument, followed by `MinimumDegreeThree`. The fractional target supplies both positive ell and minimum degree at least three to `BaseCliqueStructuralBounds`. Section 6 can proceed independently of the classification: use `BaseCliqueOvercoloring` and the attained `ExistsOptimizedReduction`; use `BaseCliqueListDeficit` and the switchable and lost-palette lemmas for `LostColorAverage`. The target already compares this strict inequality with `FinishingInequality` at each actual outside degree and sums using sum(x_u) = k*ell, as in corrected Appendix B.1(1). The independence corollary follows last. The remaining unknowns need ordinary Sound review, not blanket edits.",
 "revision_audit": false,
 "route_tex": "",
 "tasks": [
 {
-"body": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the upper-bound step obtain admissibility of f for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand}: delta+1-r vertices have degree delta (including the center), and the other r have degree at least delta+1. Keep the strict lower bound from ClosedNeighborhoodDemand and the existing positive-denominator calculation. Do not edit Lean or imports, add a tightness premise, or reset the failure on the old proof. Return the changed proof for Sound review.",
-"dismissed": true,
-"dismissed_at_cycle": 24,
-"dismissed_reason": "Worker 66 added the missing admissibility inference to the proof block, and Sound request 67 approved the revised proof, as recorded in this review's verifier evidence.",
-"id": "repair-minimum-neighbor-count",
-"title": "Supply admissibility for the neighborhood count"
-},
-{
-"body": "Work in the existing proof blocks, supports first. In EssentialCycleBounds cite DangerousCycleBlowup for overweight, prescribed adjacencies and degrees, and EssentialCycleRestriction for the chosen vertices and X. In CycleCommonPalette use both definitions at the deleted-neighbor count. Obtain old admissibility from MinimumBrooksCounterexample, cite Demand and AdmissibleBrooksDemand for the merged rational demand, and FractionalColoring and AvailablePalette for why the new vertex's palette lies in both lists. Keep g(z)=(1/2)/max(d(u)+d(w)-2|X|+1/2,delta+1/2) with signed subtraction; when both endpoints lie in X, d_H(z) <= n-|X| <= delta by 2|X| >= n and n <= 2delta+1. In DangerousCycleClassification cite SkewTurtle when X={u,w}, n=4 and both degrees equal three, and Turtle to rule it out when delta differs from two. At partial extensions, apply GlueFractionalColoring on the enlarged induced domain: AvailablePalette gives unchanged lists against already colored vertices, and the chosen measurable sets satisfy FractionalColoring. Keep w second when both endpoints miss X and |V2|>=2; use CyclePartTwoList on its arbitrary partial domain with B=X intersect V3 still uncolored, including when u is in X and |B|=1. Preserve C for the final SinkCliqueOverlap comparison. Use proof-block noderefs, not new helpers or signature changes. Review the supports before the classification; leave its passing helpers unchanged.",
+"body": "Edit only the proof block of Tablet/DangerousCycleClassification.tex. At lines 19-23, when B is empty and delta=2, X={u,w}; both endpoint degrees are n-1 and at least three, while n<=2|X|=4. Thus n=4 and this restriction witnesses \\noderef{SkewTurtle}. At lines 71-74 use \\noderef{Turtle} for the fact that a turtle requires delta=2; for delta=2 use the standing non-turtle assumption. At each singleton or Hall extension work in the induced graph on the old domain plus the new vertices. Cite \\noderef{AvailablePalette}: the old colored neighbors and their palettes are unchanged there. Cite \\noderef{FractionalColoring} for the measurable singleton or pairwise disjoint Hall palettes before applying GlueFractionalColoring. In lines 65-67 the first endpoint is a nonneighbor of the second and the clique palettes avoid C. In lines 83-86 the restricted coloring keeps only neighbors already disjoint from each endpoint's old palette, so both new lists contain the same C. Preserve the corrected endpoint order (w second when both miss X and |V2|>=2), the arbitrary-domain application of CyclePartTwoList while B=X intersect V3 is omitted, and the strict SinkCliqueOverlap bound at d=n-1. Return the revised proof for Sound review; no edits to helpers, imports, or declarations.",
 "dismissed": false,
 "dismissed_at_cycle": null,
 "dismissed_reason": "",
 "id": "classify-blowups",
-"title": "Finish the Section 4 proof citations"
+"title": "Complete the classification proof citations"
 },
 {
-"body": "After extraction and classification, supply the missing support in the proof block of DegreeTwoInTurtle. Invoke SkewTurtle for the essential restriction with |X|=2 and both endpoint degrees three. The singleton V4 and the extracted singleton V2 identify those endpoints with u and w. Cite EssentialCycleRestriction for the degree defining X and DangerousCycleBlowup for the prescribed edges. Each degree-three endpoint sees its degree-two neighbor and all of V3, so |V3|<=2. If |V3|<=1 then n-1<=2, both endpoints miss X and |X|<=1, a contradiction. Thus |V3|=2 and n-1=3. Now the endpoints exhaust X, so each V3 vertex has a neighbor outside the blowup while every blowup vertex outside V3 has all its neighbors inside. For the two proper sides cite MinimumBrooksCounterexample for original admissibility, smaller-order colorability and the final contradiction; use InducedAdmissibleBrooksDemand, TrimFractionalColoring and then GlueColoringsOnClique across V3. That lemma combines exact colorings across a clique; their palettes need not already agree. Keep the declaration and downstream MinimumDegreeThree unchanged.",
+"body": "After extraction and classification, edit the proof block of Tablet/DegreeTwoInTurtle.tex. Cite BaseCliqueNeighbors for the outside-neighbor choice. Unpack \\noderef{SkewTurtle}: the witness has |X|=2 and both endpoint degrees three. The singleton V4 and the extracted singleton V2 identify its endpoints. Use \\noderef{EssentialCycleRestriction} for X and \\noderef{DangerousCycleBlowup} for the prescribed edges. Each endpoint sees its degree-two neighbor and all of V3, so |V3|<=2. If |V3|<=1 then n-1=|V3|+1<=2, both endpoints miss X and |X|<=1. Thus |V3|=2, n-1=3, and the endpoints exhaust X. Each member of V3 sees its mate and both endpoints, has degree at least four, and cannot see either saturated degree-two vertex. It therefore has an outside neighbor, whereas every vertex of S outside V3, for S the blowup union, is saturated inside S. Show that S and (V(G) minus (S minus V3)) are proper, cover G, intersect in the clique V3, and have no edge between their exclusive sides. Invoke \\noderef{MinimumBrooksCounterexample} for original admissibility, for smaller-order colorability on both sides after InducedAdmissibleBrooksDemand, and for the final contradiction. Trim on each side and apply GlueColoringsOnClique to the exact colorings; do not assume pre-existing palette equality or connectedness. Keep the statement and downstream nodes unchanged.",
 "dismissed": false,
 "dismissed_at_cycle": null,
 "dismissed_reason": "",
 "id": "support-skew-turtle-gluing",
-"title": "Justify the skew-turtle separator argument"
+"title": "Justify the skew-turtle separator"
 }
 ],
 "trigger_at_write": {
-"$s": "0ddf448ac24f05ac"
+"$s": "3e336cf43186c3e2"
 },
-"written_at_cycle": 23,
-"written_by_request": 64
+"written_at_cycle": 33,
+"written_by_request": 87
 },
 "audit_routing_consistency_enabled": true,
 "audited_polarity_binding_enabled": true,
@@ -21200,9 +21192,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 32,
+"cycle": 33,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 32,
+"cycles_since_clean": 33,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21332,7 +21324,7 @@
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
 "last_sound_response_cycle": 32,
-"last_stuck_math_audit_dispatched_cycle": 23,
+"last_stuck_math_audit_dispatched_cycle": 33,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
 "latest_corr_review_nodes": [],
@@ -21465,7 +21457,7 @@
 "paper_focus_ranges": [
 {
 "end_line": 694,
-"reason": "Section 4's classification proof: the exceptional configuration and the extensions and restriction preserving the same common palette.",
+"reason": "Section 4's exceptional degree-two case and extension sequence carrying the same C to the strict sink bound.",
 "start_line": 671
 }
 ],
@@ -21747,10 +21739,10 @@
 }
 },
 "previous_substantiveness_lane_findings": {},
-"process_memory_seq": 5,
+"process_memory_seq": 6,
 "progress_history": {
-"last_dispatched_index": 21,
-"next_index": 32,
+"last_dispatched_index": 31,
+"next_index": 33,
 "snapshots": [
 {
 "present": [
@@ -22654,6 +22646,15 @@
 "$r": "05f9f10f7f3aa9a7"
 },
 "snapshot_index": 31
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "05f9f10f7f3aa9a7"
+},
+"snapshot_index": 32
 }
 ]
 },
@@ -22662,9 +22663,9 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 86,
+"request_seq": 88,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Edit only the proof block of Tablet/DangerousCycleClassification.tex. At current lines 19-23, cite \\noderef{SkewTurtle}: the empty-B degree-two case forces X={u,w}, and their degrees are n-1; the prescribed degree lower bound gives n>=4 while n<=2|X|=4. At lines 71-74, cite \\noderef{Turtle} to rule out a turtle when delta is not two, for the SecondCycleEndpointList application. At the extensions, cite \\noderef{AvailablePalette} for the list formula and why it is unchanged against the same colored domain inside each enlarged induced graph, and \\noderef{FractionalColoring} for the measurable singleton palettes and the disjoint Hall palettes before gluing. At lines 65-67, use the list formula: the old palettes are unchanged, the first endpoint is a nonneighbor of the second, and the new clique palettes avoid C. At lines 83-86, use both definitions: the old coloring makes each former endpoint palette disjoint from all its remaining colored neighbors, so the restricted lists both contain the original C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound with d=n-1. Make no Lean, statement, import, or helper changes. Return the revised proof for Sound review.",
+"reviewer_comments": "Resume the targeted repair of only the proof block of Tablet/DangerousCycleClassification.tex. At lines 19-23 cite \\noderef{SkewTurtle} after showing X={u,w} and 4<=n<=2|X|=4, so both degrees are three. At lines 71-74 cite \\noderef{Turtle} for the minimum-degree-two condition used to discharge the second-endpoint lemma's non-turtle premise. At lines 48-51, 61-67 and 74-86 cite \\noderef{AvailablePalette} and \\noderef{FractionalColoring} where used: the old colored-neighbor union is unchanged in the enlarged induced graph, the singleton and Hall assignments are fractional colorings on their new domains, and the prior edge disjointness puts each former endpoint palette into its list after restriction. Keep the same actual C: the first endpoint is not adjacent to the second, and the Hall clique palettes avoid C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound at d=n-1. Leave Lean, statements, helpers, and imports unchanged; reverify the revised proof after it lands.",
 "reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -23332,7 +23333,7 @@
 "need_input_audit": null,
 "revision_planning": null,
 "trigger": {
-"$s": "0ddf448ac24f05ac"
+"$s": "3e336cf43186c3e2"
 },
 "trigger_blockers": []
 },
@@ -23587,30 +23588,38 @@
 "initial_plan": true,
 "need_input_audit": false,
 "probe_paths": [],
-"report": "## Claim being audited\nBoth targets are covered, and no new theorem statement is needed. `LocalFractionalBrooks` states Theorem 1.2 for arbitrary admissible rational demands, with measurable palettes of at least the requested mass and literal edge disjointness. `LocalIndependenceBrooks` derives Corollary 1.3 from it and `ColoringIndependentBound`. Keep these signatures, definitions and registrations unchanged. Both target proof bodies are locally closed; their dependencies are not. Of 44 proof nodes, eight are locally closed, three open nodes have a Sound pass, one has a pinned Sound fail, and 32 await a Sound verdict. Correspondence and substantiveness pass throughout. The 32 unknowns are not 32 rejected arguments.\n\n**First repair.** The sole recorded failure is `ThreeVertexListExtension.tex:18-20`, upstream of `BaseCliqueThroughVertex`. In the small-intersection case the middle singleton's request is a, but a middle-endpoint pair requests 2a-r, strictly more than a. The available mass is sufficient: the residual middle list alone has mass at least 5a/2-r, which exceeds or equals the pair's request by a/2. State this as a lower bound on the union. The triple is covered for a different reason: the two disjoint residual endpoint lists already have total mass at least 3a-2r. The issue is neither a missing Hall theorem nor a false path lemma. Preserve the passes on `MeasurableHall`, `BaseCliqueIncidences`, and the recently repaired `TightBrooksCounterexample`.\n\n**Prior plan.** The nine dismissed construction tasks remain discharged as construction. The one live task, `classify-blowups`, has also delivered its statements: `EssentialCycleBounds`, `CycleCommonPalette`, `FirstCycleEndpointList`, `SecondCycleEndpointList`, and `CyclePartTwoList` support `DangerousCycleClassification`. The shared small-set arithmetic is in `SmallLowDegreePalette`; the other Appendix A estimates are proved at their uses in the endpoint nodes. There is no need for a second copy of each numerical claim. In particular, with w the paper's u', the second-endpoint choice when both endpoints miss X and |V2| >= 2 is w, not an arbitrary endpoint. The arbitrary partial-domain hypothesis in `CyclePartTwoList` is what permits successive extensions with B = X intersect V3 still uncolored, even when u belongs to X and |B| = 1 (Appendix B.1(2)-(3), B.4). The proof retains one actual common set C until it applies `SinkCliqueOverlap` with degree |V2 union V3 union V4|-1. Its conclusion is the two size equalities and, at minimum degree two, the turtle/skew-turtle alternative; it does not exclude all blowups. Carry forward only the proof-support work below. For example, the definitions of both exceptional configurations are cited in the classification statement but not where the proof constructs or excludes them. These are audit findings, not additional recorded Sound fails.\n\n**Remaining order.** After the path repair, assess the existing arguments from their supports upward. `AvailablePaletteMeasure` and `InducedAdmissibleBrooksDemand` support the deletion arguments; the repaired path lemma supplies the minimum-degree clique step. On the structural side, the classification and the independent `ExtractDangerousCycleBlowup` meet at `DegreeTwoInTurtle` and `BaseCliqueStructuralBounds`. Keep the separate proof of positive ell; the degree-two argument gives `MinimumDegreeThree`, and the caller supplies both facts to the structural bound. The lost-color branch can proceed without waiting for classification: use an attained `ExistsOptimizedReduction`, the list deficit and the exchange lemmas to obtain `LostColorAverage`. The existing fractional target combines that strict bound with `FinishingInequality` at each actual outside degree and the incidence identity sum(x_u) = |K| ell. The independence target then needs only the existing palette count. No new target, reversal of this implication, or blanket rewrite of unassessed nodes is warranted.",
+"report": "## Claim being audited\nNeither configured target is uncovered. `LocalFractionalBrooks` states Theorem 1.2 for the original rational demand under both the vertex and clique bounds, with measurable palettes of at least the demanded mass and literal edge disjointness. Tightening the demand and trimming palettes are proof steps, not target hypotheses. `LocalIndependenceBrooks` obtains Corollary 1.3 from that coloring and `ColoringIndependentBound`. Both target bodies are locally Lean-closed; their dependencies are not. No new statement, attachment or change of target registration is needed.\n\n**Progress since cycle 11.** Of 44 proof nodes, eight are locally closed. Among the other 36, the Sound count has moved from 3 passes, 1 fail and 32 unknowns to 12 passes, 1 fail and 23 unknowns. Correspondence and substantiveness pass throughout. Drop the dismissed path task: `ThreeVertexListExtension` now checks each mixed pair against its full request and has passed Sound. The latest worker's induced-graph and gluing repair in `SinkCliqueOverlap` has also passed. Keep both, as well as the passes on `SecondCycleEndpointList`, `SmallLowDegreePalette` and `SinkCliqueArithmetic`.\n\n**Immediate repair.** The sole recorded fail is `MinimumNeighborCount.tex:10-11`. The strict lower bound on the closed-neighborhood sum comes from `ClosedNeighborhoodDemand`; the upper bound needs the admissibility of this particular pair, not just the definition of an admissible demand. With r higher-degree neighbors, the two bounds give 1 < (delta+1-r)/(delta+1/2) + r/(delta+3/2), hence r < (delta+3/2)/2. The missing step is a projection from `MinimumBrooksCounterexample`. No tightness assumption or general counting lemma is needed. `BaseCliqueSize` uses the count together with `BaseCliqueThroughVertex`.\n\n**Carry forward `classify-blowups` as proof work only.** The Section 4 statements and the corrected Appendix B.1(2)-(3) endpoint cases are present. `EssentialCycleBounds` still uses the blowup and restriction definitions without citing them in its proof. `CycleCommonPalette` needs them at the deleted-neighbor count and needs the demand definitions for the merged instance. `DangerousCycleClassification.tex:23,74` still uses the definitions of the exceptional configurations without proof-block citations. Keep one actual common set C through the successive extensions and the strict sink bound with d = |V2 union V3 union V4|-1. The conclusion is two size equalities and a degree-two alternative, not that all dangerous blowups are impossible. At the Section 5 caller, `DegreeTwoInTurtle.tex:21-41` also needs to unpack the skew-turtle witness and invoke minimality for both proper induced graphs before gluing. These are findings on unassessed proofs, not further recorded fails.\n\n**Remaining order.** `InducedAdmissibleBrooksDemand` and `AvailablePaletteMeasure` support deletion and the path argument. Extraction and classification meet at `DegreeTwoInTurtle`, together with `BaseCliqueOutsidePositive` and `GlueColoringsOnClique`; this gives `MinimumDegreeThree`. The fractional target supplies both positive ell and minimum degree at least three to `BaseCliqueStructuralBounds`. Section 6 need not wait for classification: use the attained `ExistsOptimizedReduction`, `BaseCliqueListDeficit` and the exchange lemmas for `LostColorAverage`. The fractional target already compares that strict bound with `FinishingInequality` at each actual outside degree and sums using the incidence identity sum(x_u) = k*ell. The independence target comes last. Let the other unknown proofs receive ordinary Sound review; an unknown verdict is not a request to rewrite a proof.",
 "revision_audit": false,
 "route_tex": "",
 "tasks": [
 {
-"body": "Edit only the proof block of ThreeVertexListExtension.tex. With C = L0 intersect L2, r = mass(C) < a and Mi = Li minus C, deleting C costs the middle list at most r. For each i = 0,2 write mass(M1 union Mi) >= mass(M1) >= 5a/2-r >= 2a-r = a+(a-r), since a >= 0. Retain the singleton, disjoint endpoint-pair, triple and empty-family checks, the r >= a case and the reconstruction that adds C only to the endpoints. Keep ExactPaletteSubset and MeasurableHall, the Lean file and both target claims unchanged. Return the changed proof to Sound; do not reset or reverify the old text.",
+"body": "Edit only the proof block of Tablet/MinimumNeighborCount.tex. At the upper-bound step obtain admissibility of f for G from the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand}: delta+1-r vertices have degree delta (including the center), and the other r have degree at least delta+1. Keep the strict lower bound from ClosedNeighborhoodDemand and the existing positive-denominator calculation. Do not edit Lean or imports, add a tightness premise, or reset the failure on the old proof. Return the changed proof for Sound review.",
 "dismissed": true,
-"dismissed_at_cycle": 12,
-"dismissed_reason": "Worker 40 explicitly repaired both mixed-pair Hall inequalities and preserved the separate triple check. Sound request 41 approved the revised proof.",
-"id": "repair-path-hall-pairs",
-"title": "Repair the two middle-endpoint Hall checks"
+"dismissed_at_cycle": 24,
+"dismissed_reason": "Worker 66 added the missing admissibility inference to the proof block, and Sound request 67 approved the revised proof, as recorded in this review's verifier evidence.",
+"id": "repair-minimum-neighbor-count",
+"title": "Supply admissibility for the neighborhood count"
 },
 {
-"body": "Keep the Section 4 declarations. In EssentialCycleBounds explicitly cite DangerousCycleBlowup for the overweight sum, part adjacencies and endpoint degree hypotheses, and EssentialCycleRestriction for the nonedge and the definition of X, where the proof uses them. In CycleCommonPalette cite those part and restriction facts in the deleted-neighbor count and Demand and AdmissibleBrooksDemand when establishing the merged instance for minimality. Keep the corrected merged request (1/2)/max(d(u)+d(w)-2|X|+1/2,delta+1/2), with signed subtraction: if both endpoints are in X use d_H(z) <= n-|X| <= delta, where n = |V2 union V3 union V4|. In DangerousCycleClassification cite SkewTurtle at the construction with X = {u,w}, n = 4 and both degrees three, and Turtle where its minimum-degree-two clause discharges the non-turtle premise for delta > 2. Use proof-block noderefs to the actual definitions; they are already in the import closure. Preserve the endpoint list estimates, their application domains, and the final sink comparison. Submit the existing proofs for ordinary Sound review in dependency order; no new classification, arithmetic wrapper, or statement edit is required.",
+"body": "Work in the existing proof blocks, supports first. In EssentialCycleBounds cite DangerousCycleBlowup for overweight, prescribed adjacencies and degrees, and EssentialCycleRestriction for the chosen vertices and X. In CycleCommonPalette use both definitions at the deleted-neighbor count. Obtain old admissibility from MinimumBrooksCounterexample, cite Demand and AdmissibleBrooksDemand for the merged rational demand, and FractionalColoring and AvailablePalette for why the new vertex's palette lies in both lists. Keep g(z)=(1/2)/max(d(u)+d(w)-2|X|+1/2,delta+1/2) with signed subtraction; when both endpoints lie in X, d_H(z) <= n-|X| <= delta by 2|X| >= n and n <= 2delta+1. In DangerousCycleClassification cite SkewTurtle when X={u,w}, n=4 and both degrees equal three, and Turtle to rule it out when delta differs from two. At partial extensions, apply GlueFractionalColoring on the enlarged induced domain: AvailablePalette gives unchanged lists against already colored vertices, and the chosen measurable sets satisfy FractionalColoring. Keep w second when both endpoints miss X and |V2|>=2; use CyclePartTwoList on its arbitrary partial domain with B=X intersect V3 still uncolored, including when u is in X and |B|=1. Preserve C for the final SinkCliqueOverlap comparison. Use proof-block noderefs, not new helpers or signature changes. Review the supports before the classification; leave its passing helpers unchanged.",
 "dismissed": false,
 "dismissed_at_cycle": null,
 "dismissed_reason": "",
 "id": "classify-blowups",
-"title": "Finish proof support in the existing classification"
+"title": "Finish the Section 4 proof citations"
+},
+{
+"body": "After extraction and classification, supply the missing support in the proof block of DegreeTwoInTurtle. Invoke SkewTurtle for the essential restriction with |X|=2 and both endpoint degrees three. The singleton V4 and the extracted singleton V2 identify those endpoints with u and w. Cite EssentialCycleRestriction for the degree defining X and DangerousCycleBlowup for the prescribed edges. Each degree-three endpoint sees its degree-two neighbor and all of V3, so |V3|<=2. If |V3|<=1 then n-1<=2, both endpoints miss X and |X|<=1, a contradiction. Thus |V3|=2 and n-1=3. Now the endpoints exhaust X, so each V3 vertex has a neighbor outside the blowup while every blowup vertex outside V3 has all its neighbors inside. For the two proper sides cite MinimumBrooksCounterexample for original admissibility, smaller-order colorability and the final contradiction; use InducedAdmissibleBrooksDemand, TrimFractionalColoring and then GlueColoringsOnClique across V3. That lemma combines exact colorings across a clique; their palettes need not already agree. Keep the declaration and downstream MinimumDegreeThree unchanged.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "support-skew-turtle-gluing",
+"title": "Justify the skew-turtle separator argument"
 }
 ],
-"trigger_at_write": "plan review: the live plan was written at cycle 1 and has 1 task(s) still open \u2014 assess it against the Tablet as it stands and write the plan that fits",
-"written_at_cycle": 11,
-"written_by_request": 38
+"trigger_at_write": "plan review: the live plan was written at cycle 11 and has 1 task(s) still open \u2014 assess it against the Tablet as it stands and write the plan that fits",
+"written_at_cycle": 23,
+"written_by_request": 64
 },
 "tablet_target": "lean",
 "target_claims": {
