@@ -1,16 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The new audit confirms the recorded Sound failure on the unchanged DangerousCycleClassification proof. The targeted repair has not yet run, and the node is repair-ready.",
-    "comments": "Resume the targeted repair of only the proof block of Tablet/DangerousCycleClassification.tex. At lines 19-23 cite \\noderef{SkewTurtle} after showing X={u,w} and 4<=n<=2|X|=4, so both degrees are three. At lines 71-74 cite \\noderef{Turtle} for the minimum-degree-two condition used to discharge the second-endpoint lemma's non-turtle premise. At lines 48-51, 61-67 and 74-86 cite \\noderef{AvailablePalette} and \\noderef{FractionalColoring} where used: the old colored-neighbor union is unchanged in the enlarged induced graph, the singleton and Hall assignments are fractional colorings on their new domains, and the prior edge disjointness puts each former endpoint palette into its list after restriction. Keep the same actual C: the first endpoint is not adjacent to the second, and the Hall clique palettes avoid C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound at d=n-1. Leave Lean, statements, helpers, and imports unchanged; reverify the revised proof after it lands.",
-    "task_blocker_ids": [
-      "soundness:node:DangerousCycleClassification:sound-v2:7baccb0e33fc6514834d9d870ae8a4f29ddff34cd678cd000ad0c6f1fcc66e4f"
-    ],
+    "reason": "DangerousCycleClassification passed Sound after its proof-only repair. Verify InducedAdmissibleBrooksDemand next, since admissibility on smaller induced graphs supports both the deletion argument and the skew-turtle separator.",
+    "comments": "Check InducedAdmissibleBrooksDemand on an arbitrary vertex subset. Restriction keeps the rational demand values; the induced degree can only decrease, so the upper bound on the unchanged demand can only increase. A clique in the induced graph is a clique in the original graph with exactly the same demand sum. Keep the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "DangerousCycleClassification",
-    "next_mode": "targeted",
-    "next_worker_context_mode": "resume",
+    "request_sound_verifier_node_ids": [
+      "InducedAdmissibleBrooksDemand"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -18,20 +17,26 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 671,
-        "end_line": 694,
-        "reason": "Section 4's exceptional degree-two case and extension sequence carrying the same C to the strict sink bound."
+        "start_line": 232,
+        "end_line": 244,
+        "reason": "Section 3.2 uses the same demand after deleting a vertex, invoking minimality before extending the coloring."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper recognizes the skew-turtle when the third-part low-degree set is empty, then keeps one actual C through the endpoint extensions and the final restriction. The current proof follows that sequence but does not cite the definitions needed to justify these steps."
+      "basis_summary": "The paper sets out the original vertex and clique bounds, then invokes smaller-order colorability for the restricted demand on G-v. The induced-admissibility lemma makes the premise of that invocation explicit."
     },
+    "dismissed_tasks": [
+      {
+        "id": "classify-blowups",
+        "reason": "The proof-only repair cites all four definitions in the needed proof steps and the cycle 34 Sound verdict approves the revised proof."
+      }
+    ],
     "stuck_math_audit": {
-      "notes": "Both tasks in the new plan remain live. The classification proof block still lacks the four citations named in the recorded failure; rerunning Sound now would test the same proof. Keep the downstream skew-turtle separator work for after the classification and its other support.",
+      "notes": "Classification is complete for the current phase. The next check follows the audit's deletion support sequence before the skew-turtle separator; unrelated soundness obligations remain live.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-33-request-88/probe.lean",
-        "result": "Scratch check passed: the available list against S is unchanged in the induced graph on D when S is a subset of D and the vertex receiving the list lies in D. This checks the set identity used before gluing, not the full classification proof."
+        "path": ".trellis/stuck-math-audit/cycle-34-request-91/probe.lean",
+        "result": "Scratch check passed. Mapping the induced neighbor finset identifies it with the intersection of the original neighbor finset and the retained vertices, proving the degree bound. The rational reciprocal inequality then has the direction needed for admissibility."
       }
     }
   },
@@ -44,59 +49,56 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Resume the targeted repair of only the proof block of Tablet/DangerousCycleClassification.tex. At lines 19-23 cite \\noderef{SkewTurtle} after showing X={u,w} and 4<=n<=2|X|=4, so both degrees are three. At lines 71-74 cite \\noderef{Turtle} for the minimum-degree-two condition used to discharge the second-endpoint lemma's non-turtle premise. At lines 48-51, 61-67 and 74-86 cite \\noderef{AvailablePalette} and \\noderef{FractionalColoring} where used: the old colored-neighbor union is unchanged in the enlarged induced graph, the singleton and Hall assignments are fractional colorings on their new domains, and the prior edge disjointness puts each former endpoint palette into its list after restriction. Keep the same actual C: the first endpoint is not adjacent to the second, and the Hall clique palettes avoid C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound at d=n-1. Leave Lean, statements, helpers, and imports unchanged; reverify the revised proof after it lands.",
+    "comments": "Check InducedAdmissibleBrooksDemand on an arbitrary vertex subset. Restriction keeps the rational demand values; the induced degree can only decrease, so the upper bound on the unchanged demand can only increase. A clique in the induced graph is a clique in the original graph with exactly the same demand sum. Keep the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 33,
+    "cycle": 34,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [],
+    "dismissed_tasks": [
+      {
+        "id": "classify-blowups",
+        "reason": "The proof-only repair cites all four definitions in the needed proof steps and the cycle 34 Sound verdict approves the revised proof."
+      }
+    ],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "DangerousCycleClassification",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 694,
-        "reason": "Section 4's exceptional degree-two case and extension sequence carrying the same C to the strict sink bound.",
-        "start_line": 671
+        "end_line": 244,
+        "reason": "Section 3.2 uses the same demand after deleting a vertex, invoking minimality before extending the coloring.",
+        "start_line": 232
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper recognizes the skew-turtle when the third-part low-degree set is empty, then keeps one actual C through the endpoint extensions and the final restriction. The current proof follows that sequence but does not cite the definitions needed to justify these steps.",
+      "basis_summary": "The paper sets out the original vertex and clique bounds, then invokes smaller-order colorability for the restricted demand on G-v. The induced-admissibility lemma makes the premise of that invocation explicit.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The new audit confirms the recorded Sound failure on the unchanged DangerousCycleClassification proof. The targeted repair has not yet run, and the node is repair-ready.",
-    "request_id": 88,
-    "request_sound_verifier_nodes": [],
+    "reason": "DangerousCycleClassification passed Sound after its proof-only repair. Verify InducedAdmissibleBrooksDemand next, since admissibility on smaller induced graphs supports both the deletion argument and the skew-turtle separator.",
+    "request_id": 91,
+    "request_sound_verifier_nodes": [
+      "InducedAdmissibleBrooksDemand"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Both tasks in the new plan remain live. The classification proof block still lacks the four citations named in the recorded failure; rerunning Sound now would test the same proof. Keep the downstream skew-turtle separator work for after the classification and its other support.",
+      "notes": "Classification is complete for the current phase. The next check follows the audit's deletion support sequence before the skew-turtle separator; unrelated soundness obligations remain live.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-33-request-88/probe.lean",
-        "result": "Scratch check passed: the available list against S is unchanged in the induced graph on D when S is a subset of D and the vertex receiving the list lies in D. This checks the set identity used before gluing, not the full classification proof."
+        "path": ".trellis/stuck-math-audit/cycle-34-request-91/probe.lean",
+        "result": "Scratch check passed. Mapping the induced neighbor finset identifies it with the intersection of the original neighbor finset and the retained vertices, proving the degree bound. The rational reciprocal inequality then has the direction needed for admissibility."
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:7baccb0e33fc6514834d9d870ae8a4f29ddff34cd678cd000ad0c6f1fcc66e4f",
-        "kind": "Soundness",
-        "object": {
-          "node": "DangerousCycleClassification",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_88_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_91_decision.context.json"
 }

@@ -7,9 +7,10 @@ skew-turtle as in \noderef{Turtle} and \noderef{SkewTurtle}.
 \end{lemma}
 \begin{proof}
 By \noderef{DangerousCycleBlowup}, $V_1$ and $V_4$ are singletons;
-write $v$ and $u$ for their respective vertices.
+write $v$ and $u$ for their respective vertices, and put
+$T=V_2\cup V_3\cup V_4$.
 If every vertex of $V_2$ were adjacent to $u$ then
-$T=V_2\cup V_3\cup V_4$ would be a clique: the two consecutive
+$T$ would be a clique: the two consecutive
 unions already supply the other edges. Its overweight sum would
 contradict the clique bound in \noderef{AdmissibleBrooksDemand},
 which holds by \noderef{MinimumBrooksCounterexample}.
@@ -17,14 +18,19 @@ Thus choose a nonneighbor $w\in V_2$ and form $X$ by
 \noderef{EssentialCycleRestriction}. Let $n=|T|$ and $B=X\cap V_3$.
 
 If $B=\varnothing$, \noderef{EssentialCycleBounds} gives the claimed
-part sizes. If also $\delta=2$, then $|V_2|=1$ and $X\subseteq
-\{u,w\}$. The same bounds give $n\ge3$, $2|X|\ge n$ and hence
-$X=\{u,w\}$. The degree of an endpoint is $n-1\ge3$, so $n=4$,
-and both endpoints have degree three. This is a skew-turtle.
-We may now assume $B\ne\varnothing$. For the degree-two
-case also assume it is not a turtle or a skew-turtle; otherwise
-the size conclusion follows from $1\le |V_2|\le |V_0|$ and
-$|V_0|+|V_2|\le2$.
+part sizes. If also $\delta=2$, then $V_2=\{w\}$, and the definition of
+$X$ in \noderef{EssentialCycleRestriction} gives $X\subseteq\{u,w\}$.
+The same bounds give $3\le n\le2|X|$, so $|X|\ge2$ and $X=\{u,w\}$.
+Both endpoints then have degree $n-1$ by the definition of $X$, and this
+degree is at least $\delta+1=3$ by \noderef{DangerousCycleBlowup}.
+Thus $4\le n\le2|X|=4$, and both endpoints have degree three.
+The restriction therefore witnesses a skew-turtle by \noderef{SkewTurtle}.
+This settles the case $B=\varnothing$.
+We may now assume $B\ne\varnothing$. If $\delta=2$ and the blowup is a
+turtle or a skew-turtle, the size conclusion follows from
+$1\le |V_2|\le |V_0|$ (since $w\in V_2$) and
+$|V_0|+|V_2|\le2$ by \noderef{EssentialCycleBounds}. We may therefore
+assume that if $\delta=2$, it is neither a turtle nor a skew-turtle.
 
 Use \noderef{CycleCommonPalette} to get the exact coloring $\phi_0$
 of $G-(V_0\cup X\cup\{v,u,w\})$. By
@@ -45,52 +51,103 @@ and if $|V_2|=1$ choose the endpoint of smaller degree, breaking a tie
 in favor of one with fewer minimum-degree neighbors (either one in
 an exact tie). Let $y$ always be the other endpoint.
 By \noderef{FirstCycleEndpointList} the list at $y$ has mass at
-least $f(y)$, and contains $C$. Use \noderef{ExactPaletteSubset}
-in the difference of this list and $C$ to select exactly $f(y)-c$;
-together with $C$ this colors $y$ exactly. The enlargement is
-valid by the list condition, as in \noderef{GlueFractionalColoring}.
+least $f(y)$, and contains $C$. The measurable difference
+$L_{\phi_0}(y)\setminus C$ has mass $\mu(L_{\phi_0}(y))-c\ge f(y)-c\ge0$.
+By \noderef{ExactPaletteSubset} choose a measurable subset of that
+difference of mass $f(y)-c$, and let $P_y$ be its union with $C$.
+It has mass $f(y)$, is contained in $L_{\phi_0}(y)$, and defines a
+fractional coloring on the singleton $\{y\}$ by
+\noderef{FractionalColoring}, since the palette is measurable in $[0,1]$
+and there are no edges on a singleton.
+For gluing here and below, let $S$ be the old colored domain and $A$ the
+set to be added. In the enlarged ambient graph $G[S\cup A]$, the neighbors
+of a vertex of $A$ that lie in $S$ are exactly its neighbors in $G$ that
+lie in $S$, by induced adjacency. The union of their palettes is unchanged,
+so \noderef{AvailablePalette} gives the same list in the enlarged graph
+as in $G$ against the old coloring. Thus \noderef{GlueFractionalColoring}
+on the enlarged graph extends $\phi_0$ by $P_y$ to an exact coloring
+$\phi_1$; its uncolored set is $J\cup((\{x\}\cup X)\setminus\{y\})$,
+where $J=V_0\cup V_1$.
 
-Next color the clique $J=V_0\cup V_1$ without using $C$.
-Writing $j=|J|$, each member has $j-1$ neighbors inside $J$ and
-thus at most $\delta-(j-1)$ colored neighbors outside. Each of
-these has demand at most $1/(\delta+1/2)$. The uncolored endpoint $x$
-has at least one neighbor $z\in J$, since $u$ is joined to $V_0$
+Next color the clique $J$ without using $C$. By \noderef{DangerousCycleBlowup}
+each member has degree $\delta$. Writing $j=|J|$, each has $j-1$ neighbors
+inside $J$ and thus at most $\delta-(j-1)$ colored neighbors outside.
+Each colored palette has mass equal to its demand, at most
+$1/(\delta+1/2)$ by the degree formula for $f$. The uncolored endpoint
+$x$ has a neighbor $z\in J$: $u$ is joined to $V_0\ne\varnothing$
 and $w$ to $v$. Hence $z$ has at most $\delta-j$ colored neighbors.
-After excluding $C$, whose mass is at most $(1/2)/(\delta+1/2)$,
-the list bounds are $(j-1)/(\delta+1/2)$ at every member of $J$
-and $j/(\delta+1/2)$ at $z$. These prove the Hall inequality for
-each proper nonempty subset (by any of its lists), for $J$ (by the
-list of $z$), and trivially for the empty set. By
-\noderef{MeasurableHall} and \noderef{GlueFractionalColoring} we
-obtain an exact extension on this clique. The list at $x$ still
-contains $C$, because no new palette on $J$ meets it and $x$ is
-not adjacent to $y$.
+By \noderef{AvailablePaletteMeasure}, subtracting at most
+$c\le (1/2)/(\delta+1/2)$ gives, for each $a\in J$,
+\[
+\mu(L_{\phi_1}(a)\setminus C)\ge
+1-\frac{\delta-(j-1)}{\delta+1/2}-\frac{1/2}{\delta+1/2}
+=\frac{j-1}{\delta+1/2}.
+\]
+For $a=z$, the smaller neighbor bound increases this lower bound to
+$j/(\delta+1/2)$. The request at each vertex of $J$ is
+$1/(\delta+1/2)$. Thus for a proper nonempty subset of $J$, any one of
+its lists already has mass at least the subset's total request.
+For $J$ use the list of $z$, and the empty subset has request zero.
+By \noderef{MeasurableHall}, there are pairwise disjoint measurable
+palettes of exactly the requested masses in these lists. They define a
+fractional coloring of $G[J]$ by \noderef{FractionalColoring}: they lie
+in $[0,1]$ and are disjoint in particular on every edge. By the unchanged
+list formula of \noderef{AvailablePalette} in the enlarged graph,
+\noderef{GlueFractionalColoring} gives an exact extension $\phi_2$ to
+the old domain together with $J$. The colored-neighbor union for $x$
+in \noderef{AvailablePalette} still avoids $C$: it avoided $C$ in
+$\phi_0$, the new vertex $y$ is not adjacent to $x$ by
+\noderef{EssentialCycleRestriction}, and every new palette on $J$
+avoids $C$. Hence $C\subseteq L_{\phi_2}(x)$.
 
-Now if $x=w\in X$, the colored domain omits $x$ and $B$ and
-\noderef{CyclePartTwoList} supplies the list bound at $x$.
-Otherwise $y\notin X$ and the colored domain is exactly
-$G-(\{x\}\cup X)$. Apply \noderef{SecondCycleEndpointList}.
-Its non-turtle premise holds by assumption if $\delta=2$ and
-by the definition otherwise. Fill $x$ exactly with $C$ and a
-measurable remainder in its list, just as for $y$. The uncolored
-vertices now are $B$ and the remaining vertices of $X\cap V_2$.
-Repeatedly color one of the latter vertices, since the current
-domain omits that vertex and $B$ and
-\noderef{CyclePartTwoList} gives enough color for each step.
-Exact selection in its list preserves adjacency disjointness
-and never changes either endpoint's colors.
+Now if $x=w\in X$, then $x\in V_2\cap X$ and the domain of $\phi_2$
+omits $x$ and $B$ (irrespective of whether $y\in X$).
+Since $B\ne\varnothing$, \noderef{CyclePartTwoList} applies on this
+induced domain and supplies the list bound at $x$.
+Otherwise $y\notin X$ by the endpoint order, so $\phi_2$ colors
+exactly $G-(\{x\}\cup X)$. The order in this case either has
+$x=u\in X$ with $w\notin X$, or chooses between two endpoints outside
+$X$ by the part size and degree comparisons above. The blowup is not
+a turtle by assumption if $\delta=2$ and by \noderef{Turtle} otherwise,
+since that definition requires minimum degree two. Thus
+\noderef{SecondCycleEndpointList} gives $\mu(L_{\phi_2}(x))\ge f(x)$.
+
+As for $y$, use \noderef{ExactPaletteSubset} to select mass $f(x)-c$
+in $L_{\phi_2}(x)\setminus C$, and add it to the same set $C$.
+This measurable union of mass $f(x)$ is a fractional coloring of
+$\{x\}$ by \noderef{FractionalColoring}. Its inclusion in the list,
+which is unchanged in the enlarged graph by \noderef{AvailablePalette},
+permits the exact extension by \noderef{GlueFractionalColoring}.
+The uncolored set is now $X\setminus\{u,w\}$, which consists of $B$
+and the remaining vertices of $X\cap V_2$, since $V_4=\{u\}$.
+As long as there is an uncolored vertex $a\in X\cap V_2$, the
+current exact coloring omits $a$ and $B$, so \noderef{CyclePartTwoList}
+gives list mass at least $f(a)$ even if other vertices remain uncolored.
+Select a measurable palette of mass $f(a)$ inside its list by
+\noderef{ExactPaletteSubset}, and use the same singleton coloring and
+gluing argument. These finitely many extensions preserve the endpoint
+palettes, both of which contain $C$.
 
 Restrict the resulting exact coloring of $G-B$ to
-$G-(B\cup\{u,w\})$ and call it $\phi$. The endpoint lists for
-$\phi$ contain their respective assigned palettes and therefore
-have enough mass and share $C$. The set $B$ is a clique of degree
-$n-1$ vertices, all adjacent to both endpoints. Indeed each
-member's prescribed $n-1$ neighbors in $T$ exhaust its neighbors.
+$G-(B\cup\{u,w\})$ and call it $\phi$. The restriction is exact,
+since measures are unchanged and induced edges retain their disjoint
+palettes. For each endpoint $e\in\{u,w\}$, each neighbor of $e$ in
+the restricted domain was colored along with $e$ in $G-B$.
+By \noderef{FractionalColoring}, that neighbor's palette is disjoint
+from the palette formerly assigned to $e$. Thus \noderef{AvailablePalette}
+puts the entire former palette of $e$ into $L_\phi(e)$. In particular,
+each list has mass at least the endpoint's demand and the intersection
+contains $C$. The set $B$ is a clique of degree-$n-1$ vertices,
+by \noderef{DangerousCycleBlowup} and \noderef{EssentialCycleRestriction}.
+Each member's prescribed $n-1$ neighbors in $T$ include both endpoints
+and exhaust its neighbors.
 Every vertex of $T$ has at least $n-1$ neighbors: the prescribed
 neighbors include $T\setminus\{z\}$ for $z\in V_3$,
 $(V_2\cup V_3\cup\{v\})\setminus\{z\}$ for $z\in V_2$,
 and $V_0\cup V_3$ for $u$, with $|V_0|\ge|V_2|$.
 Thus all neighbors of $B$ have degree at least $n-1$. The sink bound
 \noderef{SinkCliqueOverlap} applied to $B$ with $d=n-1$ now
-gives $\mu(L_\phi(u)\cap L_\phi(w))<c$, a contradiction.
+gives $\mu(L_\phi(u)\cap L_\phi(w))<c$, since the first entry of the
+maximum there is $d_G(u)+d_G(w)-d-1/2=d_G(u)+d_G(w)-n+1/2$.
+This contradicts $C\subseteq L_\phi(u)\cap L_\phi(w)$ and $\mu(C)=c$.
 \end{proof}
