@@ -1,15 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The current Sound verifier found two uncited definitions in SinkCliqueOverlap. The estimate and Hall argument are valid, so assign the eligible blocker to a targeted proof-only repair.",
-    "comments": "Edit only the proof block of Tablet/SinkCliqueOverlap.tex. Cite \\noderef{AvailablePalette} to show that restricting ambient G to G-K does not change the endpoint lists from phi: the colored domain is disjoint from K, and each edge from an endpoint to that domain is unchanged. For v in K under phi', use the same definition to split the forbidden neighbor union into the union of the two endpoint palettes and the union of the other colored-neighbor palettes. The first has measure at most f(u)+f(w)-c since its intersection contains C; the separate-neighbor sum in AvailablePaletteMeasure does not give this saving. Cite \\noderef{FractionalColoring} before gluing in both endpoint branches: the chosen sets are measurable subsets of [0,1] of the requested masses, and the two endpoints are nonadjacent. After MeasurableHall, cite that definition again to make the measurable, literally pairwise disjoint selections into a fractional coloring on K before gluing. Both definitions are already in the import closure. Preserve the statements, Lean file, and arithmetic; add no nodes. Send the revised proof to Sound rather than resetting or rechecking the current proof. Keep the separate classification task live.",
-    "task_blocker_ids": [
-      "soundness:node:SinkCliqueOverlap:sound-v2:d320be428857b68987c0e13ca5f0563cdcc5ab9b27ad39d730df65a1fac4e77c"
-    ],
+    "reason": "SinkCliqueOverlap passed Sound after the citation repair. Request the first Sound review of the held and dispatch-eligible SinkCliqueArithmetic, which supplies the numerical list bound.",
+    "comments": "SinkCliqueArithmetic follows the corrected Appendix A proof: expand the denominator product as DB+st, bound the sum of reciprocals by 1/D+1/B, and use max(B-1,delta+1/2) <= B together with D <= B. Scratch Lean confirms this normalized inequality over the rationals. Preserve the SinkCliqueOverlap pass. Do not assign or reset the unverified arithmetic blocker; the separate classification proof-support task remains open.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "SinkCliqueOverlap",
-    "next_mode": "targeted",
+    "request_sound_verifier_node_ids": [
+      "SinkCliqueArithmetic"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,30 +17,25 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 196,
-        "end_line": 219,
-        "reason": "Available lists as complements of colored-neighbor unions, exact palette masses, and the gluing proposition."
+        "start_line": 340,
+        "end_line": 351,
+        "reason": "The arithmetic claim and its use in the sink-clique Hall contradiction."
       },
       {
-        "start_line": 329,
-        "end_line": 337,
-        "reason": "Extension to both endpoints with one shared piece and the resulting refined list estimate."
-      },
-      {
-        "start_line": 347,
-        "end_line": 352,
-        "reason": "The Hall and gluing contradiction on the sink clique."
+        "start_line": 984,
+        "end_line": 994,
+        "reason": "The corrected Appendix A denominator-product proof."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper defines each list by the complement of the colored-neighbor union. Its sink argument extends the coloring to both endpoints, credits their shared mass once in the forbidden union, and uses Hall and the gluing proposition on the remaining clique. The repair makes these definitions explicit without changing the bound or hypotheses."
+      "basis_summary": "The paper bounds the sum of the endpoint reciprocals using a product inequality for their degree increments. Its last term is the minimum of two reciprocals with positive denominators, equivalently the reciprocal of the maximum used in the tablet. This is the numerical step in the sink-clique list estimate."
     },
     "stuck_math_audit": {
-      "notes": "No new mathematical or decomposition obstacle was found. The current Sound result identifies a local proof-support defect, and the two definitions already occur in the dependency cone. The separate classification proof-support task is not discharged.",
+      "notes": "The current Sound pass confirms the proof-only repair of SinkCliqueOverlap. There is no evidence of a new structural problem in its standalone arithmetic dependency. The classification proof-support task is unchanged.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-15-request-48/probe.lean",
-        "result": "Local scratch check passed for the colored-neighbor index equality under restriction and the identity grouping the two endpoint palettes in the forbidden union. This is not a proof of the full node."
+        "path": ".trellis/stuck-math-audit/cycle-16-request-51/probe.lean",
+        "result": "Local scratch check passed for the normalized rational inequality with D=d+1/2, s=p-d, t=q-d, and e=delta+1/2. No tablet files were edited."
       }
     }
   },
@@ -53,10 +48,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/SinkCliqueOverlap.tex. Cite \\noderef{AvailablePalette} to show that restricting ambient G to G-K does not change the endpoint lists from phi: the colored domain is disjoint from K, and each edge from an endpoint to that domain is unchanged. For v in K under phi', use the same definition to split the forbidden neighbor union into the union of the two endpoint palettes and the union of the other colored-neighbor palettes. The first has measure at most f(u)+f(w)-c since its intersection contains C; the separate-neighbor sum in AvailablePaletteMeasure does not give this saving. Cite \\noderef{FractionalColoring} before gluing in both endpoint branches: the chosen sets are measurable subsets of [0,1] of the requested masses, and the two endpoints are nonadjacent. After MeasurableHall, cite that definition again to make the measurable, literally pairwise disjoint selections into a fractional coloring on K before gluing. Both definitions are already in the import closure. Preserve the statements, Lean file, and arithmetic; add no nodes. Send the revised proof to Sound rather than resetting or rechecking the current proof. Keep the separate classification task live.",
+    "comments": "SinkCliqueArithmetic follows the corrected Appendix A proof: expand the denominator product as DB+st, bound the sum of reciprocals by 1/D+1/B, and use max(B-1,delta+1/2) <= B together with D <= B. Scratch Lean confirms this normalized inequality over the rationals. Preserve the SinkCliqueOverlap pass. Do not assign or reset the unverified arithmetic blocker; the separate classification proof-support task remains open.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 15,
+    "cycle": 16,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -64,58 +59,45 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "SinkCliqueOverlap",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 219,
-        "reason": "Available lists as complements of colored-neighbor unions, exact palette masses, and the gluing proposition.",
-        "start_line": 196
+        "end_line": 351,
+        "reason": "The arithmetic claim and its use in the sink-clique Hall contradiction.",
+        "start_line": 340
       },
       {
-        "end_line": 337,
-        "reason": "Extension to both endpoints with one shared piece and the resulting refined list estimate.",
-        "start_line": 329
-      },
-      {
-        "end_line": 352,
-        "reason": "The Hall and gluing contradiction on the sink clique.",
-        "start_line": 347
+        "end_line": 994,
+        "reason": "The corrected Appendix A denominator-product proof.",
+        "start_line": 984
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper defines each list by the complement of the colored-neighbor union. Its sink argument extends the coloring to both endpoints, credits their shared mass once in the forbidden union, and uses Hall and the gluing proposition on the remaining clique. The repair makes these definitions explicit without changing the bound or hypotheses.",
+      "basis_summary": "The paper bounds the sum of the endpoint reciprocals using a product inequality for their degree increments. Its last term is the minimum of two reciprocals with positive denominators, equivalently the reciprocal of the maximum used in the tablet. This is the numerical step in the sink-clique list estimate.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The current Sound verifier found two uncited definitions in SinkCliqueOverlap. The estimate and Hall argument are valid, so assign the eligible blocker to a targeted proof-only repair.",
-    "request_id": 48,
-    "request_sound_verifier_nodes": [],
+    "reason": "SinkCliqueOverlap passed Sound after the citation repair. Request the first Sound review of the held and dispatch-eligible SinkCliqueArithmetic, which supplies the numerical list bound.",
+    "request_id": 51,
+    "request_sound_verifier_nodes": [
+      "SinkCliqueArithmetic"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "No new mathematical or decomposition obstacle was found. The current Sound result identifies a local proof-support defect, and the two definitions already occur in the dependency cone. The separate classification proof-support task is not discharged.",
+      "notes": "The current Sound pass confirms the proof-only repair of SinkCliqueOverlap. There is no evidence of a new structural problem in its standalone arithmetic dependency. The classification proof-support task is unchanged.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-15-request-48/probe.lean",
-        "result": "Local scratch check passed for the colored-neighbor index equality under restriction and the identity grouping the two endpoint palettes in the forbidden union. This is not a proof of the full node."
+        "path": ".trellis/stuck-math-audit/cycle-16-request-51/probe.lean",
+        "result": "Local scratch check passed for the normalized rational inequality with D=d+1/2, s=p-d, t=q-d, and e=delta+1/2. No tablet files were edited."
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:d320be428857b68987c0e13ca5f0563cdcc5ab9b27ad39d730df65a1fac4e77c",
-        "kind": "Soundness",
-        "object": {
-          "node": "SinkCliqueOverlap",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_48_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_51_decision.context.json"
 }

@@ -15,39 +15,78 @@ where $\delta$ is the minimum degree and the lists are those of
 \noderef{AvailablePalette}.
 \end{lemma}
 \begin{proof}
-The vertices $u,w$ lie outside $K$ by looplessness. If $K$ is empty,
-the two list size hypotheses allow both vertices to be colored from
-their lists, because there is no edge between them. Their palettes
-are measurable by \noderef{AvailablePaletteMeasure} and can be trimmed
-by \noderef{ExactPaletteSubset}. By \noderef{GlueFractionalColoring}
-this would color $G$, which is impossible. Assume henceforth $K$ is
-nonempty. Set $k=|K|$, $p=d_G(u)$, $q=d_G(w)$,
+The vertices $u,w$ lie outside $K$ by looplessness. Put
+$S=V(G)\setminus(K\cup\{u,w\})$, the domain of $\phi$. The two lists
+$L_\phi(u),L_\phi(w)$ in $G$ are measurable by
+\noderef{AvailablePaletteMeasure} and are subsets of $[0,1]$ by
+\noderef{AvailablePalette}. If $K$ is empty, each endpoint list has
+enough mass to choose a measurable subset of mass $f(u)$ or $f(w)$,
+respectively, by \noderef{ExactPaletteSubset}. These sets give a
+fractional coloring of $G[\{u,w\}]$ by \noderef{FractionalColoring}:
+they are measurable subsets of $[0,1]$ and there is no edge between the
+endpoints. They lie in the available lists, so
+\noderef{GlueFractionalColoring} glues this coloring to $\phi$ on $S$.
+The resulting coloring of $G$ meets $f$ everywhere, contrary to
+\noderef{MinimumBrooksCounterexample}.
+
+Assume henceforth $K$ is nonempty. Set $k=|K|$, $p=d_G(u)$, $q=d_G(w)$,
 $M=\max(p+q-d-1/2,\delta+1/2)$ and $c=1/(2M)$.
 By \noderef{NoSimplicialVertex} and the degree hypotheses, $p,q\ge d\ge\delta\ge2$.
 Since $M\ge p-1/2$ and $M\ge q-1/2$, we have $2M\ge p+1/2,q+1/2$,
 so $c\le f(u),f(w)$.
 
-If the list intersection has mass at least $c$, select a measurable
-piece $C$ of mass $c$ by \noderef{ExactPaletteSubset}. For each of
-$u,w$, the remainder of its list outside $C$ has mass at least its
-demand minus $c$, so the same lemma supplies an exact amount from this
-remainder. Together with $C$ these give exact palettes inside their
-lists; there is no edge between $u,w$. Apply \noderef{GlueFractionalColoring}
-on $G-K$ to extend the original coloring to $u,w$, obtaining $\phi'$.
+Suppose the list intersection has mass at least $c$. It is a measurable
+subset of $[0,1]$, and $c>0$ since $M\ge\delta+1/2$. By
+\noderef{ExactPaletteSubset} choose a measurable subset $C$ of this
+intersection of mass $c$. For each $x\in\{u,w\}$, the measurable
+remainder $L_\phi(x)\setminus C$ has mass $\mu(L_\phi(x))-c\ge f(x)-c$.
+Since $f(x)-c\ge0$, the same lemma supplies a subset of mass $f(x)-c$
+from this remainder. Adjoining $C$ to each selected set gives a measurable subset
+of the corresponding list with mass exactly the endpoint's demand, since
+the selected set is disjoint from $C$. These palettes form a fractional
+coloring of the endpoint pair by \noderef{FractionalColoring}: both
+are measurable subsets of $[0,1]$, and the endpoints are nonadjacent.
+In the ambient graph $G-K$, the colored domain $S$ is unchanged. For
+$x\in\{u,w\}$ and each $y\in S$, the edge $xy$ is present in $G-K$
+exactly when it is present in $G$, since $G-K$ is induced and both
+vertices are outside $K$. Thus $S\cap N_{G-K}(x)=S\cap N_G(x)$, so
+the defining complement of the colored-neighbor union in
+\noderef{AvailablePalette} gives exactly the same endpoint list in
+either ambient graph. Therefore \noderef{GlueFractionalColoring} on
+$G-K$ gives a coloring $\phi'$ equal to $\phi$ on $S$ and to the
+chosen palettes at $u,w$. It meets all demands on $G-K$ exactly.
 
 For any $v\in K$, its neighbors outside $K$ other than $u,w$ number
-$d-(k-1)-2=d-k-1$ and each has demand at most $1/(d+1/2)$. The palettes
-of $u,w$ have union of mass at most $f(u)+f(w)-c$ because they share
-$C$. Subadditivity therefore gives an available list at $v$ of measure
+$d-(k-1)-2=d-k-1$ and each has demand at most $1/(d+1/2)$. By
+\noderef{AvailablePalette} the list $L_{\phi'}(v)$ in $G$ is the
+complement in $[0,1]$ of
+\[
+ (\phi'(u)\cup\phi'(w))\ \cup\!\bigcup_{y\in S\cap N_G(v)}\phi'(y).
+\]
+Indeed, both endpoints are neighbors of $v$, and all other colored
+neighbors are precisely those in $S\cap N_G(v)$. The first union has
+mass at most $f(u)+f(w)-c$: its mass is the sum of the two palette
+masses minus the mass of their intersection, which contains $C$.
+The other union has mass at most $(d-k-1)/(d+1/2)$ by finite
+subadditivity and the exact palette masses. Subtracting the sum of
+these two bounds from $1$ gives an available list at $v$ of measure
 at least
 \[
  1-\frac{d-k-1}{d+1/2}-\frac1{p+1/2}-\frac1{q+1/2}+c
  \ \ge\ \frac{k}{d+1/2},
 \]
 using \noderef{SinkCliqueArithmetic}. Every nonempty subset of $K$
-has a list union containing at least one of these lists and demands at
-most $k/(d+1/2)$. The empty subset also meets the inequality. Hence
-\noderef{MeasurableHall} colors $K$ inside these lists, and gluing by
-\noderef{GlueFractionalColoring} colors $G$ in contradiction to
-\noderef{MinimumBrooksCounterexample}.
+has a list union containing at least one of these lists and total
+demand at most $k/(d+1/2)$. The empty subset has union measure and
+total demand both zero. These lists are measurable subsets of $[0,1]$
+by \noderef{AvailablePalette}. With requests $f(v)=1/(d+1/2)>0$ on
+$K$, \noderef{MeasurableHall} gives measurable, pairwise disjoint sets
+$P(v)\subseteq L_{\phi'}(v)$ of mass $f(v)$. Their literal
+disjointness, together with measurability and containment in $[0,1]$,
+makes them a fractional coloring of $G[K]$ by
+\noderef{FractionalColoring}. By \noderef{GlueFractionalColoring}
+with colored domain $V(G)\setminus K$, this coloring glues to $\phi'$
+to give a fractional coloring of $G$ meeting $f$ at every vertex.
+This contradicts \noderef{MinimumBrooksCounterexample}, so the
+intersection of the endpoint lists has mass strictly less than $c$.
 \end{proof}
