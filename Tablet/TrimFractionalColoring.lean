@@ -13,6 +13,6 @@ theorem TrimFractionalColoring {V : Type*} {G : SimpleGraph V} (f : Demand V)
   classical
   have h (v : V) := ExactPaletteSubset (φ.measurable v) (φ.in_unit v)
     (by exact_mod_cast (f.property v).1) (hφ v)
-  choose B hB hm he using h
+  choose c hc B hcut hB hm he using h
   exact ⟨⟨B, fun v ↦ (hB v).trans (φ.in_unit v), hm,
     fun _ _ huv ↦ (φ.adj_disjoint huv).mono (hB _) (hB _)⟩, fun v ↦ ⟨hB v, he v⟩⟩

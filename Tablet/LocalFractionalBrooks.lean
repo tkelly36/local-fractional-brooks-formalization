@@ -2,6 +2,8 @@ import Tablet.Demand
 import Tablet.FractionalColoring
 import Tablet.SelectMinimumBrooksCounterexample
 import Tablet.TightBrooksCounterexample
+import Tablet.BaseCliqueOutsidePositive
+import Tablet.MinimumDegreeThree
 import Tablet.BaseCliqueStructuralBounds
 import Tablet.LostColorAverage
 import Tablet.FinishingInequality
@@ -34,7 +36,9 @@ theorem LocalFractionalBrooks {V : Type*} [Fintype V] (G : SimpleGraph V) (f : D
   let F (u : W) : ℚ :=
     let d : ℚ := H.degree u
     ((x u : ℚ) * (d + 1 / 2 - k) + (k : ℚ) / 2) / (k * (d + 1 / 2) * (d + 1 - x u))
-  obtain ⟨hδ, hℓ, _, hxℓ⟩ := BaseCliqueStructuralBounds hj ht hK
+  have hℓpos : 0 < ℓ := BaseCliqueOutsidePositive hj ht hK
+  have hδ : 3 ≤ δ := MinimumDegreeThree hj ht
+  obtain ⟨hℓ, _, hxℓ⟩ := BaseCliqueStructuralBounds hj ht hK hℓpos hδ
   obtain ⟨hka, hdegs, _, hxs, hc⟩ := BaseCliqueIncidences hj hK
   have hk := (BaseCliqueSize hj hK).2
   have hkl : k + ℓ ≤ δ + 1 := by
@@ -51,9 +55,6 @@ theorem LocalFractionalBrooks {V : Type*} [Fintype V] (G : SimpleGraph V) (f : D
   have hn : (ℓ : ℚ) * (k : ℚ) ≠ 0 := by
     have hkpos : 0 < k := by
       change δ + 1 ≤ 2 * k at hk
-      omega
-    have hℓpos : 0 < ℓ := by
-      change 2 ≤ ℓ at hℓ
       omega
     positivity
   have hle : (∑ u ∈ U, F u) ≤ B := calc

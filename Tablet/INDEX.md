@@ -12,8 +12,8 @@
 | BaseCliqueOutsidePositive | lemma | proof | open | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
 | BaseCliqueOvercoloring | lemma | proof | open | - | An exact overcoloring of the complement | BaseClique, NoSimplicialVertex, OvercoloringDemand, TrimFractionalColoring |
 | BaseCliqueSize | lemma | proof | open | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
-| BaseCliqueStructuralBounds | lemma | proof | open | - | Structural bounds at a base clique | MinimumDegreeThree |
-| BaseCliqueThroughVertex | lemma | proof | open | - | Base cliques through minimum-degree vertices | BaseClique, MinDegreeNoInducedPath |
+| BaseCliqueStructuralBounds | lemma | proof | open | - | Structural bounds at a base clique | BaseCliqueIncidences, BaseCliqueSize, DangerousCycleClassification, ExtractDangerousCycleBlowup |
+| BaseCliqueThroughVertex | lemma | proof | open | - | Base cliques through minimum-degree vertices | AvailablePaletteMeasure, BaseClique, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, ThreeVertexListExtension, TrimFractionalColoring |
 | ClosedNeighborhoodDemand | lemma | proof | open | - | Strict closed-neighborhood demand | AvailablePaletteMeasure, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, TrimFractionalColoring |
 | ColoringIndependentBound | lemma | proof | closed | - | Counting independent palettes | FractionalColoring, PaletteCellPartition |
 | CycleCommonPalette | lemma | proof | open | - | Common available color after identifying the endpoints | AvailablePalette, EssentialCycleBounds, TrimFractionalColoring |
@@ -25,21 +25,20 @@
 | EssentialCycleBounds | lemma | proof | open | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree, NoSimplicialVertex |
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
-| ExistsOptimizedReduction | lemma | proof | open | - | Attainment of palette optimization | OptimizedReduction, PaletteCellPartition, SplitPalette, TrimFractionalColoring |
+| ExistsOptimizedReduction | lemma | proof | open | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, TrimFractionalColoring |
 | ExtractDangerousCycleBlowup | lemma | proof | open | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, DangerousCycleBlowup, MeasurableHall |
 | FinishingInequality | lemma | proof | open | - | Corrected finishing inequality | Preamble |
 | FirstCycleEndpointList | lemma | proof | open | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
-| GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, PaletteCellPartition, SplitPalette |
+| GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
 | GlueFractionalColoring | lemma | proof | closed | - | Gluing across the available lists | AvailablePalette |
 | InducedAdmissibleBrooksDemand | lemma | proof | open | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
-| LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueStructuralBounds, Demand, FinishingInequality, FractionalColoring, LostColorAverage, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
+| LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueOutsidePositive, BaseCliqueStructuralBounds, Demand, FinishingInequality, FractionalColoring, LostColorAverage, MinimumDegreeThree, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
 | LostColorAverage | lemma | proof | open | - | Corrected strict lost-color average | BaseCliqueOvercoloring, ExistsOptimizedReduction, LostPalettesDisjoint |
 | LostPaletteSpecial | lemma | proof | open | - | Lost color is special up to measure zero | OptimizedReduction, SpecialPalette, SwitchablePalettePositive |
 | LostPalettesDisjoint | lemma | proof | open | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
-| MeasurableHall | lemma | proof | open | - | Fractional Hall selection on measurable lists | PaletteCellPartition, SplitPalette |
-| MinDegreeNoInducedPath | lemma | proof | open | - | No induced path on three minimum-degree vertices | NoSimplicialVertex, ThreeVertexListExtension |
+| MeasurableHall | lemma | proof | open | - | Fractional Hall selection on measurable lists | ExactPaletteSubset, PaletteCellPartition |
 | MinimumBrooksCounterexample | definition | definition | closed | - | Minimum counterexample, Section 3.2 | AdmissibleBrooksDemand, FractionalColoring |
 | MinimumDegreeThree | lemma | proof | open | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle |
 | MinimumNeighborCount | lemma | proof | open | - | Number of higher-degree neighbors | ClosedNeighborhoodDemand |
@@ -58,7 +57,6 @@
 | SkewTurtle | definition | definition | closed | - | Skew-turtle | EssentialCycleRestriction |
 | SmallLowDegreePalette | lemma | proof | open | - | Available color with a small low-degree set | Preamble |
 | SpecialPalette | definition | definition | closed | - | Special palette, Section 6 | AvailablePalette |
-| SplitPalette | lemma | proof | open | - | Finite splitting of palette mass | ExactPaletteSubset |
 | SwitchablePalette | definition | definition | closed | - | Switchable palette, Section 6 | AvailablePalette |
 | SwitchablePalettePositive | lemma | proof | open | - | Positive switchable measure | BaseCliqueListDeficit, MinimumNeighborDegree, SwitchablePalette |
 | ThreeVertexListExtension | lemma | proof | open | - | List extension on a three-vertex path | ExactPaletteSubset, MeasurableHall |
@@ -66,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 62 nodes | **Closed:** 24 | **Open:** 38
+**Total:** 60 nodes | **Closed:** 24 | **Open:** 36

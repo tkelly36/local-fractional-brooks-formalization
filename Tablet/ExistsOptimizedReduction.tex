@@ -6,6 +6,8 @@ for all $u\in S$, it admits an optimized reduction as in
 \noderef{OptimizedReduction}.
 \end{lemma}
 \begin{proof}
+The palettes of each fractional coloring below are measurable
+subsets of $[0,1]$ by \noderef{FractionalColoring}.
 Use \noderef{PaletteCellPartition} for the palettes $\psi(u)$, with
 cells $P_T$ indexed by $T\subseteq S$. For every pair $R\subseteq T$
 introduce a nonnegative real $b_{T,R}$, and impose
@@ -22,16 +24,26 @@ by \noderef{TrimFractionalColoring}, so the array space is nonempty.
 It is compact, since all these constraints are closed and every
 coordinate in row $T$ lies between zero and $\mu(P_T)\le1$.
 
-Conversely, take a feasible array. By \noderef{SplitPalette} split each
-actual $P_T$ into measurable pieces indexed by $R\subseteq T$ with these
-masses. Include any leftover measure-zero remainder in the piece
-indexed by $R=\varnothing$. This is an exact partition with unchanged
-masses, also if $P_T$ has zero measure. Give each $u$ all the pieces for
-which $u\in R$. Each such piece lies in $\psi(u)$ because $u\in T$ by
-construction and \noderef{PaletteCell}. Thus the new palettes are
-measurable subsets of the original palettes and retain their literal
-edge disjointness. The marginal equations give the exact masses.
+Conversely, take a feasible array. For each $T$, use
+\noderef{MeasurableHall} with requests $b_{T,R}$ indexed by
+$R\subseteq T$ and with every list equal to the actual cell $P_T$.
+This cell is measurable by \noderef{PaletteCellPartition} and lies
+in $[0,1]$. The union for a nonempty subfamily is $P_T$, and the
+requests in it sum to at most $\mu(P_T)$ by nonnegativity and the
+row equation. For the empty subfamily the sum and union measure
+are zero. Thus we obtain measurable, pairwise disjoint pieces of the
+requested masses within $P_T$. The row equation and finite additivity
+imply that the remainder in $P_T$ has measure zero. Add this remainder
+to the piece indexed by $R=\varnothing$ in that same cell. This is
+an exact partition with unchanged masses, including if $P_T$ has
+zero measure. Give each $u$ the union of the pieces for which $u\in R$.
+Each such piece lies in $\psi(u)$ because $u\in T$ and the cells
+reconstruct the palettes as in \noderef{PaletteCellPartition}.
+Thus the new palettes are measurable subsets of the original
+palettes and retain their literal edge disjointness. The marginal
+equations give the exact masses.
 
+The available lists are measurable by \noderef{AvailablePaletteMeasure}.
 On a piece with retained pattern $R$, $v\notin S$ has that piece in its
 available list precisely when $R\cap N_G(v)=\varnothing$, by
 \noderef{AvailablePalette}. Consequently the union-of-lists objective

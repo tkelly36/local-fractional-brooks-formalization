@@ -37,12 +37,21 @@ $\mu(\bigcup_{v\in S}L(v))$ by the partition and reconstruction from
 less than $\sum_{v\in S}g(v)$ since it includes the deficient request
 at $v_0$ and no request is overfilled. This contradicts the hypothesis.
 
-For each $T$, use \noderef{SplitPalette} inside $L_T$ with masses
-$a_{T,v}$ for $v\in T$ and one additional unused mass
-$c_T-\sum_{v\in T}a_{T,v}$. Give $v$ the union of its pieces in the
-cells with $v\in T$ and discard unused pieces and remainders. Each
-assigned piece is in $L(v)$ by \noderef{PaletteCell}. The unions are
-measurable and literally disjoint for distinct indices by disjointness
-of the pieces within a cell and of cells. The measure of the union at
-$v$ is the sum of its assigned masses, equal to $g(v)$.
+For each $T$, enumerate its indices as $v_1,\ldots,v_m$ and start
+with the remainder $A_0=L_T$. Before step $i$, $A_{i-1}$ is measurable
+and has mass at least $\sum_{j=i}^m a_{T,v_j}$: this holds initially
+by the row bound. Since the requests are nonnegative, apply
+\noderef{ExactPaletteSubset} to $A_{i-1}$ with mass $a_{T,v_i}$.
+It gives a measurable piece $B_{T,v_i}=A_{i-1}\cap[0,c_i]$ of that mass.
+Set $A_i=A_{i-1}\setminus B_{T,v_i}$. This is measurable, remains
+inside $[0,1]$, and by finite additivity its mass is
+$\mu(A_{i-1})-a_{T,v_i}\ge\sum_{j=i+1}^m a_{T,v_j}$. Thus every
+cut is possible, all pieces are literally disjoint in the row, and
+no pieces are needed if $T=\varnothing$.
+
+Give $v$ the union of the pieces $B_{T,v}$ for $T\ni v$ and leave the
+remainders unused. By \noderef{PaletteCellPartition} these cells
+are contained in $L(v)$ and are pairwise disjoint. The palettes are
+measurable finite unions, are literally disjoint for distinct
+indices, and have masses $\sum_{T\ni v}a_{T,v}=g(v)$.
 \end{proof}

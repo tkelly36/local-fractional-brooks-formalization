@@ -6,7 +6,8 @@ open MeasureTheory
 -- [TABLET NODE: ExactPaletteSubset]
 theorem ExactPaletteSubset {A : Set ℝ} (hA : NullMeasurableSet A volume)
     (hunit : A ⊆ Set.Icc 0 1) {t : ℝ} (ht : 0 ≤ t) (hle : t ≤ volume.real A) :
-    ∃ B : Set ℝ, B ⊆ A ∧ NullMeasurableSet B volume ∧ volume.real B = t := by
+    ∃ c ∈ Set.Icc (0 : ℝ) 1, ∃ B : Set ℝ,
+      B = A ∩ Set.Icc 0 c ∧ B ⊆ A ∧ NullMeasurableSet B volume ∧ volume.real B = t := by
 -- BODY
   let F (x : ℝ) := volume.real (A ∩ Set.Icc 0 x)
   have hf := measure_ne_top_of_subset hunit (by rw [Real.volume_Icc]; exact ENNReal.ofReal_ne_top)
@@ -46,5 +47,6 @@ theorem ExactPaletteSubset {A : Set ℝ} (hA : NullMeasurableSet A volume)
   have hone : F 1 = volume.real A := by
     exact congrArg volume.real (Set.inter_eq_left.mpr hunit)
   have hmem : t ∈ Set.Icc (F 0) (F 1) := by rw [hzero, hone]; exact ⟨ht, hle⟩
-  obtain ⟨x, _, hFt⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hL.continuousOn hmem
-  exact ⟨A ∩ Set.Icc 0 x, Set.inter_subset_left, hA.inter measurableSet_Icc.nullMeasurableSet, hFt⟩
+  obtain ⟨c, hc, hFc⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hL.continuousOn hmem
+  exact ⟨c, hc, A ∩ Set.Icc 0 c, rfl, Set.inter_subset_left,
+    hA.inter measurableSet_Icc.nullMeasurableSet, hFc⟩

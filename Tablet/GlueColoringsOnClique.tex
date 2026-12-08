@@ -6,6 +6,8 @@ both have colorings with exact masses for the restrictions of a
 demand function $f$, then $G$ has a coloring with exact masses for $f$.
 \end{lemma}
 \begin{proof}
+The two input colorings have measurable palettes in $[0,1]$ and
+literal edge disjointness by \noderef{FractionalColoring}.
 By \noderef{PaletteCellPartition} partition each coloring into its
 measurable membership cells. Write $a_R$ for the mass of the cell
 with pattern $R\subseteq S$, and $b_Q$ for the cell with
@@ -26,10 +28,16 @@ otherwise. Give incompatible pairs mass zero. Summing over $Q$
 gives $a_R$ and summing over $R$ gives $b_Q$: in the positive case
 the sum of eligible factors on the other side equals $M_I$, and
 in the zero case each weight in the class is zero by nonnegativity.
-Thus all pair masses are nonnegative and sum to one. Use
-\noderef{SplitPalette} on $[0,1]$ to realize disjoint measurable
-pieces of these masses, taking the pieces of mass zero to be
-empty (discarding finitely many null pieces changes no mass).
+Thus all pair masses are nonnegative and sum to one. Apply
+\noderef{MeasurableHall} with one request per pair and list $[0,1]$
+for every pair. The union for any nonempty subfamily is $[0,1]$
+and the subfamily's request sum is at most one by nonnegativity;
+the empty subfamily has both sum and union measure zero. The
+resulting pieces are measurable and pairwise disjoint. Discard
+every piece of mass zero, replacing it by the empty set, so that
+no colors are assigned for those patterns even on a null set.
+The total piece mass remains one, so the unassigned remainder
+is null by finite additivity.
 Assign a piece to every vertex in its corresponding union $R\cup Q$.
 A positive piece has both $R$ and $Q$ independent and agreeing on
 $J$. Any edge in their union either lies in one side, hence would be
@@ -38,5 +46,5 @@ two exclusive sides, where no edge exists. So every positive piece
 is assigned to an independent set, and distinct pieces are literally
 disjoint. The palette of any vertex is a finite union of such pieces;
 summing their masses by the appropriate marginal gives its
-prescribed demand. The unassigned remainder needs no colors.
+prescribed demand. No vertex receives any color in the remainder.
 \end{proof}

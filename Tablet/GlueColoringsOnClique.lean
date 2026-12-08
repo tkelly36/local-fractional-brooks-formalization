@@ -1,7 +1,7 @@
 import Tablet.Demand
 import Tablet.FractionalColoring
 import Tablet.PaletteCellPartition
-import Tablet.SplitPalette
+import Tablet.MeasurableHall
 
 open MeasureTheory
 open scoped Classical

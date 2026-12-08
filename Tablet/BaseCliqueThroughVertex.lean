@@ -1,5 +1,10 @@
 import Tablet.BaseClique
-import Tablet.MinDegreeNoInducedPath
+import Tablet.AvailablePaletteMeasure
+import Tablet.GlueFractionalColoring
+import Tablet.InducedAdmissibleBrooksDemand
+import Tablet.MinimumBrooksCounterexample
+import Tablet.ThreeVertexListExtension
+import Tablet.TrimFractionalColoring
 
 open scoped Classical
 

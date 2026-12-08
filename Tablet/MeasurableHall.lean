@@ -1,5 +1,5 @@
 import Tablet.PaletteCellPartition
-import Tablet.SplitPalette
+import Tablet.ExactPaletteSubset
 
 open MeasureTheory
 open scoped BigOperators

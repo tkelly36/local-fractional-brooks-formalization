@@ -21,8 +21,10 @@ and by \noderef{BaseCliqueThroughVertex} take its base clique $K$.
 Write $k=|K|$, let $(A,U)$ be its outside neighbor sets as in
 \noderef{BaseCliqueNeighbors}, put $\ell=\delta+1-k-|A|$,
 and for $u\in U$ write $x_u=|K\cap N_H(u)|$ and $d_u=d_H(u)$.
-By \noderef{BaseCliqueStructuralBounds} we have $\delta\ge3$,
-$\ell\ge2$ and $x_u\le\ell$. By \noderef{BaseCliqueSize},
+By \noderef{BaseCliqueOutsidePositive} we have $\ell>0$, and by
+\noderef{MinimumDegreeThree} we have $\delta\ge3$. With these two
+premises \noderef{BaseCliqueStructuralBounds} gives $\ell\ge2$
+and $x_u\le\ell$ for every $u\in U$. By \noderef{BaseCliqueSize},
 $2k\ge\delta+1$. By \noderef{BaseCliqueIncidences}, $k+\ell\le
 \delta+1$, $1\le x_u\le k-1$ and $d_u\ge\delta+1$ for all
 $u\in U$, and $\sum_{u\in U} x_u=k\ell$.

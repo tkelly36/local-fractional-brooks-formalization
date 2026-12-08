@@ -41,7 +41,6 @@
 | LostPaletteSpecial | proof | Lost color is special up to measure zero | open |
 | LostPalettesDisjoint | proof | Lost colors intersect only in measure zero | open |
 | MeasurableHall | proof | Fractional Hall selection on measurable lists | open |
-| MinDegreeNoInducedPath | proof | No induced path on three minimum-degree vertices | open |
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | open |
@@ -59,7 +58,6 @@
 | SkewTurtle | definition | Skew-turtle | closed |
 | SmallLowDegreePalette | proof | Available color with a small low-degree set | open |
 | SpecialPalette | definition | Special palette, Section 6 | closed |
-| SplitPalette | proof | Finite splitting of palette mass | open |
 | SwitchablePalette | definition | Switchable palette, Section 6 | closed |
 | SwitchablePalettePositive | proof | Positive switchable measure | open |
 | ThreeVertexListExtension | proof | List extension on a three-vertex path | open |
@@ -67,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 24/62 closed
+**Summary:** 24/60 closed

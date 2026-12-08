@@ -1,7 +1,8 @@
 import Tablet.OptimizedReduction
 import Tablet.TrimFractionalColoring
 import Tablet.PaletteCellPartition
-import Tablet.SplitPalette
+import Tablet.MeasurableHall
+import Tablet.AvailablePaletteMeasure
 
 open MeasureTheory
 

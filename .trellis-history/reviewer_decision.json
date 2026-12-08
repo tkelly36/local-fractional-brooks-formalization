@@ -1,196 +1,151 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Both exact paper targets are covered. The seven substantiveness failures from request 5 are still live and are supported by the current tablet: unrestricted list measurability and duplication or subsumption in the palette and base-clique packages. A scoped theorem-stating restructure can repair them across their consumers without changing the covering statements.",
-    "comments": "Preserve both target statements and claim registrations. Do not schedule soundness repair in this burst. The substantive comments are from trellis_paper_5_v1.raw.json. Repair the paired statements and affected proofs/imports as follows.\n\nAvailablePalette: keep the general set formula, but remove the unqualified assertion that it is a fractional list assignment. State that interpretation only for finite G (or countable colored neighborhoods); use AvailablePaletteMeasure for the finite measurability proof. An uncountable star with leaf palettes the singletons of a non-Lebesgue-measurable subset of [0,1] falsifies the unrestricted assertion. The Lean set formula does not need a finiteness binder.\n\nPalette allocations: strengthen ExactPaletteSubset to expose its actual interval cut, c in [0,1] with B = A intersect [0,c] and mass(B) = t; retain the subset and measurability facts as needed by consumers. Its existing intermediate-value argument already supplies c. Adapt the closed TrimFractionalColoring proof rather than reopening it. Delete the paired SplitPalette node and remove its imports and citations. Inside MeasurableHall, realize each row using repeated exact cuts in the measurable remainder; at each step the remaining mass is at least the pending requests. Do not invoke Hall to prove its own realization. In GlueColoringsOnClique and ExistsOptimizedReduction use Hall with every list the same ambient cell (the unit interval for gluing): any nonempty subfamily has union A and sum at most the total, and the empty subfamily is trivial. Finite additivity makes the remainder null; for optimization assign it to the empty retained pattern of the same cell. Preserve the attained two-stage optimization and literal edge disjointness; in gluing discard zero-mass pattern pieces.\n\nMinimum-degree structure: retain BaseCliqueThroughVertex with its current useful interface, move the induced three-vertex path coloring argument into its proof, and delete the now-redundant MinDegreeNoInducedPath pair. Replace its import and citation with the real supports of that argument. Keep the independent ell=0 reduction in BaseCliqueOutsidePositive and the degree-two turtle exclusion in MinimumDegreeThree. In BaseCliqueStructuralBounds take ell>0 and delta>=3 as explicit premises and conclude the ell and incidence bounds, not delta>=3. Keep DegreeTwoInTurtle downstream of the independent ell>0 proof, never downstream of the final bounds. At the final join, obtain the two premises directly, then apply the structural result; update only the Lean and NL proof of LocalFractionalBrooks and keep its corrected actual-degree arithmetic. Keep equality D=ell admissible.\n\nUse the worker's deletion reporting for both redundant pairs; remove all their imports and noderefs in the same burst. There is no need for cosmetic statement changes on retained nodes. If a survivor's own TeX statement is unchanged and its Fail persists after its offending duplicate/subsuming statement is gone, a later reviewer can request re-adjudication through a legal reset after inspecting the repaired package. No current failure is reset in advance.",
-    "task_blocker_ids": [
-      "substantiveness:node:AvailablePalette:{\"own_tex\":\"fdce826d5718a3caedfeaa0236c68f942dd36330040a66506d727b1cb23cb1cf\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
+    "reason": "The scoped repair removed the statement relationships behind all three remaining substantiveness failures. Their own statement fingerprints are unchanged, so the old Fail records still bind. Reset precisely those records for fresh adjudication of the repaired DAG, without assigning another worker edit.",
+    "comments": "Request 5 rejected BaseCliqueThroughVertex because of the equivalent MinDegreeNoInducedPath. The latter paired node and its references are now gone; the one retained node proves the path obstruction inside its proof of the canonical base clique. Request 5 rejected BaseCliqueOutsidePositive and MinimumDegreeThree because BaseCliqueStructuralBounds repeated or immediately implied their conclusions under the same premises. The structural node now requires ell>0 and delta>=3, and LocalFractionalBrooks supplies the two facts separately; the degree-two argument still uses the independent ell=0 exclusion. The restructuring did not change the three retained TeX statement blocks. The revised AvailablePalette and ExactPaletteSubset already passed substantiveness (request 13); the removed nodes need no action. Rerun the three stale substantiveness findings, then allow ordinary correspondence checks. Queue MeasurableHall for its revised repeated-cut proof once dispatch permits. Preserve both target claims and make no statement edits just to change hashes.",
+    "task_blocker_ids": [],
+    "reset_blocker_ids": [
       "substantiveness:node:BaseCliqueOutsidePositive:{\"own_tex\":\"7506fd3535a7bd999ca71bb1d4b24195e724a3da5b8a28141289d5c63d38d5ca\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
       "substantiveness:node:BaseCliqueThroughVertex:{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:ExactPaletteSubset:{\"own_tex\":\"065a24a7aa27657a11556225ad101cb0f08eca93bda22a72e5003b40225b378c\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:MinDegreeNoInducedPath:{\"own_tex\":\"bc273c29e00a0850a268bbd0f4cc941a3d8b3b6bcdcc6cb9b1df796517a54e35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:MinimumDegreeThree:{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:SplitPalette:{\"own_tex\":\"843427a14b7bf5b3945f18823035185df56b534e26c64e3366b196f81113a96a\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+      "substantiveness:node:MinimumDegreeThree:{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
     ],
-    "reset_blocker_ids": [],
-    "next_active": "MeasurableHall",
-    "next_mode": "restructure",
-    "authorized_node_ids": [
-      "AvailablePalette",
-      "AvailablePaletteMeasure",
-      "BaseCliqueOutsidePositive",
-      "BaseCliqueStructuralBounds",
-      "BaseCliqueThroughVertex",
-      "ExactPaletteSubset",
-      "ExistsOptimizedReduction",
-      "GlueColoringsOnClique",
-      "LocalFractionalBrooks",
-      "MeasurableHall",
-      "MinDegreeNoInducedPath",
-      "MinimumDegreeThree",
-      "SplitPalette",
-      "TrimFractionalColoring"
+    "request_sound_verifier_node_ids": [
+      "MeasurableHall"
     ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": true,
     "must_close_active": false,
-    "work_style_hint": "restructure",
     "paper_focus_ranges": [
       {
-        "start_line": 169,
-        "end_line": 183,
-        "reason": "Final inputs may arrive separately; retain the corrected sum at actual degrees"
-      },
-      {
-        "start_line": 196,
-        "end_line": 228,
-        "reason": "List assignment, measurable trimming, extension, and the paper's Hall interface"
-      },
-      {
         "start_line": 700,
-        "end_line": 733,
-        "reason": "One induced path argument yields base-clique uniqueness; positive ell is proved independently"
+        "end_line": 712,
+        "reason": "The path obstruction gives base-clique uniqueness; keeping a single statement still carries the reduction"
+      },
+      {
+        "start_line": 729,
+        "end_line": 735,
+        "reason": "The paper isolates the exclusion of ell=0 before the later arguments"
       },
       {
         "start_line": 793,
         "end_line": 814,
-        "reason": "The degree-two and ell=0 steps precede the final structural estimate"
+        "reason": "Positive ell and the turtle exclusion feed the final structural proof, in that order"
       },
       {
-        "start_line": 820,
-        "end_line": 831,
-        "reason": "Retain actual attainment and realization by pattern masses"
+        "start_line": 221,
+        "end_line": 228,
+        "reason": "Fractional Hall supplies the list-selection result whose revised proof is queued"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 3.1 gives the list complement and measurable Hall. Section 5 derives the canonical base clique from the induced path reduction; the positive-ell argument is needed before the turtle exclusion, and both earlier facts are available for the final incidence bound. Section 6 requires realization of pattern masses in the optimizing reduction; Section 2 joins the bounds without changing either target statement."
+      "basis_summary": "Section 5 derives base-clique uniqueness from the induced path reduction and proves ell>0 independently before the degree-two turtle argument. Its final structural proof uses positivity and minimum degree three as earlier facts. The repaired nodes expose exactly those dependencies. Section 3.1 supplies the fractional Hall interface used throughout."
     },
     "stuck_math_audit": {
-      "notes": "Advisory Lean scratch check passed. It verifies the empty and nonempty subset inequalities for common-list Hall, computes the null remainder from disjoint exact-mass pieces, and checks the final ell bound with delta>=3 and ell>0 as inputs. This is a diagnostic, not a proof of the open nodes. The review found no obstruction requiring a fresh audit or human input.",
+      "notes": "This is a contextual re-verification, not mathematical blockage. The local advisory Lean probe checked that the revised structural statement consumes BaseCliqueOutsidePositive and MinimumDegreeThree as separate arguments and that the deleted path statement follows locally from BaseCliqueThroughVertex. It relies only on imported interfaces for these checks and does not prove their open bodies.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-2-request-11/probe.lean",
-        "diagnostic": "For completed Lebesgue measure, use measure_iUnion0 (the name has a subscript zero in Lean) and finite toReal sums, not the Borel-only measureReal_iUnion_fintype. The probe does not call the current Hall or SplitPalette proofs."
+        "probe_path": ".trellis/stuck-math-audit/cycle-3-request-17/probe.lean",
+        "diagnostic": "Both interfaces elaborate with the revised tablet in local advisory scratch mode."
       }
     },
     "dismissed_tasks": [
       {
-        "id": "state-and-cover",
-        "reason": "Both exact covering pairs and their definitions are registered, and both configured targets passed paper-faithfulness."
+        "id": "palette-and-independence",
+        "reason": "The exact cut and trimming, finite membership cells, same-list specialization for splitting, and independent-set mass count are now represented and connected to the corollary. No duplicate splitting declaration remains."
       },
       {
-        "id": "normalize-counterexample",
-        "reason": "The planned smaller-order quantification, induced admissibility, strict neighborhood sum, no-simplicial step, and tight-demand replacement are in paired nodes wired into the target. No further DAG construction is needed for this task; ordinary proof verification remains."
+        "id": "partial-and-list",
+        "reason": "The finite list and gluing nodes, augmenting-path Hall proof with local repeated cuts, and three-vertex list argument are present. This construction task is superseded by ordinary verification."
+      },
+      {
+        "id": "structural-bounds",
+        "reason": "The distinct ell=0 and turtle steps, extraction, and final conditional structural bounds (allowing equality) are present and wired into the target. The remaining relation-sensitive verdicts are being returned to verification, not assigned as new construction."
+      },
+      {
+        "id": "optimized-reduction",
+        "reason": "The existing node realizes every feasible mass array inside its own original cells using same-list Hall, and attains the lexicographic pair of maxima on successive compact sets. It now has the dependency structure specified by the plan."
       }
-    ],
-    "system_feedback": "Review 11 contains seven live substantiveness failures but review_verifier_evidence.substantiveness is empty; the actionable explanations are only in the earlier staged trellis_paper_5_v1.raw.json. Please preserve per-node substantiveness explanations across subsequent target-faithfulness/correspondence responses or link that older artifact directly. The evidence was recovered from disk for this review, so the repair can proceed."
+    ]
   },
   "response": {
     "allow_new_obligations": true,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [
-      "AvailablePalette",
-      "AvailablePaletteMeasure",
-      "BaseCliqueOutsidePositive",
-      "BaseCliqueStructuralBounds",
-      "BaseCliqueThroughVertex",
-      "ExactPaletteSubset",
-      "ExistsOptimizedReduction",
-      "GlueColoringsOnClique",
-      "LocalFractionalBrooks",
-      "MeasurableHall",
-      "MinDegreeNoInducedPath",
-      "MinimumDegreeThree",
-      "SplitPalette",
-      "TrimFractionalColoring"
-    ],
+    "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Preserve both target statements and claim registrations. Do not schedule soundness repair in this burst. The substantive comments are from trellis_paper_5_v1.raw.json. Repair the paired statements and affected proofs/imports as follows.\n\nAvailablePalette: keep the general set formula, but remove the unqualified assertion that it is a fractional list assignment. State that interpretation only for finite G (or countable colored neighborhoods); use AvailablePaletteMeasure for the finite measurability proof. An uncountable star with leaf palettes the singletons of a non-Lebesgue-measurable subset of [0,1] falsifies the unrestricted assertion. The Lean set formula does not need a finiteness binder.\n\nPalette allocations: strengthen ExactPaletteSubset to expose its actual interval cut, c in [0,1] with B = A intersect [0,c] and mass(B) = t; retain the subset and measurability facts as needed by consumers. Its existing intermediate-value argument already supplies c. Adapt the closed TrimFractionalColoring proof rather than reopening it. Delete the paired SplitPalette node and remove its imports and citations. Inside MeasurableHall, realize each row using repeated exact cuts in the measurable remainder; at each step the remaining mass is at least the pending requests. Do not invoke Hall to prove its own realization. In GlueColoringsOnClique and ExistsOptimizedReduction use Hall with every list the same ambient cell (the unit interval for gluing): any nonempty subfamily has union A and sum at most the total, and the empty subfamily is trivial. Finite additivity makes the remainder null; for optimization assign it to the empty retained pattern of the same cell. Preserve the attained two-stage optimization and literal edge disjointness; in gluing discard zero-mass pattern pieces.\n\nMinimum-degree structure: retain BaseCliqueThroughVertex with its current useful interface, move the induced three-vertex path coloring argument into its proof, and delete the now-redundant MinDegreeNoInducedPath pair. Replace its import and citation with the real supports of that argument. Keep the independent ell=0 reduction in BaseCliqueOutsidePositive and the degree-two turtle exclusion in MinimumDegreeThree. In BaseCliqueStructuralBounds take ell>0 and delta>=3 as explicit premises and conclude the ell and incidence bounds, not delta>=3. Keep DegreeTwoInTurtle downstream of the independent ell>0 proof, never downstream of the final bounds. At the final join, obtain the two premises directly, then apply the structural result; update only the Lean and NL proof of LocalFractionalBrooks and keep its corrected actual-degree arithmetic. Keep equality D=ell admissible.\n\nUse the worker's deletion reporting for both redundant pairs; remove all their imports and noderefs in the same burst. There is no need for cosmetic statement changes on retained nodes. If a survivor's own TeX statement is unchanged and its Fail persists after its offending duplicate/subsuming statement is gone, a later reviewer can request re-adjudication through a legal reset after inspecting the repaired package. No current failure is reset in advance.",
+    "comments": "Request 5 rejected BaseCliqueThroughVertex because of the equivalent MinDegreeNoInducedPath. The latter paired node and its references are now gone; the one retained node proves the path obstruction inside its proof of the canonical base clique. Request 5 rejected BaseCliqueOutsidePositive and MinimumDegreeThree because BaseCliqueStructuralBounds repeated or immediately implied their conclusions under the same premises. The structural node now requires ell>0 and delta>=3, and LocalFractionalBrooks supplies the two facts separately; the degree-two argument still uses the independent ell=0 exclusion. The restructuring did not change the three retained TeX statement blocks. The revised AvailablePalette and ExactPaletteSubset already passed substantiveness (request 13); the removed nodes need no action. Rerun the three stale substantiveness findings, then allow ordinary correspondence checks. Queue MeasurableHall for its revised repeated-cut proof once dispatch permits. Preserve both target claims and make no statement edits just to change hashes.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 2,
+    "cycle": 3,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [
       {
-        "id": "state-and-cover",
-        "reason": "Both exact covering pairs and their definitions are registered, and both configured targets passed paper-faithfulness."
+        "id": "palette-and-independence",
+        "reason": "The exact cut and trimming, finite membership cells, same-list specialization for splitting, and independent-set mass count are now represented and connected to the corollary. No duplicate splitting declaration remains."
       },
       {
-        "id": "normalize-counterexample",
-        "reason": "The planned smaller-order quantification, induced admissibility, strict neighborhood sum, no-simplicial step, and tight-demand replacement are in paired nodes wired into the target. No further DAG construction is needed for this task; ordinary proof verification remains."
+        "id": "partial-and-list",
+        "reason": "The finite list and gluing nodes, augmenting-path Hall proof with local repeated cuts, and three-vertex list argument are present. This construction task is superseded by ordinary verification."
+      },
+      {
+        "id": "structural-bounds",
+        "reason": "The distinct ell=0 and turtle steps, extraction, and final conditional structural bounds (allowing equality) are present and wired into the target. The remaining relation-sensitive verdicts are being returned to verification, not assigned as new construction."
+      },
+      {
+        "id": "optimized-reduction",
+        "reason": "The existing node realizes every feasible mass array inside its own original cells using same-list Hall, and attains the lexicographic pair of maxima on successive compact sets. It now has the dependency structure specified by the plan."
       }
     ],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "MeasurableHall",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Restructure",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 183,
-        "reason": "Final inputs may arrive separately; retain the corrected sum at actual degrees",
-        "start_line": 169
-      },
-      {
-        "end_line": 228,
-        "reason": "List assignment, measurable trimming, extension, and the paper's Hall interface",
-        "start_line": 196
-      },
-      {
-        "end_line": 733,
-        "reason": "One induced path argument yields base-clique uniqueness; positive ell is proved independently",
+        "end_line": 712,
+        "reason": "The path obstruction gives base-clique uniqueness; keeping a single statement still carries the reduction",
         "start_line": 700
       },
       {
+        "end_line": 735,
+        "reason": "The paper isolates the exclusion of ell=0 before the later arguments",
+        "start_line": 729
+      },
+      {
         "end_line": 814,
-        "reason": "The degree-two and ell=0 steps precede the final structural estimate",
+        "reason": "Positive ell and the turtle exclusion feed the final structural proof, in that order",
         "start_line": 793
       },
       {
-        "end_line": 831,
-        "reason": "Retain actual attainment and realization by pattern masses",
-        "start_line": 820
+        "end_line": 228,
+        "reason": "Fractional Hall supplies the list-selection result whose revised proof is queued",
+        "start_line": 221
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 3.1 gives the list complement and measurable Hall. Section 5 derives the canonical base clique from the induced path reduction; the positive-ell argument is needed before the turtle exclusion, and both earlier facts are available for the final incidence bound. Section 6 requires realization of pattern masses in the optimizing reduction; Section 2 joins the bounds without changing either target statement.",
+      "basis_summary": "Section 5 derives base-clique uniqueness from the induced path reduction and proves ell>0 independently before the degree-two turtle argument. Its final structural proof uses positivity and minimum degree three as earlier facts. The repaired nodes expose exactly those dependencies. Section 3.1 supplies the fractional Hall interface used throughout.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Both exact paper targets are covered. The seven substantiveness failures from request 5 are still live and are supported by the current tablet: unrestricted list measurability and duplication or subsumption in the palette and base-clique packages. A scoped theorem-stating restructure can repair them across their consumers without changing the covering statements.",
-    "request_id": 11,
-    "request_sound_verifier_nodes": [],
+    "reason": "The scoped repair removed the statement relationships behind all three remaining substantiveness failures. Their own statement fingerprints are unchanged, so the old Fail records still bind. Reset precisely those records for fresh adjudication of the repaired DAG, without assigning another worker edit.",
+    "request_id": 17,
+    "request_sound_verifier_nodes": [
+      "MeasurableHall"
+    ],
     "reset": "None",
-    "reset_blockers": [],
-    "reset_node": null,
-    "status": "Ok",
-    "stuck_math_audit": {
-      "notes": "Advisory Lean scratch check passed. It verifies the empty and nonempty subset inequalities for common-list Hall, computes the null remainder from disjoint exact-mass pieces, and checks the final ell bound with delta>=3 and ell>0 as inputs. This is a diagnostic, not a proof of the open nodes. The review found no obstruction requiring a fresh audit or human input.",
-      "reviewer_lean_product": {
-        "diagnostic": "For completed Lebesgue measure, use measure_iUnion0 (the name has a subscript zero in Lean) and finite toReal sums, not the Borel-only measureReal_iUnion_fintype. The probe does not call the current Hall or SplitPalette proofs.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-2-request-11/probe.lean"
-      }
-    },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"fdce826d5718a3caedfeaa0236c68f942dd36330040a66506d727b1cb23cb1cf\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "AvailablePalette",
-          "otype": "node"
-        }
-      },
+    "reset_blockers": [
       {
         "deferred": false,
         "fingerprint": "{\"own_tex\":\"7506fd3535a7bd999ca71bb1d4b24195e724a3da5b8a28141289d5c63d38d5ca\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -211,42 +166,25 @@
       },
       {
         "deferred": false,
-        "fingerprint": "{\"own_tex\":\"065a24a7aa27657a11556225ad101cb0f08eca93bda22a72e5003b40225b378c\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "ExactPaletteSubset",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"bc273c29e00a0850a268bbd0f4cc941a3d8b3b6bcdcc6cb9b1df796517a54e35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "MinDegreeNoInducedPath",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
         "fingerprint": "{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "kind": "Substantiveness",
         "object": {
           "node": "MinimumDegreeThree",
           "otype": "node"
         }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"843427a14b7bf5b3945f18823035185df56b534e26c64e3366b196f81113a96a\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "SplitPalette",
-          "otype": "node"
-        }
       }
     ],
-    "work_style_hint": "restructure"
+    "reset_node": null,
+    "status": "Ok",
+    "stuck_math_audit": {
+      "notes": "This is a contextual re-verification, not mathematical blockage. The local advisory Lean probe checked that the revised structural statement consumes BaseCliqueOutsidePositive and MinimumDegreeThree as separate arguments and that the deleted path statement follows locally from BaseCliqueThroughVertex. It relies only on imported interfaces for these checks and does not prove their open bodies.",
+      "reviewer_lean_product": {
+        "diagnostic": "Both interfaces elaborate with the revised tablet in local advisory scratch mode.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-3-request-17/probe.lean"
+      }
+    },
+    "task_blockers": [],
+    "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_11_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_17_decision.context.json"
 }
