@@ -1,0 +1,1188 @@
+\documentclass[11pt]{article}
+
+\usepackage{mystyle}
+
+%%%%%%%%%%% revision note %%%%%%%%%%%%
+% This file is a corrected version of main.tex (the version of April 2021).
+% Appendix B (``Summary of corrections'') lists every change.
+% The same text with all changes highlighted in blue is main-revised.tex.
+
+%%%%%%%%%%% title %%%%%%%%%%%%
+% \input{tex/title.tex}
+\title{The local fractional Brooks' Theorem}
+
+\author{Tom Kelly%
+  \thanks{
+    School of Mathematics, University of Birmingham, UK. 
+    Email: \protect\href{mailto:T.J.Kelly@bham.ac.uk}{\protect\nolinkurl{T.J.Kelly@bham.ac.uk}}.
+    Partially supported by the EPSRC, grant no. EP/N019504/1.}
+  \and
+  Luke Postle%
+  \thanks{
+    Department of Combinatorics and Optimization, University of Waterloo, Canada.
+    Email: \protect\href{mailto:lpostle@uwaterloo.ca}{\protect\nolinkurl{lpostle@uwaterloo.ca}}.
+    Partially supported by NSERC under Discovery Grant No.\ 2019-04304, the Ontario Early Researcher Awards program and the Canada Research Chairs program. }}
+
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%% abstract %%%%%%%%%%%%
+% \input{tex/abstract.tex}
+\begin{abstract}
+  In a fractional $f$-coloring of a graph, vertices are assigned measurable subsets of the $[0, 1]$-interval such that adjacent vertices receive disjoint subsets and each vertex $v$ receives a set of measure at least $f(v)$.  We prove that if $G$ is a graph and $f(v) \leq 1/(d(v) + 1/2)$ for each $v\in V(G)$, then either $G$ has a fractional $f$-coloring or $G$ contains a clique $K$ such that $\sum_{v\in K}f(v) > 1$.  
+\end{abstract}
+
+
+% \input{tex/intro.tex}
+\section{Introduction}
+
+An \textit{independent set} in a graph $G$ is a subset of vertices of $G$ that are pairwise nonadjacent, and the \textit{independence number} of $G$, denoted $\alpha(G)$, is the size of a largest independent set in $G$.  Recently, the authors~\cite{KP20} proved a new bound on the independence number of a graph in terms of its degree-sequence, and our main result in this paper is a generalization of this bound to the setting of fractional coloring.  As we discuss below, this result is also the analogue of Brooks' Theorem~\cite{B41} in the framework of ``fractional coloring with local demands'', introduced in~\cite{KP19}.
+
+First we need the following definitions.
+\begin{definition}[\cite{DSV14, DSV15}]\label{fractional coloring definition}
+  Let $G$ be a graph.
+  \begin{itemize}
+  \item A \textit{fractional coloring} of $G$ is a function $\phi$ with domain $V(G)$ such that for each $v\in V(G)$, the image $\phi(v)$ is a measurable subset of the $[0, 1]$-interval such that for each $uv\in E(G)$, we have $\phi(u)\cap \phi(v) = \varnothing$.
+  \item A \textit{demand function} for $G$ is a function $f : V(G) \rightarrow [0, 1]\cap\mathbb Q$.
+  \item If $f$ is a demand function for a graph $G$, an \textit{$f$-coloring} is a fractional coloring $\phi$ such that for every $v\in V(G)$, we have $\meas{\phi(v)} \geq f(v)$, where $\mu$ is the Lebesgue measure on the real numbers.
+  \item The \textit{fractional chromatic number} of $G$, denoted $\chi_f(G)$, is the infimum over all positive real numbers $k$ such that $G$ admits an $f$-coloring when $f(v) = 1/k$ for each $v\in V(G)$.
+  \end{itemize}
+\end{definition}
+
+It is straightforward to show that if a graph $G$ has an $f$-coloring, then for any \textit{weight function} $w : V(G)\rightarrow \mathbb R_+$, there is an independent set $I\subseteq V(G)$ such that $\sum_{v\in I}w(v) \geq \sum_{v\in V(G)}w(v)f(v)$, and Dvo\v{r}\'{a}k, Sereni, and Volec~\cite{DSV14} demonstrated using linear programming duality that the converse holds.  Thus, every graph $G$ satisfies $|V(G)| / \alpha(G) \leq \chi_f(G)$ -- we refer to $|V(G)| / \alpha(G)$ as the \textit{independence ratio}.  Generalizing bounds on the independence ratio to the fractional chromatic number via this inequality is a popular research goal, and in this paper and in~\cite{KP19}, we extend this paradigm by also generalizing degree-sequence type bounds on the independence number to the setting of ``fractional coloring with local demands.''
+
+%\begin{equation}\label{eq:inequality-chain}
+%  |V(G)| / \alpha(G) \leq \chi_f(G) \leq \chi(G).
+%\end{equation}
+
+
+\subsection{Local fractional Brooks' Theorem}
+
+Tur\'{a}n's Theorem~\cite{T41} states that if $G$ is a graph on $n$ vertices with average degree $d$, then $\alpha(G) \geq n/(d + 1)$.  Independently, Caro~\cite{C79} and Wei~\cite{W81} generalized Tur\'{a}n's Theorem by proving that every graph $G$ satisfies $\alpha(G) \geq \sum_{v\in V(G)}1/(d(v) + 1)$, where $d(v)$ is the degree of $v$ in $G$.  This bound is stronger than Tur\'{a}n's because of the convexity of the function $1/(x + 1)$.
+In~\cite{KP19}, we showed that the Caro-Wei Theorem has the following generalization: if $G$ is a graph with demand function $f$ such that $f(v) \leq 1/(d(v) + 1)$ for each $v\in V(G)$, then $G$ has an $f$-coloring.  This result also implies the fractional relaxation of the so-called ``greedy bound'' on the chromatic number, that is $\chi_f(G) \leq \Delta(G) + 1$, where $\Delta(G)$ is the maximum degree of $G$.  All of these results are tight for complete graphs, so it is natural to attempt to improve these results when excluding this case.  Brooks' Theorem~\cite{B41}, one of the most classical results in graph coloring, does precisely this for the chromatic number.
+
+A \textit{proper coloring} of a graph $G$ is an assignment of colors to the vertices of $G$ such that adjacent vertices receive different colors, and the \textit{chromatic number} of $G$, denoted $\chi(G)$, is the minimum number of colors needed to properly color $G$.  Every graph $G$ satisfies $\chi_f(G) \leq \chi(G)$, since a proper coloring using $k$ colors can be used to construct an $f$-coloring where each vertex $v$ satisfies $f(v) = 1/k$.  Brooks' Theorem states that every graph $G$ with $\Delta(G) \geq 3$ and no clique of size $\Delta(G) + 1$ satisfies $\chi(G) < \Delta(G) + 1$.  
+Considering the setting of fractional coloring with local demands, we aim to prove that for some $\varepsilon > 0$, every graph has an $f$-coloring whenever $f(v) \leq 1/(d(v) + 1 - \varepsilon)$ for each vertex $v$, under some assumption about the cliques in $G$.  A very natural condition, which is actually a necessary condition, is that there is no clique $K$ such that $\sum_{v\in K}f(v) > 1$.  With this hypothesis, one could not do better than $\varepsilon = 1/2$ because of the 5-cycle.  The main result of this paper achieves this aim with a best possible result.  This result yields a ``local fractional'' version of Brooks' Theorem, as follows.
+
+\begin{theorem}[Local fractional Brooks']\label{local fractional brooks}
+  If $G$ is a graph with demand function $f$ such that $f(v) \leq 1/(d(v) + 1/2)$ for each $v\in V(G)$ and $\sum_{v\in K} f(v) \leq 1$ for each clique $K\subseteq V(G)$, then $G$ has an $f$-coloring.
+\end{theorem}
+
+Theorem~\ref{local fractional brooks} implies the following bound on the independence number, recently proved by the authors~\cite{KP20}.
+
+\begin{corollary}[Kelly and Postle~\cite{KP20}]\label{local independence brooks}
+  If $G$ is a graph with demand function $f$ such that $f(v) \leq 1/(d(v) + 1/2)$ for each $v\in V(G)$ and $\sum_{v\in K} f(v) \leq 1$ for each clique $K\subseteq V(G)$, then $\alpha(G) \geq \sum_{v\in V(G)}f(v)$.
+\end{corollary}
+
+Although Brooks' Theorem has numerous proofs all roughly at most a page in length (see~\cite{CR15} for example), the proof of Theorem~\ref{local fractional brooks} comprises most of this paper.  Based on this paper and~\cite{KP19}, it seems that local demands problems are often significantly more difficult than their fractional chromatic number counterpart.  Similarly, generalizing independence number bounds to the setting of fractional coloring -- as Theorem~\ref{local fractional brooks} does for Corollary~\ref{local independence brooks} -- often requires considerable effort.  For instance, compare Dvo\v{r}\'{a}k, Sereni, and Volec's~\cite{DSV14} proof that subcubic triangle-free graphs have fractional chromatic number at most $14/5$ with Heckman and Thomas'~\cite{HT01} proof of the same bound on the independence ratio.
+
+\subsection{Beyond Brooks}
+
+As mentioned, Theorem~\ref{local fractional brooks} is tight for the 5-cycle.  We believe it is an interesting problem to extend Theorem~\ref{local fractional brooks} to demand functions in which $f(v) \leq 1/(d(v) + 1 - \sigma)$ for $\sigma > 1/2$ by excluding this case.  To that end, we say a graph with demand function $f$ is \textit{fractionally $f$-critical} if it does not have an $f$-coloring but every proper subgraph does.  We propose the following problem.
+
+\begin{problem}\label{beyond brooks problem}
+  For $\sigma \leq 1$, characterize the fractionally $f$-critical graphs where $f$ is a demand function satisfying $f(v) \leq 1 / (d(v) + 1 - \sigma)$ for every vertex $v$.
+\end{problem}
+
+Theorem~\ref{local independence brooks} resolves Problem~\ref{beyond brooks problem} for $\sigma \leq 1/2$, as it implies that the fractionally $f$-critical graphs where $f$ is a demand function satisfying $f(v) \leq 1 / (d(v) + 1/2)$ for each vertex $v$ are complete graphs.
+
+In~\cite{KP20}, we discussed a possible solution to the analogue of Problem~\ref{beyond brooks problem} for Corollary~\ref{local independence brooks} (as well as its implications for stability versions of Tur\' an's Theorem), and we conjecture that the solution is similar in the fractional setting, as follows.  A \textit{blowup} of a graph $H$ is a graph obtained from $H$ by replacing each vertex with a clique and each edge with a complete bipartite graph between the cliques corresponding to its end vertices.  The following conjecture, if true, implies that the solution to Problem~\ref{beyond brooks problem} consists of complete graphs, blowups of odd cycles, and finitely many other graphs, as follows.
+
+\begin{conjecture}\label{extended local brooks conj}
+  Let $\sigma \in [0, 1]$, and let $G$ be a graph with demand function $f$ such that $f(v) \leq 1/(d(v) + 1 - \sigma)$ for each $v\in V(G)$.  If $G$ is fractionally $f$-critical, then either
+  \begin{enumerate}[(i)]
+  \item $G$ is complete,
+  \item $G$ is a blowup of a cycle $C_{2k + 1}$ where $\sigma \geq 1 - 1/k$ and $\sum_{v\in V(H)}f(v) > k$, or
+  \item $G$ is isomorphic to one of finitely many graphs.
+  \end{enumerate}
+\end{conjecture}
+
+In outcome (iii), $G$ may be isomorphic to the wheel on six vertices, for $\sigma > (13 - \sqrt{89})/4 \approx .8915$.  We do not know of any other fractionally $f$-critical graphs needed in~(iii).
+
+
+%It is also useful for us to discuss extensions of Brooks' Theorem in graph coloring, as these also have analogues in the ``local demands'' framework.  Thus, we introduce the following terminology.  A graph is \textit{$k$-critical} if it has chromatic number $k$ and every proper subgraph has chromatic number at most $k - 1$, and 
+ 
+%For large $k$, the structure of $k$-critical graphs with maximum degree close to $k$ is well understood: see~\cite{FMR05, MR14, R99} (and note that Brooks' Theorem~\cite{B41} states that for $k\geq3$ a $k$-critical graph with maximum degree at most $k-1$ is complete).  Analogously, we propose the problem of determining the  fractionally $f$-critical graphs of large minimum degree where $f(v) \leq 1/(d(v) + 1 - \sigma)$ for each vertex $v$ and $\sigma$ is small.  Having large minimum degrees ensures every vertex's demand is small, and this is the natural analogue of having large chromatic number in fractional coloring with local demands. 
+
+%The Borodin-Kostochka Conjecture~\cite{BK77} states that for $k\geq 9$, a $k$-critical graph with maximum degree at most $k$ is complete, and Reed~\cite{R99} proved this for sufficiently large $k$.  We conjecture a local demands analogue of this result -- for $\sigma < 3/4$, we believe the only fractionally $f$-critical graphs of large minimum degree where $f(v) \leq 1/(d(v) + 1 - \sigma)$ for each vertex $v$ are complete.
+
+We expect Conjecture~\ref{extended local brooks conj} to be difficult.  The following relaxation, which can be viewed as a ``local fractional'' version of the Borodin-Kostochka Conjecture~\cite{BK77}, may be more tractable.
+
+\begin{conjecture}[Local fractional Borodin-Kostochka]\label{local brooks epsilon < 3/4}
+  For every $\sigma < 3/4$, there exists $\delta\in\mathbb N$ such that the following holds.  If $G$ is a graph of minimum degree at least $\delta$ with demand function $f$ such that $f(v) \leq 1/(d(v) + 1 - \sigma)$ for each $v\in V(G)$ and $\sum_{v\in K}f(v) \leq 1$ for each clique $K\subseteq V(G)$, then $G$ has an $f$-coloring.
+\end{conjecture}
+
+If true, Conjecture~\ref{local brooks epsilon < 3/4} implies that for $\sigma < 3/4$, the solution to Problem~\ref{beyond brooks problem} consists of complete graphs and graphs with bounded minimum degree.
+
+
+
+% \input{tex/proof.tex}
+\section{Overview of the proof}\label{local brooks proof section}
+
+In this section, we provide an overview of the proof of Theorem~\ref{local fractional brooks}.
+We actually prove Theorem~\ref{local fractional brooks} assuming two key lemmas which we prove in later sections.
+Let $G$ be a minimum counterexample to Theorem~\ref{local fractional brooks}, that is a graph with the minimum possible number of vertices and edges that has no $f$-coloring, where $f$ is a demand function such that $f(v) \leq 1/(d(v) + 1 - \varepsilon)$ for each $v\in V(G)$ where $\varepsilon \leq 1/2$, and for each clique $K$ in $G$, we have $\sum_{v\in K}f(v) \leq 1$.  We use the variable $\varepsilon \leq 1/2$ to illuminate both the difficulty in various aspects of the proof as well as the barriers to proving Theorem~\ref{local fractional brooks} with $\varepsilon > 1/2$ assuming some conditions about the 5-cycle blowups.
+
+%Note that $G$ is fractionally $f$-critical.  Let us also define a graph $H$ to be \textit{independently $g$-critical} with respect to a demand function $g$ if $\alpha(H) < \sum_{v\in V(H)}g(v)$ but every proper subgraph $H'\subseteq H$ satisfies $\alpha(H') \geq \sum_{v\in V(H')}g(v)$.  This definition allows us to compare and contrast our proof of Theorem~\ref{local fractional brooks} with the proof of Corollary~\ref{local independence brooks} in~\cite{KP20}.
+
+%We prove Theorem~\ref{local fractional brooks} by showing that the minimum counterexample $G$ contains a configuration of vertices that can be ``reduced''.  To that end, we introduce the following conventions.  If $\phi$ is a fractional coloring of $G[S]$ for some $S\subseteq V(G)$ and $v\in V(G)$, then we say $v$ \textit{sees the color} $\bigcup_{u\in S\cap N(v)}\phi(u)$, and if $\mu(\bigcup_{u\in S\cap N(v)}\phi(u)) \leq \alpha$, then $v$ \textit{sees at most $\alpha$ color}.  If $u\in S$, then $u$ \textit{receives $\meas{\phi(u)}$ color}, and if $\phi'$ is a fractional coloring of $G[S']$ for some $S'\subseteq V(G)$ such that $S\subseteq S'$ and $\phi = \phi|_S$, then $\phi'$ \textit{extends} $\phi$.
+
+%The proof of Theorem~\ref{local fractional brooks} naturally begins by considering minimum degree vertices; we denote the minimum degree of a vertex in $G$ by $\delta$.  Observe that if $v$ is a vertex in $G$ of minimum degree, then since $G$ is a minimum counterexample, $G - v$ has an $f$-coloring $\phi$ and $v$ sees at most $\sum_{u\in N(v)}f(u) \leq \delta/(\delta + 1 - \varepsilon)$ color in $\phi$.  Hence, $\phi$ can be extended to a fractional coloring of $G$ in which $v$ receives at least $1 - \delta/(\delta + 1 - \varepsilon) = (1 - \varepsilon)/(\delta + 1 - \varepsilon)$ color.  Moreover, if some neighbors of $v$ receive a nontrivial amount of ``common color'', that is if $\meas{\phi(u)\cap \phi(w)} > 0$ for some pair of distinct neighbors $u,w\in N(v)$, or if some neighbor of $v$ demands less color than $v$, that is if $f(u) < f(v)$ for some $u\in N(v)$, then $\phi$ can be extended to a fractional coloring of $G$ in which $v$ receives more than $(1 - \varepsilon)/(\delta + 1 - \varepsilon)$ color.  Our aim is to show that this amount of color can in fact be pushed to $f(v)$ if we exploit the structure locally at $v$.
+
+Our proof naturally employs a strategy similar to the proof of Corollary~\ref{local independence brooks} in~\cite{KP20}, and thus we recommend the reader to read that proof first.  In fact, in order to prove Theorem~\ref{local fractional brooks}, it suffices to show that two lemmas in~\cite{KP20} (Lemmas~3.3 and~4.3) which are proved for a minimum counterexample to Corollary~\ref{local independence brooks} also hold in the fractional setting (Lemmas~\ref{ell at most D} and~\ref{lost color average} below), since, subject to these two lemmas, a short calculation analogous to~\cite[Lemma~5.1]{KP20} (Claim~\ref{finishing claim} below) completes the proof of Theorem~\ref{local fractional brooks}. However, the proofs of Lemmas~\ref{ell at most D} and~\ref{lost color average} are both considerably more involved than their indepedence number counterpart (indeed, they comprise the majority of this paper), as we discuss below.
+
+First we need the following definitions from~\cite{KP20}.  A \textit{base clique} of a graph is a maximal set of vertices of minimum degree that forms a clique.
+
+\begin{definition}
+  Let $K$ be a base clique in a graph of minimum degree $\delta$.  If $u$ is a vertex adjacent to every vertex of $K$, then $u$ \textit{dominates} $K$.  Now, 
+  \begin{itemize}
+  \item let $A_K$ be the set of vertices not in $K$ that dominate $K$,
+  \item let $U_K$ be the subset of vertices not in $A_K\cup K$ with a neighbor in $K$,
+  \item let $\ell_K = \delta + 1 - |K\cup A_K|$ denote the number of neighbors each vertex in $K$ has in $U_K$, and
+  \item let $D_K = \max\{|K\cap N(u)| : u\in U_K\}$ if $U_K \neq \varnothing$ and $0$ otherwise.
+  \end{itemize}
+\end{definition}
+
+For convenience, let $\delta$ be the minimum degree of $G$.  
+The following lemma adapts~\cite[Lemma~4.3]{KP20} to the fractional setting.
+
+\begin{lemma}\label{ell at most D}
+  If $K$ is a base clique in $G$ and $\varepsilon \leq 1/2$, then $D_K \leq \ell_K \leq (\delta + 1)/2$.  Moreover, $\ell_K \geq 2$ and $\delta \geq 3$.
+\end{lemma}
+
+An important step in~\cite{KP20} is to prove that every minimum degree vertex in a minimum counterexample to Corollary~\ref{local independence brooks} is in a unique base clique and moreover that vertices in different base cliques are not adjacent.  We are able to prove that this property also holds for a minimum counterexample to Theorem~\ref{local fractional brooks}.  However, for the minimum counterexample to Corollary~\ref{local independence brooks}, this fact follows from~\cite[Lemma~2.3]{KP20}, and we are only able to prove that a weaker property (see Lemma~\ref{min degree form clique})  holds for a minimum counterexample to Theorem~\ref{local fractional brooks} .  Although Lemma~\ref{min degree form clique} is strong enough to imply this important property of base cliques, significantly more effort is nevertheless required in the proof of Lemma~\ref{ell at most D} where the stronger form,~\cite[Lemma~2.3]{KP20}, is used in the proof of Corollary~\ref{local independence brooks}.
+
+In particular, in the proof of Lemma~\ref{ell at most D} (and~\cite[Lemma~4.3]{KP20}) we consider the case $\ell_K = D_K = 0$ separately.  This part of the proof (Lemma~\ref{ell not 0} here and~\cite[Lemma~4.1]{KP20}) adapts to the fractional setting nicely -- that is, if $H$ is a minimum counterexample to Corollary~\ref{local independence brooks} and $K$ is a base clique, then $\ell_K > 0$, and this argument can be adapted for a minimum counterexample to Theorem~\ref{local fractional brooks}.  However, the other part of the proof, in particular showing $D_K \leq \ell_K$, does not.  In this part of the proof, we remove some vertices of a base clique, add some edges, find a fractional coloring by induction, and try to extend it to the uncolored vertices.  We add edges to ensure that certain pairs of vertices do not receive any color in common, which is needed to extend the coloring -- alternatively, in the proof of Corollary~\ref{local independence brooks}, adding the edges ensures that when we obtain an independent set by induction, certain pairs of vertices are not \textit{both} in the independent set.  However, adding these edges may create a clique that is not colorable with respect to the demands we desire, in which case $G$ contains a 5-cycle blowup.  By~\cite[Lemma~2.3]{KP20}, a minimum counterexample to Corollary~\ref{local independence brooks} does not contain any such blowups.  However, this argument does not extend to fractional coloring.  Instead, Section~\ref{handling 5-cycle blowups} is devoted to showing that $G$ does not contain any of these blowups.  The proof of Lemma~\ref{ell at most D} is completed in Section~\ref{base clique structure}.
+
+In Section~\ref{overcoloring section}, we show that the complements of base cliques in $G$ admit $f$-colorings with nice properties.  In particular, if $K$ is a base clique, we find an $f$-coloring of $G - K$ such that the resulting ``fractional list-assignment'' (see Definition~\ref{list coloring def}) for the vertices in $K$ is far from uniform.  In order to find one of these nice $f$-colorings, we first ``overcolor'' $G - K$ by increasing the demands for vertices with a neighbor in $K$, that is we find an $f'$-coloring where $f'(v) > f(v)$ if $v$ has a neighbor in $K$.  We then remove some of the ``excess color'' from each overcolored vertex in a carefully optimized way to obtain an $f$-coloring in which the color removed from a pair of vertices is essentially disjoint if these vertices have no common neighbor in $K$.  Since $G$ is a counterexample, these colorings do not extend to the base clique.  We prove the following lemma by showing that if the conclusion does not hold, then these colorings extend to the base clique.
+
+\begin{lemma}\label{lost color average}
+  If $K$ is a base clique of $G$ and $\varepsilon \leq 1/2$, then
+  \begin{equation*}
+    \frac{\ell_K + 1 - \varepsilon}{\delta + 2 - \varepsilon} - \frac{|K|}{(\delta + 2 - \varepsilon)(\delta + 1 - \varepsilon)} < \sum_{u\in U_K}\frac{|K\cap N(u)|(d(u) + 1 - \varepsilon -|K|) + \varepsilon|K|}{|K|(d(u) + 1 - \varepsilon)(d(u) + 1 - |K\cap N(u)|)}.
+  \end{equation*}
+\end{lemma}
+
+Lemma~\ref{lost color average} adapts~\cite[Lemma~3.3]{KP20} to the fractional setting (here the inequality is stated in terms of the degrees $d(u)$ of the vertices $u\in U_K$ rather than in terms of $\delta$; see Appendix~\ref{fixes section}).  As is the case with Lemma~\ref{ell at most D} and~\cite[Lemma~4.3]{KP20}, proving Lemma~\ref{lost color average} is much more complicated.  However, with Lemma~\ref{ell at most D} and~\ref{lost color average} in hand, the remainder of the proof is similar, as follows.
+
+\begin{proof}[Proof of Theorem~\ref{local fractional brooks} assuming Lemmas~\ref{ell at most D} and~\ref{lost color average}]
+  We need the following claim, which we prove in Appendix~\ref{claim proof section}.
+  \begin{lemma}\label{finishing claim}
+    Let $\delta \geq 3$, $\ell \geq 2$, and $k \geq (\delta + 1)/2$ be integers such that $k + \ell \leq \delta + 1$.  If $1 \leq x \leq \min\{\ell, k - 1\}$ and $d \geq \delta + 1$, then
+    \begin{equation*}
+      \frac{x(d + .5 - k) + .5k}{k(d + .5)(d + 1 - x)} \leq \frac{x}{\ell k}\left(\frac{\ell + .5}{\delta + 1.5} - \frac{k}{(\delta + 1.5)(\delta + .5)}\right).
+    \end{equation*}
+  \end{lemma}
+
+  Let $K$ be a base clique of $G$, and for convenience, let $k = |K|$, $\ell = \ell_K$, and $U = U_K$.  By the definition of $U$, each $u\in U$ satisfies $1 \leq |K\cap N(u)| \leq k - 1$, and since each vertex of $K$ has precisely $\ell$ neighbors in $U$, we have $\sum_{u\in U}|K\cap N(u)| = \ell k$.  By Lemma~\ref{ell at most D}, $\delta \geq 3$, $\ell \geq 2$, and each $u\in U$ satisfies $|K\cap N(u)| \leq D_K \leq \ell$.  By Lemma~\ref{size of K}, $k \geq (\delta + 1)/2$, and by the definition of $\ell$, we have $k + \ell \leq \delta + 1$.  Moreover, each $u\in U$ satisfies $d(u) \geq \delta + 1$, since otherwise, by Lemma~\ref{min degree form clique}, $u$ is adjacent to every vertex of $K$, contradicting that $u\in U$.  Hence, by Claim~\ref{finishing claim} applied with $x = |K\cap N(u)|$ and $d = d(u)$ for each $u\in U$,
+  \begin{equation*}
+    \sum_{u\in U}\frac{|K\cap N(u)|(d(u) + .5 - k) + .5k}{k(d(u) + .5)(d(u) + 1 - |K\cap N(u)|)} \leq \frac{\ell + .5}{\delta + 1.5} - \frac{k}{(\delta + 1.5)(\delta + .5)},
+  \end{equation*}
+  contradicting Lemma~\ref{lost color average} (applied with $\varepsilon = 1/2$).
+\end{proof}
+
+
+Let us now outline the rest of the paper.  As mentioned, in Section~\ref{base clique structure}, we prove Lemma~\ref{ell at most D}, and in Section~\ref{overcoloring section}, we prove Lemma~\ref{lost color average}.  In Section~\ref{handling 5-cycle blowups} we show that $G$ does not contain certain 5-cycle blowups as subgraphs, which is used in the proof of Lemma~\ref{ell at most D}.  In Section~\ref{local brooks prelim section}, we prove some lemmas that will be used frequently in the proof in the later sections.  In particular, in Section~\ref{basic properties subsection}, we adapt some of the results from~\cite[Section~2]{KP20} to the fractional setting in addition to some new results.  In Section~\ref{list coloring subsection} we develop a framework that enables us to show that certain fractional colorings of subgraphs of $G$ can be ``extended'' to an $f$-coloring of $G$.
+
+
+% \input{tex/prelims.tex}
+\section{Useful lemmas}\label{local brooks prelim section}
+
+\subsection{Preliminaries}\label{list coloring subsection}
+
+Since we often find an $f$-coloring of an induced subgraph of the minimum counterexample $G$ and try to extend it to an $f$-coloring of $G$, it is convenient for us to introduce the following definitions concerning ``fractional list coloring.''  The contents of this subsection also appear in a similar way in our companion paper~\cite{KP19}.  The main difference is that in~\cite{KP19} we used a more flexible definition of fractional coloring in which vertices can receive a measurable subset of $\mathbb R$; in this paper, vertices only receive a subset of the $[0, 1]$-interval.
+
+\begin{definition}\label{list coloring def}
+  Let $G$ be a graph with demand function $f$.
+  \begin{itemize}
+  \item If $L$ is a function with domain $V(G)$ such that $L(v)$ is
+    % a finite union of half-open intervals of $[0, 1)$ with rational endpoints,
+    a measurable subset of the $[0, 1]$-interval for each $v\in V(G)$,
+    then $L$ is a \textit{fractional list-assignment} for $G$.
+  \item A fractional coloring $\phi$ of $G$ such that every vertex $v\in V(G)$ satisfies $\phi(v)\subseteq L(v)$ is called a \textit{fractional $L$-coloring}.
+  \item A \textit{fractional $(f, L)$-coloring} of $G$ is a fractional $L$-coloring of $G$ that is also an $f$-coloring. 
+  \end{itemize}
+  If $\phi$ is a fractional coloring of $G[S]$, then we let $L_\phi$ be a fractional list-assignment for $G - S$ where for each $v\in V(G - S)$,
+    \begin{equation*}
+      L_\phi(v) = [0, 1] \setminus \bigcup_{u\in S\cap N(v)}\phi(u).
+    \end{equation*}
+\end{definition}
+
+We also introduce the following convention.  If $\phi$ is a fractional coloring of $G[S]$ for some $S\subseteq V(G)$ and $v\in V(G)$, then we say $v$ \textit{sees the color} $\bigcup_{u\in S\cap N(v)}\phi(u)$.
+Moreover, if $\phi$ is an $f$-coloring, then for each vertex $u$ we may replace $\phi(u)$ by a measurable subset of $\phi(u)$ of measure precisely $f(u)$ and still have an $f$-coloring.  Thus, whenever we consider an $f$-coloring $\phi$ (of a graph or of an induced subgraph, and with respect to any demand function $f$), we assume that $\meas{\phi(u)} = f(u)$ for every vertex $u$ in its domain; in particular, if $\phi$ is an $f$-coloring of $G[S]$, then $v$ sees at most $\sum_{u\in S\cap N(v)}f(u)$ color.
+
+We consider the following proposition to be self-evident.
+
+\begin{proposition}\label{extending partial coloring}
+  Let $G$ be a graph with demand function $f$.  If for some $S\subseteq V(G)$, $\phi$ is an $f|_S$ coloring of $G[S]$ such that $G - S$ has a fractional $(f|_{V(G)\setminus S}, L_\phi)$-coloring, then $G$ has an $f$-coloring.\hfill$\square$
+\end{proposition}
+
+We will often use the following lemma of Edwards and King~\cite[Lemma~3]{EK13}, which is proved using Hall's Theorem.
+\begin{lemma}[{Edwards and King \cite[Lemma~3]{EK13}}]\label{halls}
+  If $H$ is a graph with demand function $g$ and fractional list-assignment $L$ such that for each $S\subseteq V(H)$,
+  \begin{equation*}
+    \sum_{v\in S} g(v) \leq \meas{\bigcup_{v\in S}L(v)},
+  \end{equation*}
+  then $H$ has a $(g, L)$-coloring.
+\end{lemma}
+
+\subsection{Basic properties of a minimum counterexample}\label{basic properties subsection}
+
+In this subsection we prove some useful simple properties of a hypothetical minimal counterexample to Theorem~\ref{local fractional brooks}.  For the remainder of this subsection and in Sections~\ref{handling 5-cycle blowups}-\ref{overcoloring section}, $G$ is a minimum counterexample to Theorem~\ref{local fractional brooks}, that is a graph that has no $f$-coloring, where $f$ is a demand function such that $f(v) \leq 1/(d(v) + 1 - \varepsilon)$ for each $v\in V(G)$ where $\varepsilon \leq 1/2$, and for each clique $K$ in $G$, we have $\sum_{v\in K}f(v) \leq 1$.  Let $\delta$ denote the minimum degree of $G$.  
+
+The following basic fact actually holds for any minimum counterexample, regardless of the demand function.
+
+\begin{proposition}\label{neighborhood demand bound}
+  For each $v\in V(G)$,
+  \begin{equation*}
+    f(v) + \sum_{u\in N(v)}f(u) > 1.
+  \end{equation*}
+\end{proposition}
+\begin{proof}
+  Suppose to the contrary that there exists $v\in V(G)$ such that $f(v) + \sum_{u\in N(v)}f(u) \leq 1$.  Since $G$ is a minimum counterexample, $G - v$ has an $f$-coloring $\phi$.  Since $f(v) + \sum_{u\in N(v)}f(u) \leq 1$, $\meas{L_\phi(v)} \geq f(v)$.  Hence, $G$ has an $f$-coloring, a contradiction.
+\end{proof}
+
+Let $\omega(v)$ denote the size of a largest clique containing $v$.  A vertex is \textit{simplicial} if $\omega(v) = d(v) + 1$.  Proposition~\ref{neighborhood demand bound} easily implies the following.
+
+\begin{lemma}\label{no simplicial vertex}
+  There are no simplicial vertices in $G$.  In particular, $\delta \geq 2$.
+\end{lemma}
+\begin{proof}
+  Suppose to the contrary that $v$ is a simplicial vertex in $G$.  Now $G[N[v]]$ is a clique, so $f(v) + \sum_{u\in N(v)}f(u) \leq 1$, contradicting Lemma~\ref{neighborhood demand bound}.
+\end{proof}
+
+By Lemma~\ref{no simplicial vertex}, every clique $K$ of $G$ and every $v\in K$ satisfy $d(v) \geq |K|$, so $\sum_{v\in K}1/(d(v) + 1/2) \leq |K|/(|K| + 1/2) < 1$.  Hence, $G$ together with the demand function $v\mapsto 1/(d(v) + 1/2)$ also satisfies the hypotheses of Theorem~\ref{local fractional brooks}, and since $f(v) \leq 1/(d(v) + 1/2)$ for each $v\in V(G)$, the graph $G$ has no fractional coloring with respect to this demand function either.  Thus, $G$ together with this demand function is also a minimum counterexample (to which Proposition~\ref{neighborhood demand bound} and Lemma~\ref{no simplicial vertex} apply), so by replacing $f$ if necessary, we assume for the remainder of the paper that
+\begin{equation*}
+  f(v) = \frac{1}{d(v) + 1/2}\ \text{ for every } v\in V(G);
+\end{equation*}
+that is, $f(v) = 1/(d(v) + 1 - \varepsilon)$ where $\varepsilon = 1/2$.
+
+\begin{lemma}\label{demand at least one lemma}\label{neighbor degree bound}\label{not one much larger neighbor}
+  Suppose $X\subseteq V(G)$ such that $\sum_{v\in X}f(v) > 1$.  If $X'\subseteq X$ such that
+  \begin{itemize}
+  \item every vertex $v\in X'$ has degree at least $|X| - 1$ and
+  \item every vertex $v\in X\setminus X'$ has degree at least $|X|$,
+  \end{itemize}
+  then for every $u\in X\setminus X'$,
+  \begin{equation*}
+    d(u) < \frac{|X| + 1 - \varepsilon}{2 - \varepsilon - |X'|/(|X| - \varepsilon)} + \varepsilon - 1.
+  \end{equation*}
+  In particular, if $d(v) \leq d(u)$ for all $u\in N(v)$ and $X' = \{u\in N[v] : d(u) = d(v)\}$, then for each $u\in N(v)$,
+  \begin{equation*}
+    d(u) < \frac{d(v) + 2 - \varepsilon}{2 - \varepsilon - |X'|/(d(v) + 1 - \varepsilon)} + \varepsilon - 1 \leq \frac{d(v)}{1 - \varepsilon} + \varepsilon,
+  \end{equation*}
+  and moreover, if $\varepsilon \leq 1/2$, then $d(u) \leq 2d(v)$.
+\end{lemma}
+\begin{proof}
+  Since each vertex $v\in X'$ has degree at least $|X| - 1$, if $v\in X'$, then $f(v) \leq 1/(|X| - \varepsilon)$.  Since each vertex $v\in X\setminus X'$ has degree at least $|X|$, if $v\in X\setminus X'$, then $f(v) \leq 1/(|X| + 1 - \varepsilon)$.  Therefore
+  \begin{equation*}
+    1 < \sum_{v\in X}f(v) \leq \frac{|X'|}{|X| - \varepsilon} + \frac{|X| - |X'| - 1}{|X| + 1 - \varepsilon} + \frac{1}{d(u) + 1 - \varepsilon},
+  \end{equation*}
+  so
+  \begin{equation*}
+    d(u) < \left(1 - \frac{|X'|}{|X| - \varepsilon} - \frac{|X| - |X'| - 1}{|X| + 1 - \varepsilon}\right)^{-1} + \varepsilon - 1.
+  \end{equation*}
+  Note that
+  \begin{equation*}
+    1 - \frac{|X'|}{|X| - \varepsilon} - \frac{|X| - |X'| - 1}{|X| + 1 - \varepsilon} = \frac{(|X| - \varepsilon)(2 - \varepsilon) - |X'|}{(|X| - \varepsilon)(|X| + 1 - \varepsilon)}
+  \end{equation*}
+  Combining the previous two expressions yields the first inequality.
+
+  The next pair of inequalities follows from the first where $X = N[v]$ and $|X'| \leq d(v)$, since $\sum_{v\in X}f(v) > 1$ by Proposition~\ref{neighborhood demand bound}.  Finally, if $\varepsilon \leq 1/2$, then $d(u) < 2d(v) + 1/2$, and since $d(u)$ and $d(v)$ are integers, $d(u) \leq 2d(v)$, as desired.
+\end{proof}
+
+Lemma~\ref{neighbor degree bound} implies that a vertex of minimum degree does not have neighbors of very large degree, and the bound on the degree of the neighbors is stronger when the minimum degree vertex has fewer neighbors of minimum degree.  
+
+The following lemma is similar to Lemma~\ref{demand at least one lemma}.  Instead of bounding the degree of one vertex, it bounds the number of vertices of large degree.
+\begin{lemma}\label{demand at least one many min degree lemma}\label{not many bigger degree neighbors}
+  Suppose $X\subseteq V(G)$ such that $\sum_{v\in X}f(v) > 1$.  If $d(v) \geq |X| - 1$ for every $v\in X$, then fewer than $\varepsilon(|X| + 1 - \varepsilon)$ vertices in $X$ have degree at least $|X|$.  In particular, if $d(v) \leq d(u)$ for all $u\in N(v)$, then fewer than $\varepsilon(d(v) + 2 - \varepsilon)$ neighbors of $v$ have degree greater than $d(v)$.
+\end{lemma}
+\begin{proof}
+  Let $X'\subseteq X$ be the vertices in $X$ of degree $|X| - 1$ in $G$.  Now
+  \begin{equation*}
+    1 < \sum_{v\in X} f(v) \leq \frac{|X'|}{|X| - \varepsilon} + \frac{|X| - |X'|}{|X| + 1 - \varepsilon} = \frac{|X|(|X| - \varepsilon) + |X'|}{(|X| - \varepsilon)(|X| + 1 - \varepsilon)}.
+  \end{equation*}
+  Therefore
+  \begin{equation*}
+    |X'| > (1 - \varepsilon)(|X| - \varepsilon),
+  \end{equation*}
+  so fewer than
+  \begin{equation*}
+    |X| - (1 - \varepsilon)(|X| - \varepsilon) = \varepsilon(|X| + 1 - \varepsilon)
+  \end{equation*}
+  vertices have degree at least $|X|$, as desired.
+
+  Moreover, if $d(v) \leq d(u)$ for all $u\in N(v)$ and $X = N[v]$, then by assumption, $d(w) \geq |X| - 1$ for every $w\in X$, and by Lemma~\ref{neighborhood demand bound}, $\sum_{v\in X}f(v) > 1$. Thus, fewer than $\varepsilon(d(v) + 2 - \varepsilon)$ neighbors of $v$ have degree greater than $d(v)$, as desired.
+\end{proof}
+
+We will often need to apply Lemma~\ref{demand at least one many min degree lemma} to the neighborhood of a minimum degree vertex.
+
+The final lemma in this section is the most technical.  We apply it twice: once in Section~\ref{handling 5-cycle blowups} to part of a 5-cycle blowup, and once in Section~\ref{base clique structure} to a base clique.
+\begin{lemma}\label{sink clique lemma}
+  Suppose $K$ is a clique of $G$ such that for some $d$, every vertex $v\in K$ has degree $d$ and for every $w\in N(v)\setminus K$, we have $d(w) \geq d$.
+  Suppose also that $u$ and $u'$ are distinct non-adjacent vertices that are adjacent to every vertex in $K$.  If $\varepsilon \leq 1/2$ and $\phi$ is an $f$-coloring of $G - (K\cup\{u, u'\})$ such that $\meas{L_\phi(u)} \geq f(u)$ and $\meas{L_\phi(u')} \geq f(u')$, then
+  \begin{equation*}
+    \meas{L_\phi(u) \cap L_\phi(u')} < \frac{.5}{\max\{d(u) + d(u') - d - .5, \delta + .5\}}.
+  \end{equation*}
+\end{lemma}
+\begin{proof}
+  Suppose to the contrary that $G - (K\cup\{u, u'\})$ has an $f$-coloring such that $\meas{L_\phi(u)} \geq f(u), \meas{L_\phi(u')} \geq f(u')$, and $\meas{L_\phi(u)\cap L_\phi(u')} \geq \frac{.5}{\max\{d(u) + d(u') - d - .5, \delta + .5\}}$.  Hence there exists an $f$-coloring $\phi'$ of $G - K$ such that $\meas{\phi'(u)\cap \phi'(u')} \geq .5/{\max\{d(u) + d(u') - d - .5, \delta + .5\}}$.  Thus, for each $v\in K$, the vertex $v$ sees at most
+  \begin{equation*}
+    \frac{d - 1 - |K|}{d + 1 - \varepsilon} + \frac{1}{d(u) + 1 - \varepsilon} + \frac{1}{d(u') + 1 - \varepsilon} - \frac{.5}{\max\{d(u) + d(u') - d - .5, \delta + .5\}}.
+  \end{equation*}
+  color in $\phi'$, so, since $\varepsilon \leq 1/2$,
+  \begin{equation}\label{sink clique lemma list size}
+    \meas{L_{\phi'}(v)} \geq \frac{|K| + 1.5}{d + .5} - \frac{1}{d(u) + .5} - \frac{1}{d(u') + .5} + \frac{.5}{\max\{d(u) + d(u') - d - .5, \delta + .5\}}.
+  \end{equation}
+
+  We need the following claim, which we prove in Appendix~\ref{claim proof section}.
+  \begin{lemma}\label{sink clique lemma claim}
+    Let
+    \begin{equation*}
+      q_\delta(d, d_u, d_{u'}) = \frac{1.5}{d + .5} - \frac{1}{d_u + .5} - \frac{1}{d_{u'} + .5} + \min\left\{\frac{.5}{d_u + d_{u'} - d - .5}, \frac{.5}{\delta + .5}\right\}.
+    \end{equation*}
+    For $d \geq \delta$, and $d_u, d_{u'} \geq d$, we have $q_\delta(d, d_u, d_{u'}) \geq 0$.
+  \end{lemma}  
+  Since $G$ is a counterexample, by Proposition~\ref{extending partial coloring}, $G[K]$ has no fractional $(f|_K, L_{\phi'})$-coloring.  Therefore by Lemma~\ref{halls}, there exists $S\subseteq K$ such that $\meas{\cup_{v\in S}L_{\phi'}(v)} < \sum_{v\in S}f(v)$.  However, since $\varepsilon \leq 1/2$, we have $\sum_{v\in S}f(v) \leq |K|/(d + .5)$, so by \eqref{sink clique lemma list size},
+  \begin{equation*}
+    \frac{1.5}{d + .5} - \frac{1}{d(u) + .5} - \frac{1}{d(u') + .5} + \frac{.5}{\max\{d(u) + d(u') - d - .5, \delta + .5\}} < 0.
+  \end{equation*}
+  The left side of the previous inequality is $q_\delta(d, d(u), d(u'))$, contradicting Claim~\ref{sink clique lemma claim}.
+\end{proof}
+
+
+%\input{tex/local-brooks.tex}
+\section{Handling 5-cycle blowups}\label{handling 5-cycle blowups}
+
+In this section we show that $G$ does not contain certain 5-cycle blowups that appear in Section~\ref{base clique structure}.  In this section, we assume $\varepsilon = 1/2$.  The main result of this section is Lemma~\ref{handling 5-cycle blowup}.  First, we need the following definitions.
+\begin{definition}
+  We say $(V_0, V_1, V_2, V_3, V_4)$ is a \textit{$\delta$-based 5-cycle blowup} if the following holds:
+  \begin{itemize}
+  \item for $i\in\{0, \dots, 4\}$, we have $V_i\subseteq V(G)$ and these sets are pairwise disjoint,
+  \item for $i\in\{0, \dots, 4\}$, the set $V_i\cup V_{i+1}$ forms a clique in $G$ (where addition is modulo 5),
+  \item every $v\in V_0\cup V_1$ has degree $\delta$,
+  \item every $v\in V_2\cup V_4$ has degree at least $\delta + 1$,
+  \item $|V_1| = |V_4| = 1$, and
+  \item $|V_2| \leq |V_0|$.
+  \end{itemize}
+  If $\sum_{v\in V_2\cup V_3\cup V_4}f(v) > 1$, then $(V_0, V_1, V_2, V_3, V_4)$ is \textit{dangerous}.
+\end{definition}
+
+In Section~\ref{base clique structure}, dangerous $\delta$-based 5-cycle blowups appear when we attempt to remove a base clique containing $V_0\cup V_1$ and add edges between the vertex in $V_4$ and the vertices in $V_2$.  Since the blowup is dangerous, we are unable to find an $f$-coloring of the resulting graph.  We handle this by showing that we can remove part of the blowup, find an $f$-coloring, and extend it to $G$, unless the blowup has some specific structure.  Hence, we need the following definitions. 
+\begin{definition}
+  We say $(V_0, v, u, u', X)$ is an \textit{essential restriction} of a $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ if the following holds:
+  \begin{itemize}
+  \item $V_1 = \{v\}$, $V_4 = \{u\}$,
+  \item $u'\in V_2$ is not adjacent to $u$, and
+  \item $X = \{w \in V_2\cup V_3\cup V_4 : d(w) = |V_2\cup V_3 \cup V_4| - 1\}$.
+  \end{itemize}
+\end{definition}
+Note that if $(V_i)_{i=0}^4$ is a dangerous $\delta$-based 5-cycle blowup, then it has an essential restriction, because otherwise $V_2\cup V_3 \cup V_4$ is a clique of $G$ such that  $\sum_{w\in V_2\cup V_3 \cup V_4}f(w) > 1$.
+
+
+\begin{definition}
+  Suppose $\delta = 2$ and $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ such that $|X| = 2$.
+  If $d(u) = d(u') = 4$ and $u$ and $u'$ both have a neighbor of degree two not in $V_0\cup V_1$, then $(V_i)_{i=0}^4$ is a \textit{turtle}.
+  If $d(u) = d(u') = 3$, then $(V_i)_{i=0}^4$ is a \textit{skew-turtle}.
+\end{definition}
+
+\begin{lemma}\label{handling 5-cycle blowup}
+  If $(V_i)_{i=0}^4$ is a dangerous $\delta$-based 5-cycle blowup, then $|V_0| = |V_2| = \delta/2$.
+  Moreover, if $\delta = 2$, then $(V_i)_{i=0}^4$ is a turtle or a skew-turtle.
+\end{lemma}
+
+We prove Lemma~\ref{handling 5-cycle blowup} by showing that we can remove an essential restriction, find an $f$-coloring, and extend it to $G$, unless the blowup has the structure described in the lemma.  In Section~\ref{base clique structure}, we show that $G$ does not contain any turtles or skew-turtles.
+
+In order to prove Lemma~\ref{handling 5-cycle blowup}, we need the following lemma, which follows primarily from the results of Section~\ref{local brooks prelim section}.
+
+\begin{lemma}\label{basic dangerous blowup properties}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$.  The following holds:
+  \begin{enumerate}[(a)]
+  \item\label{no large vertex not in K'}
+    For each $x\in (V_2\cup V_3 \cup V_4)\setminus X$, 
+    \begin{equation*}
+      d(x) \leq \frac{|V_2\cup V_3\cup V_4| + .5}{1.5 - |X|/(|V_2\cup V_3\cup V_4| - .5)} - .5,
+    \end{equation*}
+  \item\label{size of K' lemma}
+    $\delta + 1 \leq |V_2\cup V_3\cup V_4| \leq 2\delta + 1$ and $|X| \geq |V_2\cup V_3\cup V_4|/2$,
+  \item\label{ell at most D -- u in K'}
+    if $u\in X$, then $|V_0| = |V_2|$ and $u$ has no neighbors in $V_2$, and
+  \item \label{happy for empty X lemma}
+    if $X\cap V_3 = \varnothing$, then $|V_0| = |V_2| = \delta/2$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  The result~\ref{no large vertex not in K'} follows by applying Lemma~\ref{demand at least one lemma} to $V_2\cup V_3\cup V_4$ and $X$.
+
+  Now we prove~\ref{size of K' lemma}.
+  Since $(V_i)_{i=0}^4$ is dangerous, $\sum_{w\in V_2\cup V_3\cup V_4}f(w) > 1$.  Since $f(w) \leq 1/(\delta + .5)$ for each $w$, we have $|V_2\cup V_3\cup V_4| \geq \lceil \delta + .5\rceil = \delta + 1$, as desired.  By Lemma~\ref{not one much larger neighbor}, $d(u') \leq 2\delta$.  Therefore $|V_2\cup V_3\cup V_4| \leq 2\delta + 1$, as desired.
+
+  Since $|V_2| \leq |V_0|$, we have $d(u) \geq |V_2\cup V_3\cup V_4| - 1$.  Since each $w\in V_2$ is adjacent to every vertex in $V_1\cup V_2\cup V_3$ besides itself, $d(w) \geq |V_2 \cup V_3\cup V_4| - 1$.  Note that also for each $w\in V_3$, we have $d(w) \geq |V_2 \cup V_3\cup V_4| - 1$.  Hence, by Lemma~\ref{demand at least one many min degree lemma},
+  \begin{equation*}
+    |X| > |V_2\cup V_3\cup V_4| - (|V_2\cup V_3\cup V_4| + .5)/2 = |V_2\cup V_3\cup V_4|/2 - 1/4.
+  \end{equation*}
+  Since $|X|$ is an integer, the previous inequality implies that $|X| \geq |V_2\cup V_3\cup V_4|/2$, as desired.
+
+  Now we prove~\ref{ell at most D -- u in K'}.
+  By definition, if $u\in X$, then $d(u) = |V_2\cup V_3 \cup V_4| - 1 = |V_2| + |V_3|$.  However, $d(u) \geq |V_0| + |V_3|$.  Since $|V_2| \leq |V_0|$,  equality actually holds, and $u$ has no neighbors in $V_2$, as desired.
+
+  Now we prove~\ref{happy for empty X lemma}.
+  Since $v$ is a vertex of degree $\delta$ adjacent to every vertex in $V_0\cup V_2$, we have $|V_0| + |V_2| \leq \delta$.  Hence, since $|V_2| \leq |V_0|$, we have $|V_2| \leq \delta/2$.
+
+  Since every vertex of $V_2\cup V_4$ has degree at least $\delta + 1$ and $(V_2\cup V_4)\cap X \neq \varnothing$, we have $|V_2\cup V_3\cup V_4| \geq \delta + 2$.  By~\ref{size of K' lemma}, $|X| \geq \delta/2 + 1$.  Since $X\cap V_3 = \varnothing$, we have $|X\cap V_2| \geq \delta/2$.  It follows that $|V_0| = |V_2| = \delta/2$, as desired.
+\end{proof}
+
+ 
+The next lemma shows that we can remove an essential restriction and find a particularly nice $f$-coloring.
+\begin{lemma}\label{G'' coloring}
+  If $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$, then there exists an $f$-coloring $\phi$ of $G - (V_0\cup X \cup \{v, u, u'\})$ such that
+  \begin{equation*}
+    \meas{L_\phi(u)\cap L_\phi(u')} \geq \frac{.5}{\max\{d(u) + d(u') - |V_2\cup V_3\cup V_4| + .5, \delta + .5\}}.
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+  Let $G'$ be the graph obtained from $G - ((V_0\cup X \cup\{v\}) \setminus\{u, u'\})$ by identifying $u$ and $u'$ into a new vertex, say $z$.  Let $f'$ be a demand function for $G'$ such that $f'(z) = .5/\max\{d_G(u) + d_G(u') - 2|X| + .5, \delta + .5\}$ and for each $w\in V(G')\setminus\{z\}$, we have $f'(w) = f(w)$.  We claim that $G'$ has an $f'$-coloring.
+  First we show that
+  \begin{equation}
+    \label{G'' degree of z}
+    d_{G'}(z) \leq \max\{d(u) + d(u') - 2|X|, |V_2\cup V_3\cup V_4| - |X|\}.
+  \end{equation}
+  We may assume $d_{G'}(z) > |V_2\cup V_3\cup V_4| - |X|$, or else \eqref{G'' degree of z} holds, as claimed.  Therefore $\{u, u'\}\setminus X \neq \varnothing$.
+
+  Note that $d_{G'}(z) \leq d(u) + d(u') - |N_G(u)\cap (V_0\cup X)| - |N_G(u')\cap (X \cup\{v\})|$.  Therefore it suffices to show that
+  \begin{equation}\label{G'' degree of z again}
+    |N_G(u)\cap (V_0\cup X)| + |N_G(u')\cap (X \cup\{v\})|\geq 2|X|.
+  \end{equation}
+  Note that $N_G(u)\cap (V_0\cup X) \supseteq V_0\cup (X\cap V_3)$ and $N_G(u')\cap (X\cup\{v\}) \supseteq ((X\cap (V_2\cup V_3))\setminus\{u'\})\cup\{v\}$.  Note also that $|V_0| \geq |V_2| \geq |X\cap V_2|$, and if $u\in X$ and $u'\notin X$, then $|V_0| = |V_2| \geq |X\cap V_2| + 1$ by Lemma~\ref{basic dangerous blowup properties}~\ref{ell at most D -- u in K'}.  Hence, if $u\notin X$, then $|N_G(u)\cap (V_0\cup X)| \geq |X|$ and $|N_G(u')\cap (X\cup\{v\})| \geq |X|$.  Similarly, if $u'\notin X$, then $|N_G(u')\cap (X\cup\{v\})| \geq |X|$ and $|N_G(u)\cap (V_0\cup X)| \geq |X|$.  Therefore, \eqref{G'' degree of z again} holds, as desired.  Now \eqref{G'' degree of z} follows, as claimed.
+  
+  We claim that for each clique $K'$ in $G'$, we have $\sum_{w\in K'}f'(w) \leq 1$.
+  Note that for each $w\in V(G')$, we have $f'(w) \leq 1/(d_{G'}(w) + .5)$.
+  If $z\notin K'$, then $\sum_{w\in K'}f'(w) \leq 1$, as claimed, because $K'$ is a clique in $G$ and $f'(w) = f(w)$ for all $w\in K'$.  Therefore we may assume that $z\in K'$.  Since $f'(z) \leq .5/(\delta + .5)$, we have $|K'| \geq \delta + 2$.  
+  
+  First suppose $d_{G'}(z) \leq d(u) + d(u') - 2|X|$.  Hence, $f'(z) \leq .5/(d_{G'}(z) + .5)$.
+  For each $w\in K'$, we have $d_G(w) \geq |K'| - 1$.  Therefore $f'(w) \leq (|K'| - .5)^{-1}$ and $f'(z) \leq .5(|K'| - .5)^{-1}$, so $\sum_{w\in K'} f'(w) \leq (|K'| - 1)/(|K'| - .5) + .5/(|K'| - .5) \leq 1$, as claimed.
+
+  Therefore we may assume that $d_{G'}(z) > d(u) + d(u') - 2|X|$.  By \eqref{G'' degree of z}, $d_{G'}(z) \leq |V_2\cup V_3\cup V_4| - |X|$.  Moreover, since \eqref{G'' degree of z again} holds if $\{u, u'\}\setminus X\neq\varnothing$, we have $u, u'\in X$, so every neighbor of $z$ in $G'$ is in $(V_2\cup V_3)\setminus X$.  Hence, $K'\subseteq ((V_2\cup V_3\cup V_4)\setminus X)\cup\{z\}$.  By Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, $|K'| \leq (2\delta + 1)/2 + 1 < \delta + 2$, a contradiction.
+  
+  Hence, since $G$ is a minimum counterexample, $G'$ has an $f'$-coloring, say $\phi'$, as claimed.  Let $\phi = \phi'|_{V(G)\setminus (V_0\cup X\cup\{v, u, u'\})}$.  Since $\phi'(z) \subseteq L_\phi(u)\cap L_\phi(u')$, by Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, we have
+  \begin{equation*}
+    \meas{L_\phi(u) \cap L_\phi(u')} \geq f'(z) \geq \frac{.5}{\max\{d(u) + d(u') - |V_2\cup V_3\cup V_4| + .5, \delta + .5\}},
+  \end{equation*}
+  as desired.
+\end{proof}
+
+Our objective in proving Lemma~\ref{handling 5-cycle blowup} is to take an $f$-coloring from Lemma~\ref{G'' coloring}, show that it can be extended to $\{v, u, u'\}\cup V_0 \cup (X\cap V_2)$, and then show that it can be extended to $X\cap V_3$ using Lemma~\ref{sink clique lemma}.  However, we need to be careful about the order in which we extend this coloring.  The following lemma allows us to extend the coloring first to either $u$ or $u'$.
+
+\begin{lemma}\label{5-cycle blowup -- extends to x}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ and $\phi$ is an $f$-coloring of $G - (V_0\cup X \cup \{v, u, u'\})$.  If $x\in \{u, u'\}$, then $\meas{L_\phi(x)} \geq f(x)$.
+\end{lemma}
+\begin{proof}
+  First, suppose $x\in X$.  Since $\delta \geq 2$, we have $d(x) \geq 3$, so by Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, $|X| \geq 2$.  Now $x$ sees at most $\frac{|V_2\cup V_3\cup V_4| - |X|}{|V_2\cup V_3\cup V_4| + .5}$ color in $\phi$.  Hence, $\meas{L_{\phi}(x)} \geq \frac{|X| + .5}{|V_2\cup V_3\cup V_4| + .5} \geq \frac{|X| - .5}{d(x) + .5} \geq f(x)$, as desired.
+
+  Therefore we may assume $x\notin X$.  We claim that $x$ sees at most
+  \begin{equation*}
+    \frac{|V_2\cup V_3| - |X|}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) - |V_2\cup V_3|}{\delta + .5}
+  \end{equation*}
+  color.  Note that $x$ has at most $|V_2\cup V_3| - |X|$ neighbors in $V_2\cup V_3\cup V_4\setminus X$.  Note also that $u$ has at most $d(u) - |V_0\cup V_3|$ neighbors not in $\cup_{i=0}^4 V_i$, and $u'$ has at most $d(u') - (|V_2\cup V_3| - 1|) - 1$ neighbors not in $\cup_{i=0}^4V_i$.  Since $|V_2|\leq |V_0|$, $x$ has at most $d(x) - |V_2\cup V_3|$ neighbors not in $\cup_{i=0}^4 V_i$.  Therefore $x$ sees at most $\frac{|V_2\cup V_3| - |X|}{|V_2\cup V_3\cup V_4| + .5}$ color among vertices in $V_2\cup V_3\cup V_4\setminus X$ and at most $\frac{d(x) - |V_2\cup V_3|}{\delta + .5}$ color among the remaining vertices.  The claim follows.
+
+  Hence, it suffices to show that
+  \begin{equation}\label{x sees/demands}
+    \frac{|V_2\cup V_3| - |X|}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) - |V_2\cup V_3|}{\delta + .5} + f(x) \leq 1.
+  \end{equation}
+  We need the following claims, which will be proved in Appendix~\ref{claim proof section}.  
+
+  \begin{lemma}\label{ell not 0 - enough free color}
+    Let
+    \begin{equation*}
+      q_\delta(k, d_x) = 1 - \frac{d_x - k}{\delta + .5} - \frac{1}{d_x + .5}.
+    \end{equation*}
+    For $\hat k \geq \delta + 1$, $k\in[\hat k/2, \delta - 1]$ and $d_x\in[\delta + 1, \frac{\hat k + .5}{1.5 - k/(\hat k - .5)} - .5]$, we have $q_\delta(k, d_x) \geq 0$.
+  \end{lemma}
+    \begin{lemma}\label{u/u' enough color -- K' at least delta}
+    Let
+    \begin{equation*}
+      q_\delta(k', \hat k, d_x) = 1 - \frac{\hat k - k' - 1}{\hat k + .5} - \frac{d_x + 1 - \hat k}{\delta + .5} - \frac{1}{d_x + .5}.
+    \end{equation*}
+    If $k' \geq \delta$, $\hat k \geq \max\{k' + 1, \delta + 2\}$, and $d_x \in [\hat k, 2\delta]$, then $q_\delta(k', \hat k, d_x) \geq 0$.
+  \end{lemma}
+
+  Note that
+  \begin{equation*}
+    \frac{|V_2 \cup V_3| - |X|}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) - |V_2\cup V_3|}{\delta + .5} \leq \frac{d(x) - |X|}{\delta + .5}.
+  \end{equation*}
+  Therefore \eqref{x sees/demands} holds if
+  \begin{equation*}
+    1 - \frac{d(x) - |X|}{\delta + .5} - \frac{1}{d(x) + .5} \geq 0.
+  \end{equation*}
+  
+  Now suppose $|X| \leq \delta - 1$.  
+  The left side of the above inequality is $q_\delta(|X|, d(x))$ from Claim~\ref{ell not 0 - enough free color}.  By Claim~\ref{ell not 0 - enough free color} and Lemma~\ref{basic dangerous blowup properties}~\eqref{no large vertex not in K'}, \eqref{x sees/demands} holds, as desired.
+
+  Therefore we may assume $|X| \geq \delta$.  First we show that $|V_2\cup V_3\cup V_4| \geq \delta + 2$.  If $\{u, u'\} \in V_2\cup V_3\cup V_4\setminus X$, then $|V_2\cup V_3\cup V_4| \geq |X| + 2 \geq \delta + 2$, as desired.  If one of $u$ and $u'$ is in $X$, since both have degree at least $\delta + 1$, we have $|V_2\cup V_3\cup V_4| \geq \delta + 2$, as desired.  Note that \eqref{x sees/demands} holds if $q_\delta(|X|, |V_2\cup V_3\cup V_4|, d(x)) \geq 0$, where $q_\delta$ is the function from Claim~\ref{u/u' enough color -- K' at least delta}.  Hence, by Claim~\ref{u/u' enough color -- K' at least delta}, \eqref{x sees/demands} holds, as desired.
+\end{proof}
+
+
+After using Lemma~\ref{5-cycle blowup -- extends to x} to extend our coloring to one of $u$ and $u'$, it is fairly easy to show that it can be extended to $V_0\cup V_1$.  Our next objective is to show that this coloring can be extended to whichever of $u$ and $u'$ remains uncolored.  The following lemma says that we can do this in the case when neither of $u$ and $u'$ are in $X$, under certain assumptions.
+
+\begin{lemma}\label{5-cycle blowup -- u and u' not in X}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ such that $u, u' \notin X$.  Suppose also that $\{x, x'\} = \{u, u'\}$ where either $|V_2| \geq 2$ and $x = u'$, or $|V_2| = 1$, $d(x) \leq d(x')$, and if $d(x) = d(x')$, then $x$ has at most as many neighbors of degree $\delta$ as $x'$ does.  If $(V_i)_{i=0}^4$ is not a turtle and $\phi$ is an $f$-coloring of $G - (\{x\} \cup X)$, then $\meas{L_\phi(x)} \geq f(x)$.
+\end{lemma}
+\begin{proof}
+  Since $u,u'\notin X$, $x$ has at most $|V_2 \cup V_3| - 1 - |X|$ neighbors in $(V_2\cup V_3\cup V_4)\setminus X$.  Also, since $x = u'$ or $|V_2| = 1$, the vertex $x$ has precisely $|V_2\cup V_3| - 1$ neighbors in $V_2\cup V_3\cup V_4$, so $x$ has $d(x) + 1 -  |V_2\cup V_3|$ neighbors not in $V_2\cup V_3\cup V_4$.  Therefore $x$ sees at most
+  \begin{equation*}
+    \frac{|V_2\cup V_3\cup V_4| - |X| - 2}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) + 2 - |V_2\cup V_3\cup V_4|}{\delta + .5}
+  \end{equation*}
+  color.  Therefore it suffices to show that
+  \begin{equation}
+    \label{u' sees/demands}
+    \frac{|V_2\cup V_3\cup V_4| - |X| - 2}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) + 2 - |V_2\cup V_3\cup V_4|}{\delta + .5} + \frac{1}{d(x) + .5} \leq 1.
+  \end{equation}
+
+  Suppose $|X| \leq \delta - 1$.  Note that
+  \begin{equation*}
+    \frac{|V_2\cup V_3\cup V_4| - |X| - 2}{|V_2\cup V_3\cup V_4| + .5} + \frac{d(x) + 2 - |V_2\cup V_3\cup V_4|}{\delta + .5} \leq \frac{d(x) - |X|}{\delta + .5}.
+  \end{equation*}
+  Therefore \eqref{u' sees/demands} holds if
+  \begin{equation*}
+    1 - \frac{d(x) - |X|}{\delta + .5} - \frac{1}{d(x) + .5} \geq 0.
+  \end{equation*}
+  The left side of the above inequality is $q_\delta(|X|, d(x))$ from Claim~\ref{ell not 0 - enough free color}.  By Claim~\ref{ell not 0 - enough free color} and Lemma~\ref{basic dangerous blowup properties}~\eqref{no large vertex not in K'}, \eqref{u' sees/demands} holds, as desired.
+
+  Therefore we may assume $|X| \geq \delta$.  We need the following claims, which will be proved in Appendix~\ref{claim proof section}.
+  \begin{lemma}\label{u' enough color -- d(u') = 2delta}
+    Let
+    \begin{equation*}
+      q_\delta(k', \hat k, d_{u'}) = 1 - \frac{\hat k - k' - 2}{\hat k + .5} - \frac{d_{u'} + 2 - \hat k}{\delta + .5} - \frac{1}{d_{u'} + .5}.
+    \end{equation*}
+    If $k' \geq \delta$, $\hat k \geq \max\{k' + 2, \delta + 3\}$, and $d_{u'}\in [\hat k, 2\delta]$, then $q_\delta(k', \hat k, d_{u'}) \geq 0$.
+  \end{lemma}
+
+  \begin{lemma}\label{u' enough color -- d(u') at most 2delta - 1}
+    Let
+    \begin{equation*}
+      q_\delta(k', \hat k, d_{u'}) = 1 - \frac{\hat k - k' - 2}{\hat k + .5} - \frac{d_{u'} + 2 - \hat k}{\delta + .5} - \frac{1}{d_{u'} + .5}.
+    \end{equation*}
+    If $k' \geq \delta$, $\hat k \geq k' + 2$, and $d_{u'}\in [\hat k, 2\delta - 1]$, then $q_\delta(k', \hat k, d_{u'}) \geq 0$.
+  \end{lemma}
+  
+  By Claim~\ref{u' enough color -- d(u') = 2delta}, \eqref{u' sees/demands} holds if $|V_2\cup V_3\cup V_4| \geq \delta + 3$.  By Claim~\ref{u' enough color -- d(u') at most 2delta - 1}, \eqref{u' sees/demands} holds if $d(x) \leq 2\delta - 1$.  If $|V_2| \geq 2$, then $x = u'$ is a neighbor of $v$, and at most $\delta + 1 - |V_2| \leq \delta - 1$ vertices in $N[v]$ have degree $\delta$, so by Lemma~\ref{neighbor degree bound} applied to $v$,
+  \begin{equation*}
+    d(x) < \frac{\delta + 1.5}{1.5 - (\delta - 1)/(\delta + .5)} - .5 = \frac{(\delta + 1.5)(\delta + .5)}{.5\delta + 1.75} - .5 \leq 2\delta - 1.
+  \end{equation*}
+  Therefore we may assume that $|V_2| = 1$, $|V_2\cup V_3\cup V_4| = \delta + 2$ and $d(x) = 2\delta$.
+
+  By assumption, $d(x) \leq d(x')$, so $d(x') = 2\delta$.  Since $(V_i)_{i=0}^4$ is dangerous,
+  \begin{multline*}
+    1 < \sum_{w\in V_2\cup V_3\cup V_4}f(w) \leq \frac{2}{2\delta + .5} + \frac{|V_2\cup V_3| - 1}{|V_2\cup V_3\cup V_4| - .5} = \frac{2}{2\delta + .5} + \frac{\delta}{\delta + 1.5} \\
+    = 1 - \frac{.5(\delta - 2.25)}{(\delta + .25)(\delta + 1.5)},
+  \end{multline*}
+  so $\delta = 2$.  By Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, $|X| = 2$.  Since $(V_i)_{i=0}^4$ is not a turtle, by the choice of $x$ and $x'$, the vertex $x$ has only one neighbor of degree $\delta$, and it is in $V_0\cup V_1$.  Hence, $x$ sees at most $1/2.5 + 1/3.5$ color, so
+  \begin{equation*}
+    \meas{L_\phi(x)} - f(x) \geq 1 - \frac{1}{2.5} - \frac{1}{3.5} - \frac{1}{4.5} = \frac{29}{315} > 0,
+  \end{equation*}
+  as desired.
+\end{proof}
+
+In the case when $u\in X$ and $u'\notin X$, we color $u'$ first.  The following lemma will allow us to extend our coloring to $u$ in this case.
+\begin{lemma}\label{5-cycle blowup -- u in K and u' not in K}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ such that $u' \notin X$ and $u\in X$.  If $\phi$ is an $f$-coloring of $G - (\{u\} \cup X)$, then $\meas{L_\phi(u)} \geq f(u)$.
+\end{lemma}
+\begin{proof}
+  Note that $u$ sees at most $\frac{|V_2\cup V_3\cup V_4| - 1 - |X|}{|V_2\cup V_3\cup V_4| + .5} + \frac{|V_0|}{\delta + .5}$ color in $\phi$.  By Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, $|V_2\cup V_3\cup V_4| - 1 - |X| \leq (d(u) - 1)/2$, and by Lemma~\ref{basic dangerous blowup properties}~\ref{ell at most D -- u in K'}, $|V_0| = |V_2| \leq \delta/2$.  Therefore $u$ sees at most $\frac{.5(d(u) - 1)}{d(u) + 1.5} + \frac{.5\delta}{\delta + .5}$ color in $\phi$.  Now we need the following claim, which will be proved in Appendix~\ref{claim proof section}.
+
+  \begin{lemma}\label{5-cycle blowup -- u in K color}
+    Let
+    \begin{equation*}
+      q_\delta(d) = 1 - \frac{.5(d - 1)}{d + 1.5} - \frac{.5\delta}{\delta + .5} - \frac{1}{d + .5}.
+    \end{equation*}
+    If $d \in[\delta, 2\delta]$, then $q_\delta(d) \geq 0$.
+  \end{lemma}
+
+  By Claim~\ref{5-cycle blowup -- u in K color}, since $\meas{L_\phi(u)} - f(u) \geq q_\delta(d(u))$, we have $\meas{L_\phi(u)} \geq f(u)$, as desired.
+\end{proof}
+
+In the case when $u\notin X$ and $u'\in X$, we color $u$ first.  The following two lemmas will allow us to extend our coloring to $u'$ in this case.  It will also allow us to extend it to $X\cap V_2$, even if $u'\notin X$.  The first of these two lemmas considers the special case when $|X\cap V_3| = 1$ separately.
+\begin{lemma}\label{5-cycle blowup -- one in X and V_3}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ such that $|X\cap V_3| = 1$.  If $x\in V_2\cap X$, and $\phi$ is an $f$-coloring of $G - (\{x\} \cup (X\cap V_3))$, then $\meas{L_\phi(x)} \geq f(x)$.
+\end{lemma}
+\begin{proof}
+  First, suppose $u\in X$.  Then every vertex of $(V_2\cup V_3\cup V_4)\setminus X$ is in $V_2\cup V_3$ and is thus a neighbor of $x$, and $|X\cap V_2| = |X| - 2$.  Hence, $x$ sees at most
+  \begin{equation*}
+    \frac{|V_2 \cup V_3 \cup V_4| - |X|}{|V_2\cup V_3\cup V_4| + .5} + \frac{|X| - 3}{|V_2\cup V_3\cup V_4| - .5} + \frac{1}{\delta + .5}
+  \end{equation*}
+  color in $\phi$, so
+  \begin{multline*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{|V_2\cup V_3\cup V_4| - |X|}{|V_2\cup V_3\cup V_4| + .5} - \frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} - \frac{1}{\delta + .5}\\
+    = \frac{1}{|V_2\cup V_3\cup V_4| + .5}\left(2.5 - \frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} - \frac{|V_2\cup V_3\cup V_4| + .5}{\delta + .5}\right).
+  \end{multline*}
+  Since $|V_0| + |V_2| \leq \delta$ and $|V_2| \leq |V_0|$, we have $|X| - 2 \leq |V_2| \leq \delta/2$, and by Lemma~\ref{basic dangerous blowup properties}~\ref{size of K' lemma}, we have $\delta + 1 \leq |V_2\cup V_3\cup V_4| \leq 2\delta + 1$.  If $|V_2\cup V_3\cup V_4| \leq 2\delta$, then $\frac{|V_2\cup V_3\cup V_4| + .5}{\delta + .5} \leq 2$ and $\frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} \leq \frac{.5\delta}{\delta + .5} < .5$.  If $|V_2\cup V_3\cup V_4| = 2\delta + 1$, then $\frac{|V_2\cup V_3\cup V_4| + .5}{\delta + .5} = 2 + \frac{.5}{\delta + .5}$ and $\frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} \leq \frac{.5\delta}{2\delta + .5}$, and moreover $\frac{.5}{\delta + .5} + \frac{.5\delta}{2\delta + .5} \leq .5$ since $\delta \geq 2$.  In either case, $\meas{L_\phi(x)} \geq f(x)$, as desired.  Therefore we may assume $u\notin X$.
+
+  First we claim that $|V_2 \cup V_3\cup V_4| \leq \delta + 2$.  Suppose not.  By Lemma~\ref{size of K' lemma}, $|X| \geq (\delta + 3)/2$.  Since $u\notin X$ and $|X\cap V_3| = 1$, we know  $|V_2\cap X| \geq (\delta + 1)/2$, a contradiction.  Hence, $|V_2 \cup V_3 \cup V_4| \leq \delta + 2$, as claimed.
+
+  The vertex $x$ sees at most
+  \begin{equation*}
+    \frac{|V_2 \cup V_3 \cup V_4| - |X| - 1}{|V_2\cup V_3\cup V_4| + .5} + \frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} + \frac{1}{\delta + .5}
+  \end{equation*}
+  color in $\phi$.  Therefore
+  \begin{equation}\label{u not in X and x in X color equation}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{|V_2\cup V_3\cup V_4| - |X| - 1}{|V_2\cup V_3\cup V_4| + .5} - \frac{|X| - 1}{|V_2\cup V_3\cup V_4| - .5} - \frac{1}{\delta + .5}.
+  \end{equation}
+  Since $\frac{|X| - 1}{|V_2\cup V_3\cup V_4| - .5} \leq \frac{|X|}{|V_2\cup V_3\cup V_4| + .5}$, we have
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{|V_2\cup V_3\cup V_4| - 1}{|V_2\cup V_3\cup V_4| + .5} - \frac{1}{\delta + .5}.
+  \end{equation*}
+  If $|V_2\cup V_3\cup V_4| = \delta + 1$, then
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{\delta}{\delta + 1.5} - \frac{1}{\delta + .5} = \frac{.5(\delta - 1.5)}{(\delta + 0.5) (\delta + 1.5)} >0,
+  \end{equation*}
+  as desired.  Therefore we may assume $|V_2\cup V_3\cup V_4| = \delta + 2$.  Hence,
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{\delta + 1}{\delta + 2.5} - \frac{1}{\delta + .5} = \frac{.5(\delta - 3.5)}{(\delta + .5)(\delta + 2.5)}.
+  \end{equation*}
+  If $\delta \geq 4$, then the previous expression is positive, as desired.  Therefore we may assume $\delta \leq 3$.  Hence, $|V_0| + |V_2| \leq 3$ and $|V_2| \leq |V_0|$, so $|V_2| = 1$.  Since $u\notin X$ and $|X\cap V_3| = 1$, we have $|X| = 2$.  By Lemma~\ref{size of K' lemma}, $|V_2\cup V_3 \cup V_4| \leq 4$.  Since $x\in X$, we have $d(x) = 3$, so $\delta = 2$.  Now the right side of \eqref{u not in X and x in X color equation} is $1 - 1/4.5 - 1/3.5 - 1/2.5 = 29/315 > 0$, as desired.
+\end{proof}
+
+\begin{lemma}\label{5-cycle blowup -- at least two in X and V_3}
+  Suppose $(V_0, v, u, u', X)$ is an essential restriction of a dangerous $\delta$-based 5-cycle blowup $(V_i)_{i=0}^4$ such that $|X\cap V_3| \geq 2$.  If $x\in V_2 \cap X$ and $\phi$ is an $f$-coloring of $G - (\{x\} \cup (X\cap V_3))$, then $\meas{L_\phi(x)} \geq f(x)$
+\end{lemma}
+\begin{proof}
+  Since $x \in X$, we know $x$ sees at most
+  \begin{equation*}
+    \frac{|V_2\cup V_3\cup V_4| - |X| - 1}{|V_2\cup V_3\cup V_4| + .5} + \frac{|X| - 3}{|V_2\cup V_3\cup V_4| - .5} + \frac{1}{\delta + .5}
+  \end{equation*}
+  color in $\phi$.  Since $f(x) \leq 1/(|V_2\cup V_3\cup V_4| - .5)$,
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{|V_2\cup V_3\cup V_4| - |X| - 1}{|V_2\cup V_3\cup V_4| + .5} - \frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} - \frac{1}{\delta + .5}.
+  \end{equation*}
+  Since $\frac{|X| - 2}{|V_2\cup V_3\cup V_4| - .5} \leq \frac{|X| - 1}{|V_2\cup V_3\cup V_4| + .5}$, we have
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{|V_2\cup V_3\cup V_4| - 2}{|V_2\cup V_3 \cup V_4| + .5} - \frac{1}{\delta + .5}.
+  \end{equation*}
+  Since $\frac{|V_2\cup V_3\cup V_4| - 2}{|V_2\cup V_3\cup V_4| + .5} \leq \frac{2\delta - 1}{2\delta + 1.5}$, we have
+  \begin{equation*}
+    \meas{L_{\phi}(x)} - f(x) \geq 1 - \frac{2\delta - 1}{2\delta + 1.5} - \frac{1}{\delta + .5} = \frac{2.5}{2\delta + 1.5} - \frac{1}{\delta + .5} \geq 0,
+  \end{equation*}
+  as desired.
+\end{proof}
+
+Now we can finally prove Lemma~\ref{handling 5-cycle blowup}.
+\begin{proof}[Proof of Lemma~\ref{handling 5-cycle blowup}]
+  Suppose $(V_i)_{i=0}^4$ is a dangerous $\delta$-based 5-cycle blowup, and let $(V_0, v, u, u', X)$ be an essential restriction of $(V_i)_{i=0}^4$.  If $\delta = 2$, assume $(V_i)_{i=0}^4$ is not a turtle or a skew-turtle.
+
+  First, suppose $|X\cap V_3| = 0$.  By Lemma~\ref{basic dangerous blowup properties}~\ref{happy for empty X lemma}, we may assume $\delta = 2$, since $|V_0| = |V_2| = \delta/2$, as required.  Since $\delta = 2$, we have $|V_2| = 1$, and since $|X\cap V_3| = 0$, we have $X = V_2\cup V_4$.  Therefore $d(u) = d(u') = 3$, so $(V_i)_{i=0}^4$ is a skew-turtle, a contradiction.  Thus, we may assume $|X\cap V_3| \geq 1$.
+
+  By Lemma~\ref{G'' coloring}, there is an $f$-coloring $\phi_0$ of $G - (V_0\cup X\cup\{v, u, u'\})$ and $C\subseteq L_{\phi_0}(u)\cap L_{\phi_0}(u')$ such that
+  \begin{equation}\label{u and u' enough common color in proof equation}
+    \meas{C} = \frac{.5}{\max\{d(u) + d(u') - |V_2\cup V_3\cup V_4| + .5, \delta + .5\}}.
+  \end{equation}
+
+  Choose $u_1$ and $u_2$ such that $\{u_1, u_2\} = \{u, u'\}$ as follows.  If $u'\in X$, let $u_2 = u'$ and $u_1 = u$.  If $\{u, u'\}\cap X = \varnothing$ and $|V_2| \geq 2$, let $u_2 = u'$ and $u_1 = u$.  If $\{u, u'\}\cap X = \varnothing$ and $d(u') < d(u)$, then let $u_2 = u'$ and $u_1 = u$.  If $\{u, u'\}\cap X = \varnothing$ and $d(u') = d(u)$ such that $u'$ has at most as many neighbors of degree $\delta$ as $u$ does, then let $u_2 = u'$ and $u_1 = u$.  Otherwise let $u_2 = u$ and $u_1 = u'$.  By Lemma~\ref{5-cycle blowup -- extends to x}, $\meas{L_{\phi_0}(u_1)} \geq f(u_1)$.  Therefore, we can extend $\phi_0$ to an $f$-coloring $\phi_1$ of $G - ((V_0\cup\{v, u_2\} \cup X)\setminus \{u_1\})$ such that $C\subseteq \phi_1(u_1)$.
+
+  We show that $\phi_1$ can be extended to $V_0\cup V_1$ without using color from $C$.  Let $v'\in V_0\cup V_1$ be a neighbor of $u_2$.  Let $w\in (V_0\cup V_1)\setminus\{v'\}$.  Note that $w$ sees at most $(\delta - |V_0|)/(\delta + .5)$ color in $\phi_1$, so
+  \begin{equation*}
+    \meas{L_{\phi_1}(w)\setminus C} \geq 1 - \frac{\delta - |V_0|}{\delta + .5} - \frac{.5}{\delta + .5} = \frac{|V_0|}{\delta + .5}.
+  \end{equation*}
+  Note also that $v'$ sees at most $(\delta - 1 - |V_0|)/(\delta + .5)$ color in $\phi_1$, so
+  \begin{equation*}
+    \meas{L_{\phi_1}(v')\setminus C} \geq 1 - \frac{\delta - 1 - |V_0|}{\delta + .5} - \frac{.5}{\delta + .5} = \frac{|V_0| + 1}{\delta + .5}.
+  \end{equation*}
+  By Lemma~\ref{halls} and the previous two inequalities, there exists an $f$-coloring $\phi_2$ of $G - (\{u_2\}\cup X\setminus\{u_1\})$ such that $C\subseteq \phi_2(u_1)\cap L_{\phi_2}(u_2)$.
+
+  We claim that $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$.  First, suppose $u_2 = u$.  If $u\notin X$, then by the choice of $u_1$ and $u_2$, we have $u'\notin X$, $|V_2| = 1$, and either $d(u) < d(u')$, or $d(u) = d(u')$ and $u$ has fewer neighbors of degree $\delta$ than $u'$ does.  Hence, since $(V_i)_{i=0}^4$ is not a turtle, by Lemma~\ref{5-cycle blowup -- u and u' not in X} (with $x = u$), $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$, as required.  If $u\in X$, then by the choice of $u_1$ and $u_2$, we have $u'\notin X$.  Hence, by Lemma~\ref{5-cycle blowup -- u in K and u' not in K}, $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$, as required.  Now suppose $u_2 = u'$.  If $u'\in X$, then by Lemmas~\ref{5-cycle blowup -- one in X and V_3} and \ref{5-cycle blowup -- at least two in X and V_3}, $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$, as required.  If $u'\notin X$, then by the choice of $u_1$ and $u_2$, we have $u\notin X$, and either $|V_2| \geq 2$, or $|V_2| = 1$, $d(u') \leq d(u)$, and if $d(u') = d(u)$, then $u'$ has at most as many neighbors of degree $\delta$ as $u$ does.  Hence, since $(V_i)_{i=0}^4$ is not a turtle, by Lemma~\ref{5-cycle blowup -- u and u' not in X} (with $x = u'$), $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$, as required.  Therefore, $\meas{L_{\phi_2}(u_2)} \geq f(u_2)$, as claimed, and we can extend $\phi_2$ to an $f$-coloring $\phi_3$ of $G - (X\setminus\{u, u'\})$ such that $C\subseteq \phi_3(u)\cap \phi_3(u')$.
+
+  By Lemmas~\ref{5-cycle blowup -- one in X and V_3}, \ref{5-cycle blowup -- at least two in X and V_3}, and \ref{halls}, $\phi_3$ can be extended to an $f$-coloring $\phi'_3$ of $G - (X\cap V_3)$.  Let $\phi_4 = \phi'_3|_{V(G)\setminus ((X\cap V_3)\cup\{u, u'\})}$.  By applying Lemma~\ref{sink clique lemma} with $K$ being $X\cap V_3$, $d = |V_2\cup V_3 \cup V_4| - 1$, $u$, $u'$, and $\phi = \phi_4$, we conclude that $\meas{L_{\phi_4}(u)\cap L_{\phi_4}(u')} < .5/\max\{d(u) + d(u') - |V_2\cup V_3\cup V_4| + .5, \delta + .5\}$.  However, $C\subseteq L_{\phi_4}(u)\cap L_{\phi_4}(u')$, contradicting \eqref{u and u' enough common color in proof equation}.
+\end{proof}
+\section{Structure around base cliques}\label{base clique structure}
+
+We continue proving properties of a minimum counterexample to Theorem~\ref{local fractional brooks} in this section.  In particular, we prove Lemma~\ref{ell at most D}.
+
+\begin{lemma}\label{min degree form clique}
+  If $\varepsilon \leq 1/2$, then no two non-adjacent vertices of minimum degree share a common neighbor of minimum degree.
+\end{lemma}
+\begin{proof}
+  Suppose to the contrary that $u$ and $w$ are non-adjacent vertices of minimum degree with a common neighbor $v$ of minimum degree.  By the minimality of $G$, the graph $G - \{u, v, w\}$ has an $f$-coloring $\phi$.  Note that $u$ and $w$ see at most $\frac{\delta - 1}{\delta + 1 - \varepsilon}$ color and $v$ sees at most $\frac{\delta - 2}{\delta + 1 - \varepsilon}$.  Therefore $\meas{L_\phi(u)}, \meas{L_\phi(w)} \geq \frac{2 - \varepsilon}{\delta + 1 - \varepsilon}$ and $\meas{L_\phi(v)} \geq \frac{3 - \varepsilon}{\delta + 1 - \varepsilon}$.
+  Since $\varepsilon\leq 1/2$,
+  \begin{equation*}
+    \meas{L_\phi(u)} + \meas{L_\phi(w)} \geq \frac{4 - 2\varepsilon}{\delta + 1 - \varepsilon} \geq f(v) + f(u) + f(w).
+  \end{equation*}
+  Hence by \cite[Lemma~2.9]{KP19}, $G[\{u, v, w\}]$ has an $(f, L_{\phi})$-coloring.  By Proposition~\ref{extending partial coloring}, $G$ has an $f$-coloring, a contradiction.
+\end{proof}
+
+Lemma~\ref{min degree form clique} implies that every vertex of minimum degree is contained in a unique base clique.  Moreover, vertices in different base cliques are not adjacent.
+
+\begin{lemma}\label{size of K}
+  If $\varepsilon \leq 1/2$ and $K$ is a base clique, then
+  \begin{equation*}
+    |K| > (1 - \varepsilon)(\delta + 1 - \varepsilon).
+  \end{equation*}
+  Moreover, $|K| \geq (\delta + 1)/2$.
+\end{lemma}
+\begin{proof}
+  By Lemmas~\ref{not many bigger degree neighbors} and \ref{min degree form clique},
+    \begin{equation*}
+      |K| > \delta + 1 - \varepsilon(\delta + 2 - \varepsilon) = (1 - \varepsilon)(\delta + 1 - \varepsilon),
+    \end{equation*}
+    as desired.  Moreover, since $\varepsilon \leq 1/2$ and $|K|$ is an integer, we have $|K| \geq \lceil(\delta + .5)/2\rceil \geq (\delta + 1)/2$, as desired.
+\end{proof} 
+
+Lemma~\ref{size of K} implies that $\ell_K \leq (\delta + 1)/2$ in Lemma~\ref{ell at most D}.  As mentioned, we need to prove that $\ell_K \neq 0$ separately, as follows.
+
+\begin{lemma}\label{ell not 0}
+  If $K$ is a base clique and $\varepsilon \leq 1/2$, then $\ell_K > 0$.
+\end{lemma}
+\begin{proof}
+  For convenience, let $A = A_K$ and $\ell = \ell_K$.  Suppose to the contrary that $\ell = 0$.  Now $|K\cup A| = \delta + 1$.  By Lemma~\ref{no simplicial vertex}, $A$ is not a clique, so there exists a pair of non-adjacent vertices $u,w\in A$.
+  
+  Let $G'$ be the graph obtained from $G - K$ by identifying $u$ and $w$ into a new vertex, say $z$.  Define a new demand function $f'$ for $G'$ in the following way.  For each $v\in V(G')\setminus\{z\}$, let $f'(v) = f(v)$, and let $f'(z) = .5/(d_G(u) + d_G(w) - 2|K| + .5)$.
+
+  Note that for each $v\in V(G')$, we have $f'(v) \leq 1/(d_{G'}(v) + .5)$, and moreover, $f'(z) \leq .5/(d_{G'}(z) + .5)$.
+  We claim that for each clique $K'$ in $G'$, we have $\sum_{v\in K'}f'(v) \leq 1$.
+  If $z\notin K'$, this holds because $K'$ is a clique in $G$ and $f'(v) = f(v)$ for all $v\in K'$.
+  If $z\in K'$, then for each $v\in K'$, we have $d_G(v) \geq |K'| - 1$.  Therefore $f'(v) \leq (|K'| - .5)^{-1}$ and $f'(z) \leq .5(|K'| - .5)^{-1}$, so $\sum_{v\in K'} f'(v) \leq (|K'| - 1)/(|K'| - .5) + (1 - .5)/(|K'| - .5) \leq 1$, as claimed.  Hence, since $G$ is a minimum counterexample, $G'$ has an $f'$-coloring $\phi'$.  Let $\phi = \phi'|_{G - (K\cup\{u, w\})}$.  We will apply Lemma~\ref{sink clique lemma}.
+
+  We claim that for $x\in\{u, w\}$, we have $\meas{L_\phi(x)} \geq f(x)$.  Since $x$ sees at most $\frac{d(x) - |K|}{\delta + .5}$ color, 
+  \begin{equation}
+    \label{ell not 0 - list size bound}
+    \meas{L_\phi(x)} \geq \frac{\delta + .5 + |K| - d(x)}{\delta + .5}.
+  \end{equation}
+  By applying Lemma~\ref{neighbor degree bound} to any vertex in $K$, 
+  \begin{equation}\label{ell not 0 - degree bound}
+    d(x) < \frac{\delta + 1.5}{1.5 - |K|/(\delta + .5)} - .5.
+  \end{equation}
+
+  By \eqref{ell not 0 - list size bound}, we have $\meas{L_\phi(x)} - f(x) \geq q_\delta(|K|, d(x))$ from Claim~\ref{ell not 0 - enough free color}.  Therefore \eqref{ell not 0 - degree bound} and Claim~\ref{ell not 0 - enough free color} with $\hat k = \delta + 1$ imply that $\meas{L_\phi(x)} \geq f(x)$, as claimed.
+
+  Therefore by Lemma~\ref{sink clique lemma} applied to $K$,
+  \begin{equation*}
+    \meas{L_\phi(u)\cap L_\phi(w)} < \frac{.5}{d(u) + d(w) - 2|K| + .5} = f'(z),
+  \end{equation*}
+  a contradiction.  
+\end{proof}
+
+The following lemma describes how dangerous $\delta$-based 5-cycle blowups appear.
+\begin{lemma}\label{get 5-cycle blowup}
+    Let $K$ be a base clique.  If $u\in U_K$ and $v\in K\setminus N(u)$ such that $|N(u)\cap K| \geq \ell_K$, then for some nonempty $V_2\subseteq N(v)\cap U_K$ and $V_3\subseteq V(G)$, we have $(N(u)\cap K, \{v\}, V_2, V_3, \{u\})$ is a dangerous $\delta$-based 5-cycle blowup.
+\end{lemma}
+\begin{proof}
+  For convenience, let $U = U_K$ and $\ell = \ell_K$.  Let $X = \{v\}\cup (N(u)\cap K)$, and let $v'\in N(u)\cap K$.
+  First we claim that for every $f$-coloring $\phi$ of $G - X$, we have
+  \begin{equation}\label{ell = 1 - lists intersect}
+    \meas{\cup_{w\in U\cap N(v)}\phi(w)\cap \cup_{w\in U\cap N(v')}\phi(w)} > (\ell - \varepsilon)f(v).
+  \end{equation}
+  To that end, suppose $\phi$ is an $f$-coloring of $G - X$, and let $C = \cup_{w\in U\cap N(v)}\phi(w)$ and $C' = \cup_{w\in U\cap N(v')}\phi(w)$.  By Proposition~\ref{extending partial coloring}, $G[X]$ does not have an $(f, L_\phi)$-coloring.  By Lemma~\ref{halls}, there exists $S\subseteq X$ such that $\sum_{x\in S}f(x) > \meas{\cup_{x\in S}L(x)}$.  Each vertex $x\in X$ sees at most $\frac{\delta + 1 - |X|}{\delta + 1 - \varepsilon}$ color.  Hence, for each $x\in X$, we have  $\meas{L_\phi(x)} \geq (|X| - \varepsilon)f(x)$, so $S = X$.  Furthermore,
+  \begin{equation*}
+    L_\phi(v)\cup L_\phi(v') = [0, 1]\setminus (\cup_{w\in (A\cup K)\setminus X}\phi(w)\bigcup(C\cap C')).
+  \end{equation*}
+  Hence,
+  \begin{equation*}
+    \meas{L_\phi(v)\cup L_\phi(v')} \geq 1 - (\delta + 1 - \ell - |X|)f(v) - \meas{C\cap C'} = (\ell + |X| - \varepsilon)f(v) - \meas{C \cap C'}.
+  \end{equation*}
+  Since $\meas{L_\phi(v)\cup L_\phi(v')} < |X|f(v)$, we have
+  \begin{equation*}
+    \meas{C\cap C'} > (\ell - \varepsilon)f(v),
+  \end{equation*}
+  as claimed.
+  
+  Let $G'$ be the graph obtained from $G - X$ by adding an edge between $u$ and each vertex $w\in U\cap N(v)$ if one was not already present.
+  Now if $G'$ has an $f$-coloring $\phi$, then $\phi(u)\cap \cup_{w\in N(v)\cap U}\phi(w) = \varnothing$.  
+  Therefore $\meas{\cup_{w\in U\cap N(v)}\phi(w) \cap \cup_{w\in U\cap N(v')}\phi(w)} \leq (\ell - 1)f(v)$, a contradiction.
+  Since $|N(u)\cap K| \geq \ell$, for each $w\in V(G')$, we have $d_{G'}(w) \leq d_{G}(w)$.  Therefore there exists a clique $K'$ in $G'$ such that $\sum_{w\in K'}f(w) > 1$.  Since $K'$ is not a clique in $G$, it contains $u$ and a vertex of $N(v)\cap U$ that is not adjacent to $u$ in $G$.  Let $V_2 = K'\cap N(v)\cap U$, and let $V_3 = K'\setminus (\{u\}\cup V_2)$.  Now $(N(u)\cap K, \{v\}, V_2, V_3, \{u\})$ is the desired dangerous $\delta$-based 5-cycle blowup (note that $|V_2| \leq |N(v)\cap U| = \ell \leq |N(u)\cap K|$).
+\end{proof}
+
+We will use Lemma~\ref{get 5-cycle blowup} to show that $\delta \geq 3$.  First, we need to handle skew-turtles and turtles.
+\begin{lemma}\label{degree twos in turtles}
+  If $v$ is a vertex of degree two, then there is a turtle $(V_i)_{i=0}^4$ such that $v\in V_0\cup V_1$.
+\end{lemma}
+\begin{proof}
+  Since $v$ has degree two, $\delta = 2$ and $v$ is contained in a base clique $K$.  By Lemma~\ref{size of K}, $|K| = 2$, and by Lemma~\ref{ell not 0}, $\ell_K = 1$.  Let $u\in U_K$ be adjacent to $v'\in K$, let $v\in K$ be the vertex in $K$ not adjacent to $u$, and let $u'$ be the neighbor of $v$ in $U_K$.  By Lemma~\ref{get 5-cycle blowup}, for some $V_3\subseteq V(G)$, we have $(V_0 = \{v'\}, V_1 = \{v\}, V_2 = \{u'\}, V_3, V_4 =\{u\})$ is a dangerous $\delta$-based 5-cycle blowup.  By Lemma~\ref{handling 5-cycle blowup}, it is a turtle or a skew-turtle.
+
+  It suffices to show that $(V_i)_{i=0}^4$ is not a skew-turtle.  Suppose not.  By the definition of a skew-turtle, $|V_3| = 2$ and each vertex in $V_3$ has degree at least four.  Let $\{u_1, u_2\} = V_3$, and note that $u_1$ and $u_2$ have neighbors not in $\cup_{i=0}^4 V_i$, whereas every other vertex in $\cup_{i=0}^4V_i$ has no neighbors not in $\cup_{i=0}^4$.  Since $G$ is a minimum counterexample, the graphs $G[\cup_{i=0}^4V_i]$ and $G - (V_0\cup V_1\cup V_2\cup V_4)$ have $f$-colorings $\phi_1$ and $\phi_2$ respectively.  Since $u_1$ and $u_2$ are adjacent, for $i\in\{1, 2\}$, we have $\phi_i(u_1) \cap \phi_i(u_2) = \varnothing$.  By permuting colors, we may assume without loss of generality that $\phi_1(u_i) = \phi_2(u_i)$ for $i\in\{1, 2\}$.  By combining $\phi_1$ and $\phi_2$, we obtain an $f$-coloring of $G$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{delta at least three}
+  If $\varepsilon \leq 1/2$, then $\delta \geq 3$.
+\end{lemma}
+\begin{proof}
+  Suppose to the contrary that $\delta = 2$.  By Lemma~\ref{degree twos in turtles}, there exists an essential restriction $(\{v'\}, v, u, u', X)$ of a turtle $(V_i)_{i=0}^4$.  By the definition of a turtle, $u$ and $u'$ have neighbors of degree two, say $v_1$ and $v_2$, respectively, not in $V_0\cup V_1$.  Moreover, $v_1,v_2\notin X$.  By Lemma~\ref{size of K}, $v_1$ and $v_2$ are distinct and both have neighbors of degree two.  By Lemma~\ref{degree twos in turtles}, there is a turtle $(V'_i)_{i=0}^4$ such that $v_1\in V'_0\cup V'_1$.  We may assume without loss of generality that $v_1 \in V'_0$, by the symmetry of the turtle.  Now $V'_4 = V_4$, so $V'_3 = V_3$ and $V'_2 = V_2$.  Hence, $V'_1 = \{v_2\}$, and $G$ is a graph on eight vertices.  Since $G$ is a minimum counterexample, $G - \{v_1, v_2\}$ has an $f$-coloring $\phi$.  However, $\phi$ can be extended to an $f$-coloring of $G$ by coloring $v_1$ with $\phi(v')$ and $v_2$ with $\phi(v)$, contradicting that $G$ is a counterexample.
+\end{proof}
+
+Finally, we can prove Lemma~\ref{ell at most D}.
+
+\begin{proof}[Proof of Lemma~\ref{ell at most D}]
+  For convenience, let $\ell = \ell_K, U = U_K$, and $D = D_K$.  Note that Lemma~\ref{size of K} implies that $\ell \leq (\delta + 1)/2$ and Lemma~\ref{delta at least three} implies that $\delta \geq 3$, as required.  Suppose that $\ell \leq  D$.  By Lemma~\ref{ell not 0}, $\ell \geq 1$, so $U\neq\varnothing$.  Let $u\in U$ have $D$ neighbors in $K$, and let $v\in K\setminus N(u)$.  Now, by Lemma~\ref{get 5-cycle blowup}, for some nonempty $V_2\subseteq N(v)\cap U$ and $V_3\subseteq V(G)$, we have $(N(u)\cap K, \{v\}, V_2, V_3, \{u\})$ is a dangerous $\delta$-based 5-cycle blowup.  By Lemma~\ref{handling 5-cycle blowup}, $D = |N(u)\cap K| = |V_2| = \delta/2$.  Since $|V_2| \leq |N(v)\cap U| = \ell \leq D$, we have $D = \ell = \delta/2$.  Therefore, $D \leq \ell$, as desired.  Moreover, if $\ell = 1$, then $\ell \leq D$, and the previous argument implies that $\delta = 2$, contradicting Lemma~\ref{delta at least three}.
+\end{proof}
+
+\section{Overcoloring the complements of base cliques}\label{overcoloring section}
+
+The most important result of this section is Lemma~\ref{lost color average}.  In order to prove it, we need to find particularly nice colorings of the complements of base cliques, as in the following definition.
+\begin{definition}
+  Let $K$ be a base clique of $G$, and let $f_K$ be the demand function for $G - K$ defined by
+  \begin{equation*}
+    f_K(u) = 1/\max\{\omega_{G-K}(u), d_{G - K}(u) + 1 - \varepsilon\}
+  \end{equation*}
+  for each $u\in V(G - K)$.  If $\overcol$ is an $f_K$-coloring of $G - K$, then $\overcol$ is an \textit{overcoloring} with respect to $K$.  An $f$-coloring $\subcol$ of $G - K$ is an \textit{optimized reduction} of $\overcol$ if for each $u\in V(G - K)$,
+\begin{enumerate}
+\item $\subcol(u) \subseteq \overcol(u)$ and subject to that,
+\item $\meas{\cup_{u\in K}L_{\subcol}(u)}$ is maximum, and subject to that,
+\item $\sum_{u\in K}\meas{L_{\subcol}(u)}$ is maximum.
+\end{enumerate}
+\end{definition}
+Since $G$ is a minimum counterexample, for any base clique $K$, there is an overcoloring with respect to $K$.  By Lemma~\ref{no simplicial vertex}, if $u\in V(G)\setminus (K\cup U_K \cup A_K)$, then $f_K(u) = 1/(d(u) + 1 - \varepsilon) \geq f(u)$.  If $u\in V(G)\cap (U_K\cup A_K)$, then $\omega_{G - K}(u) \leq d_G(u)$, and thus $f_K(u) \geq f(u)$.  Hence, for every overcoloring $\overcol$, there is an optimized reduction of $\overcol$.  (Indeed, the set of $f$-colorings $\subcol$ of $G - K$ satisfying (1) is nonempty, and the maxima in (2) and (3) are attained: if for each $S\subseteq V(G - K)$ we let $P_S$ be the set of $c\in [0, 1]$ such that $\{u : c\in\overcol(u)\} = S$, then $\meas{\subcol(u)}$ for each $u$ and the quantities in (2) and (3) are linear functions of the finitely many numbers $\meas{\{c\in P_S : \{u : c\in \subcol(u)\} = R\}}$ for $R\subseteq S\subseteq V(G - K)$, and the set of vectors of such numbers that arise from an $f$-coloring $\subcol$ satisfying (1) is a compact polytope.)
+
+For convenience, if $L$ is a fractional list-assignment for a base clique $K$, then for any $S\subseteq K$, we let $L(S) = \bigcup_{v\in S}L(v)$.
+
+\begin{lemma}\label{list size of vertex in K}
+  If $K$ is a base clique of $G$ and $\subcol$ is an $f$-coloring of $G - K$, then for each $v\in K$,
+  \begin{equation*}
+    \meas{L_\subcol(v)} \geq \frac{|K| + 1 - \varepsilon}{\delta + 2 - \varepsilon} \geq (|K| - \varepsilon)f(v).
+  \end{equation*}
+  Moreover,
+  \begin{equation}
+    \label{not enough color for clique}
+    \meas{L_\subcol(K)} < \frac{|K|}{\delta + 1 - \varepsilon}.
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  Each $v\in K$ sees at most $\frac{\delta + 1 - |K|}{\delta + 2 - \varepsilon}$ color used by $\subcol$, and the first inequality follows.  Since $G$ is a counterexample, using Proposition~\ref{extending partial coloring}, we may assume $G[K]$ has no $(f, L)$-coloring.  By Lemma~\ref{halls} and the first inequality, \eqref{not enough color for clique} follows.
+\end{proof}
+
+Lemma~\ref{list size of vertex in K} shows that for any $f$-coloring of the complement of a base clique, the vertices in the base clique see roughly the same color.  An optimized reduction of an overcoloring is designed so that the vertices in the base clique see color that is as different as possible.  The following makes this more precise.
+
+\begin{definition}
+    Let $\overcol$ be an overcoloring with respect to a base clique $K$, and let $\subcol$ be an optimized reduction of $\overcol$.  Let $u\in V(G - K)$ be a vertex with a neighbor $v$ in $K$.
+  \begin{itemize}
+  \item We say $\overcol(u)\setminus \subcol(u)$ is the \textit{lost color} of $u$, and we say $L_\subcol(K\cap N(u))\setminus L_\subcol(K\setminus N(u))$ is the \textit{special color} of $u$.
+  \item We say
+    \begin{equation*}
+      \subcol(u)\cap\left(\bigcup_{u'\in N(v)\setminus (K\cup\{u\})}\subcol(u')\right)
+    \end{equation*}
+    is the \textit{repeated color} of $u$ for $v$.
+  \item The \textit{switchable color} of $u$ for $v$ is the subset of $\subcol(u)$ obtained by removing $L_\subcol(K)$ and the repeated color of $v$ at $u$.
+  \end{itemize}
+\end{definition}
+
+\begin{lemma}\label{some switchable color}
+    Let $\overcol$ be an overcoloring with respect to a base clique $K$, and let $\subcol$ be an optimized reduction of $\overcol$.
+  If $\varepsilon \leq 1/2$, then for each $u$ with a neighbor $v\in K$, the switchable color of $u$ for $v$ has non-zero measure.
+\end{lemma}
+\begin{proof}
+  Let $C$ denote the switchable color of $u$ for $v$, and let $\alpha$ denote the measure of the repeated color of $u$ for $v$.  Since the repeated color of $u$ for $v$ is contained in $\subcol(w)$ for at least two neighbors $w$ of $v$, the vertex $v$ sees at most $\sum_{w\in N(v)\setminus K}f(w) - \alpha$ color, so as in the proof of Lemma~\ref{list size of vertex in K}, we have $\meas{L_\subcol(v)} \geq (|K| - \varepsilon)f(v) + \alpha$.  Hence,
+  \begin{equation*}
+    \meas{L_\subcol(K)} \geq \meas{L_\subcol(v)} + \meas{L_\subcol(K\setminus N(u))\setminus L_\subcol(v)} \geq (|K| - \varepsilon)f(v) + \alpha + \meas{L_\subcol(K\setminus N(u))\setminus L_\subcol(v)}.
+  \end{equation*}
+  By \eqref{not enough color for clique}, $\alpha + \meas{L_\subcol(K\setminus N(u))\setminus L_\subcol(v)} < \varepsilon f(v)$.  Since $\subcol(u)\cap L_\subcol(w) = \varnothing$ for each $w\in K\cap N(u)$, we have $\subcol(u)\cap L_\subcol(K) \subseteq L_\subcol(K\setminus N(u))\setminus L_\subcol(v)$.  Therefore $\meas{C} > f(u) - \varepsilon f(v)$.  By Lemma~\ref{not one much larger neighbor}, $d(u) < \delta/(1 - \varepsilon) + \varepsilon$, so $f(u) > \frac{1 - \varepsilon}{\delta + 1 - \varepsilon} = (1 - \varepsilon)f(v)$.  Therefore $\meas{C} > (1 - 2\varepsilon)f(v) \geq 0$, as desired.
+\end{proof}
+
+\begin{lemma}\label{lost color is special}
+    Let $\overcol$ be an overcoloring with respect to a base clique $K$, and let $\subcol$ be an optimized reduction of $\overcol$.
+  For each $u$ with a neighbor in $K$, all but possibly a measure zero subset of the lost color of $u$ is contained in the special color of $u$.
+\end{lemma}
+\begin{proof}
+  Suppose $C$ is a subset of the lost color of $u$ that is disjoint from the special color of $u$.  We show that $\meas{C} = 0$, which proves the lemma.  Let $v\in N(u)\cap K$.  By Lemma~\ref{some switchable color}, there exists a non-zero measure subset $C'$ of switchable color of $u$ for $v$.  By possibly choosing subsets of $C$ or $C'$, we may assume without loss of generality that $\meas{C} = \meas{C'}$.  Let $\subcol'$ be the fractional coloring such that $\subcol'(u) = (\subcol(u)\setminus C')\cup C$ and for each $u'\neq u$, $\subcol'(u') = \subcol(u')$.  Note that since $C'\cap L_\subcol(K) = \varnothing$,
+  \begin{equation*}
+    \meas{\bigcup_{w\in K}L_{\subcol'}(w)} \geq \meas{(L_\subcol(K\cap N(u))\setminus C) \cup L_\subcol(K\setminus N(u))} + \meas{C'}.
+  \end{equation*}
+  Since $C$ is disjoint from the special color of $U$,
+  \begin{equation*}
+    \meas{(L_\subcol(K\cap N(u))\setminus C) \cup L_\subcol(K\setminus N(u))} = \meas{L_\subcol(K)}.
+  \end{equation*}
+  Therefore by the choice of $\subcol$, we have $\meas{C'} = 0$, so $\meas{C} = 0$, as claimed.
+\end{proof}
+
+\begin{lemma}\label{lost colors are disjoint}
+    Let $\overcol$ be an overcoloring with respect to a base clique $K$, and let $\subcol$ be an optimized reduction of $\overcol$.
+  If $u$ and $u'$ are distinct vertices with neighbors in $K$, then the lost color of $u$ and $u'$ has a measure-zero intersection.
+\end{lemma}
+\begin{proof}
+  Suppose to the contrary that $C$ is a non-zero measure subset of the lost color of $u$ and $u'$.  By Lemma~\ref{lost color is special}, $u$ and $u'$ have a common neighbor in $K$, say $v$, and by possibly choosing a non-zero measure subset of $C$, we may assume without loss of generality that $C\subseteq L_\subcol(v)$.  By Lemma~\ref{some switchable color}, there exists non-zero measure subsets $C_1$ and $C_2$ of switchable color of $u$ and $u'$ for $v$.  By definition, $C_1$ and $C_2$ are disjoint.  By possibly choosing subsets, we may assume without loss of generality that $\meas{C_1} = \meas{C_2} = \meas{C}$.  Let $\subcol'$ be the fractional coloring such that $\subcol'(u) = \subcol(u)\cup C\setminus C_1$, $\subcol'(u') = \subcol(u')\cup C\setminus C_2$, and for each vertex $w\notin\{u, u'\}$, we have $\subcol'(w) = \subcol(w)$.  Note that
+  \begin{equation*}
+    \meas{\bigcup_{w\in K}L_{\subcol'}(w)} \geq \meas{L_\subcol(K)\setminus C} + \meas{C_1} + \meas{C_2} > \meas{L_\subcol(K)},
+  \end{equation*}
+  contradicting the choice of $\subcol$.
+\end{proof}
+
+Finally, we prove Lemma~\ref{lost color average}.
+\begin{proof}[Proof of Lemma~\ref{lost color average}]
+  Let $\overcol$ be an overcoloring with respect to $K$, and let $\subcol$ be an optimized reduction of $\overcol$.  For convenience, let $\ell = \ell_K$, $U = U_K$, and $A = A_K$.
+  For each $u\in U$, let $\alpha_u$ denote the measure of the lost color of $u$, and note that $\alpha_u = f_K(u) - f(u)$.  By Lemmas~\ref{lost color is special} and \ref{lost colors are disjoint}, for each $v\in K$,
+  \begin{equation*}
+    \meas{L_\subcol(K)} \geq \meas{L_\subcol(v)} + \sum_{u\in U\setminus N(v)}\alpha_u.
+  \end{equation*}
+  By \eqref{not enough color for clique} and the previous inequality, $\meas{L_\subcol(v)} + \sum_{u\in U\setminus N(v)} \alpha_u < |K|/(\delta + 1 - \varepsilon)$ for each $v\in K$.  Since each $v\in K$ sees at most $\sum_{u\in N(v)\setminus K}f(u)$ color, we have
+  \begin{equation*}
+    1 - \sum_{u\in N(v)\setminus K}f(u) + \sum_{u\in U\setminus N(v)}(f_K(u) - f(u)) < \frac{|K|}{\delta + 1 - \varepsilon}.
+  \end{equation*}
+  Rearranging terms, we have
+  \begin{equation*}
+    1 - \frac{|K|}{\delta + 1 - \varepsilon} - \sum_{u\in N(v)\cap A}f(u) < \sum_{u\in U}f(u) - \sum_{u\in U\setminus N(v)}f_K(u).
+  \end{equation*}
+  Since $f(u) \leq 1/(\delta + 2 - \varepsilon)$ for each $u\in A$, the left side of the previous inequality is at least $\frac{\delta + 2 - \varepsilon - |A|}{\delta + 2 - \varepsilon} - \frac{|K|}{\delta + 1 - \varepsilon}$.  Since $\delta + 1 - |A| = |K| + \ell$, we have for each $v\in K$,
+\begin{equation*}
+  \frac{\ell + 1 - \varepsilon}{\delta + 2 - \varepsilon} - \frac{|K|}{(\delta + 2 - \varepsilon)(\delta + 1 - \varepsilon)} < \sum_{u\in U}f(u) - \sum_{u\in U\setminus N(v)}f_K(u).
+\end{equation*}
+The previous inequality shows that~\cite[Lemma~3.2]{KP20} also holds for $G$.  As in the proof of~\cite[Lemma~3.3]{KP20}, since the previous inequality holds for each $v\in K$ and each $u\in U$ has precisely $|K| - |K\cap N(u)|$ non-neighbors in $K$, by averaging over all $v\in K$, we have
+\begin{equation*}
+  \frac{\ell + 1 - \varepsilon}{\delta + 2 - \varepsilon} - \frac{|K|}{(\delta + 2 - \varepsilon)(\delta + 1 - \varepsilon)} < \sum_{u\in U}\left(f(u) - \frac{(|K| - |K\cap N(u)|)f_K(u)}{|K|}\right).
+\end{equation*}
+For each $u\in U$, we have $f(u) = 1/(d(u) + 1 - \varepsilon)$ and $f_K(u) \geq 1/(d_{G - K}(u) + 1) = 1/(d(u) + 1 - |K\cap N(u)|)$, so
+\begin{multline*}
+  f(u) - \frac{(|K| - |K\cap N(u)|)f_K(u)}{|K|} \leq \frac{1}{d(u) + 1 - \varepsilon} - \frac{|K| - |K\cap N(u)|}{|K|(d(u) + 1 - |K\cap N(u)|)}\\
+  = \frac{|K\cap N(u)|(d(u) + 1 - \varepsilon - |K|) + \varepsilon|K|}{|K|(d(u) + 1 - \varepsilon)(d(u) + 1 - |K\cap N(u)|)}.
+\end{multline*}
+Combining the previous two expressions, the lemma follows.
+\end{proof}
+
+
+\bibliographystyle{abbrv}
+\bibliography{frac}
+
+\appendix
+% \input{tex/kkt-stuff.tex}
+\section{Proving the claims}\label{claim proof section}
+
+In this section we prove the various claims that appear throughout the paper.  All of these results state that a multivariate rational function evaluates to something positive in a certain region.  The proofs reduce the problem to determining that a univariate rational function is always positive over a certain region, which we prove by computing its roots.  In some cases, these roots are irrational, so we use an approximation and use the symbol $\approx$.  These approximations are precise enough to determine that the function is positive.  
+
+\begin{proof}[Proof of Claim~\ref{finishing claim}]
+  Let $T = \delta + 1.5$, let $t = d + .5$, and let $c = \ell + .5 - k/(\delta + .5)$, so that the right side of the desired inequality is $xc/(\ell k T)$.  Since $k \leq \delta + 1 - \ell = T - .5 - \ell$ and $\delta + .5 = T - 1$, we have
+  \begin{equation}\label{finishing claim - c bound}
+    c \geq \ell + .5 - \frac{T - .5 - \ell}{T - 1} = \frac{(\ell - .5)T}{T - 1} > 0.
+  \end{equation}
+  Since $d + 1 - x = t + .5 - x > 0$, the desired inequality is equivalent to $\Phi(t) \geq 0$, where
+  \begin{equation*}
+    \Phi(t) = cxt(t + .5 - x) - \ell T\left(x(t - k) + .5k\right).
+  \end{equation*}
+  Note that $\frac{\partial}{\partial t}\Phi(t) = x\left(c(2t + .5 - x) - \ell T\right)$.  If $t \geq T$, then since $x \leq \ell$, by \eqref{finishing claim - c bound},
+  \begin{equation*}
+    c(2t + .5 - x) - \ell T \geq \frac{T}{T - 1}\left((\ell - .5)(2T + .5 - \ell) - \ell(T - 1)\right) = \frac{T}{T - 1}\left((\ell - 1)(T + 1 - \ell) + .75\right) > 0,
+  \end{equation*}
+  where the last inequality holds because $T > \ell \geq 2$.  Hence, since $t\geq T$, we have $\Phi(t) \geq \Phi(T)$.  Now $\Phi(T) = T\cdot\Psi(x)$, where
+  \begin{equation*}
+    \Psi(x) = cx(\delta + 2 - x) - \ell x(\delta + 1.5 - k) - .5\ell k,
+  \end{equation*}
+  so it suffices to show that $\Psi(x) \geq 0$.  Since $c > 0$, the function $\Psi$ is concave, so since $1\leq x\leq \min\{\ell, k - 1\}$, it suffices to show that $\Psi(1) \geq 0$ and $\Psi(\min\{\ell, k - 1\}) \geq 0$.
+
+  First, since $\frac{\delta + 1}{\delta + .5} = 1 + \frac{.5}{\delta + .5}$, $\ell \geq 2$, and $k < \delta + .5$, we have
+  \begin{equation*}
+    \Psi(1) = c(\delta + 1) - \ell(\delta + 1.5) + .5\ell k = .5(\delta + 1) + .5\ell(k - 1) - k - \frac{.5k}{\delta + .5} \geq .5(\delta - 1) - \frac{.5k}{\delta + .5} > 0,
+  \end{equation*}
+  as required.
+
+  Next, suppose $\ell \leq k - 1$.  Since $\frac{\delta + 2 - \ell}{\delta + .5} = 1 - \frac{\ell - 1.5}{\delta + .5}$, we have
+  \begin{equation*}
+    \frac{\Psi(\ell)}{\ell} = c(\delta + 2 - \ell) - \ell(\delta + 1.5 - k) - .5k = (\ell - 1.5)k\cdot\frac{\delta + 1.5}{\delta + .5} + .5\delta + 1 - \ell^2.
+  \end{equation*}
+  Since $\ell \geq 2$ and $k \geq \ell + 1$, the right side of the previous equation is at least $(\ell - 1.5)(\ell + 1) + .5\delta + 1 - \ell^2 = .5(\delta - \ell - 1)$, which is positive because $\delta \geq k + \ell - 1 \geq 2\ell$.  Hence, $\Psi(\ell) \geq 0$, as required.
+
+  Therefore we may assume $k \leq \ell$.  Since $k \geq (\delta + 1)/2$ and $k + \ell \leq \delta + 1$, we have $k = \ell = (\delta + 1)/2$.  Hence, $2c = \delta + 1 - \frac{1}{2\delta + 1}$, and
+  \begin{equation*}
+    8\Psi(k - 1) = 2c(\delta - 1)(\delta + 5) - (\delta + 1)(\delta - 1)(\delta + 2) - (\delta + 1)^2 = 2(\delta + 1)(\delta - 2) - \frac{(\delta - 1)(\delta + 5)}{2\delta + 1}.
+  \end{equation*}
+  Since $\delta \geq 3$, we have $\frac{\delta + 5}{2\delta + 1} < 2$ and $2(\delta + 1)(\delta - 2) \geq 2(\delta + 1)$, so $8\Psi(k - 1) > 2(\delta + 1) - 2(\delta - 1) > 0$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{sink clique lemma claim}]
+  Let $D = d + .5$, let $s = d_u - d$, and let $t = d_{u'} - d$.  Since $s, t \geq 0$, we have $(D + s)(D + t) \geq D(D + s + t)$, so
+  \begin{equation*}
+    \frac{1}{d_{u} + .5} + \frac{1}{d_{u'} + .5} = \frac{2D + s + t}{(D + s)(D + t)} \leq \frac{2D + s + t}{D(D + s + t)} = \frac{1}{D} + \frac{1}{D + s + t}.
+  \end{equation*}
+  Hence, since $d_u + d_{u'} - d - .5 = D + s + t - 1$,
+  \begin{equation*}
+    q_\delta(d, d_u, d_{u'}) \geq \frac{.5}{D} - \frac{1}{D + s + t} + \min\left\{\frac{.5}{D + s + t - 1}, \frac{.5}{\delta + .5}\right\}.
+  \end{equation*}
+  Since $1 < \delta + .5 \leq D \leq D + s + t$, each of $\frac{.5}{D}$, $\frac{.5}{\delta + .5}$, and $\frac{.5}{D + s + t - 1}$ is at least $\frac{.5}{D + s + t}$.  Therefore $q_\delta(d, d_u, d_{u'}) \geq 0$, as desired.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{ell not 0 - enough free color}]
+  Note that
+  \begin{equation}\label{ell not 0 -- maximize degree}
+    \frac{\partial}{\partial d_x}q_\delta(k, d_x) = \frac{-1}{\delta + .5} + \frac{1}{(d_x + .5)^2} < 0.
+  \end{equation}
+  Hence, since $d_x \leq \frac{\hat k + .5}{1.5 - k/(\hat k - .5)} - .5$, we have $q_\delta(k, d_x) \geq q_\delta(k, d(k, \hat k))$ where $d(k, \hat k) = \frac{\hat k + .5}{1.5 - k/(\hat k - .5)} - .5$.  Let $q'_\delta(k, \hat k) = q_\delta(k, d(k, \hat k))$, and observe that
+  \begin{equation*}
+    q'_\delta(k, \hat k) = \frac{\delta + k + 1}{\delta + .5} - \frac{\hat k + .5}{(\delta + .5)(1.5 - k/(\hat k - .5))} - \frac{1.5 - k/(\hat k - .5)}{\hat k + .5}.
+  \end{equation*}
+  Note that
+  \begin{equation*}
+    \frac{\partial}{\partial k}q'_\delta(k, \hat k) = \frac{1}{\delta + .5}\left(1 - \frac{(\hat k + .5)/(\hat k - .5)}{(1.5 - k/(\hat k - .5))^2}\right) + \frac{1}{(\hat k - .5)(\hat k + .5)}
+  \end{equation*}
+  Since $k\geq \hat k/2$,
+  \begin{equation*}
+    -\frac{(\hat k + .5)/(\hat k - .5)}{(1.5 - k/(\hat k - .5))^2} \leq -\frac{\hat k + .5}{\hat k - .5}.
+  \end{equation*}
+  Combining the previous two expressions, 
+  \begin{equation*}
+    \frac{\partial}{\partial k}q'_\delta(k, \hat k) \leq \frac{1}{\delta + .5}\left(1 - \frac{\hat k + .5}{\hat k - .5}\right) + \frac{1}{(\hat k - .5)(\hat k + .5)} = \frac{1}{\hat k - .5}\left(\frac{1}{\hat k + .5} - \frac{1}{\delta + .5}\right) < 0.
+  \end{equation*}
+  Therefore since $k \leq \delta - 1$, we have $q'_\delta(k, \hat k) \geq q'_\delta(\delta - 1, \hat k)$.  
+
+  Let $d(\hat k) = d(\delta - 1, \hat k)$.  We claim that $d(\hat k) \leq \max\{d(\delta + 1), d(2(\delta - 1))\}$.  Note that
+  \begin{multline*}
+    \frac{\partial}{\partial \hat k}d(\hat k) = \frac{1.5 - (\delta - 1)/(\hat k - .5) - (\hat k + .5)(\delta - 1)/(\hat k - .5)^2}{(1.5 - (\delta - 1)/(\hat k - .5))^2} \\
+    = \frac{1.5(\hat k - .5)^2 - (\delta - 1)(\hat k - .5) - (\hat k + .5)(\delta - 1)}{((\hat k -.5)(1.5 - (\delta - 1)/(\hat k - .5)))^2}.
+  \end{multline*}
+  Note that the numerator of the right side of the above expression is $1.5(\hat k - .5)^2 - 2(\delta - 1)(\hat k - .5) - (\delta - 1)$, which, by the quadratic formula, is zero if and only if
+  \begin{equation*}
+    \hat k = .5 + \frac{1}{3}\left(2(\delta - 1) \pm \sqrt{4(\delta - 1)^2 + 6(\delta - 1)}\right).
+  \end{equation*}
+  Therefore $\frac{\partial}{\partial \hat k}d(\hat k) \leq 0$ if $\delta + 1 \leq \hat k \leq .5 + \frac{1}{3}\left(2(\delta - 1) + \sqrt{4(\delta - 1)^2 + 6(\delta - 1)}\right)$ and $\frac{\partial}{\partial \hat k}d(\hat k) \geq 0$ if $\hat k \geq .5 + \frac{1}{3}\left(2(\delta - 1) + \sqrt{4(\delta - 1)^2 + 6(\delta - 1)}\right)$.  It follows that $d(\hat k) \leq \max\{d(\delta + 1), d(2(\delta - 1))\}$, as claimed.
+
+  Now $q_\delta(k, d_x) \geq \min\{q'_\delta(\delta - 1, \delta + 1), q'_\delta(\delta - 1, 2(\delta - 1))\}$.  Note that
+  \begin{equation*}
+    q'_\delta(\delta - 1, \delta + 1) = \frac{2\delta}{\delta + .5} - \frac{\delta + 1.5}{.5\delta + 1.75} - \frac{1.5 - (\delta - 1)/(\delta + .5)}{\delta + 1.5} \approx \frac{2.5 (\delta - 1.93303) (\delta + 1.73303)}{(\delta + 0.5) (\delta + 1.5) (\delta + 3.5)} \geq 0,
+  \end{equation*}
+  and
+  \begin{multline*}
+    q'_\delta(\delta - 1, 2(\delta - 1)) = \frac{\delta + \frac{2 \, \delta - 1.5}{\frac{\delta - 1}{2 \, \delta - 2.5} - 1.5} - 0.5}{\delta + 0.5} + \frac{\frac{\delta - 1}{2 \, \delta - 2.5} - 1.5}{2 \, \delta - 1.5} + 1\\
+    \approx \frac{0.75 (\delta - 1.76045) (\delta^2 - 2.57289 \delta + 1.68932)}{(\delta - 1.375) (\delta - 1.25) (\delta - 0.75) (\delta + 0.5)} >0.
+  \end{multline*}
+  Therefore $q_\delta(k, d_x) \geq 0$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{u/u' enough color -- K' at least delta}]
+  Note that
+  \begin{equation*}
+    \frac{\partial}{\partial d_x}q_\delta(k', \hat k, d_x) = \frac{-1}{\delta + .5} + \frac{1}{(d_x + .5)^2} < 0,
+  \end{equation*}
+  \begin{equation*}
+    \frac{\partial}{\partial k'}q_\delta(k', \hat k, \delta) = \frac{1}{\hat k + .5} > 0,
+  \end{equation*}
+  and
+  \begin{equation*}
+    \frac{\partial}{\partial \hat k}q_\delta(k', \hat k, \delta) = \frac{1}{\delta + .5} - \frac{k' + 1.5}{(\hat k + .5)^2} \geq \frac{1}{\delta + .5} - \frac{1}{\hat k + .5} > 0.
+  \end{equation*}
+  Hence, since $d_x \leq 2\delta$, $k' \geq \delta$, and $\hat k \geq \delta + 2$, we have $q_\delta(k', \hat k, d_x) \geq q_\delta(\delta, \delta + 2, 2\delta)$.  Now
+  \begin{equation*}
+    q_\delta(\delta, \delta + 2, 2\delta) = 1 - \frac{1}{\delta + 2.5} - \frac{\delta - 1}{\delta + .5} - \frac{1}{2\delta + .5} = \frac{1.875 (\delta + 0.1)}{(\delta + 0.25) (\delta + 0.5) (\delta + 2.5)} >0,
+  \end{equation*}
+  as required.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{u' enough color -- d(u') = 2delta}]
+  
+  Note that
+  \begin{equation*}
+    \frac{\partial}{\partial d_{u'}}q_\delta(k', \hat k, d_{u'}) = \frac{-1}{\delta + .5} + \frac{1}{(d_{u'} + .5)^2} < 0,
+  \end{equation*}
+  \begin{equation*}
+    \frac{\partial}{\partial k'}q_\delta(k', \hat k, \delta) = \frac{1}{\hat k + .5} > 0,
+  \end{equation*}
+  and
+  \begin{equation*}
+    \frac{\partial}{\partial \hat k}q_\delta(k', \hat k, \delta) = \frac{1}{\delta + .5} - \frac{k' + 2.5}{(\hat k + .5)^2} \geq \frac{1}{\delta + .5} - \frac{1}{\hat k + .5} > 0.
+  \end{equation*}
+  Hence, since $d_{u'} \leq 2\delta$, $k' \geq \delta$, and $\hat k \geq \delta + 3$, we have $q_\delta(k', \hat k, d_{u'}) \geq q_\delta(\delta, \delta + 3, 2\delta)$.  Now
+  \begin{equation*}
+    q_\delta(\delta, \delta + 3, 2\delta) = 1 - \frac{1}{\delta + 3.5} - \frac{\delta - 1}{\delta + .5} - \frac{1}{2\delta + .5} \approx \frac{2.875 (\delta + 0.108696)}{(\delta + 0.25) (\delta + 0.5) (\delta + 3.5)} > 0,
+  \end{equation*}
+  as required.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{u' enough color -- d(u') at most 2delta - 1}]
+  By the same arguments as in the previous two claims, we have $q_\delta(k', \hat k, d_{u'}) \geq q_\delta(\delta, \delta + 2, 2\delta - 1)$.  Note that
+  \begin{equation*}
+    q_\delta(\delta, \delta + 2, 2\delta - 1) = 1 - \frac{\delta - 1}{\delta + .5} - \frac{1}{2\delta - .5} = \frac{\delta - .625}{(\delta - .25) (\delta + .5)}>0,
+  \end{equation*}
+  as required.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{5-cycle blowup -- u in K color}]
+  Note that
+  \begin{equation*}
+    q_\delta(2\delta) = 1 - \frac{0.5 \delta}{\delta + 0.5} - \frac{\delta - .5}{2 \delta + 1.5} - \frac{1}{2 \delta + 0.5} \approx \frac{0.375 (\delta - 0.301956) (\delta + 0.551956)}{(\delta + 0.25) (\delta + 0.5) (\delta + 0.75)} >0
+  \end{equation*}
+  and
+  \begin{equation*}
+    q_\delta(\delta) = 1 - \frac{.5\delta - .5}{\delta + 1.5} - \frac{.5\delta + 1}{\delta + .5} = \frac{0.5 (\delta - 1)}{(\delta + 0.5) (\delta + 1.5)}>0.
+  \end{equation*}
+  Note also that
+  \begin{equation*}
+    \frac{\partial}{\partial d}q_\delta(d) = \frac{1}{(d + .5)^2} - \frac{1.25}{(d + 1.5)^2} \approx -\frac{0.25 (d - 7.97214) (d + 0.972136)}{(d +  0.5)^2 (d + 1.5)^2}.
+  \end{equation*}
+  Therefore $\frac{\partial}{\partial d}q_\delta(d) \geq 0$ if and only if $d \leq 7.97214$.  Hence, if $d \leq 7.97214$, then $q_\delta(d) \geq q_\delta(\delta) \geq 0$, and if $d > 7.97214$, then $q_\delta(d) \geq q_\delta(2\delta) \geq 0$, as required.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Summary of corrections}\label{fixes section}
+
+This appendix lists all differences between this version and the version of April 2021.  The statement of Theorem~\ref{local fractional brooks} and the numbering of all results are unchanged, and every statement that is not mentioned below is unchanged.  The changes are grouped into corrections to the argument (Section~\ref{fixes - argument}), assumptions that were used implicitly and are now stated (Section~\ref{fixes - implicit}), and misprints (Section~\ref{fixes - misprints}); Section~\ref{fixes - remarks} collects a few remarks about steps that were not changed.
+
+\subsection{Corrections to the argument}\label{fixes - argument}
+
+\begin{enumerate}[(1)]
+\item \textbf{The final step: Lemma~\ref{lost color average}, Claim~\ref{finishing claim}, and the proof of Theorem~\ref{local fractional brooks}.}
+  Previously, Lemma~\ref{lost color average} was stated as in~\cite[Lemma~3.3]{KP20}, that is, as the inequality
+  \begin{equation*}
+    \ell_K + 1 - \varepsilon - \frac{|K|}{\delta + 1 - \varepsilon} < \sum_{u\in U_K}\frac{|K\cap N(u)|(\delta + 2 - \varepsilon -|K|) + \varepsilon|K|}{|K|(\delta + 2 - |K\cap N(u)|)},
+  \end{equation*}
+  the end of its proof was replaced by a reference to the proof of~\cite[Lemma~3.3]{KP20}, and Theorem~\ref{local fractional brooks} was deduced from Lemmas~\ref{ell at most D} and~\ref{lost color average} by citing~\cite[Lemma~5.1]{KP20}.  Two steps of the cited proofs do not hold as written.
+  \begin{enumerate}[(a)]
+  \item The proof of~\cite[Lemma~3.3]{KP20} uses that $\frac{1}{d(u) + 1/2} - \frac{|K| - |K\cap N(u)|}{|K|(d(u) + 1 - |K\cap N(u)|)}$ is decreasing as a function of $d(u)$ if $d(u) \geq \delta$, in order to replace $d(u)$ by $\delta + 1$.  This is not true in general.  For example, if $\delta = 9$, $|K| = 8$, and $|K\cap N(u)| = 2$, then this expression equals $1/84$ if $d(u) = 10$ and $11/920 > 1/84$ if $d(u) = 11$.  (In general, the expression is increasing in $d(u)$ up to roughly $(2 - 1/|K\cap N(u)|)|K|$.)
+  \item The proof of~\cite[Lemma~5.1]{KP20} uses the bound $\sum_{u\in U_K}h(|K\cap N(u)|) \leq |K|\cdot h(\ell_K)$, where $h(x) = \frac{x(\delta + 3/2 - |K|) + |K|/2}{|K|(\delta + 2 - x)}$, which is derived from~\cite[Lemma~5.2]{KP20}.  The proof of the latter moves ``weight'' onto variables that are equal to zero, but $h(0) = \frac{1}{2(\delta + 2)} \neq 0$.  The bound does not hold in general: if $\delta = 5$, $|K| = 4$, $\ell_K = 2$, and each of the eight vertices in $U_K$ has precisely one neighbor in $K$, then the left side is $3/2$ and the right side is $7/5$.  (The statement of~\cite[Lemma~5.1]{KP20} itself holds in this example, and an exhaustive computer check found no counterexample to it for $\delta \leq 26$.)
+  \end{enumerate}
+  In this version, Lemma~\ref{lost color average} states the inequality that is obtained before step (a) is applied (its right side involves $d(u)$ rather than $\delta + 1$), the end of its proof is written out, and the proof of Theorem~\ref{local fractional brooks} concludes with the new Claim~\ref{finishing claim}, which is proved in Appendix~\ref{claim proof section}.  The proof of Claim~\ref{finishing claim} avoids both (a) and (b): after clearing denominators, the difference of the two sides is nondecreasing in $d$ for $d\geq \delta + 1$ and concave in $x$, so only $d = \delta + 1$ and the two extreme values of $x$ need to be considered.  Besides Lemmas~\ref{ell at most D} and~\ref{lost color average}, the proof of Theorem~\ref{local fractional brooks} now also uses that $|K| \geq (\delta + 1)/2$ (Lemma~\ref{size of K}) and that every vertex in $U_K$ has degree at least $\delta + 1$ (which follows from Lemma~\ref{min degree form clique}).  Two sentences in Section~\ref{local brooks proof section} that describe this step were adjusted accordingly.
+
+\item \textbf{Lemma~\ref{5-cycle blowup -- u and u' not in X} and the choice of $u_1$ and $u_2$ in the proof of Lemma~\ref{handling 5-cycle blowup}.}
+  The proof of Lemma~\ref{5-cycle blowup -- u and u' not in X} used that $x$ has at most $d(x) + 1 - |V_2\cup V_3|$ neighbors not in $V_2\cup V_3\cup V_4$.  This is correct if $x = u'$, and also if $x = u$ and $|V_2| = 1$, but not if $x = u$ and $|V_2| \geq 2$: the vertex $u$ has no neighbors in $X\cap V_2$ and need not have any neighbor in $V_2$, so it may have as many as $d(u) - |V_3|$ neighbors not in $V_2\cup V_3\cup V_4$.  The lemma now requires $x = u'$ if $|V_2| \geq 2$.  In this case, Lemma~\ref{neighbor degree bound} applied to $v$ gives $d(u') \leq 2\delta - 1$, so Claims~\ref{ell not 0 - enough free color} and~\ref{u' enough color -- d(u') at most 2delta - 1} apply and no comparison of $d(u)$ and $d(u')$ is needed.  If $|V_2| = 1$, the statement and the proof are as before.  The choice of $u_1$ and $u_2$ in the proof of Lemma~\ref{handling 5-cycle blowup} and the two sentences of that proof that invoke Lemma~\ref{5-cycle blowup -- u and u' not in X} were changed correspondingly (if $u, u'\notin X$ and $|V_2| \geq 2$, then $u'$ is now always colored second).
+
+\item \textbf{Lemma~\ref{5-cycle blowup -- one in X and V_3}.}
+  This lemma was stated and proved under the additional hypothesis $u\notin X$.  However, in the proof of Lemma~\ref{handling 5-cycle blowup} it is also needed if $u\in X$ and $|X\cap V_3| = 1$ (to color $u'$ if $u, u'\in X$, and to color the vertices of $X\cap V_2$ if $u\in X$).  The hypothesis $u\notin X$ was removed, and the case $u\in X$ is now treated in a new first paragraph of the proof.  In the remainder of the proof, ``Since $u\in X$'' was corrected to ``Since $u\notin X$''.
+
+\item \textbf{Lemma~\ref{get 5-cycle blowup} and the proof of Lemma~\ref{ell at most D}.}
+  The proof of Lemma~\ref{get 5-cycle blowup} finds a clique $K'$ of $G'$ with $\sum_{w\in K'}f(w) > 1$, but only the vertices of $N(v)\cap U_K$ that are in $K'$ are known to be adjacent to each other and to the vertices of $V_3$.  Hence, the third part of the 5-cycle blowup is now $V_2 = K'\cap N(v)\cap U_K$ instead of $N(v)\cap U_K$, and the statement of the lemma and the sentences of the proof of Lemma~\ref{ell at most D} that use it were adjusted (the proof of Lemma~\ref{degree twos in turtles} is not affected, because there $|N(v)\cap U_K| = 1$).  Moreover, the edges added to obtain $G'$ join $u$ to the vertices of $U\cap N(v)$, not $U\cap N(v')$.
+
+\item \textbf{Lemma~\ref{G'' coloring}.}
+  The demand $f'(z)$ was defined as $\min\{.5/(d_G(u) + d_G(u') - 2|X| + .5), .5/(\delta + .5)\}$, which is negative if $d_G(u) + d_G(u') - 2|X| + .5 < 0$; this happens if $X = V_2\cup V_3\cup V_4$.  It is now defined as $.5/\max\{d_G(u) + d_G(u') - 2|X| + .5, \delta + .5\}$, and the rest of the proof applies verbatim.  The sentence ``For $x\in\{u, u'\}$, since $\{u, u'\}\setminus X \neq \varnothing$, we have $|N_G(x)\cap X| \geq |X| - 1$'' is not correct for $x = u$ (which has no neighbors in $X\cap V_2$) and was replaced by a justification of the two sentences that follow it.  A sentence was added to justify that $K'\subseteq ((V_2\cup V_3\cup V_4)\setminus X)\cup\{z\}$ in the last case.
+
+\item \textbf{Lemma~\ref{some switchable color}.}
+  The displayed inequality $\meas{L_\subcol(K)} \geq \meas{L_\subcol(v)} + \alpha + \meas{L_\subcol(K\setminus N(u))}$ in the proof is false for every $u\in U_K$ (its right side is at least $2(|K| - \varepsilon)f(v) \geq |K|f(v)$, whereas $\meas{L_\subcol(K)} < |K|f(v)$ by \eqref{not enough color for clique}).  It was replaced by the intended inequality, in which $\meas{L_\subcol(v)}$ is bounded from below by $(|K| - \varepsilon)f(v) + \alpha$ and $L_\subcol(K\setminus N(u))$ is replaced by $L_\subcol(K\setminus N(u))\setminus L_\subcol(v)$.  Moreover, the bound $f(u) > \frac{1 - \varepsilon}{\delta + \varepsilon(1 - \varepsilon)}$ was replaced by $f(u) > \frac{1 - \varepsilon}{\delta + 1 - \varepsilon}$, which is what Lemma~\ref{not one much larger neighbor} implies and suffices.
+
+\item \textbf{Claim~\ref{sink clique lemma claim}.}
+  The previous proof inferred that $q'_\delta$ is increasing in $d_u$ and in $d_{u'}$, which does not follow from the preceding sentence and is false in general (for example, $q'_\delta(2, 2, 3) = 4/35 < 2/15 = q'_\delta(2, 2, 2)$).  The claim is correct, and its proof was replaced by a new short one.
+\end{enumerate}
+
+\subsection{Assumptions made explicit}\label{fixes - implicit}
+
+\begin{enumerate}[(1)]
+\setcounter{enumi}{7}
+\item \textbf{Demands are tight.}  After Lemma~\ref{no simplicial vertex}, we now note that one may assume $f(v) = 1/(d(v) + 1/2)$ for every vertex $v$ (so $\varepsilon = 1/2$).  Several proofs use lower bounds on the demands or the identity $(\delta + 1 - \varepsilon)f(v) = 1$ for vertices $v$ of degree $\delta$, which are not available if only $f(v) \leq 1/(d(v) + 1/2)$ is assumed; see for example the proofs of Lemma~\ref{sink clique lemma} (where $u$ and $u'$ must be able to receive $.5/\max\{d(u) + d(u') - d - .5, \delta + .5\}$ color in common), Lemma~\ref{handling 5-cycle blowup} (where $C\subseteq \phi_1(u_1)$ requires $\meas{C} \leq f(u_1)$), Lemma~\ref{get 5-cycle blowup}, and Lemma~\ref{some switchable color}.
+\item \textbf{Colorings use precisely the demanded amount of color.}  In Section~\ref{list coloring subsection}, we now state the convention that an $f$-coloring $\phi$ satisfies $\meas{\phi(u)} = f(u)$ for every vertex $u$.  This is used whenever a vertex ``sees at most'' the sum of the demands of its colored neighbors, in the identity $\alpha_u = f_K(u) - f(u)$ in the proof of Lemma~\ref{lost color average}, and when colors are permuted in the proof of Lemma~\ref{degree twos in turtles}.
+\item \textbf{Optimized reductions exist.}  In Section~\ref{overcoloring section}, a justification was added that the maxima in the definition of an optimized reduction are attained; the proofs of Lemmas~\ref{lost color is special} and~\ref{lost colors are disjoint} use this.
+\item \textbf{Definitions in Section~\ref{local brooks proof section}.}  A base clique is a \emph{maximal} (rather than a ``maximum cardinality'') set of vertices of minimum degree that forms a clique; this is what is needed for every vertex of minimum degree to be contained in a unique base clique.  In the definition of $D_K$, ``$U_K = \varnothing$'' was corrected to ``$U_K \neq \varnothing$''.
+\end{enumerate}
+
+\subsection{Misprints}\label{fixes - misprints}
+
+The following misprints in formulas were corrected.
+\begin{itemize}
+\item Lemma~\ref{ell at most D}: $D_k$ should be $D_K$.
+\item Proof of Lemma~\ref{sink clique lemma}: $\meas{\phi(u)\cap\phi(u')}$ should be $\meas{\phi'(u)\cap\phi'(u')}$, and $g(v)$ should be $f(v)$ (twice).
+\item Proofs of Lemmas~\ref{G'' coloring} and~\ref{ell not 0}: ``Let $\phi = \phi|_{\cdots}$'' should be ``Let $\phi = \phi'|_{\cdots}$''.
+\item Proof of Lemma~\ref{5-cycle blowup -- extends to x}: ``$x\notin K'$'' should be ``$x\notin X$'', and $\frac{d(x) + |V_2\cup V_3|}{\delta + .5}$ should be $\frac{d(x) - |V_2\cup V_3|}{\delta + .5}$.
+\item Lemma~\ref{5-cycle blowup -- u and u' not in X}: in the statement, ``$d(x)$ has at most as many neighbors of degree $\delta$ as $x$ does'' should be ``$x$ has at most as many neighbors of degree $\delta$ as $x'$ does''; in the proof, ``$u, u'\notin X'$'' should be ``$u, u'\notin X$'', $|V_2\cup V_3 - 1|$ should be $|V_2\cup V_3| - 1$, and the expression $\frac{\delta - 2.25}{(\delta + .25)(\delta + 1.5)}$ (which is not equal to its neighbors in the chain of equalities) was removed.
+\item Proof of Lemma~\ref{5-cycle blowup -- u in K and u' not in K}: ``$|V_2\cup V_3\cup V_4| - 1 - |X| \geq (d(u) - 1)/2$'' should have ``$\leq$''.
+\item Proof of Lemma~\ref{handling 5-cycle blowup}: ``$X = V_1\cup V_2$'' should be ``$X = V_2\cup V_4$''; ``$C\subseteq \phi_2(u)\cap\phi_2(u')$'' should be ``$C\subseteq \phi_3(u)\cap\phi_3(u')$''; the extension of $\phi_3$ to $X\cap V_2$ (previously also called $\phi_3$ and described as an extension of $\phi_2$) is now called $\phi'_3$; and a missing ``$+$'' was inserted in the final bound.
+\item Proof of Lemma~\ref{ell not 0}: the bound \eqref{ell not 0 - degree bound} should be ``$d(x) < \cdots - .5$'' rather than ``$d(x) \leq \cdots + .5$'' (this is what Lemma~\ref{neighbor degree bound} gives and what Claim~\ref{ell not 0 - enough free color} requires), and $q_\delta(|K'|, d(x))$ should be $q_\delta(|K|, d(x))$.
+\item Proof of Lemma~\ref{degree twos in turtles}: ``$u_1$ and $u_2$ are not adjacent'' should be ``$u_1$ and $u_2$ are adjacent''.
+\item Proof of Lemma~\ref{lost color is special}: $\subcol'(u) = \subcol(u)\cup C'\setminus C$ should be $\subcol'(u) = (\subcol(u)\setminus C')\cup C$, ``$\subcol'(u') = \subcol'(u)$'' should be ``$\subcol'(u') = \subcol(u')$'', and the left side of the first displayed inequality should involve $L_{\subcol'}$ rather than $L_\subcol$.
+\item Appendix~\ref{claim proof section}: in the proof of Claim~\ref{ell not 0 - enough free color}, $k'$ should be $\delta - 1$ and $3(\delta - 1)$ under the square root should be $6(\delta - 1)$; in the proof of Claim~\ref{u' enough color -- d(u') = 2delta}, $k' + 1.5$ should be $k' + 2.5$; in the proof of Claim~\ref{u' enough color -- d(u') at most 2delta - 1}, $.675$ should be $.625$; and in the proof of Claim~\ref{5-cycle blowup -- u in K color}, $(d - 0.972136)$ should be $(d + 0.972136)$.  None of these affects the arguments.
+\end{itemize}
+
+\subsection{Remarks on steps that were not changed}\label{fixes - remarks}
+
+The following points did not require changes, but they may be useful to a reader who wishes to verify the proof in full detail.
+\begin{itemize}
+\item Several lemmas are stated for $\varepsilon \leq 1/2$, but by the normalization after Lemma~\ref{no simplicial vertex}, only $\varepsilon = 1/2$ is needed.  All reductions used in the paper (deleting vertices, identifying two non-adjacent vertices, and adding edges after deleting vertices) decrease the number of vertices, so it suffices for $G$ to be a counterexample with the minimum number of vertices.
+\item Lemmas~\ref{5-cycle blowup -- extends to x}--\ref{5-cycle blowup -- at least two in X and V_3} are proved by showing that $f(x)$ plus the sum of the demands of the relevant neighbors of $x$ is at most one.  Thus, their conclusions also hold if $\phi$ is an $f$-coloring of an induced subgraph of the graph in their statement, and they imply the hypothesis of Lemma~\ref{halls} for the clique $X\cap V_2$.  This is how Lemmas~\ref{5-cycle blowup -- one in X and V_3} and~\ref{5-cycle blowup -- at least two in X and V_3} are used in the proof of Lemma~\ref{handling 5-cycle blowup} (where $\phi_2$ does not color $X\cap V_2$).
+\item In the last step of the proof of Lemma~\ref{ell not 0}, Lemma~\ref{sink clique lemma} gives the bound $.5/\max\{d(u) + d(w) - \delta - .5, \delta + .5\}$, which is at most $.5/(d(u) + d(w) - 2|K| + .5)$ because $|K| \geq (\delta + 1)/2$ by Lemma~\ref{size of K}.
+\item The result~\cite[Lemma~2.9]{KP19} is only applied to a path on three vertices (in the proof of Lemma~\ref{min degree form clique}).
+\item The claims proved in Appendix~\ref{claim proof section} are only applied to integer values of their parameters.  The statements of all of these claims, as well as the counting arguments in Section~\ref{handling 5-cycle blowups} (with the corrections described above), were additionally checked by computer with exact rational arithmetic for all admissible integer parameters with $\delta \leq 11$ (and $\delta \leq 30$ for the claims).
+\end{itemize}
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
