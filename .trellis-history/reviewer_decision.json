@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueOutsidePositive passed Sound. Verify ExtractDangerousCycleBlowup next, so the configuration used by the degree-two argument is supported on both extraction and classification.",
-    "comments": "Check the extraction proof from the proper-subset Hall bounds through the strict overlap bound for C and C'. Then verify that adding the edges from u does not increase any surviving degree, and that a coloring would leave at most ell-1 contributing palettes in the overlap. The resulting overweight clique Q must contain an added edge: check that V2 is the nonempty intersection Q intersect N(v) intersect U, not all of N(v) intersect U. Check the consecutive clique and degree clauses in the original graph. Leave the separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "reason": "ExtractDangerousCycleBlowup passed Sound. Verify GlueColoringsOnClique before DegreeTwoInTurtle, which uses it to rule out the skew-turtle by combining colorings on the two proper induced sides.",
+    "comments": "Check that the common clique has the same membership-pattern masses on both sides from exact demands and edge disjointness, without assuming pointwise agreement of the input palettes. Check both marginals of the paired pattern masses, including the zero-total classes. The measurable pieces realize those masses; zero-mass pieces are made empty so no null-set overlap is allowed. A positive pair's union pattern is independent by agreement on the overlap and absence of cross edges. Leave the skew-turtle separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "ExtractDangerousCycleBlowup"
+      "GlueColoringsOnClique"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,20 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 764,
-        "end_line": 790,
-        "reason": "Section 5 derives the overlap obstruction, modifies the graph, and extracts the blowup from a new overweight clique."
+        "start_line": 798,
+        "end_line": 801,
+        "reason": "Section 5 uses extraction and classification, then combines the two colorings along the common clique to exclude a skew-turtle."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper uses the Hall deficit on the full deleted clique to force overlap. Added edges contradict that overlap without weakening the degree bounds, so a new overweight clique exists. Its intersection with the outside neighbors of v determines V2."
+      "basis_summary": "The paper aligns the palettes at the two adjacent vertices of V3 before combining the colorings. The gluing lemma supplies that step by coupling exact pattern masses and constructing a new coloring; it need not identify the input palettes as sets."
     },
     "stuck_math_audit": {
-      "notes": "The positivity and classification supports are verified. Continue with extraction; the skew-turtle separator task remains live and is not a worker assignment this turn.",
+      "notes": "Extraction, classification, and positivity now pass. The gluing lemma is the outstanding direct support to check before the degree-two proof. The downstream separator task is not being dismissed or assigned this turn.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-39-request-101/probe.lean",
-        "result": "Scratch check passed: distributing the common forbidden union isolates C intersect C', and the strict Hall deficit is incompatible with overlap bounded by (ell-1)*a for a=1/(delta+1/2)."
+        "path": ".trellis/stuck-math-audit/cycle-40-request-103/probe.lean",
+        "result": "Scratch check passed: summing paired product masses divided by the nonzero class total recovers the original marginal, and every nonnegative mass in a zero-total class is zero."
       }
     }
   },
@@ -43,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check the extraction proof from the proper-subset Hall bounds through the strict overlap bound for C and C'. Then verify that adding the edges from u does not increase any surviving degree, and that a coloring would leave at most ell-1 contributing palettes in the overlap. The resulting overweight clique Q must contain an added edge: check that V2 is the nonempty intersection Q intersect N(v) intersect U, not all of N(v) intersect U. Check the consecutive clique and degree clauses in the original graph. Leave the separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
+    "comments": "Check that the common clique has the same membership-pattern masses on both sides from exact demands and edge disjointness, without assuming pointwise agreement of the input palettes. Check both marginals of the paired pattern masses, including the zero-total classes. The measurable pieces realize those masses; zero-mass pieces are made empty so no null-set overlap is allowed. A positive pair's union pattern is independent by agreement on the overlap and absence of cross edges. Leave the skew-turtle separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 39,
+    "cycle": 40,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -60,34 +60,34 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 790,
-        "reason": "Section 5 derives the overlap obstruction, modifies the graph, and extracts the blowup from a new overweight clique.",
-        "start_line": 764
+        "end_line": 801,
+        "reason": "Section 5 uses extraction and classification, then combines the two colorings along the common clique to exclude a skew-turtle.",
+        "start_line": 798
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper uses the Hall deficit on the full deleted clique to force overlap. Added edges contradict that overlap without weakening the degree bounds, so a new overweight clique exists. Its intersection with the outside neighbors of v determines V2.",
+      "basis_summary": "The paper aligns the palettes at the two adjacent vertices of V3 before combining the colorings. The gluing lemma supplies that step by coupling exact pattern masses and constructing a new coloring; it need not identify the input palettes as sets.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueOutsidePositive passed Sound. Verify ExtractDangerousCycleBlowup next, so the configuration used by the degree-two argument is supported on both extraction and classification.",
-    "request_id": 101,
+    "reason": "ExtractDangerousCycleBlowup passed Sound. Verify GlueColoringsOnClique before DegreeTwoInTurtle, which uses it to rule out the skew-turtle by combining colorings on the two proper induced sides.",
+    "request_id": 103,
     "request_sound_verifier_nodes": [
-      "ExtractDangerousCycleBlowup"
+      "GlueColoringsOnClique"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The positivity and classification supports are verified. Continue with extraction; the skew-turtle separator task remains live and is not a worker assignment this turn.",
+      "notes": "Extraction, classification, and positivity now pass. The gluing lemma is the outstanding direct support to check before the degree-two proof. The downstream separator task is not being dismissed or assigned this turn.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-39-request-101/probe.lean",
-        "result": "Scratch check passed: distributing the common forbidden union isolates C intersect C', and the strict Hall deficit is incompatible with overlap bounded by (ell-1)*a for a=1/(delta+1/2)."
+        "path": ".trellis/stuck-math-audit/cycle-40-request-103/probe.lean",
+        "result": "Scratch check passed: summing paired product masses divided by the nonzero class total recovers the original marginal, and every nonnegative mass in a zero-total class is zero."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_101_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_103_decision.context.json"
 }
