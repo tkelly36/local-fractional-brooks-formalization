@@ -19,7 +19,7 @@
 | ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
-| CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | open |
+| CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
 | DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | open |
 | DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | open |
@@ -70,4 +70,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 56/65 closed
+**Summary:** 57/65 closed

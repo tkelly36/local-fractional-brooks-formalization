@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "CycleCommonPalette closed using the existing identification lemma without new obligations. Advance to CyclePartTwoList, a remaining local list estimate required by DangerousCycleClassification.",
-    "comments": "Close CyclePartTwoList in place. For x in P2 intersect X, prove its full neighbor finset is insert v ((P2 union P3).erase x): the clique incidences give inclusion and the exact degree from he.low forces equality. Map the colored-neighbor subtype finset back to V; after adding x's demand it lies in the disjoint union of {v} and (T.erase u) minus (X intersect P3), where T = P2 union P3 union P4. This handles arbitrary S, not just the full allowed domain. Split the latter finset by X, and establish the two cardinality identities additively in Nat before casting. Use the exact masses and AvailablePaletteMeasure, then follow the tablet's three cases on r = |X intersect P3| and u in X. In the r >= 2 case, carry out the coefficient comparison over the rationals rather than using truncated subtraction. For r = 1 and u not in X, use n <= 2*m <= delta+2; the exceptional n = 4, m = 2, delta = 2 branch is an exact rational calculation.",
+    "reason": "CyclePartTwoList closed directly without new obligations. Advance to FirstCycleEndpointList, whose existing prerequisites are closed and whose estimate is needed for the first extension in DangerousCycleClassification.",
+    "comments": "Close FirstCycleEndpointList on its existing statement. Separate colored neighbors inside T from those outside the five parts. For an endpoint in X, use its degree n-1 to turn the prescribed neighborhood inclusion into equality. For an endpoint outside X, count the n-1 prescribed neighbors inside the blowup before casting; the colored high-part count is at most n-m-1 because the endpoint itself is omitted. Use SmallLowDegreePalette when m <= delta-1. For the large-m branch, lower m to delta and prove the endpoint reduction from the tablet with rational differences rather than calculus: the n difference for Q1 from n0 = delta+2 is (n-n0)*(1/a-(delta+3/2)/((n+1/2)*(n0+1/2))); the difference Q1(d)-Q1(D) for D = 2*delta is (D-d)*(1/a-1/((d+1/2)*(D+1/2))). The brackets are nonnegative by the degree and size bounds and positivity. Keep the endpoint evaluation exact.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "CyclePartTwoList",
-    "next_active_coarse": "CyclePartTwoList",
+    "next_active": "FirstCycleEndpointList",
+    "next_active_coarse": "FirstCycleEndpointList",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 606,
-        "end_line": 643,
-        "reason": "Singleton middle intersection: the two endpoint membership cases and the exceptional rational bound."
+        "start_line": 477,
+        "end_line": 493,
+        "reason": "First endpoint list bound and its two colored-neighbor classes."
       },
       {
-        "start_line": 646,
-        "end_line": 667,
-        "reason": "The neighbor mass estimate when at least two middle vertices are omitted."
+        "start_line": 495,
+        "end_line": 523,
+        "reason": "The small and large low-degree-set arithmetic branches."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper separates one omitted middle vertex from two or more. The tablet combines them using a single exact neighborhood count and keeps the distinct arithmetic cases."
+      "basis_summary": "The paper counts colored neighbors separately inside and outside the high parts, then splits the arithmetic at m = delta. The tablet's rational endpoint reduction supplies the large-m calculation."
     }
   },
   "response": {
@@ -40,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close CyclePartTwoList in place. For x in P2 intersect X, prove its full neighbor finset is insert v ((P2 union P3).erase x): the clique incidences give inclusion and the exact degree from he.low forces equality. Map the colored-neighbor subtype finset back to V; after adding x's demand it lies in the disjoint union of {v} and (T.erase u) minus (X intersect P3), where T = P2 union P3 union P4. This handles arbitrary S, not just the full allowed domain. Split the latter finset by X, and establish the two cardinality identities additively in Nat before casting. Use the exact masses and AvailablePaletteMeasure, then follow the tablet's three cases on r = |X intersect P3| and u in X. In the r >= 2 case, carry out the coefficient comparison over the rationals rather than using truncated subtraction. For r = 1 and u not in X, use n <= 2*m <= delta+2; the exceptional n = 4, m = 2, delta = 2 branch is an exact rational calculation.",
+    "comments": "Close FirstCycleEndpointList on its existing statement. Separate colored neighbors inside T from those outside the five parts. For an endpoint in X, use its degree n-1 to turn the prescribed neighborhood inclusion into equality. For an endpoint outside X, count the n-1 prescribed neighbors inside the blowup before casting; the colored high-part count is at most n-m-1 because the endpoint itself is omitted. Use SmallLowDegreePalette when m <= delta-1. For the large-m branch, lower m to delta and prove the endpoint reduction from the tablet with rational differences rather than calculus: the n difference for Q1 from n0 = delta+2 is (n-n0)*(1/a-(delta+3/2)/((n+1/2)*(n0+1/2))); the difference Q1(d)-Q1(D) for D = 2*delta is (D-d)*(1/a-1/((d+1/2)*(D+1/2))). The brackets are nonnegative by the degree and size bounds and positivity. Keep the endpoint evaluation exact.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 88,
+    "cycle": 89,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "CyclePartTwoList",
-    "next_active_coarse": "CyclePartTwoList",
+    "next_active": "FirstCycleEndpointList",
+    "next_active_coarse": "FirstCycleEndpointList",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 643,
-        "reason": "Singleton middle intersection: the two endpoint membership cases and the exceptional rational bound.",
-        "start_line": 606
+        "end_line": 493,
+        "reason": "First endpoint list bound and its two colored-neighbor classes.",
+        "start_line": 477
       },
       {
-        "end_line": 667,
-        "reason": "The neighbor mass estimate when at least two middle vertices are omitted.",
-        "start_line": 646
+        "end_line": 523,
+        "reason": "The small and large low-degree-set arithmetic branches.",
+        "start_line": 495
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper separates one omitted middle vertex from two or more. The tablet combines them using a single exact neighborhood count and keeps the distinct arithmetic cases.",
+      "basis_summary": "The paper counts colored neighbors separately inside and outside the high parts, then splits the arithmetic at m = delta. The tablet's rational endpoint reduction supplies the large-m calculation.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "CycleCommonPalette closed using the existing identification lemma without new obligations. Advance to CyclePartTwoList, a remaining local list estimate required by DangerousCycleClassification.",
-    "request_id": 215,
+    "reason": "CyclePartTwoList closed directly without new obligations. Advance to FirstCycleEndpointList, whose existing prerequisites are closed and whose estimate is needed for the first extension in DangerousCycleClassification.",
+    "request_id": 217,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_215_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_217_decision.context.json"
 }

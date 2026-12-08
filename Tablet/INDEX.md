@@ -17,7 +17,7 @@
 | ClosedNeighborhoodDemand | lemma | proof | closed | - | Strict closed-neighborhood demand | AvailablePaletteMeasure, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, TrimFractionalColoring |
 | ColoringIndependentBound | lemma | proof | closed | - | Counting independent palettes | FractionalColoring, PaletteCellPartition |
 | CycleCommonPalette | lemma | proof | closed | - | Common available color after identifying the endpoints | EssentialCycleBounds, IdentifiedEndpointPalette |
-| CyclePartTwoList | lemma | proof | open | - | List bound on the low-degree vertices of the third part | AvailablePaletteMeasure, EssentialCycleBounds |
+| CyclePartTwoList | lemma | proof | closed | - | List bound on the low-degree vertices of the third part | AvailablePaletteMeasure, EssentialCycleBounds, NoSimplicialVertex |
 | DangerousCycleBlowup | definition | definition | closed | - | Dangerous minimum-degree-based five-cycle blowup | Demand |
 | DangerousCycleClassification | lemma | proof | open | - | Classification of dangerous five-cycle blowups | CycleCommonPalette, CyclePartTwoList, FirstCycleEndpointList, SecondCycleEndpointList, SinkCliqueOverlap, SkewTurtle |
 | DegreeTwoInTurtle | lemma | proof | open | - | Every degree-two vertex lies in the low-degree pair of a turtle | BaseCliqueOutsidePositive, DangerousCycleClassification, ExtractDangerousCycleBlowup, GlueColoringsOnClique |
@@ -69,4 +69,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 65 nodes | **Closed:** 56 | **Open:** 9
+**Total:** 65 nodes | **Closed:** 57 | **Open:** 8
