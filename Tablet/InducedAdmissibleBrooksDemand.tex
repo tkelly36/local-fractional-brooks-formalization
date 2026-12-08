@@ -1,0 +1,14 @@
+\begin{lemma}[Admissible demands restrict to induced subgraphs]
+Let $G$ be a finite simple graph with demand function $f$, and suppose
+$f$ is admissible as in \noderef{AdmissibleBrooksDemand}. If $S$ is any
+subset of vertices, $f|_S$ is admissible for $G[S]$.
+\end{lemma}
+\begin{proof}
+Restriction preserves the rational range of \noderef{Demand}. The
+neighbors of a vertex $v$ in $G[S]$ form a subset of its neighbors in
+$G$, so $d_{G[S]}(v)\le d_G(v)$. The reciprocals of these degrees plus
+$1/2$ are positive and in reverse order, so the old vertex inequality
+implies the new one. Each clique of $G[S]$ is a clique of $G$ on exactly
+the same vertices, with exactly the same demand sum, so the clique
+inequality also holds by \noderef{AdmissibleBrooksDemand}.
+\end{proof}

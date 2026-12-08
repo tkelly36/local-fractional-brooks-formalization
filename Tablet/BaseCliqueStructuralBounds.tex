@@ -1,0 +1,29 @@
+\begin{lemma}[Structural bounds at a base clique]
+Let $(G,f)$ be a minimum counterexample with $f(x)=1/(d_G(x)+1/2)$
+for every vertex. For a base clique $K$, let $(A,U)$ be its
+outside neighbor sets from \noderef{BaseCliqueNeighbors}, let
+$\delta$ be the minimum degree, and put $\ell=\delta+1-|K|-|A|$.
+Then $\delta\ge3$, $2\le\ell\le(\delta+1)/2$, and every
+$u\in U$ satisfies $|K\cap N_G(u)|\le\ell$.
+\end{lemma}
+\begin{proof}
+By \noderef{MinimumDegreeThree} we have $\delta\ge3$.
+By \noderef{BaseCliqueIncidences} and \noderef{BaseCliqueSize},
+$\ell\le\delta+1-|K|\le(\delta+1)/2$. Also $\ell>0$ by
+\noderef{BaseCliqueOutsidePositive}.
+
+For any $u\in U$ with $|K\cap N_G(u)|\ge\ell$ choose a
+nonneighbor $v\in K$, as $u$ does not dominate $K$.
+\noderef{ExtractDangerousCycleBlowup} gives a dangerous blowup
+with $V_0=K\cap N_G(u)$ and nonempty $V_2\subseteq N_G(v)\cap U$.
+The latter neighborhood has size $\ell$ by
+\noderef{BaseCliqueIncidences}. By
+\noderef{DangerousCycleClassification}, $|V_0|=|V_2|=\delta/2$.
+Since $\ell\le |V_0|=|V_2|\le\ell$, this proves that
+$|K\cap N_G(u)|=\ell=\delta/2$ in this case, so every member
+of $U$ has at most $\ell$ neighbors in $K$.
+Finally, if $\ell=1$, some member of $U$ exists because each
+vertex of the nonempty $K$ has $\ell$ neighbors there. Such a
+member has at least one neighbor in $K$, and the previous
+case gives $\ell=\delta/2$, contradicting $\delta\ge3$.
+\end{proof}

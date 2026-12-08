@@ -1,0 +1,17 @@
+\begin{corollary}[Local independence Brooks bound]
+Let $G$ be any finite simple graph and let $f$ be a demand function
+as in \noderef{Demand}. Suppose that each vertex satisfies
+$f(v)\le 1/(d_G(v)+1/2)$, and that $\sum_{v\in K} f(v)\le1$
+for every clique $K$ of $G$. Then $\sum_{v\in V(G)}f(v)\le\alpha(G)$,
+where $\alpha(G)$ is the independence number.
+\end{corollary}
+\begin{proof}
+By \noderef{LocalFractionalBrooks}, these bounds give a fractional
+coloring $\phi$ of $G$ with $\mu(\phi(v))\ge f(v)$ for every vertex.
+Sum these inequalities over the finite vertex set. By
+\noderef{ColoringIndependentBound}, the sum of the palette masses
+of any such coloring is at most $\alpha(G)$, so
+$\sum_{v\in V(G)} f(v)\le \sum_{v\in V(G)} \mu(\phi(v))\le\alpha(G)$.
+The comparison of the rational sum with the integer independence
+number is unchanged by casting both into the reals.
+\end{proof}

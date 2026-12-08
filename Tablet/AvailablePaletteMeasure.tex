@@ -1,0 +1,17 @@
+\begin{lemma}[Measure of an available palette]
+Let $G$ be a finite simple graph, $S\subseteq V(G)$, and let $\phi$ be a
+fractional coloring of $G[S]$ as in \noderef{FractionalColoring}.
+For each $v\in V(G)$ the set $L_\phi(v)$ of \noderef{AvailablePalette}
+is Lebesgue-measurable, with
+\[
+  \mu(L_\phi(v))\ge 1-\sum_{u\in S\cap N_G(v)}\mu(\phi(u)).
+\]
+\end{lemma}
+\begin{proof}
+The union $W=\bigcup_{u\in S\cap N_G(v)}\phi(u)$ is a finite union of
+measurable subsets of $[0,1]$ by \noderef{FractionalColoring}, including
+the empty union if $S\cap N_G(v)$ is empty. Thus $L_\phi(v)=[0,1]\setminus W$
+is measurable by \noderef{AvailablePalette}. As $W$ and its available
+complement are disjoint and partition $[0,1]$, the latter has measure
+$1-\mu(W)$. Finite subadditivity bounds $\mu(W)$ by the stated sum.
+\end{proof}

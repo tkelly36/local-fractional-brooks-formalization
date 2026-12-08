@@ -1,0 +1,22 @@
+\begin{lemma}[Degree of a neighbor of a minimum-degree vertex]
+Let $(G,f)$ be a minimum counterexample as in \noderef{MinimumBrooksCounterexample},
+let $v$ be a vertex of minimum degree $\delta$, and let $u\in N_G(v)$.
+Then $d_G(u)\le2\delta$. Moreover, if $d_G(u)>\delta$ and $m$ is the
+number of degree-$\delta$ vertices in $N_G[v]$, then
+\[
+  d_G(u)<\frac{\delta+3/2}{3/2-m/(\delta+1/2)}-1/2.
+\]
+\end{lemma}
+\begin{proof}
+For $d_G(u)=\delta$ the first conclusion holds and the second has a
+false antecedent. Otherwise take $X=N_G[v]$ and $Y$ the degree-$\delta$
+vertices there, so $|X|=\delta+1$ and $m=|Y|\le\delta$ since $u\notin Y$.
+The sum on $X$ is greater than one by \noderef{ClosedNeighborhoodDemand}.
+The degrees on $Y$ are $|X|-1$ and, by integer degrees and minimum degree,
+the others have degree at least $|X|$. Apply \noderef{OverweightSetDegreeBound}
+using the admissibility of the pair from \noderef{MinimumBrooksCounterexample}.
+For $m\le\delta$, the positive denominator is at least
+$3/2-\delta/(\delta+1/2)=(\delta+3/2)/(2(\delta+1/2))$.
+The strict bound therefore gives $d_G(u)<2\delta+1/2$, which implies
+$d_G(u)\le2\delta$ since both degrees are integers.
+\end{proof}

@@ -1,0 +1,33 @@
+\begin{lemma}[Large individual lists and a deficient union]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(v)=1/(d_G(v)+1/2)$ for
+every vertex. Let $K$ be a base clique, $k=|K|$, and $\delta$ the minimum
+degree. For any exact $f|_{G-K}$-coloring $\phi$ of $G-K$, the lists of
+\noderef{AvailablePalette} satisfy
+\[
+  \mu(L_\phi(v))\ge\frac{k+1/2}{\delta+3/2}\quad(v\in K),\qquad
+  \mu\Bigl(\bigcup_{v\in K}L_\phi(v)\Bigr)<\frac{k}{\delta+1/2}.
+\]
+\end{lemma}
+\begin{proof}
+The vertices in $K$ have degree $\delta$, and each has $\delta+1-k$
+neighbors outside $K$. Those neighbors are in $A\cup U$ and have degree
+at least $\delta+1$ by \noderef{BaseCliqueIncidences}, so each used
+palette there has measure at most $1/(\delta+3/2)$ by exactness. Apply
+\noderef{AvailablePaletteMeasure} to get the first inequality after
+subtracting the total upper bound from one. Moreover
+\[
+ \frac{k+1/2}{\delta+3/2}-\frac{k-1/2}{\delta+1/2}
+ =\frac{\delta+1-k}{(\delta+3/2)(\delta+1/2)}\ge0.
+\]
+Every nonempty proper subset $T\subsetneq K$ therefore has list union
+of measure at least $(k-1/2)/(\delta+1/2)$ (use any one of its lists),
+which is greater than its demand $|T|/(\delta+1/2)$. The empty subset
+also satisfies the Hall inequality. If $K$ satisfied it as well,
+\noderef{MeasurableHall} with requests $1/(\delta+1/2)$ would give
+disjoint palettes inside the lists, yielding a fractional coloring
+of $G[K]$ meeting those demands. By \noderef{GlueFractionalColoring}
+it would extend $\phi$ to $G$, contradicting
+\noderef{MinimumBrooksCounterexample}. Thus the inequality fails at
+$K$, giving the asserted strict upper bound.
+\end{proof}

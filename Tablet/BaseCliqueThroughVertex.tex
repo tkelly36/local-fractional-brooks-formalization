@@ -1,0 +1,17 @@
+\begin{lemma}[Base cliques through minimum-degree vertices]
+In a minimum counterexample $(G,f)$ (\noderef{MinimumBrooksCounterexample}),
+the only base clique through a minimum-degree vertex $v$ is the set
+consisting of $v$ and all of its minimum-degree neighbors. This set is
+indeed a base clique in the sense of \noderef{BaseClique}.
+\end{lemma}
+\begin{proof}
+Call the stated set $K$. All its vertices have minimum degree. Two
+distinct members other than $v$ are adjacent by \noderef{MinDegreeNoInducedPath}
+applied with middle vertex $v$, and $v$ is adjacent to each other member
+by definition. Thus $K$ is a clique. Any clique of minimum-degree
+vertices through $v$ lies in $K$, because every other vertex of that
+clique is a minimum-degree neighbor of $v$. In particular no proper
+enlargement of $K$ is such a clique, so $K$ is a base clique, and any
+other base clique through $v$ must equal it by maximality in
+\noderef{BaseClique}.
+\end{proof}

@@ -1,0 +1,67 @@
+\begin{lemma}[An overweight new clique forces a dangerous blowup]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(w)=1/(d_G(w)+1/2)$ for all
+$w$. Let $K$ be a base clique and $(A,U)$ the sets of
+\noderef{BaseCliqueNeighbors}; let $\delta$ be the minimum degree and
+$\ell=\delta+1-|K|-|A|$. If $u\in U$, $v\in K\setminus N_G(u)$, and
+$|K\cap N_G(u)|\ge\ell$, then there is a dangerous blowup as in
+\noderef{DangerousCycleBlowup} with $V_0=K\cap N_G(u)$, $V_1=\{v\}$,
+$\varnothing\ne V_2\subseteq N_G(v)\cap U$, and $V_4=\{u\}$.
+\end{lemma}
+\begin{proof}
+Put $a=1/(\delta+1/2)$, $X=(K\cap N_G(u))\cup\{v\}$, and choose
+$v'\in K\cap N_G(u)$, possible by $u\in U$. First consider any exact
+coloring $\phi$ of $G-X$ for the restricted $f$. Each $x\in X$ has
+$\delta+1-|X|$ outside neighbors of demand at most $a$, so
+\noderef{AvailablePaletteMeasure} gives
+$\mu(L_\phi(x))\ge1-(\delta+1-|X|)a=(|X|-1/2)a$. Thus every proper
+subset of $X$ satisfies the Hall bound: for a nonempty one its union
+contains at least one such list and its demand is at most $(|X|-1)a$;
+the empty subset has demand zero. The full union must have measure
+less than $|X|a$, or \noderef{MeasurableHall} and
+\noderef{GlueFractionalColoring} would contradict uncolorability in
+\noderef{MinimumBrooksCounterexample}.
+
+Write $C=\bigcup_{w\in N_G(v)\cap U}\phi(w)$ and
+$C'=\bigcup_{w\in N_G(v')\cap U}\phi(w)$. The outside neighbor partition
+from \noderef{BaseCliqueNeighbors} gives that the common part of color
+seen by $v$ and $v'$ is the union of the palettes on $(A\cup K)\setminus X$
+together with $C\cap C'$. Indeed the first union of palettes is seen
+by both, and each sees, besides it, precisely the indicated union on
+$U$. There are $|A|+|K|-|X|=\delta+1-\ell-|X|$ palettes in the first
+union, each of size at most $a$. Hence the union of the two available
+lists, the complement in $[0,1]$ of that common seen color, has mass
+at least $1-(\delta+1-\ell-|X|)a-\mu(C\cap C')$. Comparing with the
+strict bound $|X|a$ proves $\mu(C\cap C')>(\ell-1/2)a$.
+
+Now in $G-X$ add all missing edges between $u$ and $N_G(v)\cap U$.
+There are $\ell$ possible such edges by \noderef{BaseCliqueIncidences};
+each endpoint other than $u$ has lost the neighbor $v$, and $u$ has
+lost at least $\ell$ neighbors in $K\cap N_G(u)$. Other degrees do not
+increase either, so the old demands meet the new degree bounds. If
+this smaller graph were colorable at those demands, trim by
+\noderef{TrimFractionalColoring} to an exact coloring. It would be an
+exact coloring of $G-X$ in which $\phi(u)$ is disjoint from $C$.
+Since $u\in N_G(v')\cap U$, the intersection $C\cap C'$ would lie in
+the union of only the other $\ell-1$ palettes in $C'$, each of mass at
+most $a$, a contradiction. By the smaller-order property in
+\noderef{MinimumBrooksCounterexample}, admissibility must therefore
+fail on a clique $Q$ with demand sum greater than one.
+
+Such a $Q$ is not an old clique by \noderef{AdmissibleBrooksDemand}.
+It contains a new edge with endpoint $u$ and other endpoint in
+$N_G(v)\cap U$. Set $V_2=Q\cap N_G(v)\cap U$ and
+$V_3=Q\setminus(V_2\cup\{u\})$. In particular $V_2$ is nonempty and
+has size at most $\ell\le|V_0|$. The parts are disjoint since $Q$ lies
+outside $X$ and $u$ is not adjacent to $v$. The unions $V_0\cup V_1$
+and $V_4\cup V_0$ are cliques by the properties of $K$ and choice of
+$V_0$. The union $V_1\cup V_2$ is a clique since $V_2$ is in $Q$ and
+all its members neighbor $v$; $V_2\cup V_3$ is a clique since no new
+edge has both endpoints different from $u$. No edge from $u$ to
+$V_3$ was added, so $V_3\cup V_4$ is an old clique as well.
+The first two parts have degree $\delta$ by \noderef{BaseClique}, and
+$V_2$ and $V_4$ lie in $U$ and have degrees at least $\delta+1$ by
+\noderef{BaseCliqueIncidences}. Finally the last three parts have union
+$Q$, so are overweight together. These are all the clauses of
+\noderef{DangerousCycleBlowup}.
+\end{proof}

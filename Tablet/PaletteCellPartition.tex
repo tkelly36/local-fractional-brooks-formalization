@@ -1,0 +1,16 @@
+\begin{lemma}[Finite palette partition]
+Let $P=(P(v))_{v\in V}$ be a family of Lebesgue-measurable subsets of
+$[0,1]$ indexed by a finite set. Its cells $P_R$ from \noderef{PaletteCell}
+are measurable, pairwise disjoint, and have union $[0,1]$. For each
+$v\in V$ one has $P(v)=\bigcup_{R\ni v}P_R$.
+\end{lemma}
+\begin{proof}
+For fixed $R$, intersect $[0,1]$ with $P(v)$ for each $v\in R$ and
+with $\mathbb R\setminus P(v)$ for each $v\notin R$. This gives exactly
+$P_R$ by \noderef{PaletteCell}, and is a finite intersection of measurable
+sets. Each $x\in[0,1]$ lies in the cell indexed by
+$\{v\in V:x\in P(v)\}$, and in no other, since the index of a cell
+containing $x$ must equal this set. Finally, $x\in P(v)$ implies $x\in[0,1]$
+and that its cell index contains $v$. Conversely membership in a cell
+whose index contains $v$ implies $x\in P(v)$.
+\end{proof}

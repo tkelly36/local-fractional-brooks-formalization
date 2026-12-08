@@ -1,0 +1,45 @@
+\begin{theorem}[Local fractional Brooks' theorem]
+Let $G$ be any finite simple graph and let $f$ be a demand function
+as in \noderef{Demand}. Suppose that each vertex satisfies
+$f(v)\le 1/(d_G(v)+1/2)$, and that $\sum_{v\in K} f(v)\le1$
+for every clique $K$ of $G$. Then there exists a fractional coloring
+$\phi$ of $G$ as in \noderef{FractionalColoring} with
+$\mu(\phi(v))\ge f(v)$ for each vertex $v$.
+\end{theorem}
+\begin{proof}
+If there is no such coloring, the hypotheses make $(G,f)$
+admissible in the sense of \noderef{AdmissibleBrooksDemand}.
+By \noderef{SelectMinimumBrooksCounterexample}, choose an
+uncolorable admissible pair of least order among all finite
+graph/demand pairs. By \noderef{TightBrooksCounterexample},
+we may take a demand on that graph with equality in every
+degree bound, preserving the minimum counterexample property.
+Call the resulting pair $(H,g)$. By \noderef{NoSimplicialVertex}
+$H$ is nonempty, so choose a vertex of minimum degree $\delta$,
+and by \noderef{BaseCliqueThroughVertex} take its base clique $K$.
+
+Write $k=|K|$, let $(A,U)$ be its outside neighbor sets as in
+\noderef{BaseCliqueNeighbors}, put $\ell=\delta+1-k-|A|$,
+and for $u\in U$ write $x_u=|K\cap N_H(u)|$ and $d_u=d_H(u)$.
+By \noderef{BaseCliqueStructuralBounds} we have $\delta\ge3$,
+$\ell\ge2$ and $x_u\le\ell$. By \noderef{BaseCliqueSize},
+$2k\ge\delta+1$. By \noderef{BaseCliqueIncidences}, $k+\ell\le
+\delta+1$, $1\le x_u\le k-1$ and $d_u\ge\delta+1$ for all
+$u\in U$, and $\sum_{u\in U} x_u=k\ell$.
+With
+\[
+ B=\frac{\ell+1/2}{\delta+3/2}-\frac{k}{(\delta+3/2)(\delta+1/2)},
+\]
+the strict inequality of \noderef{LostColorAverage} gives
+\[
+ B < \sum_{u\in U}\frac{x_u(d_u+1/2-k)+k/2}{k(d_u+1/2)(d_u+1-x_u)} .
+\]
+By \noderef{FinishingInequality}, applied with the parameters just
+verified and the actual degree $d_u$ of each vertex, the summand at
+$u$ is at most $x_u B/(k\ell)$. Summing and using the incidence
+identity, the right side is at most $B(k\ell)/(k\ell)=B$,
+since $k>0$ and $\ell\ge2$. This contradiction proves the result
+for the original demands. The empty graph is included: the empty
+family is already a coloring, and only the counterexample was
+required to be nonempty.
+\end{proof}

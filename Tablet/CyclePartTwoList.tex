@@ -1,0 +1,61 @@
+\begin{lemma}[List bound on the low-degree vertices of the third part]
+Let $(G,f)$ be a minimum counterexample with $f(y)=1/(d_G(y)+1/2)$
+for all vertices. Let $(V_i)_{i=0}^4$ be a dangerous five-cycle
+blowup with essential restriction $v,u,w,X$ as in
+\noderef{EssentialCycleRestriction}, and assume $X\cap V_3\ne\varnothing$.
+If $x\in V_2\cap X$ and $\phi$ is an exact coloring for the restricted
+demand on an induced subgraph omitting $\{x\}\cup(X\cap V_3)$, then
+$\mu(L_\phi(x))\ge f(x)$.
+\end{lemma}
+\begin{proof}
+Use $T=V_2\cup V_3\cup V_4$, $n=|T|$, $m=|X|$,
+$r=|X\cap V_3|$, and $a=\delta+1/2$.
+Every vertex of $V_2$ is adjacent to $v$ and all the other vertices
+of $V_2\cup V_3$ by \noderef{DangerousCycleBlowup}, giving $n-1$
+neighbors. Every vertex of $V_3$ is adjacent to all $n-1$ others
+in $T$. The degree of $x$ is exactly $n-1$ by
+\noderef{EssentialCycleRestriction}, so its prescribed list of
+neighbors is exhaustive. The demand of $v$ is $1/a$; other
+colored neighbors demand $1/(n-1/2)$ in $X$ and at most
+$1/(n+1/2)$ outside $X$, since there they cannot have degree $n-1$.
+By \noderef{AvailablePaletteMeasure},
+counting $x$ itself with the low-degree requests shows
+\[
+ 1-\mu(L_\phi(x))+f(x)\le
+ \frac{n-m-\mathbf 1_{u\notin X}}{n+1/2}
+ +\frac{m-r-\mathbf 1_{u\in X}}{n-1/2}+\frac1a .
+\]
+Here $\mathbf 1_E$ is one when $E$ holds and zero otherwise.
+We show the right side is at most one.
+
+If $r\ge2$, the right side is bounded by
+$(n-m-1)/(n+1/2)+(m-2)/(n-1/2)+1/a$: when $u\in X$ this
+uses replacing a high-degree term by a larger low-degree term.
+Since $m\le n$, we have
+$(m-2)/(n-1/2)\le(m-1)/(n+1/2)$ by cross multiplication.
+Thus the sum is at most $(n-2)/(n+1/2)+1/a\le1$:
+$n\le2\delta+1$ by \noderef{EssentialCycleBounds} implies
+$n+1/2\le (5/2)a$ because $\delta\ge2$ by \noderef{NoSimplicialVertex}.
+
+If $r=1$ and $u\in X$, subtract the upper bound from one.
+The result is
+\[
+ \frac{1}{n+1/2}\left(\frac52-\frac{m-2}{n-1/2}-\frac{n+1/2}{a}\right).
+\]
+Here $m-2\le |V_2|\le\delta/2$. If $n\le2\delta$ the two
+subtracted fractions are at most $1/2$ and $2$, respectively.
+If $n=2\delta+1$, their sum is at most
+$2+(1/2)/a+(\delta/2)/(2\delta+1/2)\le 2+1/5+1/4<5/2$.
+
+If $r=1$ and $u\notin X$, then $m\le1+|V_2|\le1+\delta/2$,
+so $n\le2m\le\delta+2$. The inequality
+$(m-1)/(n-1/2)\le m/(n+1/2)$ follows from $m<n$
+(since $u\notin X$). The remaining lower bound on the slack is
+$(3/2)/(n+1/2)-1/a$. For $n=\delta+1$ it is nonnegative
+since $(3/2)a\ge\delta+3/2$ for $\delta\ge2$.
+For $n=\delta+2$ it is nonnegative if $\delta\ge4$.
+Otherwise $\delta=2$ or $3$, so $|V_2|=1$ and $m=2$.
+As $n=\delta+2\le2m$, this means $\delta=2$, $n=4$;
+the original upper bound is then $1/(9/2)+1/(7/2)+1/(5/2)
+=1-29/315$. All cases give the required list bound.
+\end{proof}

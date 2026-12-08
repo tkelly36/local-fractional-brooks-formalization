@@ -1,0 +1,46 @@
+\begin{lemma}[Attainment of palette optimization]
+Let $G$ be a finite simple graph, $S\subseteq V(G)$, and $f$ a demand on
+$S$ as in \noderef{Demand}. If $\psi$ is a fractional coloring of $G[S]$
+in the sense of \noderef{FractionalColoring} with $\mu(\psi(u))\ge f(u)$
+for all $u\in S$, it admits an optimized reduction as in
+\noderef{OptimizedReduction}.
+\end{lemma}
+\begin{proof}
+Use \noderef{PaletteCellPartition} for the palettes $\psi(u)$, with
+cells $P_T$ indexed by $T\subseteq S$. For every pair $R\subseteq T$
+introduce a nonnegative real $b_{T,R}$, and impose
+\[
+  \sum_{R\subseteq T} b_{T,R}=\mu(P_T),\qquad
+  \sum_{T\subseteq S}\ \sum_{R\subseteq T:\ u\in R}b_{T,R}=f(u)
+  \quad(u\in S).
+\]
+Any exact reduction gives a feasible array by refining each $P_T$
+into the cells of its retained membership patterns. Only $R\subseteq T$
+can occur since palettes are reduced; the row and marginal equations
+then follow by finite additivity. There is at least one such reduction
+by \noderef{TrimFractionalColoring}, so the array space is nonempty.
+It is compact, since all these constraints are closed and every
+coordinate in row $T$ lies between zero and $\mu(P_T)\le1$.
+
+Conversely, take a feasible array. By \noderef{SplitPalette} split each
+actual $P_T$ into measurable pieces indexed by $R\subseteq T$ with these
+masses. Include any leftover measure-zero remainder in the piece
+indexed by $R=\varnothing$. This is an exact partition with unchanged
+masses, also if $P_T$ has zero measure. Give each $u$ all the pieces for
+which $u\in R$. Each such piece lies in $\psi(u)$ because $u\in T$ by
+construction and \noderef{PaletteCell}. Thus the new palettes are
+measurable subsets of the original palettes and retain their literal
+edge disjointness. The marginal equations give the exact masses.
+
+On a piece with retained pattern $R$, $v\notin S$ has that piece in its
+available list precisely when $R\cap N_G(v)=\varnothing$, by
+\noderef{AvailablePalette}. Consequently the union-of-lists objective
+has coefficient $1$ on $b_{T,R}$ if any such $v$ exists and $0$ otherwise.
+The sum-of-lists objective has coefficient the number of such $v$.
+Both are continuous linear functions of the array. Maximize the first
+on the compact feasible set; its maximizing set is a nonempty closed
+subset and hence compact. Maximize the second there. Realize the
+winning array as above. Since every competing exact reduction gives
+a feasible array with the corresponding objective values, the realized
+reduction satisfies \noderef{OptimizedReduction}.
+\end{proof}

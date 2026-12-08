@@ -1,0 +1,93 @@
+\begin{lemma}[List bound at the second endpoint outside the third-part low-degree case]
+Let $(G,f)$ be a minimum counterexample with $f(z)=1/(d_G(z)+1/2)$
+at all vertices. Let $(V_i)_{i=0}^4$ be a dangerous five-cycle blowup
+which is not a turtle, with essential restriction $v,u,w,X$.
+Order the two endpoints as $y,x$ so that either
+\begin{itemize}
+\item $x=u\in X$ and $w\notin X$; or
+\item neither endpoint is in $X$ and, if $|V_2|\ge2$, $x=w$,
+  while if $|V_2|=1$, $d_G(x)\le d_G(y)$ and in a tie $x$ has
+  at most as many minimum-degree neighbors as $y$.
+\end{itemize}
+For any exact coloring $\phi$ for the restricted demand on
+$G-(\{x\}\cup X)$, one has $\mu(L_\phi(x))\ge f(x)$.
+\end{lemma}
+\begin{proof}
+Write $T=V_2\cup V_3\cup V_4$, $n=|T|$, $m=|X|$, $d=d_G(x)$,
+and $a=\delta+1/2$ for the minimum degree $\delta\ge2$.
+Use \noderef{EssentialCycleBounds} for the size and endpoint degree
+estimates, and
+\noderef{AvailablePaletteMeasure} to bound unavailable mass by
+the sum of the demands of colored neighbors. In $T$ every degree
+is at least $n-1$: by \noderef{DangerousCycleBlowup}, vertices of
+$V_2$ see $v$ and the other vertices of $V_2\cup V_3$; vertices of
+$V_3$ see all the other vertices of $T$; and $u$ sees
+$V_0\cup V_3$, of size at least $|V_2|+|V_3|=n-1$.
+Hence every colored vertex of $T$ has degree at least $n$, as
+every degree-$(n-1)$ vertex of $T$ belongs to the uncolored set $X$
+by \noderef{EssentialCycleRestriction}.
+
+First, if $x=u\in X$ and $w\notin X$, all neighbors of $u$ are in
+$V_0\cup V_3$, with $|V_0|=|V_2|\le\delta/2$. In $T\setminus X$
+at most $n-m-1$ neighbors are colored since $w$ is nonadjacent
+to $u$. They each demand at most $1/(n+1/2)$. Thus the unavailable
+mass is bounded by $(n-m-1)/(n+1/2)+\delta/(2a)$.
+Here $d=n-1$ and $n-m-1\le (d-1)/2$ by $2m\ge n$.
+The slack after adding the demand of $x$ is at least
+\[
+ 1-\frac{d-1}{2(d+3/2)}-\frac{\delta}{2a}-\frac1{d+1/2}
+ =\frac1{4a}+\frac{d/4-7/8}{(d+1/2)(d+3/2)}.
+\]
+If $d\ge4$ this is positive. Otherwise $d=3$ and $\delta=2$
+since $d\ge\delta+1$, and $1/(4a)=1/10$ exceeds
+$(1/8)/((7/2)(9/2))$. This settles the first case.
+
+Now both endpoints are outside $X$. If $x=w$, it has at least $n-2$
+neighbors in $T$ from $V_2\setminus\{w\}$ and $V_3$. If $x=u$,
+then $|V_2|=1$ and $u$ has the $n-2$ neighbors in $V_3$.
+At most $n-m-2$ colored neighbors lie in $T$, excluding $x$ and
+its nonneighbor $y$. Hence the slack is at least
+\[
+ Q_2(m,n,d)=1-\frac{n-m-2}{n+1/2}-\frac{d+2-n}{a}-\frac1{d+1/2}.
+\]
+If $m\le\delta-1$, enlarge the first summand of unavailable mass
+by using denominator $a$; the resulting estimate is
+\noderef{SmallLowDegreePalette} with the degree bound
+from \noderef{EssentialCycleBounds}.
+If $m\ge\delta$, then $n\ge m+2$. In $Q_2$ first decrease $m$ to
+$\delta$. For this value of $m$ and $n\ge\delta+2$ the derivative
+in $n$ is $1/a-(\delta+5/2)/(n+1/2)^2\ge0$.
+The derivative in $d$ is $-1/a+1/(d+1/2)^2\le0$
+for $d\ge\delta+1$. If $n\ge\delta+3$ the lower bound is therefore
+$Q_2(\delta,\delta+3,2\delta)=
+3/(a(a+3))-(1/4)/(a(2a-1/2))>0$.
+If $d\le2\delta-1$ the lower bound is instead
+$Q_2(\delta,\delta+2,2\delta-1)=(3/2)/a-1/(2\delta-1/2)>0$.
+Both signs follow by multiplying by the positive denominators and
+using $\delta\ge2$.
+
+For $|V_2|\ge2$, $x=w$ by hypothesis and the closed neighborhood
+of $v$ has at most $\delta-1$ minimum-degree vertices, since
+it contains $V_2$. By \noderef{MinimumNeighborDegree},
+\[
+ d < \frac{(\delta+3/2)(\delta+1/2)}{\delta/2+7/4}-1/2
+ \le 2\delta-1,
+\]
+where the second inequality is equivalent to $5\delta/4\ge13/8$.
+This leaves only $|V_2|=1$, $n=\delta+2$, $m=\delta$ and $d=2\delta$.
+Then the other endpoint also has degree $2\delta$ by the ordering
+and the degree cap. The overweight sum is at most
+$2/(2\delta+1/2)+\delta/(\delta+3/2)$, since the other $\delta$
+vertices of $T$ have degree at least $n-1$.
+Subtracting one from this bound gives
+$(9/8-\delta/2)/((\delta+1/4)(\delta+3/2))$, so strict overweight
+forces $\delta=2$. Now $m=2$ and both endpoints have degree four.
+If both had another degree-two neighbor outside $V_0\cup V_1$,
+this would be a turtle by \noderef{Turtle}. Since $|V_0|=|V_2|=1$,
+each has the one prescribed neighbor of degree two there and cannot
+be adjacent to the other (its two neighbors are already specified).
+By the tie rule, $x$ has just one degree-two neighbor. Its two
+neighbors in $T$ belong to $X$ and are uncolored. Its remaining
+colored neighbors therefore demand at most $1/(5/2)+1/(7/2)$
+in total. Adding $f(x)=1/(9/2)$ gives $1-29/315<1$.
+\end{proof}

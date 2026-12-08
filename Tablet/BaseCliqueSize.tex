@@ -1,0 +1,15 @@
+\begin{lemma}[Lower bound on the base-clique size]
+If $K$ is a base clique as in \noderef{BaseClique} of a minimum
+counterexample $(G,f)$ as in \noderef{MinimumBrooksCounterexample}, with
+minimum degree $\delta$, then $|K|>(\delta+1/2)/2$ and
+$2|K|\ge\delta+1$.
+\end{lemma}
+\begin{proof}
+Pick $v\in K$, which exists by \noderef{BaseClique}. By
+\noderef{BaseCliqueThroughVertex}, the degree-$\delta$ neighbors of $v$
+are precisely the remaining vertices of $K$. Thus $|K|=\delta+1-r$,
+where $r$ is the number of neighbors of strictly higher degree. By
+\noderef{MinimumNeighborCount}, $r<(\delta+3/2)/2$, giving
+$|K|>\delta+1-(\delta+3/2)/2=(\delta+1/2)/2$. Since $2|K|$ and $\delta$
+are integers, this implies $2|K|\ge\delta+1$.
+\end{proof}

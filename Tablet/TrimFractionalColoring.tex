@@ -1,0 +1,15 @@
+\begin{lemma}[Exact demand convention]
+Let $G$ be a simple graph, let $f$ be a demand function in the sense of
+\noderef{Demand}, and let $\phi$ be a fractional coloring as in
+\noderef{FractionalColoring} with $\mu(\phi(v))\ge f(v)$ for every vertex
+$v$. There is a fractional coloring $\psi$ of $G$ satisfying
+$\psi(v)\subseteq\phi(v)$ and $\mu(\psi(v))=f(v)$ for every vertex $v$.
+\end{lemma}
+\begin{proof}
+For each vertex $v$, choose $\psi(v)$ by \noderef{ExactPaletteSubset}
+with $A=\phi(v)$ and $t=f(v)$. The latter is nonnegative by
+\noderef{Demand} and at most $\mu(A)$ by hypothesis. The selected set is
+measurable, has measure $f(v)$, and is still in $[0,1]$. For $uv$ an
+edge, $\psi(u)\cap\psi(v)\subseteq\phi(u)\cap\phi(v)=\varnothing$,
+so this is a fractional coloring by \noderef{FractionalColoring}.
+\end{proof}

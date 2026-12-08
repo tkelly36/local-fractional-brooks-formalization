@@ -1,0 +1,27 @@
+\begin{lemma}[List extension on a three-vertex path]
+Let $L_0,L_1,L_2$ be Lebesgue-measurable subsets of $[0,1]$ and let
+$a\ge0$ be real. Suppose the two endpoint lists $L_0,L_2$ have mass
+at least $3a/2$ and the middle list $L_1$ has mass at least $5a/2$.
+There exist measurable $P_i\subseteq L_i$ of mass $a$ such that
+$P_0\cap P_1=P_1\cap P_2=\varnothing$.
+\end{lemma}
+\begin{proof}
+Let $C=L_0\cap L_2$ and $r=\mu(C)$. If $r\ge a$, give both endpoints a
+common subset $B\subseteq C$ of measure $a$ by \noderef{ExactPaletteSubset}.
+Then $\mu(L_1\setminus B)\ge 5a/2-a\ge a$, so the same lemma gives the
+middle palette of mass $a$ in $L_1\setminus B$.
+
+If $r<a$, give both endpoints $C$ initially, delete $C$ from all three
+lists, and request residual masses $a-r,a,a-r$, respectively. The
+residual endpoint lists are disjoint and each has measure at least
+$3a/2-r\ge a-r$. Together they have measure at least $3a-2r\ge2(a-r)$.
+The middle list has measure at least $5a/2-r\ge a$, which also bounds
+from below the total request $2a-r$ of any pair that includes the
+middle. The union of all three residual lists has measure at least
+$3a-2r$, as it contains the union of the endpoint lists. This equals
+the total request. These are all nonempty subsets; the empty subset
+has zero request and zero union measure. Apply \noderef{MeasurableHall}
+for disjoint residual selections. Add $C$ back only to the endpoints;
+the middle has no point of $C$, so the two required disjointness
+conditions hold and the endpoint masses become $(a-r)+r=a$.
+\end{proof}

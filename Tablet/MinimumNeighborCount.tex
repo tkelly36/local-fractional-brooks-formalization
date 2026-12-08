@@ -1,0 +1,20 @@
+\begin{lemma}[Number of higher-degree neighbors]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample}, and let $v$ have minimum degree
+$\delta$. The number of neighbors of $v$ with degree greater than
+$\delta$ is strictly less than $(\delta+3/2)/2$.
+\end{lemma}
+\begin{proof}
+Write $r$ for this count. Every vertex in $N_G[v]$ has degree at least
+$\delta$ and exactly $r$ have degree at least $\delta+1$. By
+\noderef{ClosedNeighborhoodDemand} and the admissible vertex bounds
+in \noderef{AdmissibleBrooksDemand},
+\[
+  1<\sum_{u\in N_G[v]} f(u)
+  \le \frac{\delta+1-r}{\delta+1/2}+\frac{r}{\delta+3/2}
+  =\frac{\delta+1}{\delta+1/2}
+     -\frac{r}{(\delta+1/2)(\delta+3/2)}.
+\]
+Subtracting one from the rightmost expression and multiplying by
+$(\delta+1/2)(\delta+3/2)>0$ yields $r<(\delta+3/2)/2$.
+\end{proof}

@@ -1,0 +1,63 @@
+\begin{lemma}[Corrected finishing inequality]
+Let $\delta,\ell,k,x,d$ be integers with $\delta\ge3$, $\ell\ge2$,
+$2k\ge\delta+1$, $k+\ell\le\delta+1$, $1\le x\le\min\{\ell,k-1\}$,
+and $d\ge\delta+1$. Then
+\[
+ \frac{x(d+\tfrac12-k)+k/2}{k(d+\tfrac12)(d+1-x)}
+ \le \frac{x}{\ell k}\left(
+   \frac{\ell+\tfrac12}{\delta+\tfrac32}
+   -\frac{k}{(\delta+\tfrac32)(\delta+\tfrac12)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Set $T=\delta+3/2$, $t=d+1/2$, and $c=\ell+1/2-k/(T-1)$.
+Since $k\le T-1/2-\ell$, we have
+$c\ge (\ell-1/2)T/(T-1)>0$. Also $k\ge2$, $T>\ell$, $t\ge T$, and
+$t+1/2-x>0$. Multiplying through by the positive denominators reduces
+the inequality to $\Phi(t)\ge0$, where
+\[
+ \Phi(t)=cxt(t+1/2-x)-\ell T\bigl(x(t-k)+k/2\bigr).
+\]
+The difference from the endpoint factors as
+\[
+ \Phi(t)-\Phi(T)=x(t-T)\bigl(c(t+T+1/2-x)-\ell T\bigr).
+\]
+In the bracket, use $t\ge T$, $x\le\ell$, and the lower bound for $c$.
+The result is at least
+\[
+ \frac{T}{T-1}\bigl((\ell-1/2)(2T+1/2-\ell)-\ell(T-1)\bigr)
+ =\frac{T}{T-1}\bigl((\ell-1)(T+1-\ell)+3/4\bigr)>0.
+\]
+Thus $\Phi(t)\ge\Phi(T)$. Divide $\Phi(T)$ by $T$ to obtain
+$\Psi(x)=cx(\delta+2-x)-\ell x(\delta+3/2-k)-\ell k/2$. Its quadratic
+coefficient is $-c<0$, so it is concave; on $[1,\min\{\ell,k-1\}]$ its
+value is at least the smaller endpoint value (also when the endpoints coincide).
+At the first endpoint,
+\[
+ \Psi(1)=\tfrac12(\delta+1)+\tfrac12\ell(k-1)-k-\tfrac{k}{2(T-1)}
+ \ge\tfrac12(\delta-1)-\tfrac{k}{2(T-1)}>0,
+\]
+using $\ell\ge2$, $k\ge2$, $k<T-1$ and $\delta\ge3$.
+If $\ell\le k-1$, the second endpoint is $\ell$ and direct substitution gives
+\[
+ \frac{\Psi(\ell)}{\ell}
+ = (\ell-3/2)k\frac{T}{T-1}+\delta/2+1-\ell^2
+ \ge (\ell-3/2)(\ell+1)+\delta/2+1-\ell^2
+ =\tfrac12(\delta-\ell-1)>0.
+\]
+Here $T/(T-1)>1$, $k\ge\ell+1$ and $\delta\ge k+\ell-1\ge2\ell$.
+Otherwise integrality gives $k\le\ell$, so $2k\ge\delta+1\ge k+\ell\ge2k$
+forces $k=\ell=(\delta+1)/2$. Now $2c=\delta+1-1/(2\delta+1)$, and
+substitution at the second endpoint gives
+\[
+\begin{aligned}
+ 8\Psi(k-1)&=2c(\delta-1)(\delta+5)
+             -(\delta+1)(\delta-1)(\delta+2)-(\delta+1)^2\\
+            &=2(\delta+1)(\delta-2)-\frac{(\delta-1)(\delta+5)}{2\delta+1}
+             > 2(\delta+1)-2(\delta-1)>0.
+\end{aligned}
+\]
+The strict inequality uses $\delta-2\ge1$ and $(\delta+5)/(2\delta+1)<2$.
+Both endpoints thus give $\Psi(x)\ge0$, and the denominator reduction
+gives the result with the original degree $d$.
+\end{proof}

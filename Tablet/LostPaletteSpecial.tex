@@ -1,0 +1,35 @@
+\begin{lemma}[Lost color is special up to measure zero]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(v)=1/(d_G(v)+1/2)$ for all
+$v$, and let $K$ be a base clique. Let $\psi$ be a fractional coloring
+of $G-K$, and $\phi$ an optimized reduction of $\psi$ for the restriction
+of $f$ as in \noderef{OptimizedReduction}. For any outside vertex $u$
+with a neighbor in $K$, the set $\psi(u)\setminus\phi(u)$ lies in the
+special palette of \noderef{SpecialPalette} except on a set of measure zero.
+\end{lemma}
+\begin{proof}
+Write $L(T)=\bigcup_{w\in T}L_\phi(w)$, $J=K\cap N_G(u)$ and $M=K\setminus J$.
+Suppose the part of the lost palette outside $L(J)\setminus L(M)$ has
+positive measure. Choose $v\in J$. By \noderef{SwitchablePalettePositive},
+using exactness from \noderef{OptimizedReduction}, the switchable palette
+at $u$ for $v$ has positive measure. All these sets are measurable by
+finite unions and differences of measurable palettes and lists
+(\noderef{AvailablePaletteMeasure}). By \noderef{ExactPaletteSubset},
+choose positive equal-mass sets $C$ in the nonspecial part of the lost
+palette and $C'$ in the switchable palette, using the smaller of the two
+positive measures as the common mass. Replace $\phi(u)$ by
+$(\phi(u)\setminus C')\cup C$, leaving all other palettes unchanged.
+This new coloring is exact (the added and retained sets are disjoint),
+and is still pointwise a reduction of $\psi$, so it retains literal
+edge disjointness from \noderef{FractionalColoring} for $\psi$.
+
+The lists of vertices in $M$ are unchanged. In the lists of vertices
+in $J$, an old available point can be lost only if in $C$, so the
+new union of lists contains $(L(J)\setminus C)\cup L(M)$. This is all
+of $L(K)$ because $C\cap(L(J)\setminus L(M))=\varnothing$. Moreover
+$C'$ becomes available at $v$: every point of $C'$ has been removed
+at $u$ and was absent from all the other outside neighbors of $v$ by
+\noderef{SwitchablePalette}. This $C'$ was disjoint from the old
+$L(K)$ by the same definition. The new union thus has strictly
+greater measure, contrary to \noderef{OptimizedReduction}.
+\end{proof}

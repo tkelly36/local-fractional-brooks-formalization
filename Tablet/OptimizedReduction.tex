@@ -1,0 +1,13 @@
+\begin{definition}[Optimized reduction, Section 6]
+Let $S$ be a subset of the vertex set of a simple graph $G$ with finitely
+many vertices outside $S$,
+let $f$ be a demand on $S$ in the sense of \noderef{Demand}, and let
+$\psi$ and $\phi$ be fractional colorings of $G[S]$ in the sense of
+\noderef{FractionalColoring}. The coloring $\phi$ is an optimized
+reduction of $\psi$ for $f$ if $\phi(u)\subseteq\psi(u)$ and
+$\mu(\phi(u))=f(u)$ for every $u\in S$, and among such reductions it
+maximizes $\mu(\bigcup_{v\notin S}L_\phi(v))$ and, subject to maximizing
+that, $\sum_{v\notin S}\mu(L_\phi(v))$. The lists are those of
+\noderef{AvailablePalette}. In Section 6 the complement of $S$ is the
+base clique and $\psi$ is the overcoloring.
+\end{definition}

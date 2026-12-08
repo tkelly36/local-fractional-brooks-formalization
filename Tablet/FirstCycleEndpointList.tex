@@ -1,0 +1,63 @@
+\begin{lemma}[List bound before coloring the first endpoint]
+Let $(G,f)$ be a minimum counterexample with $f(y)=1/(d_G(y)+1/2)$
+for all vertices. Let $(V_i)_{i=0}^4$ be a dangerous five-cycle
+blowup with essential restriction $v,u,w,X$ as in
+\noderef{EssentialCycleRestriction}. For any exact coloring $\phi$
+for the restricted demand on $G-(V_0\cup X\cup\{v,u,w\})$ and
+any $x\in\{u,w\}$, one has $\mu(L_\phi(x))\ge f(x)$.
+\end{lemma}
+\begin{proof}
+Write $T=V_2\cup V_3\cup V_4$, $n=|T|$, $m=|X|$,
+$a=\delta+1/2$ for the minimum degree $\delta$, and $d=d_G(x)$.
+We use the list bound in \noderef{AvailablePaletteMeasure}: the
+unavailable mass is at most the sum of the demands of colored
+neighbors. Write $b=|V_2|$ and $e=|V_3|$, so $n=b+e+1$.
+The prescribed edges in \noderef{DangerousCycleBlowup} give each
+vertex of $V_2$ at least $b-1+e+1=n-1$ neighbors, every vertex
+of $V_3$ all $n-1$ other vertices of $T$ as neighbors, and $u$
+at least $|V_0|+e\ge n-1$ neighbors. Thus each colored vertex of
+$T$ demands at most $1/(n+1/2)$, since its absence from $X$
+excludes equality in the degree lower bound by
+\noderef{EssentialCycleRestriction}. Also $n\le2m$ by
+\noderef{EssentialCycleBounds}.
+
+If $x\in X$, its $n-1$ neighbors are exhausted by the prescribed
+neighbors in \noderef{DangerousCycleBlowup}:
+for $u$ they are $V_0\cup V_3$, for $w$ they are
+$\{v\}\cup(V_2\setminus\{w\})\cup V_3$.
+The list thus has size at least $(m+1/2)/(n+1/2)$.
+Here $d=n-1\ge\delta+1\ge3$ (by \noderef{NoSimplicialVertex}
+and the endpoint degree condition), so $n\ge4$, $m\ge2$, and
+$(m+1/2)(n-1/2)\ge (5/2)(n-1/2)\ge n+1/2$.
+
+If $x\notin X$, at most $n-1-m$ vertices of $T$ are colored,
+since $x$ is uncolored too. Each endpoint has at least $n-1$
+neighbors within the blowup: $u$ is adjacent to $V_0\cup V_3$,
+$w$ to $\{v\}\cup(V_2\setminus\{w\})\cup V_3$.
+So the unavailable mass plus $f(x)$ is at most
+\[
+ \frac{n-m-1}{n+1/2}+\frac{d+1-n}{a}+\frac1{d+1/2}.
+\]
+If $m\le\delta-1$, replacing the first denominator by $a$
+reduces the required estimate to \noderef{SmallLowDegreePalette},
+whose degree bound follows from \noderef{EssentialCycleBounds}.
+Otherwise $m\ge\delta$; also $n\ge\delta+2$: if both endpoints are
+outside $X$, then $n\ge m+2$, and if one is in $X$, it has degree
+$n-1\ge\delta+1$.
+
+For the remaining estimate write $Q_j(m,n,d)$ for one minus the
+sum with $(n-m-j)$ and $(d+j-n)$ in place of the two numerators,
+here with $j=1$. First lower $m$ to $\delta$, which cannot increase
+$Q_1$. The partial derivative in $n$ is
+$1/a-(m+j+1/2)/(n+1/2)^2$, which is nonnegative at $m=\delta$ for
+$n\ge\delta+2$. The derivative in $d$ is
+$-1/a+1/(d+1/2)^2\le0$ for $d\ge\delta+1$. Therefore lowering
+$n$ to $\delta+2$ and raising $d$ to $2\delta$ gives a lower bound
+\[
+ Q_1(\delta,\delta+2,2\delta)
+   =\frac{3/2}{a}-\frac1{a+2}-\frac1{2a-1/2}
+   =\frac{2}{a(a+2)}-\frac{1/4}{a(2a-1/2)}\ge0 .
+\]
+The last inequality holds because $a\ge5/2$ gives
+$8(2a-1/2)\ge a+2$. Thus the list has the required size.
+\end{proof}

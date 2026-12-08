@@ -1,0 +1,17 @@
+\begin{lemma}[Minimum-order selection]
+Suppose a finite simple graph $G$ with a demand $f$ admissible as in
+\noderef{AdmissibleBrooksDemand} has no fractional coloring in the sense
+of \noderef{FractionalColoring} assigning each vertex mass at least its
+demand. Then there exists a minimum counterexample in the sense of
+\noderef{MinimumBrooksCounterexample}.
+\end{lemma}
+\begin{proof}
+Take the set of nonnegative integers $n$ for which some pair $(H,g)$ on
+$n$ vertices has admissible $g$ and does not have a fractional coloring
+meeting $g$. This set contains $|V(G)|$, so it has a least member $n_0$.
+Choose a witnessing pair for $n_0$. It has the first two properties in
+\noderef{MinimumBrooksCounterexample}. For any smaller finite simple
+graph and any admissible demand on it, failure of a coloring would put
+its order in the same set strictly below $n_0$. This contradiction
+gives the third property and hence the required pair.
+\end{proof}

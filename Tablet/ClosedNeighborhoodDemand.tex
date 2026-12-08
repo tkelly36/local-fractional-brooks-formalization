@@ -1,0 +1,25 @@
+\begin{lemma}[Strict closed-neighborhood demand]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample}. For each $v\in V(G)$,
+\[
+  f(v)+\sum_{u\in N_G(v)}f(u)>1.
+\]
+\end{lemma}
+\begin{proof}
+Suppose the sum including $f(v)$ is at most one. Take
+$S=V(G)\setminus\{v\}$. By \noderef{InducedAdmissibleBrooksDemand} the
+restriction of the demand is admissible on $G[S]$, and $G[S]$ has one
+fewer vertex than $G$. Therefore the smaller-order clause of
+\noderef{MinimumBrooksCounterexample} gives a coloring on $S$, which
+\noderef{TrimFractionalColoring} makes exact. By
+\noderef{AvailablePaletteMeasure} the available palette at $v$ is
+measurable and has measure at least $1-\sum_{u\in N_G(v)}f(u)\ge f(v)$;
+all neighbors of $v$ belong to $S$ since there are no loops. Give the
+single vertex of the complementary induced graph the entire palette
+$L_\phi(v)$ of \noderef{AvailablePalette}. It has the required measure,
+lies in $[0,1]$, and has no edges to check, so this is a fractional
+coloring of the complement as in \noderef{FractionalColoring}.
+\noderef{GlueFractionalColoring} gives a coloring of $G$ meeting every
+demand, contrary to the uncolorability clause of
+\noderef{MinimumBrooksCounterexample}.
+\end{proof}

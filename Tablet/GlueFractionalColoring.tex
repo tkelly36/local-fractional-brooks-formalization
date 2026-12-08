@@ -1,0 +1,18 @@
+\begin{lemma}[Gluing across the available lists]
+Let $G$ be a simple graph and $S\subseteq V(G)$. Suppose that $\phi$
+and $\psi$ are fractional colorings, in the sense of
+\noderef{FractionalColoring}, of $G[S]$ and $G[V(G)\setminus S]$,
+respectively. If $\psi(v)\subseteq L_\phi(v)$ for every $v\notin S$, with
+$L_\phi$ as in \noderef{AvailablePalette}, then $G$ has a fractional
+coloring equal to $\phi$ on $S$ and to $\psi$ on its complement.
+\end{lemma}
+\begin{proof}
+Use the palette specified on each side to define one family on $V(G)$.
+Its palettes are unchanged, so are measurable and lie in $[0,1]$.
+For an edge within either side the palettes are disjoint by the
+corresponding input coloring. If $uv$ is an edge with $u\in S$ and
+$v\notin S$, then $\phi(u)$ is one of the sets removed in forming
+$L_\phi(v)$ by \noderef{AvailablePalette}, so it is disjoint from
+$\psi(v)\subseteq L_\phi(v)$. By \noderef{FractionalColoring} the family
+is a fractional coloring with both claimed restrictions.
+\end{proof}

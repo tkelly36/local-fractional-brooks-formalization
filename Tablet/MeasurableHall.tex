@@ -1,0 +1,48 @@
+\begin{lemma}[Fractional Hall selection on measurable lists]
+Let $V$ be a finite index set, let $L(v)$ be Lebesgue-measurable subsets
+of $[0,1]$, and let $g(v)\ge0$ be real requests. Suppose for every
+$S\subseteq V$ that $\sum_{v\in S}g(v)\le\mu(\bigcup_{v\in S}L(v))$.
+Then there are pairwise disjoint measurable sets $P(v)\subseteq L(v)$
+of measure $g(v)$.
+\end{lemma}
+\begin{proof}
+Apply \noderef{PaletteCellPartition} to the lists. For each cell $L_T$
+and $v\in T$, let $a_{T,v}$ be a nonnegative real variable, with row
+sum $\sum_{v\in T}a_{T,v}\le c_T:=\mu(L_T)$ and request sum
+$\sum_{T\ni v}a_{T,v}\le g(v)$. Zero satisfies the constraints. These
+are finitely many closed linear constraints and each coordinate is
+bounded by $c_T\le1$, so the feasible set is compact. Choose a feasible
+array maximizing $\sum_T\sum_{v\in T}a_{T,v}$ by continuity.
+
+Suppose a request $v_0$ is not filled. In a directed bipartite graph on
+indices $v$ and cells $T$, place an arc from $v$ to every $T\ni v$, and
+an arc from $T$ to every index $v$ with $a_{T,v}>0$. Consider all indices
+and cells reachable from $v_0$. If a reachable row is not full, take a
+shortest path to it, say $v_0,T_1,v_1,\ldots,v_{j-1},T_j$. This path
+has no repetitions. For each $i<j$ transfer an amount $b$ from
+$a_{T_i,v_i}$ to $a_{T_i,v_{i-1}}$, and add $b$ to $a_{T_j,v_{j-1}}$.
+Choose $b>0$ no bigger than the deficit at $v_0$, the slack at $T_j$,
+and each of the finitely many strictly positive amounts being reduced.
+The intermediate rows and requests have unchanged sums, the two endpoint
+sums stay within their bounds, and the total increases by $b$, impossible.
+
+Thus every reachable row is full. Let $S$ be the set of reachable
+indices. Its reachable cells are precisely the $T$ meeting $S$: each
+such $T$ has an incoming arc from $S$, and every reachable $T$ has a
+predecessor in $S$. All positive amounts in those cells serve indices
+in $S$, by the arcs directed out of cells. Therefore the sum of amounts
+received by $S$ is exactly $\sum_{T:T\cap S\ne\varnothing}c_T$, which is
+$\mu(\bigcup_{v\in S}L(v))$ by the partition and reconstruction from
+\noderef{PaletteCellPartition}. Yet that sum of amounts is strictly
+less than $\sum_{v\in S}g(v)$ since it includes the deficient request
+at $v_0$ and no request is overfilled. This contradicts the hypothesis.
+
+For each $T$, use \noderef{SplitPalette} inside $L_T$ with masses
+$a_{T,v}$ for $v\in T$ and one additional unused mass
+$c_T-\sum_{v\in T}a_{T,v}$. Give $v$ the union of its pieces in the
+cells with $v\in T$ and discard unused pieces and remainders. Each
+assigned piece is in $L(v)$ by \noderef{PaletteCell}. The unions are
+measurable and literally disjoint for distinct indices by disjointness
+of the pieces within a cell and of cells. The measure of the union at
+$v$ is the sum of its assigned masses, equal to $g(v)$.
+\end{proof}

@@ -1,0 +1,14 @@
+\begin{definition}[Minimum counterexample, Section 3.2]
+A finite simple graph $G$ and demand function $f$ as in \noderef{Demand}
+are a minimum counterexample if all of the following hold:
+\begin{itemize}
+\item $f$ is admissible for $G$ as in \noderef{AdmissibleBrooksDemand}.
+\item No fractional coloring $\phi$ of $G$ in the sense of
+\noderef{FractionalColoring} satisfies $\mu(\phi(v))\ge f(v)$ at every vertex.
+\item Every finite simple graph $H$ of strictly smaller vertex count than
+$G$, with any demand $g$ admissible for $H$, has a fractional coloring
+$\psi$ with $\mu(\psi(w))\ge g(w)$ at every vertex.
+\end{itemize}
+There is no edge-count condition, and the comparison is not restricted
+to subgraphs of $G$ or to restrictions of $f$.
+\end{definition}

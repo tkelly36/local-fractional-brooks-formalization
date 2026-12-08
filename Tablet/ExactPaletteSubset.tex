@@ -1,0 +1,16 @@
+\begin{lemma}[Exact measurable selection]
+Let $A$ be a Lebesgue-measurable subset of $[0,1]$ and let $t$ be a real
+number with $0\le t\le\mu(A)$. There is a Lebesgue-measurable set
+$B\subseteq A$ with $\mu(B)=t$.
+\end{lemma}
+\begin{proof}
+For $0\le x\le 1$ put $F(x)=\mu(A\cap[0,x])$. The sets in this formula
+are measurable and have finite measure. If $0\le x\le y\le 1$, then
+$A\cap[0,y]$ is the disjoint union of $A\cap[0,x]$ and $A\cap(x,y]$.
+Consequently $0\le F(y)-F(x)=\mu(A\cap(x,y])\le y-x$, using the
+Lebesgue measure of $(x,y]$. Interchanging $x$ and $y$ as necessary gives
+$|F(y)-F(x)|\le |y-x|$, so $F$ is continuous on $[0,1]$. Also $F(0)=0$
+since a singleton has measure zero, and $F(1)=\mu(A)$. The intermediate
+value theorem gives $x$ in this interval with $F(x)=t$. Take
+$B=A\cap[0,x]$.
+\end{proof}

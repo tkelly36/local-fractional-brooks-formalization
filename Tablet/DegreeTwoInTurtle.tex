@@ -1,0 +1,44 @@
+\begin{lemma}[Every degree-two vertex lies in the low-degree pair of a turtle]
+Let $(G,f)$ be a minimum counterexample with $f(x)=1/(d_G(x)+1/2)$
+for all vertices. Each degree-two vertex lies in $V_0\cup V_1$
+for some turtle $(V_i)_{i=0}^4$.
+\end{lemma}
+\begin{proof}
+If a vertex has degree two, the minimum degree is two by
+\noderef{NoSimplicialVertex}. Choose its base clique $K$ by
+\noderef{BaseCliqueThroughVertex}. By \noderef{BaseCliqueSize},
+$|K|\ge2$. By \noderef{BaseCliqueOutsidePositive} and
+\noderef{BaseCliqueIncidences}, $|K|+|A|+\ell=3$ with $\ell\ge1$,
+so $|K|=2$, $A=\varnothing$ and $\ell=1$. Choose the sole
+outside neighbor $u$ of one member $a$ of $K$, and let $v$ be
+the other member of $K$; $u$ misses $v$ as $A$ is empty.
+By \noderef{ExtractDangerousCycleBlowup}, there is a dangerous
+blowup with $V_0=\{a\}$, $V_1=\{v\}$, $V_4=\{u\}$ and $V_2$
+a nonempty subset of the single outside neighbor of $v$.
+By \noderef{DangerousCycleClassification} this is a turtle or
+a skew-turtle.
+
+If it is a skew-turtle, then its endpoints $u,w$ have degree three.
+These are adjacent to their respective degree-two neighbors
+and all of $V_3$, so $|V_3|\le2$. Since $|X|=2$ and all
+degrees on $T=V_2\cup V_3\cup V_4$ are at least two, $|V_3|$
+cannot be zero; if it were one, the endpoints would both be
+outside $X$ (whose members then have degree two), so
+$|X|\le1$. Thus $|V_3|=2$, both endpoints belong to $X$,
+and each member of $V_3$ has degree at least four because the
+only two degree-three vertices of $T$ are $u,w$. Its prescribed
+neighbors within the blowup are its mate and $u,w$; the
+degree-two vertices have their neighbors already specified, so
+there is no fourth neighbor inside. In particular there are vertices
+outside the union $S=\bigcup_i V_i$. Every vertex of $S\setminus V_3$
+has all its neighbors inside $S$ by its degree and the specified
+edges. The sets $S$ and $V(G)\setminus(S\setminus V_3)$ are both
+proper; their intersection $V_3$ is a clique and there are no
+edges between their exclusive sides. Their induced graphs have
+admissible restricted demands by \noderef{InducedAdmissibleBrooksDemand},
+and thus colorings by minimality, exact by
+\noderef{TrimFractionalColoring}. Apply \noderef{GlueColoringsOnClique}
+to obtain a coloring of $G$, a contradiction. So the extracted
+configuration is a turtle containing both members of $K$
+in its low-degree pair.
+\end{proof}

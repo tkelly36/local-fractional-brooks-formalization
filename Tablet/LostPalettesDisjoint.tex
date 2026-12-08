@@ -1,0 +1,42 @@
+\begin{lemma}[Lost colors intersect only in measure zero]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(v)=1/(d_G(v)+1/2)$ at every
+vertex, let $K$ be a base clique, and let $\phi$ be an optimized reduction
+of a fractional coloring $\psi$ of $G-K$ for the restriction of $f$ as in
+\noderef{OptimizedReduction}. If $u,w$ are distinct outside vertices each
+with a neighbor in $K$, then the intersection of their lost palettes
+$\psi(u)\setminus\phi(u)$ and $\psi(w)\setminus\phi(w)$ has measure zero.
+\end{lemma}
+\begin{proof}
+If the intersection has positive measure, intersect it with the two
+special palettes. The result still has positive measure by
+\noderef{LostPaletteSpecial}. By \noderef{SpecialPalette}, every point
+of this result belongs to the list of some neighbor $v\in K$ of $u$;
+that $v$ must also be a neighbor of $w$, since a list of a nonneighbor
+of $w$ is excluded from the special palette of $w$. There are only
+finitely many such $v$, so at least one of their lists meets the
+result in positive measure. Fix such a $v$ and call that intersection $B$.
+
+Both switchable palettes for $u,w$ at $v$ have positive measure by
+\noderef{SwitchablePalettePositive}, using reduction exactness. They
+are disjoint because each forbids all the colors of the other outside
+neighbors of $v$ by \noderef{SwitchablePalette}. They also lie outside
+the old union of lists. These sets and $B$ are measurable by the
+definitions, the finiteness of $G$, and \noderef{AvailablePaletteMeasure}.
+By \noderef{ExactPaletteSubset} choose subsets $C_u,C_w$ of their
+respective switchable palettes and $C\subseteq B$ of a common positive
+mass $m$, the minimum of the three available positive measures. Replace
+$\phi(u)$ by $(\phi(u)\setminus C_u)\cup C$ and similarly $\phi(w)$ by
+$(\phi(w)\setminus C_w)\cup C$. The new palettes are exact, since $C$
+was absent from both and has the mass of each removed piece. They
+are measurable subsets of their original $\psi$ palettes, so retain
+edge disjointness by \noderef{FractionalColoring}.
+
+The new union of lists contains the old union minus $C$, since outside
+$C$ assignments have only been removed. Moreover it contains both
+$C_u,C_w$ in the list at $v$: each was removed from its only outside
+neighbor of $v$ carrying it, and neither meets $C$, which was in the
+old list at $v$. The two new pieces of mass $m$ are disjoint and outside
+the old union, while removing $C$ loses at most $m$. This strict
+increase contradicts \noderef{OptimizedReduction}.
+\end{proof}

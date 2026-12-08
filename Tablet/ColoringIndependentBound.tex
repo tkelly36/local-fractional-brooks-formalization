@@ -1,0 +1,20 @@
+\begin{lemma}[Counting independent palettes]
+Let $G$ be a finite simple graph and $\phi$ a fractional coloring of $G$
+in the sense of \noderef{FractionalColoring}. Then
+$\sum_{v\in V(G)}\mu(\phi(v))\le\alpha(G)$, where $\alpha(G)$ is the maximum
+cardinality of an independent set.
+\end{lemma}
+\begin{proof}
+Use the family $P(v)=\phi(v)$ in \noderef{PaletteCellPartition}, and put
+$m_R=\mu(P_R)$. These masses are nonnegative with sum one, since the
+cells partition $[0,1]$. Also $\mu(\phi(v))=\sum_{R\ni v}m_R$ by disjoint
+additivity and the palette reconstruction in \noderef{PaletteCellPartition}.
+If $P_R$ is nonempty, choose $x\in P_R$. Then every vertex in $R$ uses
+$x$ by \noderef{PaletteCell}, so no two vertices in $R$ are adjacent by
+\noderef{FractionalColoring}. Hence $|R|\le\alpha(G)$, and
+$|R|m_R\le\alpha(G)m_R$. The same product inequality holds for an empty
+cell since its mass is zero. Interchanging the two finite sums gives
+\[
+  \sum_v\mu(\phi(v))=\sum_R |R|m_R\le \sum_R\alpha(G)m_R=\alpha(G).
+\]
+\end{proof}

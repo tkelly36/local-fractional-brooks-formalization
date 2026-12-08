@@ -1,0 +1,62 @@
+\begin{lemma}[Common available color after identifying the endpoints]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with minimum degree $\delta$.
+Let $(V_i)_{i=0}^4$ be a dangerous five-cycle blowup with essential
+restriction $v,u,w,X$ as in \noderef{EssentialCycleRestriction}.
+Write $n=|V_2\cup V_3\cup V_4|$. There is an exact coloring $\phi$ for
+the restricted demand on $G-(V_0\cup X\cup\{v,u,w\})$ such that
+\[
+ \mu(L_\phi(u)\cap L_\phi(w))\ge
+ \frac{1/2}{\max\{d_G(u)+d_G(w)-n+1/2,\delta+1/2\}}.
+\]
+\end{lemma}
+\begin{proof}
+Let $T=V_2\cup V_3\cup V_4$, $m=|X|$, and let $H$ be the graph
+on the surviving vertices and a new vertex $z$. Keep the edges
+among surviving vertices unchanged, and join $z$ to a survivor if
+that vertex was adjacent to $u$ or $w$. Thus $H$ is obtained by
+deleting $(V_0\cup X\cup\{v\})\setminus\{u,w\}$ and identifying
+the distinct nonadjacent endpoints. On $H$ keep the old demands
+and set
+\[
+ g(z)=\frac{1/2}{M},\qquad
+ M=\max\{d_G(u)+d_G(w)-2m+1/2,\delta+1/2\}.
+\]
+This is a rational in $[0,1]$. Each surviving old vertex loses
+neighbors or sees two replaced by one, never gaining degree.
+
+If at least one endpoint is outside $X$, the deleted neighbors of $u$
+include $V_0\cup(X\cap V_3)$ and those of $w$ include
+$\{v\}\cup ((X\cap(V_2\cup V_3))\setminus\{w\})$.
+If $u\notin X$, the first count is at least $m$ by $|V_0|\ge|V_2|$,
+and the second is at least $m$ even when it loses $w$.
+If $u\in X$ and $w\notin X$, the first count is still at least $m$:
+$|V_0|\ge|V_2|\ge|X\cap V_2|+1$. The second is at least $m$ since
+it loses neither an element of $X\cap(V_2\cup V_3)$ nor the new
+count from $v$, which replaces $u$ in the count. Hence in these
+cases $d_H(z)\le d_G(u)+d_G(w)-2m$.
+If both endpoints belong to $X$, their neighbors are exhausted
+by $V_0\cup V_3$ for $u$, and by $\{v\}\cup(V_2\setminus\{w\})\cup V_3$
+for $w$: the bound of \noderef{EssentialCycleBounds} gives
+$|V_0|=|V_2|$ in this case, and each specified neighborhood has
+size $n-1$, which is the full degree of its endpoint by
+\noderef{EssentialCycleRestriction}.
+Their surviving neighbors are all in $T\setminus X$. Here
+$d_H(z)\le n-m\le\delta$ by $n\le2\delta+1$ and $2m\ge n$.
+Thus in all cases $M\ge d_H(z)+1/2$.
+
+The old vertex inequalities now follow from admissibility and
+the new vertex obeys even $g(z)\le (1/2)/(d_H(z)+1/2)$.
+A clique not containing $z$ inherits its old demand bound. If a
+clique of size $r$ contains $z$, its other vertices have degree at
+least $r-1$ in $H$ and hence in $G$. As $d_H(z)\ge r-1$, the sum
+is at most $(r-1)/(r-1/2)+(1/2)/(r-1/2)=1$.
+The graph has smaller order since two vertices were replaced by one.
+Apply the smaller-order property from \noderef{MinimumBrooksCounterexample}
+and exact trimming by \noderef{TrimFractionalColoring}. Restrict to
+the surviving old vertices to obtain $\phi$. By the definition of the
+edges incident to $z$, its whole palette lies in both lists
+from \noderef{AvailablePalette}. Finally $2m\ge n$ implies
+$M\le\max\{d_G(u)+d_G(w)-n+1/2,\delta+1/2\}$,
+which proves the claimed lower bound.
+\end{proof}

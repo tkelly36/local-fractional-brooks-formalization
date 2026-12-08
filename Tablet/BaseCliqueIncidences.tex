@@ -1,0 +1,24 @@
+\begin{lemma}[Incidences at a base clique]
+In a minimum counterexample $(G,f)$ (\noderef{MinimumBrooksCounterexample}),
+let $K$ be a base clique, $\delta$ the minimum degree, and $(A,U)$ the
+outside neighbor sets from \noderef{BaseCliqueNeighbors}. Then
+$|K|+|A|\le\delta+1$, and each vertex in $A\cup U$ has degree at least
+$\delta+1$. Put $\ell=\delta+1-|K|-|A|$. Each $v\in K$ has exactly
+$\ell$ neighbors in $U$. Writing $x_u=|K\cap N_G(u)|$ for $u\in U$,
+one has $1\le x_u\le |K|-1$ and $\sum_{u\in U}x_u=\ell|K|$.
+\end{lemma}
+\begin{proof}
+For each $v\in K$, every other vertex of $K$ and every member of $A$
+is adjacent to $v$. Every remaining neighbor of $v$ lies outside $K$
+and fails to dominate $K$, so is in $U$ by \noderef{BaseCliqueNeighbors}.
+These three parts of $N_G(v)$ are pairwise disjoint. Since $K$ is
+nonempty and each $v\in K$ has degree $\delta$ by \noderef{BaseClique},
+we get $|K|+|A|\le\delta+1$ and the number of neighbors in the third
+part is exactly $\ell$. Each vertex of $A\cup U$ has a neighbor in $K$
+since $K$ is nonempty. A minimum-degree outside neighbor of a vertex
+$v\in K$ would belong to $K$ by \noderef{BaseCliqueThroughVertex}; hence
+these vertices have degree at least $\delta+1$. The bounds on $x_u$
+hold by membership in $U$. Count pairs $(v,u)\in K\times U$ with
+$vu\in E(G)$: the count over $K$ is $|K|\ell$, and over $U$ it is
+$\sum_{u\in U}x_u$. This proves the identity.
+\end{proof}

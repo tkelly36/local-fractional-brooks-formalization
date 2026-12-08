@@ -1,0 +1,28 @@
+\begin{lemma}[Available color with a small low-degree set]
+Let $\delta,n,m,d$ be integers with $\delta\ge2$, $\delta+1\le n\le2m$,
+$m\le\delta-1$, and $\delta+1\le d\le
+(n+1/2)/(3/2-m/(n-1/2))-1/2$. Then
+\[
+ 1-\frac{d-m}{\delta+1/2}-\frac1{d+1/2}\ge0.
+\]
+\end{lemma}
+\begin{proof}
+The size inequalities imply $\delta\ge3$ and $m\ge2$. We show that
+the upper bound on $d$ is strictly less than $\delta+m$.
+The denominator $3/2-m/(n-1/2)$ is positive since $m\le\delta-1<n-1/2$.
+After multiplication by $8(n-1/2)$ the required strict comparison is
+\[
+ P=(2\delta+2m+1)(6n-3-4m)-2(2n+1)(2n-1)>0 .
+\]
+For fixed $m,\delta$ this is concave in $n$, so it suffices to check
+the endpoints $n=\delta+1,2m$. For $n=\delta+1$ it is concave in $m$,
+so it suffices to check $m=(\delta+1)/2,\delta-1$.
+With $a=\delta-3\ge0$, substitution and expansion at those two endpoints
+give respectively $4a^2+19a+17$ and $10a+17$.
+At $n=2m$, set $b=m-2\ge0$ and $c=\delta-m-1\ge0$;
+expansion gives $17+12b+26c+16bc>0$.
+The interpolation inequality for concave quadratics now gives $P>0$.
+Thus the integral degree satisfies $d\le\delta+m-1$. The first two
+terms of the claimed expression together are at least
+$(3/2)/(\delta+1/2)$, while $1/(d+1/2)\le1/(\delta+1/2)$.
+\end{proof}

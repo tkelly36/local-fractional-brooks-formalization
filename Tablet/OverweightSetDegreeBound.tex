@@ -1,0 +1,27 @@
+\begin{lemma}[Degree bound from an overweight vertex set]
+Let $f$ be admissible on a finite simple graph $G$ as in
+\noderef{AdmissibleBrooksDemand}. Suppose $Y\subseteq X\subseteq V(G)$,
+$\sum_{v\in X}f(v)>1$, every vertex of $Y$ has degree at least $|X|-1$,
+and every vertex of $X\setminus Y$ has degree at least $|X|$. For any
+$u\in X\setminus Y$,
+\[
+  d_G(u)<\frac{|X|+1/2}{3/2-|Y|/(|X|-1/2)}-1/2.
+\]
+\end{lemma}
+\begin{proof}
+Set $n=|X|$ and $m=|Y|$. Since $u\in X\setminus Y$ we have $n\ge1$
+and $m\le n-1$. Sum the vertex inequalities in
+\noderef{AdmissibleBrooksDemand} over $Y$, $X\setminus(Y\cup\{u\})$,
+and $\{u\}$ using the given degree bounds. This gives
+\[
+ 1<\frac{m}{n-1/2}+\frac{n-m-1}{n+1/2}+\frac1{d_G(u)+1/2}.
+\]
+Subtract the first two fractions to get
+\[
+ 0<\frac{3/2-m/(n-1/2)}{n+1/2}<\frac1{d_G(u)+1/2},
+\]
+where the identity follows by bringing the two fractions to a common
+denominator and positivity holds since $m\le n-1<n-1/2$. Taking
+reciprocals reverses the strict inequality; subtracting $1/2$ gives
+the claimed degree bound.
+\end{proof}

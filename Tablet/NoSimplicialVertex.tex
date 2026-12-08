@@ -1,0 +1,18 @@
+\begin{lemma}[No simplicial vertex]
+For a minimum counterexample $(G,f)$ as in
+\noderef{MinimumBrooksCounterexample}, $G$ is nonempty, its minimum
+degree is at least two, and no vertex has a closed neighborhood that
+is a clique.
+\end{lemma}
+\begin{proof}
+If $G$ has no vertices, the empty palette family is a fractional
+coloring by \noderef{FractionalColoring} and meets all demands, which
+contradicts \noderef{MinimumBrooksCounterexample}. For any vertex $v$,
+if $N_G[v]$ were a clique, its demand sum would be at most one by
+admissibility (\noderef{AdmissibleBrooksDemand}). Its demand sum is
+exactly $f(v)+\sum_{u\in N_G(v)}f(u)$ because the graph is loopless,
+contradicting \noderef{ClosedNeighborhoodDemand}. If $d_G(v)=0$, the
+closed neighborhood is a singleton; if $d_G(v)=1$, it consists of the
+two ends of an edge. Both would be cliques, so every degree is at least
+two and so is the minimum degree.
+\end{proof}

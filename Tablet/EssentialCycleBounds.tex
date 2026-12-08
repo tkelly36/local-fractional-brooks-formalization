@@ -1,0 +1,41 @@
+\begin{lemma}[Degree and size bounds for an essential restriction]
+Let $(G,f)$ be a minimum counterexample, with minimum degree $\delta$.
+Let $(V_i)_{i=0}^4$ be a dangerous five-cycle blowup as in
+\noderef{DangerousCycleBlowup}, with essential
+restriction $v,u,w,X$ as in \noderef{EssentialCycleRestriction}. Write
+$T=V_2\cup V_3\cup V_4$, $n=|T|$ and $m=|X|$. Then
+\[
+\delta+1\le n\le2\delta+1,\quad n\le2m,\quad
+|V_0|+|V_2|\le\delta,\quad d_G(u),d_G(w)\le2\delta.
+\]
+Every $x\in T\setminus X$ satisfies
+$d_G(x)<(n+1/2)/(3/2-m/(n-1/2))-1/2$.
+If $u\in X$, then $|V_0|=|V_2|$ and $u$ has no neighbor in $V_2$.
+If $X\cap V_3=\varnothing$, then $2|V_0|=2|V_2|=\delta$.
+\end{lemma}
+\begin{proof}
+Admissibility in \noderef{MinimumBrooksCounterexample} and the
+vertex bound of \noderef{AdmissibleBrooksDemand} imply
+$f(x)\le1/(\delta+1/2)$, so the overweight sum on $T$ forces
+$n\ge\delta+1$. Write $a=|V_0|$, $b=|V_2|$, $c=|V_3|$.
+The vertex $v$ sees all of $V_0\cup V_2$, so $a+b\le\delta$.
+As $b\ge1$ and $a\ge b$, both $u$ and $w$ have a minimum-degree
+neighbor, in $V_0$ and $V_1$, respectively. Thus
+\noderef{MinimumNeighborDegree} bounds both their degrees by $2\delta$.
+Each vertex of $V_2$ has at least $b-1+c+1=n-1$ neighbors
+in $V_1\cup V_2\cup V_3$; each vertex of $V_3$ has at least
+$b+c-1+1=n-1$ in $T$. The vertex $u$ has at least $a+c\ge n-1$
+in $V_0\cup V_3$. In particular $n-1\le d_G(w)\le2\delta$.
+Thus $X$ consists of exactly the degree-$(n-1)$ vertices in $T$,
+and all others there have degree at least $n$. The overweight sum is
+at most $m/(n-1/2)+(n-m)/(n+1/2)$. Since it exceeds one,
+$m>(n-1/2)/2$, giving $2m\ge n$ by integrality.
+Apply \noderef{OverweightSetDegreeBound} to $T,X$ for the asserted
+strict bound. If $u\in X$, its $n-1$ neighbors are used up by
+$V_0\cup V_3$, and $a=b$. Likewise a vertex of $V_2\cap X$ has
+exactly $(V_2\cup V_3\cup\{v\})\setminus\{x\}$ as its neighbors.
+If $X\cap V_3$ is empty, then $m\ge1$ implies that some member of
+$V_2\cup V_4$ lies in $X$, so $n-1\ge\delta+1$.
+Consequently $m\ge\delta/2+1$, and $b\ge m-1\ge\delta/2$.
+Together with $b\le a$ and $a+b\le\delta$ this gives the final equality.
+\end{proof}

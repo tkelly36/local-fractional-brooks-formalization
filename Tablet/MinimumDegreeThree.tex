@@ -1,0 +1,51 @@
+\begin{lemma}[No degree-two vertices in the minimum counterexample]
+Let $(G,f)$ be a minimum counterexample with $f(x)=1/(d_G(x)+1/2)$
+at every vertex. Its minimum degree is at least three.
+\end{lemma}
+\begin{proof}
+By \noderef{NoSimplicialVertex}, $G$ is nonempty and $\delta\ge2$.
+If $\delta=2$, choose a vertex of minimum degree and apply
+\noderef{DegreeTwoInTurtle} to find a turtle, with endpoints $u,w$
+and the adjacent degree-two pair $a,v$ (with $au,vw\in E(G)$).
+Here $V_0=\{a\}$ and $V_2=\{w\}$: $|V_0|+|V_2|\le2$ since
+$v$ has degree two, and $1\le|V_2|\le|V_0|$. Write $u_1,v_1$
+for the additional degree-two neighbors of $u,w$ respectively,
+outside $\{a,v\}$ as guaranteed by \noderef{Turtle}.
+Since $u$ has degree four and has neighbors $a,u_1$ and all of
+$V_3$, we have $|V_3|\le2$: any vertex of $V_3$ has degree
+at least $1+|V_3|$, and if $u_1\in V_3$ then $|V_3|=1$.
+Now $|V_3|$ cannot be at most one, for then $n=|V_3|+2\le3$,
+the degree-four endpoints are not in $X$, and $|X|\le |V_3|\le1$.
+So $V_3=\{p,q\}=X$, and $p,q$ have degree $n-1=3$.
+Each is adjacent exactly to the other and to $u,w$. The degree
+of $u$ now gives its neighborhood exactly as $\{a,u_1,p,q\}$,
+and that of $w$ as $\{v,v_1,p,q\}$.
+
+By \noderef{BaseCliqueThroughVertex} and \noderef{BaseCliqueSize},
+$u_1$ has a degree-two neighbor (its base clique has size at
+least two). In particular $u_1\ne v_1$, because if they coincided,
+their two neighbors would be $u,w$ of degree four. Take a
+second turtle containing $u_1$ in its low-degree pair by
+\noderef{DegreeTwoInTurtle}. Either order of that pair is
+permitted by the definition: reversing the parts by $i\mapsto1-i$
+modulo five interchanges $V_0,V_1$ and $V_2,V_4$, which here are
+all singletons. Place $u_1$ in its $V_0$. The endpoint joined to
+it must be $u$, its unique neighbor of degree greater than two.
+The same degree count as above shows the second turtle's $V_3$
+consists of two degree-three neighbors of $u$, necessarily $p,q$.
+The other endpoint must be their common degree-four neighbor
+other than $u$, namely $w$. Its degree-two neighbor paired with
+$u_1$ is either $v$ or $v_1$; it cannot be $v$ because $v$ already
+has the neighbors $a,w$. Thus $u_1,v_1$ are adjacent and their
+other neighbors are exactly $u,w$, respectively.
+
+Color $G-\{u_1,v_1\}$ by the smaller-order property of
+\noderef{MinimumBrooksCounterexample} and restriction admissibility
+from \noderef{InducedAdmissibleBrooksDemand}. Assign to $u_1$
+the palette of $a$ and to $v_1$ the palette of $v$.
+These meet the demands, since all four vertices have degree two.
+Their palettes are disjoint from each other, as $a$ and $v$
+are adjacent, and disjoint from the palettes of $u,w$ respectively,
+as $au,vw$ are edges. There are no other edges to check at
+$u_1,v_1$, so this colors $G$, a contradiction.
+\end{proof}

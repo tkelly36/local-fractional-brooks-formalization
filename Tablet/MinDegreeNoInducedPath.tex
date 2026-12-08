@@ -1,0 +1,25 @@
+\begin{lemma}[No induced path on three minimum-degree vertices]
+In a minimum counterexample $(G,f)$ (\noderef{MinimumBrooksCounterexample}),
+if $u,v,w$ are minimum-degree vertices with $uv,vw$ edges and $u\ne w$,
+then $uw$ is an edge.
+\end{lemma}
+\begin{proof}
+If $uw$ is not an edge, the three distinct vertices induce a path. Write
+$\delta$ for the minimum degree and $a=1/(\delta+1/2)$. Let $S$ be the
+complement of the three vertices. The smaller-order clause of
+\noderef{MinimumBrooksCounterexample}, using admissibility of the
+restriction by \noderef{InducedAdmissibleBrooksDemand}, gives a coloring
+of $G[S]$. By \noderef{TrimFractionalColoring} choose it exact. Each of
+its palettes has measure at most $a$ by the vertex inequality in
+\noderef{AdmissibleBrooksDemand}. The endpoints have $\delta-1$ neighbors
+in $S$, and the middle has $\delta-2$ (in particular $\delta\ge2$). By
+\noderef{AvailablePaletteMeasure}, the available lists as in
+\noderef{AvailablePalette} are measurable and have respective lower
+bounds $1-(\delta-1)a=3a/2$ and $1-(\delta-2)a=5a/2$. They are subsets of
+$[0,1]$. Apply \noderef{ThreeVertexListExtension} to give the three path
+vertices mass $a$ each inside those lists, with disjointness on both
+path edges. This yields a fractional coloring of the path as in
+\noderef{FractionalColoring}, meeting $f$ there since $f\le a$ at the three
+vertices. By \noderef{GlueFractionalColoring}, the coloring extends to
+all of $G$, contradicting \noderef{MinimumBrooksCounterexample}.
+\end{proof}

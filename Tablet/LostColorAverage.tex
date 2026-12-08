@@ -1,0 +1,56 @@
+\begin{lemma}[Corrected strict lost-color average]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(v)=1/(d_G(v)+1/2)$ at every
+vertex. Let $K$ be a base clique of size $k$, $\delta$ the minimum
+degree, and $(A,U)$ the pair from \noderef{BaseCliqueNeighbors}. Put
+$\ell=\delta+1-k-|A|$ and $x_u=|K\cap N_G(u)|$. Then
+\[
+ \frac{\ell+1/2}{\delta+3/2}-\frac{k}{(\delta+3/2)(\delta+1/2)}
+ <\sum_{u\in U}
+  \frac{x_u(d_G(u)+1/2-k)+k/2}{k(d_G(u)+1/2)(d_G(u)+1-x_u)}.
+\]
+\end{lemma}
+\begin{proof}
+Write $H=G-K$ and take the exact overcoloring $\psi$ from
+\noderef{BaseCliqueOvercoloring}. Its palette masses $f_K(u)$ as in
+\noderef{OvercoloringDemand} are at least $f(u)$. Thus
+\noderef{ExistsOptimizedReduction} gives an optimized reduction $\phi$
+for $f|_{V(H)}$. By \noderef{OptimizedReduction} and exactness of $\psi$,
+the lost palette at $u$ has mass $f_K(u)-f(u)$. For $v\in K$, every
+$u\in U\setminus N_G(v)$ has its lost palette contained up to measure
+zero in $L(K)\setminus L_\phi(v)$ by \noderef{LostPaletteSpecial} and
+\noderef{SpecialPalette}, where $L(K)=\bigcup_{w\in K}L_\phi(w)$.
+The lost palettes for these $u$ intersect one another only in measure
+zero by \noderef{LostPalettesDisjoint}, so finite additivity modulo
+null sets gives
+\[
+ \mu(L(K)) \ge \mu(L_\phi(v)) + \sum_{u\in U\setminus N_G(v)}(f_K(u)-f(u)).
+\]
+Use the strict upper bound in \noderef{BaseCliqueListDeficit} on the
+left, and the bound from \noderef{AvailablePaletteMeasure} on the first
+term on the right. With $a=\delta+1/2$, this yields
+\[
+ 1-\sum_{u\in N_G(v)\setminus K} f(u)
+     +\sum_{u\in U\setminus N_G(v)}(f_K(u)-f(u)) < k/a.
+\]
+Now $N_G(v)\setminus K=A\cup(U\cap N_G(v))$, a disjoint union. Move the
+terms to obtain $1-k/a-\sum_{u\in A}f(u)<\sum_{u\in U}f(u)-
+\sum_{u\in U\setminus N_G(v)}f_K(u)$. The degrees on $A$ are at least
+$\delta+1$ by \noderef{BaseCliqueIncidences}, so the left side is at least
+\[
+  1-k/a-|A|/(a+1)= (\ell+1/2)/(a+1)-k/(a(a+1)).
+\]
+Averaging this strict inequality over the $k>0$ vertices of $K$ keeps
+it strict. Each $u\in U$ has $k-x_u$ nonneighbors there, so the right
+side becomes $\sum_{u\in U}(f(u)-(k-x_u)f_K(u)/k)$. The nonnegative
+factor $(k-x_u)/k$ and \noderef{BaseCliqueOvercoloring} bound this above
+by
+\[
+ \sum_{u\in U}\left(\frac1{d_G(u)+1/2}-
+         \frac{k-x_u}{k(d_G(u)+1-x_u)}\right),
+\]
+using $d_H(u)=d_G(u)-x_u$ since passing to $H$ removes exactly those
+$x_u$ neighbors. The denominators are positive, since $d_H(u)\ge0$
+and $k>0$. Combining the two fractions in each summand gives the
+displayed expression with the original $d_G(u)$, as claimed.
+\end{proof}

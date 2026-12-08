@@ -1,0 +1,53 @@
+\begin{lemma}[Sink-clique overlap obstruction]
+Let $(G,f)$ be a minimum counterexample as in
+\noderef{MinimumBrooksCounterexample} with $f(v)=1/(d_G(v)+1/2)$ for
+each vertex. Let $K$ be a clique whose vertices all have degree $d$ and
+whose neighbors outside $K$ all have degree at least $d$. Let $u,w$ be
+distinct nonadjacent vertices each adjacent to every member of $K$.
+If $\phi$ is an exact coloring for the restricted demand on
+$G-(K\cup\{u,w\})$, and $\mu(L_\phi(u))\ge f(u)$ and
+$\mu(L_\phi(w))\ge f(w)$, then
+\[
+ \mu(L_\phi(u)\cap L_\phi(w))<
+ \frac{1/2}{\max(d_G(u)+d_G(w)-d-1/2,\delta+1/2)},
+\]
+where $\delta$ is the minimum degree and the lists are those of
+\noderef{AvailablePalette}.
+\end{lemma}
+\begin{proof}
+The vertices $u,w$ lie outside $K$ by looplessness. If $K$ is empty,
+the two list size hypotheses allow both vertices to be colored from
+their lists, because there is no edge between them. Their palettes
+are measurable by \noderef{AvailablePaletteMeasure} and can be trimmed
+by \noderef{ExactPaletteSubset}. By \noderef{GlueFractionalColoring}
+this would color $G$, which is impossible. Assume henceforth $K$ is
+nonempty. Set $k=|K|$, $p=d_G(u)$, $q=d_G(w)$,
+$M=\max(p+q-d-1/2,\delta+1/2)$ and $c=1/(2M)$.
+By \noderef{NoSimplicialVertex} and the degree hypotheses, $p,q\ge d\ge\delta\ge2$.
+Since $M\ge p-1/2$ and $M\ge q-1/2$, we have $2M\ge p+1/2,q+1/2$,
+so $c\le f(u),f(w)$.
+
+If the list intersection has mass at least $c$, select a measurable
+piece $C$ of mass $c$ by \noderef{ExactPaletteSubset}. For each of
+$u,w$, the remainder of its list outside $C$ has mass at least its
+demand minus $c$, so the same lemma supplies an exact amount from this
+remainder. Together with $C$ these give exact palettes inside their
+lists; there is no edge between $u,w$. Apply \noderef{GlueFractionalColoring}
+on $G-K$ to extend the original coloring to $u,w$, obtaining $\phi'$.
+
+For any $v\in K$, its neighbors outside $K$ other than $u,w$ number
+$d-(k-1)-2=d-k-1$ and each has demand at most $1/(d+1/2)$. The palettes
+of $u,w$ have union of mass at most $f(u)+f(w)-c$ because they share
+$C$. Subadditivity therefore gives an available list at $v$ of measure
+at least
+\[
+ 1-\frac{d-k-1}{d+1/2}-\frac1{p+1/2}-\frac1{q+1/2}+c
+ \ \ge\ \frac{k}{d+1/2},
+\]
+using \noderef{SinkCliqueArithmetic}. Every nonempty subset of $K$
+has a list union containing at least one of these lists and demands at
+most $k/(d+1/2)$. The empty subset also meets the inequality. Hence
+\noderef{MeasurableHall} colors $K$ inside these lists, and gluing by
+\noderef{GlueFractionalColoring} colors $G$ in contradiction to
+\noderef{MinimumBrooksCounterexample}.
+\end{proof}
