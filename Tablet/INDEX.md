@@ -9,7 +9,7 @@
 | BaseCliqueIncidences | lemma | proof | closed | - | Incidences at a base clique | BaseClique, BaseCliqueNeighbors |
 | BaseCliqueListDeficit | lemma | proof | closed | - | Large individual lists and a deficient union | BaseCliqueThroughVertex, MeasurableHall |
 | BaseCliqueNeighbors | definition | definition | closed | - | Two kinds of outside neighbors, Section 2 | Preamble |
-| BaseCliqueOutsidePositive | lemma | proof | open | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, BaseCliqueThroughVertex, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
+| BaseCliqueOutsidePositive | lemma | proof | closed | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, BaseCliqueThroughVertex, IdentifiedEndpointPalette, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
 | BaseCliqueOvercoloring | lemma | proof | closed | - | An exact overcoloring of the complement | BaseClique, NoSimplicialVertex, OvercoloringDemand, TrimFractionalColoring |
 | BaseCliqueSize | lemma | proof | closed | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
 | BaseCliqueStructuralBounds | lemma | proof | open | - | Structural bounds at a base clique | BaseCliqueIncidences, BaseCliqueSize, DangerousCycleClassification, ExtractDangerousCycleBlowup |
@@ -32,6 +32,7 @@
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
 | GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
 | GlueFractionalColoring | lemma | proof | closed | - | Gluing across the available lists | AvailablePalette |
+| IdentifiedEndpointPalette | lemma | proof | closed | - | - | AvailablePalette, MinimumBrooksCounterexample, TrimFractionalColoring |
 | InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
 | LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueIncidences, BaseCliqueOutsidePositive, BaseCliqueStructuralBounds, BaseCliqueThroughVertex, Demand, FinishingInequality, FractionalColoring, LostColorAverage, MinimumDegreeThree, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
@@ -68,4 +69,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 64 nodes | **Closed:** 52 | **Open:** 12
+**Total:** 65 nodes | **Closed:** 54 | **Open:** 11

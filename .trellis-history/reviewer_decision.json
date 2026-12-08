@@ -1,39 +1,34 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "SmallLowDegreePalette closed directly. Advance to BaseCliqueOutsidePositive, which now has its arithmetic and overlap prerequisites and whose proof can establish the endpoint-identification construction also needed by CycleCommonPalette.",
-    "comments": "Start with a Lean-closed helper for the shared identification step, and wire it into BaseCliqueOutsidePositive. For a finite survivor set S omitting distinct nonadjacent u,w, build the graph on Option S with the old induced edges and none adjacent to exactly the survivors adjacent to u or w. Take a rational M at least the cardinality of that union plus 1/2. Prove the survivor degree bound by mapping a new neighbor none to one old adjacent endpoint, separated from all survivor neighbors; count the degree of none by the union. Inherit f on S and request (1/2)/M at none. Check cliques avoiding none by transport, and cliques containing it by the half-weight bound and the other r-1 vertex bounds. Minimality and trimming then give an exact survivor coloring and one measurable set of mass (1/2)/M in both endpoint lists. Keep the cycle-specific and base-clique-specific degree bounds out of this helper. For the base-clique assembly, use ell = 0 and incidence counting to expose K union A as a closed neighborhood; take nonadjacent u,w in A and M = degree(u)+degree(w)-2*|K|+1/2. The endpoint list bounds use MinimumNeighborDegree and SmallLowDegreePalette. Finish with SinkCliqueOverlap and 2*|K| >= delta+1. Prefer full closure, but a closed and integrated identification step is worthwhile if the remaining assembly needs its own burst.",
+    "reason": "BaseCliqueOutsidePositive and the shared identification lemma closed without deferred obligations. Advance to EssentialCycleBounds, the common prerequisite of the cycle palette and list estimates.",
+    "comments": "Close EssentialCycleBounds from the existing restriction and blowup fields. Fix T = P2 union P3 union P4, n = |T|, and X exactly as in he.low. Establish the disjoint-union card identities and the three explicit neighbor-finset inclusions first: for x in P2 use (P1 union P2 union P3).erase x, for x in P3 use T.erase x, and for u use P0 union P3. Apply MinimumNeighborDegree to a vertex of P0 adjacent to u and to v adjacent to w. Once you have n-1 <= degree x throughout T, use he.low for degree >= n off X, then split the overweight sum and apply OverweightSetDegreeBound. Derive n <= 2*|X| by bringing the strict rational inequality back to Nat. When u lies in X, use equality of the cardinalities to turn the inclusion P0 union P3 into the full neighbor finset. When X misses P3, use X nonempty and X contained in P2 union P4 to obtain n >= delta+2 and |P2| >= |X|-1, then use the bound on |P0|+|P2|. Keep the merged-neighbor count for the later CycleCommonPalette assignment, where IdentifiedEndpointPalette is already available.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueOutsidePositive",
-    "next_active_coarse": "BaseCliqueOutsidePositive",
+    "next_active": "EssentialCycleBounds",
+    "next_active_coarse": "EssentialCycleBounds",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": false,
+    "must_close_active": true,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 735,
-        "end_line": 742,
-        "reason": "Base-clique identification graph, demands, and admissibility."
+        "start_line": 415,
+        "end_line": 425,
+        "reason": "Overweight demands, neighbor counts, and the bound on the size of X."
       },
       {
-        "start_line": 744,
-        "end_line": 760,
-        "reason": "Individual list bounds and contradiction with the strict overlap bound."
-      },
-      {
-        "start_line": 444,
-        "end_line": 446,
-        "reason": "The cycle argument uses the same identification with a different bound on the new degree."
+        "start_line": 427,
+        "end_line": 433,
+        "reason": "Equality cases for u in X and for X disjoint from the middle part."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The zero-ell proof identifies two outside dominators and uses the new palette as a common list subset. The cycle proof repeats the same graph construction; only the proof of the bound on the merged degree is specific to the configuration."
+      "basis_summary": "The paper first compares explicit neighborhoods with degrees to bound the size of the high parts and qualify the overweight-set estimate. It then uses equality of the neighborhood counts and the location of X for the final two clauses."
     }
   },
   "response": {
@@ -45,45 +40,40 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Start with a Lean-closed helper for the shared identification step, and wire it into BaseCliqueOutsidePositive. For a finite survivor set S omitting distinct nonadjacent u,w, build the graph on Option S with the old induced edges and none adjacent to exactly the survivors adjacent to u or w. Take a rational M at least the cardinality of that union plus 1/2. Prove the survivor degree bound by mapping a new neighbor none to one old adjacent endpoint, separated from all survivor neighbors; count the degree of none by the union. Inherit f on S and request (1/2)/M at none. Check cliques avoiding none by transport, and cliques containing it by the half-weight bound and the other r-1 vertex bounds. Minimality and trimming then give an exact survivor coloring and one measurable set of mass (1/2)/M in both endpoint lists. Keep the cycle-specific and base-clique-specific degree bounds out of this helper. For the base-clique assembly, use ell = 0 and incidence counting to expose K union A as a closed neighborhood; take nonadjacent u,w in A and M = degree(u)+degree(w)-2*|K|+1/2. The endpoint list bounds use MinimumNeighborDegree and SmallLowDegreePalette. Finish with SinkCliqueOverlap and 2*|K| >= delta+1. Prefer full closure, but a closed and integrated identification step is worthwhile if the remaining assembly needs its own burst.",
+    "comments": "Close EssentialCycleBounds from the existing restriction and blowup fields. Fix T = P2 union P3 union P4, n = |T|, and X exactly as in he.low. Establish the disjoint-union card identities and the three explicit neighbor-finset inclusions first: for x in P2 use (P1 union P2 union P3).erase x, for x in P3 use T.erase x, and for u use P0 union P3. Apply MinimumNeighborDegree to a vertex of P0 adjacent to u and to v adjacent to w. Once you have n-1 <= degree x throughout T, use he.low for degree >= n off X, then split the overweight sum and apply OverweightSetDegreeBound. Derive n <= 2*|X| by bringing the strict rational inequality back to Nat. When u lies in X, use equality of the cardinalities to turn the inclusion P0 union P3 into the full neighbor finset. When X misses P3, use X nonempty and X contained in P2 union P4 to obtain n >= delta+2 and |P2| >= |X|-1, then use the bound on |P0|+|P2|. Keep the merged-neighbor count for the later CycleCommonPalette assignment, where IdentifiedEndpointPalette is already available.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 84,
+    "cycle": 85,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
-    "next_active": "BaseCliqueOutsidePositive",
-    "next_active_coarse": "BaseCliqueOutsidePositive",
+    "must_close_active": true,
+    "next_active": "EssentialCycleBounds",
+    "next_active_coarse": "EssentialCycleBounds",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 742,
-        "reason": "Base-clique identification graph, demands, and admissibility.",
-        "start_line": 735
+        "end_line": 425,
+        "reason": "Overweight demands, neighbor counts, and the bound on the size of X.",
+        "start_line": 415
       },
       {
-        "end_line": 760,
-        "reason": "Individual list bounds and contradiction with the strict overlap bound.",
-        "start_line": 744
-      },
-      {
-        "end_line": 446,
-        "reason": "The cycle argument uses the same identification with a different bound on the new degree.",
-        "start_line": 444
+        "end_line": 433,
+        "reason": "Equality cases for u in X and for X disjoint from the middle part.",
+        "start_line": 427
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The zero-ell proof identifies two outside dominators and uses the new palette as a common list subset. The cycle proof repeats the same graph construction; only the proof of the bound on the merged degree is specific to the configuration.",
+      "basis_summary": "The paper first compares explicit neighborhoods with degrees to bound the size of the high parts and qualify the overweight-set estimate. It then uses equality of the neighborhood counts and the location of X for the final two clauses.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "SmallLowDegreePalette closed directly. Advance to BaseCliqueOutsidePositive, which now has its arithmetic and overlap prerequisites and whose proof can establish the endpoint-identification construction also needed by CycleCommonPalette.",
-    "request_id": 204,
+    "reason": "BaseCliqueOutsidePositive and the shared identification lemma closed without deferred obligations. Advance to EssentialCycleBounds, the common prerequisite of the cycle palette and list estimates.",
+    "request_id": 208,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -93,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_204_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_208_decision.context.json"
 }

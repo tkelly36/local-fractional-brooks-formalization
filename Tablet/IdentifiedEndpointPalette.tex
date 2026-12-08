@@ -1,0 +1,33 @@
+\begin{lemma}
+Let $(G,f)$ be a minimum counterexample, and let $S\subseteq V(G)$ omit two
+distinct nonadjacent vertices $u,w$. Write $N=S\cap(N_G(u)\cup N_G(w))$.
+For every rational $M\ge |N|+1/2$, there is an exact $f$-coloring $\phi$
+of $G[S]$ and a Lebesgue measurable set $C\subseteq L_\phi(u)\cap L_\phi(w)$
+of measure $(1/2)/M$.
+\end{lemma}
+\begin{proof}
+Adjoin to $G[S]$ one vertex $z$ with neighborhood $N$, obtaining a graph $H$.
+It has fewer vertices than $G$: map the survivors to themselves and $z$ to $u$;
+the resulting injection misses $w$. At each survivor $x$, its neighbors in
+$H$ inject into its neighbors in $G$. Keep the surviving neighbors fixed and,
+if $z$ is a neighbor, map it to $u$ if $x$ sees $u$ and to $w$ otherwise.
+The new image lies outside $S$, so there is no collision.
+
+Keep $g(x)=f(x)$ on $S$ and put $g(z)=(1/2)/M$. This is a rational demand
+in $[0,1]$ since $M\ge 1/2$. By \noderef{MinimumBrooksCounterexample}
+the pair $(G,f)$ satisfies \noderef{AdmissibleBrooksDemand}. The degree
+bound for each survivor therefore holds in $H$ by the injection above, and
+$g(z)\le (1/2)/(d_H(z)+1/2)$ by the bound on $M$.
+A clique avoiding $z$ has its old edges and demands, hence has total demand
+at most one. In a clique containing $z$ and $k$ other vertices, each
+member has degree at least $k$. Its total demand is thus at most
+$k/(k+1/2)+(1/2)/(k+1/2)=1$. These are all the conditions of
+\noderef{AdmissibleBrooksDemand}. The smaller graph clause of
+\noderef{MinimumBrooksCounterexample} gives a coloring for $g$; apply
+\noderef{TrimFractionalColoring} to make its measures exact. Restrict this
+coloring to $S$ and take $C$ to be the palette of $z$. By
+\noderef{FractionalColoring}, $C$ is measurable, is contained in $[0,1]$,
+and misses every surviving palette at a neighbor of $u$ or $w$.
+By \noderef{AvailablePalette} it lies in both lists, and its exact
+measure is $g(z)$ as required.
+\end{proof}

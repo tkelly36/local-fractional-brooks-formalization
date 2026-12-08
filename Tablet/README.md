@@ -11,7 +11,7 @@
 | BaseCliqueIncidences | proof | Incidences at a base clique | closed |
 | BaseCliqueListDeficit | proof | Large individual lists and a deficient union | closed |
 | BaseCliqueNeighbors | definition | Two kinds of outside neighbors, Section 2 | closed |
-| BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | open |
+| BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | closed |
 | BaseCliqueOvercoloring | proof | An exact overcoloring of the complement | closed |
 | BaseCliqueSize | proof | Lower bound on the base-clique size | closed |
 | BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | open |
@@ -34,6 +34,7 @@
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
 | GlueFractionalColoring | proof | Gluing across the available lists | closed |
+| IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
@@ -69,4 +70,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 52/64 closed
+**Summary:** 54/65 closed
