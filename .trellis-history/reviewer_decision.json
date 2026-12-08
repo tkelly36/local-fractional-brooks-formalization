@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "FinishingInequality passed Sound. The held target ExistsOptimizedReduction is dispatchable for its first Sound check; no worker assignment or evidence reset is warranted.",
-    "comments": "Check both directions of the feasible-array characterization. Each row must be realized by disjoint measurable pieces inside its original palette cell, including the null remainder assigned to the empty retained pattern. Check that the marginals give exact demands and that pointwise containment preserves literal edge disjointness. Verify the two list objectives from the retained patterns and that the secondary maximum is attained on the compact set of primary maximizers.",
+    "reason": "ExistsOptimizedReduction passed Sound. BaseCliqueStructuralBounds is the held target and is dispatchable for its first Sound check, with no worker assignment or reset warranted.",
+    "comments": "Check the incidence and clique-size hypotheses, then the extraction and classification for a vertex u in U with at least ell neighbors in K. The classified parts give ell <= |V_0| = |V_2| <= ell and 2|V_0| = delta. When ell = 1, use nonemptiness of K and the incidence count to produce such a u, so the same equality contradicts delta >= 3. Treat ell > 0 and delta >= 3 as hypotheses of this node, not claims it must prove.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "ExistsOptimizedReduction"
+      "BaseCliqueStructuralBounds"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,14 +17,14 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 824,
-        "end_line": 831,
-        "reason": "Definition of optimized reduction and compact-polytope justification of attainment."
+        "start_line": 812,
+        "end_line": 814,
+        "reason": "The final base-clique structural argument from extraction and classification."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper first maximizes the measure of the union of the available lists, then their total measure among first-stage maximizers. Both are linear in the masses of the retained membership patterns inside each original cell. The tablet makes the compact feasible set and realization of its maximizing array explicit, so the proof must produce an actual exact reduction, not just a supremum."
+      "basis_summary": "The paper uses the clique-size bound for the upper bound on ell. If the largest outside neighbor count is at least ell, the extracted blowup forces that count to equal the size of V_2, which is at most ell, and both equal delta/2. The same equality excludes ell = 1 after the separate positive-ell and minimum-degree lemmas. The tablet uses the pointwise version of that argument."
     }
   },
   "response": {
@@ -36,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check both directions of the feasible-array characterization. Each row must be realized by disjoint measurable pieces inside its original palette cell, including the null remainder assigned to the empty retained pattern. Check that the marginals give exact demands and that pointwise containment preserves literal edge disjointness. Verify the two list objectives from the retained patterns and that the secondary maximum is attained on the compact set of primary maximizers.",
+    "comments": "Check the incidence and clique-size hypotheses, then the extraction and classification for a vertex u in U with at least ell neighbors in K. The classified parts give ell <= |V_0| = |V_2| <= ell and 2|V_0| = delta. When ell = 1, use nonemptiness of K and the incidence count to produce such a u, so the same equality contradicts delta >= 3. Treat ell > 0 and delta >= 3 as hypotheses of this node, not claims it must prove.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 54,
+    "cycle": 55,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -53,20 +53,20 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 831,
-        "reason": "Definition of optimized reduction and compact-polytope justification of attainment.",
-        "start_line": 824
+        "end_line": 814,
+        "reason": "The final base-clique structural argument from extraction and classification.",
+        "start_line": 812
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper first maximizes the measure of the union of the available lists, then their total measure among first-stage maximizers. Both are linear in the masses of the retained membership patterns inside each original cell. The tablet makes the compact feasible set and realization of its maximizing array explicit, so the proof must produce an actual exact reduction, not just a supremum.",
+      "basis_summary": "The paper uses the clique-size bound for the upper bound on ell. If the largest outside neighbor count is at least ell, the extracted blowup forces that count to equal the size of V_2, which is at most ell, and both equal delta/2. The same equality excludes ell = 1 after the separate positive-ell and minimum-degree lemmas. The tablet uses the pointwise version of that argument.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "FinishingInequality passed Sound. The held target ExistsOptimizedReduction is dispatchable for its first Sound check; no worker assignment or evidence reset is warranted.",
-    "request_id": 136,
+    "reason": "ExistsOptimizedReduction passed Sound. BaseCliqueStructuralBounds is the held target and is dispatchable for its first Sound check, with no worker assignment or reset warranted.",
+    "request_id": 138,
     "request_sound_verifier_nodes": [
-      "ExistsOptimizedReduction"
+      "BaseCliqueStructuralBounds"
     ],
     "reset": "None",
     "reset_blockers": [],
@@ -76,5 +76,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_136_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_138_decision.context.json"
 }
