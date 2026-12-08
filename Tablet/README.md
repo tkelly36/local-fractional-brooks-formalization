@@ -16,7 +16,7 @@
 | BaseCliqueSize | proof | Lower bound on the base-clique size | open |
 | BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | open |
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | open |
-| ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | open |
+| ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | open |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | open |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 26/60 closed
+**Summary:** 27/60 closed

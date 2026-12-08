@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "InducedAdmissibleBrooksDemand closed directly without new obligations. ClosedNeighborhoodDemand now has no open proof prerequisites and is the next step in the minimum-counterexample argument.",
-    "comments": "Close the proof body of ClosedNeighborhoodDemand using the existing nodes. Delete v and use Fintype.card_subtype_lt with v as the excluded witness. Apply restriction admissibility and minimality, then trim the smaller coloring to exact demand before applying AvailablePaletteMeasure. Reindex the filtered neighbor finset on the subtype by mapping Subtype.val: membership is adjacency, and looplessness puts every neighbor in V minus {v}. Rewrite the masses by exactness and cast the rational demand inequality to the reals. On the singleton uncolored side use the entire available palette, with no adjacency cases, then apply GlueFractionalColoring to contradict uncolorability. Preserve the statement, TeX, and imports; no new node is needed.",
+    "reason": "ClosedNeighborhoodDemand closed by the one-vertex extension argument without new obligations. NoSimplicialVertex now has all prerequisites closed and is the remaining prerequisite for TightBrooksCounterexample.",
+    "comments": "Close the Lean proof body of NoSimplicialVertex. Obtain Nonempty V because an empty vertex type gives a vacuous fractional coloring (use empty palettes). For the clique contradiction, use insert v (G.neighborFinset v) with the admissible clique bound and rewrite the sum using Finset.sum_insert and looplessness, then contradict ClosedNeighborhoodDemand. For the minimum degree, show that degree at most one makes the neighbor set subsingleton via Finset.card_le_one_iff_subsingleton and coe_neighborFinset. That set is a clique, and inserting v preserves cliquehood by adjacency to all neighbors. Finish with le_minDegree_of_forall_le_degree. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "ClosedNeighborhoodDemand",
-    "next_active_coarse": "ClosedNeighborhoodDemand",
+    "next_active": "NoSimplicialVertex",
+    "next_active_coarse": "NoSimplicialVertex",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 236,
-        "end_line": 244,
-        "reason": "The paper's closed-neighborhood demand proposition and one-vertex extension proof."
+        "start_line": 246,
+        "end_line": 253,
+        "reason": "The paper rules out simplicial vertices using the strict closed-neighborhood demand bound and deduces minimum degree at least two."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper rules out a closed-neighborhood demand sum at most one by coloring G minus v by minimality and assigning v its available list. The closed support nodes now provide admissibility of the restriction, exact masses, the available-list bound, and gluing."
+      "basis_summary": "A simplicial closed neighborhood is a clique, so its demand sum is at most one, contrary to the newly closed strict bound. Degree zero or one makes the closed neighborhood a clique, giving the minimum-degree corollary."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the proof body of ClosedNeighborhoodDemand using the existing nodes. Delete v and use Fintype.card_subtype_lt with v as the excluded witness. Apply restriction admissibility and minimality, then trim the smaller coloring to exact demand before applying AvailablePaletteMeasure. Reindex the filtered neighbor finset on the subtype by mapping Subtype.val: membership is adjacency, and looplessness puts every neighbor in V minus {v}. Rewrite the masses by exactness and cast the rational demand inequality to the reals. On the singleton uncolored side use the entire available palette, with no adjacency cases, then apply GlueFractionalColoring to contradict uncolorability. Preserve the statement, TeX, and imports; no new node is needed.",
+    "comments": "Close the Lean proof body of NoSimplicialVertex. Obtain Nonempty V because an empty vertex type gives a vacuous fractional coloring (use empty palettes). For the clique contradiction, use insert v (G.neighborFinset v) with the admissible clique bound and rewrite the sum using Finset.sum_insert and looplessness, then contradict ClosedNeighborhoodDemand. For the minimum degree, show that degree at most one makes the neighbor set subsingleton via Finset.card_le_one_iff_subsingleton and coe_neighborFinset. That set is a clique, and inserting v preserves cliquehood by adjacency to all neighbors. Finish with le_minDegree_of_forall_le_degree. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 61,
+    "cycle": 62,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "ClosedNeighborhoodDemand",
-    "next_active_coarse": "ClosedNeighborhoodDemand",
+    "next_active": "NoSimplicialVertex",
+    "next_active_coarse": "NoSimplicialVertex",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 244,
-        "reason": "The paper's closed-neighborhood demand proposition and one-vertex extension proof.",
-        "start_line": 236
+        "end_line": 253,
+        "reason": "The paper rules out simplicial vertices using the strict closed-neighborhood demand bound and deduces minimum degree at least two.",
+        "start_line": 246
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper rules out a closed-neighborhood demand sum at most one by coloring G minus v by minimality and assigning v its available list. The closed support nodes now provide admissibility of the restriction, exact masses, the available-list bound, and gluing.",
+      "basis_summary": "A simplicial closed neighborhood is a clique, so its demand sum is at most one, contrary to the newly closed strict bound. Degree zero or one makes the closed neighborhood a clique, giving the minimum-degree corollary.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "InducedAdmissibleBrooksDemand closed directly without new obligations. ClosedNeighborhoodDemand now has no open proof prerequisites and is the next step in the minimum-counterexample argument.",
-    "request_id": 151,
+    "reason": "ClosedNeighborhoodDemand closed by the one-vertex extension argument without new obligations. NoSimplicialVertex now has all prerequisites closed and is the remaining prerequisite for TightBrooksCounterexample.",
+    "request_id": 153,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_151_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_153_decision.context.json"
 }
