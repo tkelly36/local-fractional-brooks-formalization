@@ -37,7 +37,8 @@
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
-| LostColorAverage | proof | Corrected strict lost-color average | open |
+| LostColorAverage | proof | Corrected strict lost-color average | closed |
+| LostMassListBound | proof | - | closed |
 | LostPaletteSpecial | proof | Lost color is special up to measure zero | closed |
 | LostPalettesDisjoint | proof | Lost colors intersect only in measure zero | closed |
 | MeasurableHall | proof | Fractional Hall selection on measurable lists | closed |
@@ -66,4 +67,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 42/61 closed
+**Summary:** 44/62 closed

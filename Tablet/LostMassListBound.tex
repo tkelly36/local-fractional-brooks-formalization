@@ -1,0 +1,35 @@
+\begin{lemma}
+Let $(G,f)$ be a minimum counterexample as in \noderef{MinimumBrooksCounterexample}
+with $f(u)=1/(d_G(u)+1/2)$ for every vertex. Let $K$ be a base clique
+as in \noderef{BaseClique}, let $U$ be the partially
+adjacent outside neighbors from \noderef{BaseCliqueNeighbors}, and let
+$\phi$ be an optimized reduction for $f|_{G-K}$ of a fractional
+coloring $\psi$ of $G-K$. For every $v\in K$,
+\[
+ \mu(L_\phi(v))+
+ \sum_{u\in U\setminus N_G(v)}(\mu(\psi(u))-f(u))
+ \leq \mu\!\left(\bigcup_{w\in K}L_\phi(w)\right).
+\]
+\end{lemma}
+\begin{proof}
+Write $L=\bigcup_{w\in K}L_\phi(w)$ and $D_u=\psi(u)\setminus\phi(u)$.
+The palettes are measurable by \noderef{FractionalColoring}, and the
+lists are measurable by \noderef{AvailablePaletteMeasure}.
+By \noderef{OptimizedReduction}, $\phi(u)\subseteq\psi(u)$ has measure
+$f(u)$, so $\mu(D_u)=\mu(\psi(u))-f(u)$. Fix $v\in K$. For each
+$u\in U\setminus N_G(v)$, let $B_u$ be $D_u$ intersected with the
+special palette of $u$. This palette is measurable by its definition
+in \noderef{SpecialPalette} as a difference of finite unions of lists.
+Since $u$ has a neighbor in $K$ by \noderef{BaseCliqueNeighbors},
+\noderef{LostPaletteSpecial} gives $\mu(D_u\setminus B_u)=0$. Thus
+$\mu(B_u)=\mu(D_u)$. Every point of $B_u$ belongs to a list at a
+neighbor of $u$ in $K$ and to no list at a nonneighbor of $u$ in $K$,
+by \noderef{SpecialPalette}. In particular $B_u\subseteq L\setminus
+L_\phi(v)$. Distinct $B_u,B_w$ have null intersection since they lie
+in $D_u,D_w$, whose intersection is null by \noderef{LostPalettesDisjoint}.
+The measure of their finite union is therefore the sum of their
+measures. This sum is at most $\mu(L\setminus L_\phi(v))=
+\mu(L)-\mu(L_\phi(v))$, since $v\in K$ and every list is contained
+in $[0,1]$ by \noderef{AvailablePalette}.
+Rearranging gives the claim.
+\end{proof}

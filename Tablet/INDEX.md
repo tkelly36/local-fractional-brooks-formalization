@@ -35,7 +35,8 @@
 | InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
 | LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueIncidences, BaseCliqueOutsidePositive, BaseCliqueStructuralBounds, BaseCliqueThroughVertex, Demand, FinishingInequality, FractionalColoring, LostColorAverage, MinimumDegreeThree, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
-| LostColorAverage | lemma | proof | open | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostPalettesDisjoint |
+| LostColorAverage | lemma | proof | closed | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostMassListBound, LostPalettesDisjoint |
+| LostMassListBound | lemma | proof | closed | - | - | BaseCliqueNeighbors, LostPalettesDisjoint |
 | LostPaletteSpecial | lemma | proof | closed | - | Lost color is special up to measure zero | OptimizedReduction, SpecialPalette, SwitchablePalettePositive |
 | LostPalettesDisjoint | lemma | proof | closed | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
 | MeasurableHall | lemma | proof | closed | - | Fractional Hall selection on measurable lists | ExactPaletteSubset, PaletteCellPartition |
@@ -65,4 +66,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 61 nodes | **Closed:** 42 | **Open:** 19
+**Total:** 62 nodes | **Closed:** 44 | **Open:** 18
