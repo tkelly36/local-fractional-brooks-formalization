@@ -1,6 +1,5 @@
 import Tablet.EssentialCycleRestriction
 import Tablet.MinimumNeighborDegree
-import Tablet.OverweightSetLowDegreeCount
 
 open scoped Classical
 
@@ -123,13 +122,58 @@ theorem EssentialCycleBounds {V : Type*} [Fintype V] {G : SimpleGraph V} {f : De
   have memLow (x : V) : x ∈ X ↔ x ∈ T ∧ G.degree x = T.card - 1 := by
     rw [low, Finset.mem_filter]
   have hXT : X ⊆ T := fun x hx ↦ ((memLow x).mp hx).1
-  have half : T.card ≤ 2 * X.card := by
-    rw [low]
-    exact OverweightSetLowDegreeCount h.admissible T mass near
   have high (x : V) (hx : x ∈ T) (hx' : x ∉ X) : T.card ≤ G.degree x := by
     have hne : G.degree x ≠ T.card - 1 := fun e ↦ hx' ((memLow x).mpr ⟨hx, e⟩)
     have := near x hx
     omega
+  have half : T.card ≤ 2 * X.card := by
+    let H := T \ X
+    let n : ℚ := T.card
+    let a : ℚ := n - 1 / 2
+    have hn : (1 : ℚ) ≤ n := by
+      dsimp only [n]
+      exact_mod_cast (show 1 ≤ T.card by omega)
+    have ha : 0 < a := by dsimp [a]; linarith only [hn]
+    have hb : 0 < a + 1 := by positivity
+    have cap (S : Finset V) (d : ℚ) (hd : 0 < d)
+        (hS : ∀ x ∈ S, d ≤ (G.degree x : ℚ) + 1 / 2) : S.sum f.val ≤ S.card / d := by
+      calc
+        S.sum f.val ≤ S.sum (fun _ ↦ 1 / d) := Finset.sum_le_sum fun x hx ↦
+          (h.admissible.1 x).trans (one_div_le_one_div_of_le hd (hS x hx))
+        _ = _ := by simp [nsmul_eq_mul, div_eq_mul_inv]
+    have hX := cap X a ha (by
+      intro x hx
+      have hbase := near x (hXT hx)
+      have hsucc : n ≤ (G.degree x : ℚ) + 1 := by
+        dsimp only [n]
+        exact_mod_cast (show T.card ≤ G.degree x + 1 by omega)
+      dsimp [a]
+      linarith only [hsucc])
+    have hH := cap H (a + 1) hb (by
+      intro x hx
+      obtain ⟨hxT, hxX⟩ := Finset.mem_sdiff.mp hx
+      have hxdeg : n ≤ (G.degree x : ℚ) := by
+        dsimp only [n]
+        exact_mod_cast high x hxT hxX
+      dsimp [a]
+      linarith only [hxdeg])
+    have hsplit : H.sum f.val + X.sum f.val = T.sum f.val := Finset.sum_sdiff hXT
+    have hbound : 1 < (H.card : ℚ) / (a + 1) + (X.card : ℚ) / a := by
+      linarith only [mass, hsplit, hH, hX]
+    rw [div_add_div _ _ hb.ne' ha.ne'] at hbound
+    have hmul := (lt_div_iff₀ (mul_pos hb ha)).mp hbound
+    have hcount : (H.card : ℚ) + (X.card : ℚ) = n := by
+      dsimp only [n, H]
+      exact_mod_cast Finset.card_sdiff_add_card_eq_card hXT
+    have hshift : n = a + 1 / 2 := by dsimp [a]; ring
+    rw [hshift] at hcount
+    have hstrict : n - 1 / 2 < 2 * (X.card : ℚ) := by
+      nlinarith only [hmul, congrArg (· * a) hcount, hshift]
+    by_contra! hsmall
+    have hgap : 2 * (X.card : ℚ) + 1 ≤ n := by
+      dsimp only [n]
+      exact_mod_cast (show 2 * X.card + 1 ≤ T.card from hsmall)
+    linarith only [hgap, hstrict]
   refine ⟨lower, upper, half, h02, hU, hW,
     OverweightSetDegreeBound h.admissible T X hXT mass (fun x hx ↦ near x (hXT hx)) high, ?_, ?_⟩
   · intro huX

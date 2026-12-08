@@ -51,7 +51,6 @@
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
 | OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | closed |
-| OverweightSetLowDegreeCount | proof | - | closed |
 | PaletteCell | definition | Palette membership cell | closed |
 | PaletteCellPartition | proof | Finite palette partition | closed |
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
@@ -71,4 +70,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 56/66 closed
+**Summary:** 55/65 closed

@@ -1,57 +1,49 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Uphold the substantiveness failure: the low-degree count is valid but follows from OverweightSetDegreeBound, which EssentialCycleBounds already applies. Remove the redundant helper and preserve the completed coarse proof.",
-    "comments": "Repair only EssentialCycleBounds and OverweightSetLowDegreeCount. Replace the helper call in the local proof of half with the already checked demand-sum calculation for X and T minus X, using the existing mass, near, lower, hXT and high facts as applicable. This follows the paper's count argument and the EssentialCycleBounds TeX proof, so keep that TeX and the protected Lean signature unchanged. Remove the helper import, delete both helper files, and remove or regenerate any index entries. No replacement node is needed. Keep EssentialCycleBounds mechanically closed and keep its pointwise degree-bound application.",
-    "task_blocker_ids": [
-      "nodecorr:node:OverweightSetLowDegreeCount:{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"lean_semantic_closure\":\"486827901ac9552ceb401f38dc41fe80b1255d58720ab9036b6424714a244251\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\"],\"preamble_tex\":\"\"}",
-      "substantiveness:node:OverweightSetLowDegreeCount:{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
-    ],
+    "reason": "EssentialCycleBounds remains closed after the redundant helper was removed, and the blocker surface is clear. Advance to CycleCommonPalette to use the existing identification lemma with the cycle-specific degree budget.",
+    "comments": "Close CycleCommonPalette in local mode using IdentifiedEndpointPalette for the exact survivor coloring and the actual common set C. Let T = P2 union P3 union P4, n = |T|, m = |X|, and take M = max(degree(u)+degree(w)-2*m+1/2, delta+1/2) over the rationals. The work is to bound the union of surviving endpoint neighbors. If the endpoints are not both in X, use the disjoint deleted-neighbor sets P0 union (X intersect P3) for u and {v} union ((X intersect (P2 union P3)).erase w) for w; split on membership of u,w in X to show each deletes at least m, with |P0| >= |P2| and the extra vertex in P2 when u is in X and w is not. Count survivors and deleted neighbors additively before casting. If both endpoints belong to X, the explicit neighborhoods P0 union P3 and {v} union (P2.erase w) union P3 exhaust their degrees n-1 using |P0| = |P2|. Then all surviving neighbors lie in T minus X, and n-m <= delta by the size bounds and integrality. Apply the helper with M, use measure monotonicity for C, and compare to the displayed denominator using n <= 2*m. Do not rebuild the merged graph or introduce another node for the same palette construction.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "EssentialCycleBounds",
-    "next_mode": "restructure",
+    "next_active": "CycleCommonPalette",
+    "next_active_coarse": "CycleCommonPalette",
+    "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
     "must_close_active": true,
-    "authorized_node_ids": [
-      "EssentialCycleBounds",
-      "OverweightSetLowDegreeCount"
-    ],
+    "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 301,
-        "end_line": 314,
-        "reason": "The paper's two-class demand-sum estimate, which can be carried out locally."
+        "start_line": 444,
+        "end_line": 457,
+        "reason": "The merged-degree budget and the two deleted-neighbor counts."
       },
       {
-        "start_line": 415,
-        "end_line": 425,
-        "reason": "The separate pointwise degree bound and its companion half-size calculation for the essential restriction."
+        "start_line": 466,
+        "end_line": 472,
+        "reason": "The both-endpoints case and the transfer from the merged palette to the common list."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper's part (b) uses the half-size count on the actual low-degree filter. EssentialCycleBounds already states that calculation in its proof and carries the stronger pointwise bound separately; no additional standalone count statement is needed."
+      "basis_summary": "The manuscript separates the sum-of-degrees bound from the case where the surviving neighbors all lie in T minus X. The shared identification lemma discharges the admissibility and coloring steps once either count certifies the budget."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [
-      "EssentialCycleBounds",
-      "OverweightSetLowDegreeCount"
-    ],
+    "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Repair only EssentialCycleBounds and OverweightSetLowDegreeCount. Replace the helper call in the local proof of half with the already checked demand-sum calculation for X and T minus X, using the existing mass, near, lower, hXT and high facts as applicable. This follows the paper's count argument and the EssentialCycleBounds TeX proof, so keep that TeX and the protected Lean signature unchanged. Remove the helper import, delete both helper files, and remove or regenerate any index entries. No replacement node is needed. Keep EssentialCycleBounds mechanically closed and keep its pointwise degree-bound application.",
+    "comments": "Close CycleCommonPalette in local mode using IdentifiedEndpointPalette for the exact survivor coloring and the actual common set C. Let T = P2 union P3 union P4, n = |T|, m = |X|, and take M = max(degree(u)+degree(w)-2*m+1/2, delta+1/2) over the rationals. The work is to bound the union of surviving endpoint neighbors. If the endpoints are not both in X, use the disjoint deleted-neighbor sets P0 union (X intersect P3) for u and {v} union ((X intersect (P2 union P3)).erase w) for w; split on membership of u,w in X to show each deletes at least m, with |P0| >= |P2| and the extra vertex in P2 when u is in X and w is not. Count survivors and deleted neighbors additively before casting. If both endpoints belong to X, the explicit neighborhoods P0 union P3 and {v} union (P2.erase w) union P3 exhaust their degrees n-1 using |P0| = |P2|. Then all surviving neighbors lie in T minus X, and n-m <= delta by the size bounds and integrality. Apply the helper with M, use measure monotonicity for C, and compare to the displayed denominator using n <= 2*m. Do not rebuild the merged graph or introduce another node for the same palette construction.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 86,
+    "cycle": 87,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -59,56 +51,37 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "EssentialCycleBounds",
-    "next_active_coarse": null,
-    "next_mode": "Restructure",
+    "next_active": "CycleCommonPalette",
+    "next_active_coarse": "CycleCommonPalette",
+    "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 314,
-        "reason": "The paper's two-class demand-sum estimate, which can be carried out locally.",
-        "start_line": 301
+        "end_line": 457,
+        "reason": "The merged-degree budget and the two deleted-neighbor counts.",
+        "start_line": 444
       },
       {
-        "end_line": 425,
-        "reason": "The separate pointwise degree bound and its companion half-size calculation for the essential restriction.",
-        "start_line": 415
+        "end_line": 472,
+        "reason": "The both-endpoints case and the transfer from the merged palette to the common list.",
+        "start_line": 466
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper's part (b) uses the half-size count on the actual low-degree filter. EssentialCycleBounds already states that calculation in its proof and carries the stronger pointwise bound separately; no additional standalone count statement is needed.",
+      "basis_summary": "The manuscript separates the sum-of-degrees bound from the case where the surviving neighbors all lie in T minus X. The shared identification lemma discharges the admissibility and coloring steps once either count certifies the budget.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Uphold the substantiveness failure: the low-degree count is valid but follows from OverweightSetDegreeBound, which EssentialCycleBounds already applies. Remove the redundant helper and preserve the completed coarse proof.",
-    "request_id": 211,
+    "reason": "EssentialCycleBounds remains closed after the redundant helper was removed, and the blocker surface is clear. Advance to CycleCommonPalette to use the existing identification lemma with the cycle-specific degree budget.",
+    "request_id": 213,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"lean_semantic_closure\":\"486827901ac9552ceb401f38dc41fe80b1255d58720ab9036b6424714a244251\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\"],\"preamble_tex\":\"\"}",
-        "kind": "NodeCorr",
-        "object": {
-          "node": "OverweightSetLowDegreeCount",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "OverweightSetLowDegreeCount",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_211_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_213_decision.context.json"
 }

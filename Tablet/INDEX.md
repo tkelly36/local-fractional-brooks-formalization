@@ -22,7 +22,7 @@
 | DangerousCycleClassification | lemma | proof | open | - | Classification of dangerous five-cycle blowups | CycleCommonPalette, CyclePartTwoList, FirstCycleEndpointList, SecondCycleEndpointList, SinkCliqueOverlap, SkewTurtle |
 | DegreeTwoInTurtle | lemma | proof | open | - | Every degree-two vertex lies in the low-degree pair of a turtle | BaseCliqueOutsidePositive, DangerousCycleClassification, ExtractDangerousCycleBlowup, GlueColoringsOnClique |
 | Demand | definition | definition | closed | - | Demand function, Definition 1.1 | Preamble |
-| EssentialCycleBounds | lemma | proof | closed | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree, OverweightSetLowDegreeCount |
+| EssentialCycleBounds | lemma | proof | closed | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree |
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
 | ExistsOptimizedReduction | lemma | proof | closed | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, RealizeReductionMasses, TrimFractionalColoring |
@@ -49,7 +49,6 @@
 | OptimizedReduction | definition | definition | closed | - | Optimized reduction, Section 6 | AvailablePalette, Demand |
 | OvercoloringDemand | definition | definition | closed | - | Demand for overcoloring, Section 6 | Preamble |
 | OverweightSetDegreeBound | lemma | proof | closed | - | Degree bound from an overweight vertex set | AdmissibleBrooksDemand |
-| OverweightSetLowDegreeCount | lemma | proof | closed | - | - | AdmissibleBrooksDemand |
 | PaletteCell | definition | definition | closed | - | Palette membership cell | Preamble |
 | PaletteCellPartition | lemma | proof | closed | - | Finite palette partition | PaletteCell |
 | Preamble | preamble | preamble | closed | - | - | - |
@@ -70,4 +69,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 66 nodes | **Closed:** 56 | **Open:** 10
+**Total:** 65 nodes | **Closed:** 55 | **Open:** 10
