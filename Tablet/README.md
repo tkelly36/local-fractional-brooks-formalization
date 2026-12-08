@@ -6,7 +6,7 @@
 |------|------|-------|--------|
 | AdmissibleBrooksDemand | definition | Admissibility for the counterexample argument | closed |
 | AvailablePalette | definition | Available palette, Section 3.1 | closed |
-| AvailablePaletteMeasure | proof | Measure of an available palette | open |
+| AvailablePaletteMeasure | proof | Measure of an available palette | closed |
 | BaseClique | definition | Base clique, Section 2 | closed |
 | BaseCliqueIncidences | proof | Incidences at a base clique | open |
 | BaseCliqueListDeficit | proof | Large individual lists and a deficient union | open |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 24/60 closed
+**Summary:** 25/60 closed

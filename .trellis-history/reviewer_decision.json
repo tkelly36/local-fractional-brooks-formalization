@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "AvailablePaletteMeasure has no open proof prerequisites and is the most widely used open node in the import DAG. Its finite-union measure argument is tractable in one local burst.",
-    "comments": "Close only the Lean proof body of AvailablePaletteMeasure, preserving its signature, imports, and TeX. Unfold AvailablePalette and identify its excluded union with the union over the finset of adjacent vertices of S. Use the coloring fields to show that this union is null-measurable and contained in [0,1]. Apply measureReal_inter_add_sdiff\u2080 to the unit interval and the excluded union, using finite volume and the containment, then apply measureReal_biUnion_finset_le to obtain the bound. These steps can be local facts; no new node is needed.",
+    "reason": "AvailablePaletteMeasure closed directly without new obligations. InducedAdmissibleBrooksDemand has no open proof prerequisites, and its closure makes ClosedNeighborhoodDemand ready to formalize using the new palette bound.",
+    "comments": "Close the Lean proof body of InducedAdmissibleBrooksDemand without new nodes. For the vertex bound, the subtype graph embedding induces an injection on neighbor sets; compare their cardinalities, then use positivity and reciprocal antitonicity over the rationals. For the clique bound, map the Finset along the subtype embedding, use SimpleGraph.isClique_induce_iff, and transport the demand sum with Finset.sum_map. Preserve the statement, TeX, and imports.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "AvailablePaletteMeasure",
-    "next_active_coarse": "AvailablePaletteMeasure",
+    "next_active": "InducedAdmissibleBrooksDemand",
+    "next_active_coarse": "InducedAdmissibleBrooksDemand",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 206,
-        "end_line": 213,
-        "reason": "Available lists are complements of the colors seen from colored neighbors; the sum of their masses bounds the excluded mass."
+        "start_line": 242,
+        "end_line": 244,
+        "reason": "The closed-neighborhood argument applies minimality to the restricted demand on the graph with one vertex deleted."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 3.1 defines the available list as [0,1] minus the union of colored-neighbor palettes and uses the sum of the neighbor demands to bound the seen mass for an exact coloring. This node formalizes the same measure step using actual palette masses, without needing exact demands."
+      "basis_summary": "The paper colors G minus v by minimality and then uses the available list to restore v. Restriction admissibility justifies that first step, independently of the already formalized palette bound."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close only the Lean proof body of AvailablePaletteMeasure, preserving its signature, imports, and TeX. Unfold AvailablePalette and identify its excluded union with the union over the finset of adjacent vertices of S. Use the coloring fields to show that this union is null-measurable and contained in [0,1]. Apply measureReal_inter_add_sdiff\u2080 to the unit interval and the excluded union, using finite volume and the containment, then apply measureReal_biUnion_finset_le to obtain the bound. These steps can be local facts; no new node is needed.",
+    "comments": "Close the Lean proof body of InducedAdmissibleBrooksDemand without new nodes. For the vertex bound, the subtype graph embedding induces an injection on neighbor sets; compare their cardinalities, then use positivity and reciprocal antitonicity over the rationals. For the clique bound, map the Finset along the subtype embedding, use SimpleGraph.isClique_induce_iff, and transport the demand sum with Finset.sum_map. Preserve the statement, TeX, and imports.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 59,
+    "cycle": 60,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "AvailablePaletteMeasure",
-    "next_active_coarse": "AvailablePaletteMeasure",
+    "next_active": "InducedAdmissibleBrooksDemand",
+    "next_active_coarse": "InducedAdmissibleBrooksDemand",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 213,
-        "reason": "Available lists are complements of the colors seen from colored neighbors; the sum of their masses bounds the excluded mass.",
-        "start_line": 206
+        "end_line": 244,
+        "reason": "The closed-neighborhood argument applies minimality to the restricted demand on the graph with one vertex deleted.",
+        "start_line": 242
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 3.1 defines the available list as [0,1] minus the union of colored-neighbor palettes and uses the sum of the neighbor demands to bound the seen mass for an exact coloring. This node formalizes the same measure step using actual palette masses, without needing exact demands.",
+      "basis_summary": "The paper colors G minus v by minimality and then uses the available list to restore v. Restriction admissibility justifies that first step, independently of the already formalized palette bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "AvailablePaletteMeasure has no open proof prerequisites and is the most widely used open node in the import DAG. Its finite-union measure argument is tractable in one local burst.",
-    "request_id": 147,
+    "reason": "AvailablePaletteMeasure closed directly without new obligations. InducedAdmissibleBrooksDemand has no open proof prerequisites, and its closure makes ClosedNeighborhoodDemand ready to formalize using the new palette bound.",
+    "request_id": 149,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_147_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_149_decision.context.json"
 }

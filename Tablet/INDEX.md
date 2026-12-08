@@ -4,7 +4,7 @@
 |------|-----|------|--------|--------|-------|---------|
 | AdmissibleBrooksDemand | definition | definition | closed | - | Admissibility for the counterexample argument | Demand |
 | AvailablePalette | definition | definition | closed | - | Available palette, Section 3.1 | FractionalColoring |
-| AvailablePaletteMeasure | lemma | proof | open | - | Measure of an available palette | AvailablePalette |
+| AvailablePaletteMeasure | lemma | proof | closed | - | Measure of an available palette | AvailablePalette |
 | BaseClique | definition | definition | closed | - | Base clique, Section 2 | Preamble |
 | BaseCliqueIncidences | lemma | proof | open | - | Incidences at a base clique | BaseClique, BaseCliqueNeighbors |
 | BaseCliqueListDeficit | lemma | proof | open | - | Large individual lists and a deficient union | BaseCliqueThroughVertex, MeasurableHall |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 24 | **Open:** 36
+**Total:** 60 nodes | **Closed:** 25 | **Open:** 35
