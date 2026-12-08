@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ThreeVertexListExtension closed directly without new obligations. BaseCliqueThroughVertex now has all proof prerequisites closed and turns the path extension into the unique base clique needed downstream.",
-    "comments": "Close the Lean proof body of BaseCliqueThroughVertex. For nonadjacent minimum-degree neighbors u,w of v, delete {u,v,w}; reuse the restriction, smaller-order coloring, and exact trimming pattern from the ClosedNeighborhoodDemand proof. With a = 1/(minDegree + 1/2), use admissibility and degree monotonicity to bound all demands by a, without assuming tightness. In AvailablePaletteMeasure, map the filtered neighbor finset back to V; adjoining the known deleted neighbors gives cardinality plus one at each endpoint and plus two at the middle, bounded by the original degree. This avoids relying on truncated subtraction. Use a*(minDegree + 1/2) = 1 to get the three list bounds. Index the deleted subtype by Fin 3, carry the chosen palettes back, and check edges using adjacency to v and nonadjacency of u,w before gluing. Finish with the fact that any minimum-degree clique containing v is contained in the canonical K; it yields both maximality and uniqueness. Preserve the vetted statement, TeX, and imports; keep proof bookkeeping local.",
+    "reason": "BaseCliqueThroughVertex closed directly without new nodes. BaseCliqueListDeficit now has all prerequisites closed and supplies the strict full-clique bound used in the lost-color argument.",
+    "comments": "Close the Lean proof body of BaseCliqueListDeficit. Use the canonical base clique through v in K to rule out outside neighbors of degree minDegree. For the palette estimate, map the filtered subtype neighbors back into G.neighborFinset v; the inside neighbors are K.erase v, so reindex and count the outside neighbors before casting to the reals. Exactness and the tight-demand formula bound each outside palette by 1/(delta+3/2). For Hall, work on the subtype of uncolored vertices and separate empty, nonempty proper, and full subsets. In each nonempty proper subset one list suffices: its bound is at least (k-1/2)/(delta+1/2), whereas the subset has at most k-1 vertices. Use subset-of-[0,1] for finite volume in measure comparisons. If the full union also meets demand, apply MeasurableHall and GlueFractionalColoring to contradict uncolorability. Keep the signature, TeX, and imports unchanged, and keep bookkeeping local.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueThroughVertex",
-    "next_active_coarse": "BaseCliqueThroughVertex",
+    "next_active": "BaseCliqueListDeficit",
+    "next_active_coarse": "BaseCliqueListDeficit",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 700,
-        "end_line": 712,
-        "reason": "Exclude a path of three minimum-degree vertices, then deduce the unique base clique through each minimum-degree vertex."
+        "start_line": 835,
+        "end_line": 848,
+        "reason": "The paper bounds each available list and identifies the full base clique as the only possible Hall obstruction."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper deletes an induced three-vertex path with minimum-degree vertices, bounds its available lists using the neighbors removed, and extends the coloring to contradict minimality. Its uniqueness conclusion follows because the canonical clique contains every minimum-degree clique through the given vertex."
+      "basis_summary": "The paper's estimate on the color seen from outside K gives the individual list bound at epsilon = 1/2. Those individual bounds certify the proper subsets, so nonextendibility forces a strict deficit for the full clique."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of BaseCliqueThroughVertex. For nonadjacent minimum-degree neighbors u,w of v, delete {u,v,w}; reuse the restriction, smaller-order coloring, and exact trimming pattern from the ClosedNeighborhoodDemand proof. With a = 1/(minDegree + 1/2), use admissibility and degree monotonicity to bound all demands by a, without assuming tightness. In AvailablePaletteMeasure, map the filtered neighbor finset back to V; adjoining the known deleted neighbors gives cardinality plus one at each endpoint and plus two at the middle, bounded by the original degree. This avoids relying on truncated subtraction. Use a*(minDegree + 1/2) = 1 to get the three list bounds. Index the deleted subtype by Fin 3, carry the chosen palettes back, and check edges using adjacency to v and nonadjacency of u,w before gluing. Finish with the fact that any minimum-degree clique containing v is contained in the canonical K; it yields both maximality and uniqueness. Preserve the vetted statement, TeX, and imports; keep proof bookkeeping local.",
+    "comments": "Close the Lean proof body of BaseCliqueListDeficit. Use the canonical base clique through v in K to rule out outside neighbors of degree minDegree. For the palette estimate, map the filtered subtype neighbors back into G.neighborFinset v; the inside neighbors are K.erase v, so reindex and count the outside neighbors before casting to the reals. Exactness and the tight-demand formula bound each outside palette by 1/(delta+3/2). For Hall, work on the subtype of uncolored vertices and separate empty, nonempty proper, and full subsets. In each nonempty proper subset one list suffices: its bound is at least (k-1/2)/(delta+1/2), whereas the subset has at most k-1 vertices. Use subset-of-[0,1] for finite volume in measure comparisons. If the full union also meets demand, apply MeasurableHall and GlueFractionalColoring to contradict uncolorability. Keep the signature, TeX, and imports unchanged, and keep bookkeeping local.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 67,
+    "cycle": 68,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueThroughVertex",
-    "next_active_coarse": "BaseCliqueThroughVertex",
+    "next_active": "BaseCliqueListDeficit",
+    "next_active_coarse": "BaseCliqueListDeficit",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 712,
-        "reason": "Exclude a path of three minimum-degree vertices, then deduce the unique base clique through each minimum-degree vertex.",
-        "start_line": 700
+        "end_line": 848,
+        "reason": "The paper bounds each available list and identifies the full base clique as the only possible Hall obstruction.",
+        "start_line": 835
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper deletes an induced three-vertex path with minimum-degree vertices, bounds its available lists using the neighbors removed, and extends the coloring to contradict minimality. Its uniqueness conclusion follows because the canonical clique contains every minimum-degree clique through the given vertex.",
+      "basis_summary": "The paper's estimate on the color seen from outside K gives the individual list bound at epsilon = 1/2. Those individual bounds certify the proper subsets, so nonextendibility forces a strict deficit for the full clique.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ThreeVertexListExtension closed directly without new obligations. BaseCliqueThroughVertex now has all proof prerequisites closed and turns the path extension into the unique base clique needed downstream.",
-    "request_id": 164,
+    "reason": "BaseCliqueThroughVertex closed directly without new nodes. BaseCliqueListDeficit now has all prerequisites closed and supplies the strict full-clique bound used in the lost-color argument.",
+    "request_id": 166,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_164_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_166_decision.context.json"
 }
