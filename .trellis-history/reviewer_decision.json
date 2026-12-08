@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "EssentialCycleBounds remains closed after the redundant helper was removed, and the blocker surface is clear. Advance to CycleCommonPalette to use the existing identification lemma with the cycle-specific degree budget.",
-    "comments": "Close CycleCommonPalette in local mode using IdentifiedEndpointPalette for the exact survivor coloring and the actual common set C. Let T = P2 union P3 union P4, n = |T|, m = |X|, and take M = max(degree(u)+degree(w)-2*m+1/2, delta+1/2) over the rationals. The work is to bound the union of surviving endpoint neighbors. If the endpoints are not both in X, use the disjoint deleted-neighbor sets P0 union (X intersect P3) for u and {v} union ((X intersect (P2 union P3)).erase w) for w; split on membership of u,w in X to show each deletes at least m, with |P0| >= |P2| and the extra vertex in P2 when u is in X and w is not. Count survivors and deleted neighbors additively before casting. If both endpoints belong to X, the explicit neighborhoods P0 union P3 and {v} union (P2.erase w) union P3 exhaust their degrees n-1 using |P0| = |P2|. Then all surviving neighbors lie in T minus X, and n-m <= delta by the size bounds and integrality. Apply the helper with M, use measure monotonicity for C, and compare to the displayed denominator using n <= 2*m. Do not rebuild the merged graph or introduce another node for the same palette construction.",
+    "reason": "CycleCommonPalette closed using the existing identification lemma without new obligations. Advance to CyclePartTwoList, a remaining local list estimate required by DangerousCycleClassification.",
+    "comments": "Close CyclePartTwoList in place. For x in P2 intersect X, prove its full neighbor finset is insert v ((P2 union P3).erase x): the clique incidences give inclusion and the exact degree from he.low forces equality. Map the colored-neighbor subtype finset back to V; after adding x's demand it lies in the disjoint union of {v} and (T.erase u) minus (X intersect P3), where T = P2 union P3 union P4. This handles arbitrary S, not just the full allowed domain. Split the latter finset by X, and establish the two cardinality identities additively in Nat before casting. Use the exact masses and AvailablePaletteMeasure, then follow the tablet's three cases on r = |X intersect P3| and u in X. In the r >= 2 case, carry out the coefficient comparison over the rationals rather than using truncated subtraction. For r = 1 and u not in X, use n <= 2*m <= delta+2; the exceptional n = 4, m = 2, delta = 2 branch is an exact rational calculation.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "CycleCommonPalette",
-    "next_active_coarse": "CycleCommonPalette",
+    "next_active": "CyclePartTwoList",
+    "next_active_coarse": "CyclePartTwoList",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 444,
-        "end_line": 457,
-        "reason": "The merged-degree budget and the two deleted-neighbor counts."
+        "start_line": 606,
+        "end_line": 643,
+        "reason": "Singleton middle intersection: the two endpoint membership cases and the exceptional rational bound."
       },
       {
-        "start_line": 466,
-        "end_line": 472,
-        "reason": "The both-endpoints case and the transfer from the merged palette to the common list."
+        "start_line": 646,
+        "end_line": 667,
+        "reason": "The neighbor mass estimate when at least two middle vertices are omitted."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The manuscript separates the sum-of-degrees bound from the case where the surviving neighbors all lie in T minus X. The shared identification lemma discharges the admissibility and coloring steps once either count certifies the budget."
+      "basis_summary": "The paper separates one omitted middle vertex from two or more. The tablet combines them using a single exact neighborhood count and keeps the distinct arithmetic cases."
     }
   },
   "response": {
@@ -40,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close CycleCommonPalette in local mode using IdentifiedEndpointPalette for the exact survivor coloring and the actual common set C. Let T = P2 union P3 union P4, n = |T|, m = |X|, and take M = max(degree(u)+degree(w)-2*m+1/2, delta+1/2) over the rationals. The work is to bound the union of surviving endpoint neighbors. If the endpoints are not both in X, use the disjoint deleted-neighbor sets P0 union (X intersect P3) for u and {v} union ((X intersect (P2 union P3)).erase w) for w; split on membership of u,w in X to show each deletes at least m, with |P0| >= |P2| and the extra vertex in P2 when u is in X and w is not. Count survivors and deleted neighbors additively before casting. If both endpoints belong to X, the explicit neighborhoods P0 union P3 and {v} union (P2.erase w) union P3 exhaust their degrees n-1 using |P0| = |P2|. Then all surviving neighbors lie in T minus X, and n-m <= delta by the size bounds and integrality. Apply the helper with M, use measure monotonicity for C, and compare to the displayed denominator using n <= 2*m. Do not rebuild the merged graph or introduce another node for the same palette construction.",
+    "comments": "Close CyclePartTwoList in place. For x in P2 intersect X, prove its full neighbor finset is insert v ((P2 union P3).erase x): the clique incidences give inclusion and the exact degree from he.low forces equality. Map the colored-neighbor subtype finset back to V; after adding x's demand it lies in the disjoint union of {v} and (T.erase u) minus (X intersect P3), where T = P2 union P3 union P4. This handles arbitrary S, not just the full allowed domain. Split the latter finset by X, and establish the two cardinality identities additively in Nat before casting. Use the exact masses and AvailablePaletteMeasure, then follow the tablet's three cases on r = |X intersect P3| and u in X. In the r >= 2 case, carry out the coefficient comparison over the rationals rather than using truncated subtraction. For r = 1 and u not in X, use n <= 2*m <= delta+2; the exceptional n = 4, m = 2, delta = 2 branch is an exact rational calculation.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 87,
+    "cycle": 88,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "CycleCommonPalette",
-    "next_active_coarse": "CycleCommonPalette",
+    "next_active": "CyclePartTwoList",
+    "next_active_coarse": "CyclePartTwoList",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 457,
-        "reason": "The merged-degree budget and the two deleted-neighbor counts.",
-        "start_line": 444
+        "end_line": 643,
+        "reason": "Singleton middle intersection: the two endpoint membership cases and the exceptional rational bound.",
+        "start_line": 606
       },
       {
-        "end_line": 472,
-        "reason": "The both-endpoints case and the transfer from the merged palette to the common list.",
-        "start_line": 466
+        "end_line": 667,
+        "reason": "The neighbor mass estimate when at least two middle vertices are omitted.",
+        "start_line": 646
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The manuscript separates the sum-of-degrees bound from the case where the surviving neighbors all lie in T minus X. The shared identification lemma discharges the admissibility and coloring steps once either count certifies the budget.",
+      "basis_summary": "The paper separates one omitted middle vertex from two or more. The tablet combines them using a single exact neighborhood count and keeps the distinct arithmetic cases.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "EssentialCycleBounds remains closed after the redundant helper was removed, and the blocker surface is clear. Advance to CycleCommonPalette to use the existing identification lemma with the cycle-specific degree budget.",
-    "request_id": 213,
+    "reason": "CycleCommonPalette closed using the existing identification lemma without new obligations. Advance to CyclePartTwoList, a remaining local list estimate required by DangerousCycleClassification.",
+    "request_id": 215,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_213_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_215_decision.context.json"
 }

@@ -16,7 +16,7 @@
 | BaseCliqueThroughVertex | lemma | proof | closed | - | Base cliques through minimum-degree vertices | AvailablePaletteMeasure, BaseClique, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, ThreeVertexListExtension, TrimFractionalColoring |
 | ClosedNeighborhoodDemand | lemma | proof | closed | - | Strict closed-neighborhood demand | AvailablePaletteMeasure, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, TrimFractionalColoring |
 | ColoringIndependentBound | lemma | proof | closed | - | Counting independent palettes | FractionalColoring, PaletteCellPartition |
-| CycleCommonPalette | lemma | proof | open | - | Common available color after identifying the endpoints | AvailablePalette, EssentialCycleBounds, TrimFractionalColoring |
+| CycleCommonPalette | lemma | proof | closed | - | Common available color after identifying the endpoints | EssentialCycleBounds, IdentifiedEndpointPalette |
 | CyclePartTwoList | lemma | proof | open | - | List bound on the low-degree vertices of the third part | AvailablePaletteMeasure, EssentialCycleBounds |
 | DangerousCycleBlowup | definition | definition | closed | - | Dangerous minimum-degree-based five-cycle blowup | Demand |
 | DangerousCycleClassification | lemma | proof | open | - | Classification of dangerous five-cycle blowups | CycleCommonPalette, CyclePartTwoList, FirstCycleEndpointList, SecondCycleEndpointList, SinkCliqueOverlap, SkewTurtle |
@@ -69,4 +69,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 65 nodes | **Closed:** 55 | **Open:** 10
+**Total:** 65 nodes | **Closed:** 56 | **Open:** 9

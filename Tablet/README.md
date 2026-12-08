@@ -18,7 +18,7 @@
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | closed |
 | ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
-| CycleCommonPalette | proof | Common available color after identifying the endpoints | open |
+| CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | open |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
 | DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | open |
@@ -70,4 +70,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 55/65 closed
+**Summary:** 56/65 closed
