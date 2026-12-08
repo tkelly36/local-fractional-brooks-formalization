@@ -1,41 +1,47 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The intervening audit did not edit MinimumNeighborCount. Its pinned Sound failure still applies to the unchanged proof, and the node is eligible for the audit's targeted proof-only repair.",
-    "comments": "Carry out repair-minimum-neighbor-count in the proof block of Tablet/MinimumNeighborCount.tex only. At lines 10-11 derive that f is admissible for G by citing the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand} separately to the delta+1-r vertices of degree delta and the r vertices of degree at least delta+1. ClosedNeighborhoodDemand provides the strict lower bound, not the admissibility needed for the upper bound. Retain the existing denominator calculation and arbitrary admissible demand. Leave the theorem statement, Lean file, and imports unchanged. Send the changed proof to Sound; do not reset the recorded failure or check the unchanged text again. Leave classify-blowups and support-skew-turtle-gluing open for their respective dependencies.",
-    "task_blocker_ids": [
-      "soundness:node:MinimumNeighborCount:sound-v2:96c5ba013f387e79db4133ee2115ba001545c1e26db8b80a0c67313d982adde1"
-    ],
+    "reason": "The repaired MinimumNeighborCount passed Sound. Follow the audit's dependency order by requesting Sound for EssentialCycleBounds, an eligible upstream support of the held MinimumDegreeThree proof.",
+    "comments": "Close the completed count repair. Start the Section 4 verification with EssentialCycleBounds, whose estimates feed the endpoint lists and CycleCommonPalette before classification. The audit points to proof-block uses of DangerousCycleBlowup for the overweight sum, adjacencies and degrees, and of EssentialCycleRestriction for the chosen endpoints and X. These are concrete citation concerns in the current text, not a recorded Sound failure. Do not reset or assign the held MinimumDegreeThree obligation; keep it live while its classification and turtle supports are checked. No worker assignment in this transition.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "MinimumNeighborCount",
-    "next_mode": "targeted",
+    "request_sound_verifier_node_ids": [
+      "EssentialCycleBounds"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": true,
     "must_close_active": false,
+    "dismissed_tasks": [
+      {
+        "id": "repair-minimum-neighbor-count",
+        "reason": "Worker 66 added the missing admissibility inference to the proof block, and Sound request 67 approved the revised proof, as recorded in this review's verifier evidence."
+      }
+    ],
     "paper_focus_ranges": [
       {
-        "start_line": 232,
-        "end_line": 232,
-        "reason": "Admissible vertex and clique demands in the minimum-counterexample setup."
+        "start_line": 373,
+        "end_line": 380,
+        "reason": "The essential restriction fixes the nonadjacent endpoints and the definition of X."
       },
       {
-        "start_line": 298,
-        "end_line": 317,
-        "reason": "The two-group demand estimate and the strict higher-degree neighbor count."
+        "start_line": 399,
+        "end_line": 434,
+        "reason": "The size and degree bounds on an essential restriction, including integer rounding and the empty X-intersection case."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The manuscript supplies admissible demands in the Section 3.2 setup and uses their vertex bounds to estimate the two degree groups. The strict lower bound comes from the closed-neighborhood proposition. The audit's repair makes the first dependency explicit and leaves the stated inequality unchanged."
+      "basis_summary": "The essential restriction identifies X by a degree equality. The source uses the prescribed blowup adjacencies and the overweight sum to bound the size and degrees of the three parts. It then uses integrality to get 2|X| >= n and derives the size equalities when X misses V3. These estimates support the subsequent coloring extensions and classification."
     },
     "stuck_math_audit": {
-      "notes": "The new audit confirms the earlier local finding. Burst history shows an audit, not a worker attempt, since the previous review; the live proof and blocker fingerprint are unchanged. None of the three current audit tasks is complete.",
+      "notes": "The count repair is verified. Neither classify-blowups nor support-skew-turtle-gluing is complete. Request the first Sound check at the upstream numerical and structural bounds before the downstream minimum-degree proof.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
-        "result": "Reran the local scratch check successfully: h.admissible.1 v derives the required bound from the existing definitions. This is not a Sound verdict or a proof of the full node."
+        "path": ".trellis/stuck-math-audit/cycle-24-request-68/probe.lean",
+        "result": "Local scratch check passed for the strict overweight-to-2m>=n rounding and the cardinal arithmetic forcing 2|V0|=2|V2|=delta when X misses V3. This does not verify the graph premises or citations."
       }
     }
   },
@@ -48,64 +54,61 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Carry out repair-minimum-neighbor-count in the proof block of Tablet/MinimumNeighborCount.tex only. At lines 10-11 derive that f is admissible for G by citing the admissibility clause of \\noderef{MinimumBrooksCounterexample}, then apply the vertex clause of \\noderef{AdmissibleBrooksDemand} separately to the delta+1-r vertices of degree delta and the r vertices of degree at least delta+1. ClosedNeighborhoodDemand provides the strict lower bound, not the admissibility needed for the upper bound. Retain the existing denominator calculation and arbitrary admissible demand. Leave the theorem statement, Lean file, and imports unchanged. Send the changed proof to Sound; do not reset the recorded failure or check the unchanged text again. Leave classify-blowups and support-skew-turtle-gluing open for their respective dependencies.",
+    "comments": "Close the completed count repair. Start the Section 4 verification with EssentialCycleBounds, whose estimates feed the endpoint lists and CycleCommonPalette before classification. The audit points to proof-block uses of DangerousCycleBlowup for the overweight sum, adjacencies and degrees, and of EssentialCycleRestriction for the chosen endpoints and X. These are concrete citation concerns in the current text, not a recorded Sound failure. Do not reset or assign the held MinimumDegreeThree obligation; keep it live while its classification and turtle supports are checked. No worker assignment in this transition.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 23,
+    "cycle": 24,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [],
+    "dismissed_tasks": [
+      {
+        "id": "repair-minimum-neighbor-count",
+        "reason": "Worker 66 added the missing admissibility inference to the proof block, and Sound request 67 approved the revised proof, as recorded in this review's verifier evidence."
+      }
+    ],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "MinimumNeighborCount",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 232,
-        "reason": "Admissible vertex and clique demands in the minimum-counterexample setup.",
-        "start_line": 232
+        "end_line": 380,
+        "reason": "The essential restriction fixes the nonadjacent endpoints and the definition of X.",
+        "start_line": 373
       },
       {
-        "end_line": 317,
-        "reason": "The two-group demand estimate and the strict higher-degree neighbor count.",
-        "start_line": 298
+        "end_line": 434,
+        "reason": "The size and degree bounds on an essential restriction, including integer rounding and the empty X-intersection case.",
+        "start_line": 399
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The manuscript supplies admissible demands in the Section 3.2 setup and uses their vertex bounds to estimate the two degree groups. The strict lower bound comes from the closed-neighborhood proposition. The audit's repair makes the first dependency explicit and leaves the stated inequality unchanged.",
+      "basis_summary": "The essential restriction identifies X by a degree equality. The source uses the prescribed blowup adjacencies and the overweight sum to bound the size and degrees of the three parts. It then uses integrality to get 2|X| >= n and derives the size equalities when X misses V3. These estimates support the subsequent coloring extensions and classification.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The intervening audit did not edit MinimumNeighborCount. Its pinned Sound failure still applies to the unchanged proof, and the node is eligible for the audit's targeted proof-only repair.",
-    "request_id": 65,
-    "request_sound_verifier_nodes": [],
+    "reason": "The repaired MinimumNeighborCount passed Sound. Follow the audit's dependency order by requesting Sound for EssentialCycleBounds, an eligible upstream support of the held MinimumDegreeThree proof.",
+    "request_id": 68,
+    "request_sound_verifier_nodes": [
+      "EssentialCycleBounds"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The new audit confirms the earlier local finding. Burst history shows an audit, not a worker attempt, since the previous review; the live proof and blocker fingerprint are unchanged. None of the three current audit tasks is complete.",
+      "notes": "The count repair is verified. Neither classify-blowups nor support-skew-turtle-gluing is complete. Request the first Sound check at the upstream numerical and structural bounds before the downstream minimum-degree proof.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-22-request-63/probe.lean",
-        "result": "Reran the local scratch check successfully: h.admissible.1 v derives the required bound from the existing definitions. This is not a Sound verdict or a proof of the full node."
+        "path": ".trellis/stuck-math-audit/cycle-24-request-68/probe.lean",
+        "result": "Local scratch check passed for the strict overweight-to-2m>=n rounding and the cardinal arithmetic forcing 2|V0|=2|V2|=delta when X misses V3. This does not verify the graph premises or citations."
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:96c5ba013f387e79db4133ee2115ba001545c1e26db8b80a0c67313d982adde1",
-        "kind": "Soundness",
-        "object": {
-          "node": "MinimumNeighborCount",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_65_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_68_decision.context.json"
 }

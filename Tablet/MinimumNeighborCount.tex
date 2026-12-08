@@ -5,10 +5,22 @@ $\delta$. The number of neighbors of $v$ with degree greater than
 $\delta$ is strictly less than $(\delta+3/2)/2$.
 \end{lemma}
 \begin{proof}
-Write $r$ for this count. Every vertex in $N_G[v]$ has degree at least
-$\delta$ and exactly $r$ have degree at least $\delta+1$. By
-\noderef{ClosedNeighborhoodDemand} and the admissible vertex bounds
-in \noderef{AdmissibleBrooksDemand},
+Write $r$ for this count. Since $G$ has no loops, $N_G[v]$ consists of
+the $\delta$ neighbors of $v$ and $v$ itself. Every vertex in $N_G[v]$
+has degree at least $\delta$, and $v$ has degree exactly $\delta$.
+Thus exactly $r$ vertices in $N_G[v]$ have degree at least $\delta+1$,
+and the other $\delta+1-r$ have degree $\delta$.
+
+The admissibility clause of \noderef{MinimumBrooksCounterexample} applied
+to $(G,f)$ gives that $f$ is admissible for $G$. By the vertex clause of
+\noderef{AdmissibleBrooksDemand}, each of the $\delta+1-r$ vertices of
+degree $\delta$ contributes at most $1/(\delta+1/2)$ to the sum of $f$
+over $N_G[v]$. For each of the $r$ vertices $u$ of degree at least
+$\delta+1$, that same clause gives
+$f(u)\le 1/(d_G(u)+1/2)\le 1/(\delta+3/2)$, since the denominators are
+positive and $d_G(u)+1/2\ge\delta+3/2$.
+Summing the two bounds gives the upper bound below, and
+\noderef{ClosedNeighborhoodDemand} at $v$ gives the strict lower bound:
 \[
   1<\sum_{u\in N_G[v]} f(u)
   \le \frac{\delta+1-r}{\delta+1/2}+\frac{r}{\delta+3/2}
