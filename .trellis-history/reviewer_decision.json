@@ -1,54 +1,44 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Both helper proofs are useful, but their exported statements are subsumed by MeasurableHall: constant lists give the splitting claim, and scaled disjoint interval lists give the allocation claim. Preserve the completed proofs while removing the two redundant nodes.",
-    "comments": "In MeasurableHall.lean, internalize the existing finite allocation and palette splitting proofs as local `have` lemmas (or file-private implementation lemmas below the principal statement boundary). Keep the maximizing-allocation argument and successive exact cuts, including eligibility on each row and literal disjointness. Replace the two helper imports with the actual prerequisites, retaining access to ExactPaletteSubset and Mathlib.Order.Preorder.Finite. Then delete both Lean/TeX pairs for FiniteHallAllocation and FinitePaletteSplit and declare them in the worker result's deleted_nodes; MeasurableHall is their only importer. Keep the MeasurableHall signature and existing TeX unchanged and verify its proof remains mechanically closed. Do not re-export equivalent helpers or introduce new obligations.",
-    "task_blocker_ids": [
-      "substantiveness:node:FiniteHallAllocation:{\"own_tex\":\"6c5bacf1b7a1a10b1d228e4c96196628147d12c90855eefc05dbc113b76b19be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-      "substantiveness:node:FinitePaletteSplit:{\"own_tex\":\"1987dd8871ad01af21f7a131e7361fcc1a19c48e9833a320770d479447a9bc35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
-    ],
+    "reason": "MeasurableHall remains closed after its redundant helper nodes were removed. ThreeVertexListExtension now has closed prerequisites and supplies the list extension used by BaseCliqueThroughVertex.",
+    "comments": "Close the Lean proof body of ThreeVertexListExtension. Let C be the endpoint-list intersection and r its mass. For r >= a, cut a common endpoint palette of mass a and take the middle palette from its complement in L 1. For r < a, reserve C at both endpoints, subtract it from all lists, and use MeasurableHall for requests (a-r, a, a-r). Bound removal by r using finite volume in [0,1]. For a middle-endpoint pair use the full middle bound 5*a/2-r >= 2*a-r, not just the middle singleton bound. The disjoint endpoint residual lists supply 3*a-2*r for both the endpoint pair and the three-list union. Check the subsets of Fin 3 by membership or kernel-checked enumeration; then put C back only at the endpoints and prove exact masses and literal edge disjointness. Preserve the statement, TeX, and imports; keep the case bookkeeping local.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "MeasurableHall",
-    "next_mode": "restructure",
+    "next_active": "ThreeVertexListExtension",
+    "next_active_coarse": "ThreeVertexListExtension",
+    "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
     "must_close_active": true,
-    "authorized_node_ids": [
-      "MeasurableHall",
-      "FiniteHallAllocation",
-      "FinitePaletteSplit"
-    ],
+    "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 221,
-        "end_line": 228,
-        "reason": "The paper uses the single measurable Hall selection result to extend colorings on lists."
+        "start_line": 700,
+        "end_line": 710,
+        "reason": "The minimum-degree clique argument reduces to coloring a three-vertex path from its available lists."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper states one Hall criterion in terms of list-union measures. Allocation and finite splitting prove that criterion in Lean, but the exported forms are recoverable from the criterion itself and need not appear as separate tablet nodes."
+      "basis_summary": "The paper restores a path of three minimum-degree vertices using the endpoint and middle list bounds. With tight demands and epsilon = 1/2 those bounds are 3a/2 and 5a/2. The tablet proof explicitly reuses the common endpoint palette, then handles the remaining requests by measurable Hall."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [
-      "FiniteHallAllocation",
-      "FinitePaletteSplit",
-      "MeasurableHall"
-    ],
+    "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "In MeasurableHall.lean, internalize the existing finite allocation and palette splitting proofs as local `have` lemmas (or file-private implementation lemmas below the principal statement boundary). Keep the maximizing-allocation argument and successive exact cuts, including eligibility on each row and literal disjointness. Replace the two helper imports with the actual prerequisites, retaining access to ExactPaletteSubset and Mathlib.Order.Preorder.Finite. Then delete both Lean/TeX pairs for FiniteHallAllocation and FinitePaletteSplit and declare them in the worker result's deleted_nodes; MeasurableHall is their only importer. Keep the MeasurableHall signature and existing TeX unchanged and verify its proof remains mechanically closed. Do not re-export equivalent helpers or introduce new obligations.",
+    "comments": "Close the Lean proof body of ThreeVertexListExtension. Let C be the endpoint-list intersection and r its mass. For r >= a, cut a common endpoint palette of mass a and take the middle palette from its complement in L 1. For r < a, reserve C at both endpoints, subtract it from all lists, and use MeasurableHall for requests (a-r, a, a-r). Bound removal by r using finite volume in [0,1]. For a middle-endpoint pair use the full middle bound 5*a/2-r >= 2*a-r, not just the middle singleton bound. The disjoint endpoint residual lists supply 3*a-2*r for both the endpoint pair and the three-list union. Check the subsets of Fin 3 by membership or kernel-checked enumeration; then put C back only at the endpoints and prove exact masses and literal edge disjointness. Preserve the statement, TeX, and imports; keep the case bookkeeping local.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 65,
+    "cycle": 66,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -56,51 +46,32 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "MeasurableHall",
-    "next_active_coarse": null,
-    "next_mode": "Restructure",
+    "next_active": "ThreeVertexListExtension",
+    "next_active_coarse": "ThreeVertexListExtension",
+    "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 228,
-        "reason": "The paper uses the single measurable Hall selection result to extend colorings on lists.",
-        "start_line": 221
+        "end_line": 710,
+        "reason": "The minimum-degree clique argument reduces to coloring a three-vertex path from its available lists.",
+        "start_line": 700
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper states one Hall criterion in terms of list-union measures. Allocation and finite splitting prove that criterion in Lean, but the exported forms are recoverable from the criterion itself and need not appear as separate tablet nodes.",
+      "basis_summary": "The paper restores a path of three minimum-degree vertices using the endpoint and middle list bounds. With tight demands and epsilon = 1/2 those bounds are 3a/2 and 5a/2. The tablet proof explicitly reuses the common endpoint palette, then handles the remaining requests by measurable Hall.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Both helper proofs are useful, but their exported statements are subsumed by MeasurableHall: constant lists give the splitting claim, and scaled disjoint interval lists give the allocation claim. Preserve the completed proofs while removing the two redundant nodes.",
-    "request_id": 160,
+    "reason": "MeasurableHall remains closed after its redundant helper nodes were removed. ThreeVertexListExtension now has closed prerequisites and supplies the list extension used by BaseCliqueThroughVertex.",
+    "request_id": 162,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"6c5bacf1b7a1a10b1d228e4c96196628147d12c90855eefc05dbc113b76b19be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "FiniteHallAllocation",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"1987dd8871ad01af21f7a131e7361fcc1a19c48e9833a320770d479447a9bc35\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "FinitePaletteSplit",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_160_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_162_decision.context.json"
 }

@@ -28,8 +28,6 @@
 | ExistsOptimizedReduction | lemma | proof | open | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, TrimFractionalColoring |
 | ExtractDangerousCycleBlowup | lemma | proof | open | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, MeasurableHall |
 | FinishingInequality | lemma | proof | open | - | Corrected finishing inequality | Preamble |
-| FiniteHallAllocation | lemma | proof | closed | - | Finite Hall allocation of cell capacities | Preamble |
-| FinitePaletteSplit | lemma | proof | closed | - | Finite measurable splitting | ExactPaletteSubset |
 | FirstCycleEndpointList | lemma | proof | open | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
 | GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
@@ -40,7 +38,7 @@
 | LostColorAverage | lemma | proof | open | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostPalettesDisjoint |
 | LostPaletteSpecial | lemma | proof | open | - | Lost color is special up to measure zero | OptimizedReduction, SpecialPalette, SwitchablePalettePositive |
 | LostPalettesDisjoint | lemma | proof | open | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
-| MeasurableHall | lemma | proof | closed | - | Fractional Hall selection on measurable lists | FiniteHallAllocation, FinitePaletteSplit, PaletteCellPartition |
+| MeasurableHall | lemma | proof | closed | - | Fractional Hall selection on measurable lists | ExactPaletteSubset, PaletteCellPartition |
 | MinimumBrooksCounterexample | definition | definition | closed | - | Minimum counterexample, Section 3.2 | AdmissibleBrooksDemand, FractionalColoring |
 | MinimumDegreeThree | lemma | proof | open | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle |
 | MinimumNeighborCount | lemma | proof | open | - | Number of higher-degree neighbors | ClosedNeighborhoodDemand |
@@ -66,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 62 nodes | **Closed:** 32 | **Open:** 30
+**Total:** 60 nodes | **Closed:** 30 | **Open:** 30

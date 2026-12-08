@@ -30,8 +30,6 @@
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | open |
 | ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | open |
 | FinishingInequality | proof | Corrected finishing inequality | open |
-| FiniteHallAllocation | proof | Finite Hall allocation of cell capacities | closed |
-| FinitePaletteSplit | proof | Finite measurable splitting | closed |
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | open |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
@@ -67,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 32/62 closed
+**Summary:** 30/60 closed
