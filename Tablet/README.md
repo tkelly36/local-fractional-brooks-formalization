@@ -55,7 +55,7 @@
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | open |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
-| SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | open |
+| SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | closed |
 | SinkCliqueOverlap | proof | Sink-clique overlap obstruction | open |
 | SkewTurtle | definition | Skew-turtle | closed |
 | SmallLowDegreePalette | proof | Available color with a small low-degree set | open |
@@ -67,4 +67,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 47/62 closed
+**Summary:** 48/62 closed

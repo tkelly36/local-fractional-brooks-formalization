@@ -54,7 +54,7 @@
 | RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
 | SecondCycleEndpointList | lemma | proof | open | - | List bound at the second endpoint outside the third-part low-degree case | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette, Turtle |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
-| SinkCliqueArithmetic | lemma | proof | open | - | Sink-clique arithmetic, Appendix A | Preamble |
+| SinkCliqueArithmetic | lemma | proof | closed | - | Sink-clique arithmetic, Appendix A | Preamble |
 | SinkCliqueOverlap | lemma | proof | open | - | Sink-clique overlap obstruction | MeasurableHall, NoSimplicialVertex, SinkCliqueArithmetic |
 | SkewTurtle | definition | definition | closed | - | Skew-turtle | EssentialCycleRestriction |
 | SmallLowDegreePalette | lemma | proof | open | - | Available color with a small low-degree set | Preamble |
@@ -66,4 +66,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 62 nodes | **Closed:** 47 | **Open:** 15
+**Total:** 62 nodes | **Closed:** 48 | **Open:** 14
