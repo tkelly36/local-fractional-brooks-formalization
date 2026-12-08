@@ -7,22 +7,29 @@ $f_K(u)\ge f(u)$ and $f_K(u)\ge 1/(d_H(u)+1)$. There is a fractional
 coloring $\psi$ of $H$ with $\mu(\psi(u))=f_K(u)$ for every $u$.
 \end{lemma}
 \begin{proof}
-For each $u$ the singleton clique gives $\omega_H(u)\ge1$; hence $f_K(u)$
-is a rational in $[0,1]$. Its denominator is at least $d_H(u)+1/2$,
-which proves the vertex bound. For a nonempty clique $Q$ of $H$ the
-denominator at each $u\in Q$ is at least $\omega_H(u)\ge|Q|$; its demand
-sum is at most $|Q|/|Q|=1$. The empty clique sum is zero, so this is
-admissible by \noderef{AdmissibleBrooksDemand}. The removal of the
-nonempty $K$ (\noderef{BaseClique}) gives a strictly smaller graph, so
-\noderef{MinimumBrooksCounterexample} provides a coloring of $H$, made
-exact by \noderef{TrimFractionalColoring}.
+For each $u\in V(H)$ the singleton clique gives $\omega_H(u)\ge1$.
+Thus the denominator in \noderef{OvercoloringDemand} is rational and
+at least one, so $f_K(u)$ is rational and lies in $[0,1]$. Hence $f_K$
+is a demand on $V(H)$ by \noderef{Demand}.
+Its denominator is at least $d_H(u)+1/2$, so $f_K(u)\le1/(d_H(u)+1/2)$.
+For a nonempty clique $Q$ of $H$ the denominator at each $u\in Q$ is at
+least $\omega_H(u)\ge|Q|$, so $\sum_{u\in Q} f_K(u)\le |Q|/|Q|=1$.
+The empty clique sum is zero. These vertex and clique bounds make $f_K$
+admissible for $H$ by \noderef{AdmissibleBrooksDemand}. The removal of
+the nonempty $K$ (\noderef{BaseClique}) gives a strictly smaller graph, so
+\noderef{MinimumBrooksCounterexample} provides a fractional coloring of
+$H$ whose palettes have measure at least $f_K(u)$ at every $u$.
+Apply \noderef{TrimFractionalColoring} with demand $f_K$ to obtain the
+exact coloring $\psi$.
 
 Any clique of $H$ through $u$ is a clique of $G$ through $u$, and has
 size at most $d_G(u)$. Indeed it has at most $d_G(u)+1$ vertices by
 counting other vertices as neighbors, and equality would make $N_G[u]$
 a clique, contrary to \noderef{NoSimplicialVertex}. Also $d_H(u)\le d_G(u)$.
 Thus both entries of the maximum in \noderef{OvercoloringDemand} are
-at most $d_G(u)+1/2$, giving $f_K(u)\ge1/(d_G(u)+1/2)\ge f(u)$.
+at most $d_G(u)+1/2$, giving $f_K(u)\ge1/(d_G(u)+1/2)$. The original
+$f$ is admissible for $G$ by \noderef{MinimumBrooksCounterexample}, so
+$1/(d_G(u)+1/2)\ge f(u)$ by \noderef{AdmissibleBrooksDemand}.
 Finally every clique of $H$ through $u$ has at most $d_H(u)+1$ vertices
 by the same neighbor count in $H$. This bounds both entries of the
 maximum by $d_H(u)+1$, yielding the other inequality.

@@ -1,37 +1,18 @@
 {
   "raw": {
-    "decision": "continue",
-    "reason": "The current Sound verifier found one missing proof-block citation in BaseCliqueOvercoloring. The node is repair-ready and the gap is local to the NL proof.",
-    "comments": "Edit only the proof block of Tablet/BaseCliqueOvercoloring.tex. At lines 10-15, after establishing that each f_K(u) is rational and in [0,1], explicitly conclude that f_K is a demand on V(H) by \\noderef{Demand}. Then apply \\noderef{AdmissibleBrooksDemand} to the vertex and clique bounds on H. Preserve the smaller-order coloring, exact trimming, and both lower bounds. No statement, Lean, import, or other node changes are needed; recheck Sound on the repaired proof after it lands.",
-    "task_blocker_ids": [
-      "soundness:node:BaseCliqueOvercoloring:sound-v2:2f6f0de9576557f169cdb9df39fc8d2319e4e7f7632075df2f3f162e3c8018d4"
-    ],
+    "decision": "advance_phase",
+    "reason": "BaseCliqueOvercoloring passed Sound after a proof-only citation repair. Both configured targets have approved coverage and the current review has no live blockers. The vetted tablet is ready for proof formalization.",
+    "comments": "Preserve the vetted statements and formalize from the dependencies upward. If selected, AvailablePaletteMeasure is a useful first closure: prove measurability of the finite union of colored-neighbor palettes, then apply the unit-interval complement identity and finite subadditivity. No new helper node is needed for the last NL repair.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [],
-    "next_active": "BaseCliqueOvercoloring",
+    "next_active": "",
     "next_mode": "targeted",
-    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": true,
-    "must_close_active": false,
-    "paper_focus_ranges": [
-      {
-        "start_line": 43,
-        "end_line": 48,
-        "reason": "Definition 1.1 specifies the rational unit-interval codomain of a demand."
-      },
-      {
-        "start_line": 819,
-        "end_line": 831,
-        "reason": "Section 6 defines the demand on the clique complement and invokes minimality for an overcoloring."
-      }
-    ],
-    "paper_grounding": {
-      "consulted_cited_ranges": true,
-      "basis_summary": "Definition 1.1 requires a demand to take rational values in [0,1]. Section 6 uses the reciprocal of the local clique-size and degree maximum as a demand on G-K, then uses minimality to color the smaller graph. The tablet already checks the required codomain and admissibility bounds; citing Demand makes the transition explicit."
-    }
+    "must_close_active": false
   },
   "response": {
     "allow_new_obligations": true,
@@ -42,58 +23,37 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/BaseCliqueOvercoloring.tex. At lines 10-15, after establishing that each f_K(u) is rational and in [0,1], explicitly conclude that f_K is a demand on V(H) by \\noderef{Demand}. Then apply \\noderef{AdmissibleBrooksDemand} to the vertex and clique bounds on H. Preserve the smaller-order coloring, exact trimming, and both lower bounds. No statement, Lean, import, or other node changes are needed; recheck Sound on the repaired proof after it lands.",
+    "comments": "Preserve the vetted statements and formalize from the dependencies upward. If selected, AvailablePaletteMeasure is a useful first closure: prove measurability of the finite union of colored-neighbor palettes, then apply the unit-interval complement identity and finite subadditivity. No new helper node is needed for the last NL repair.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 57,
-    "decision": "Continue",
+    "cycle": 58,
+    "decision": "AdvancePhase",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "BaseCliqueOvercoloring",
+    "next_active": null,
     "next_active_coarse": null,
     "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
-    "paper_focus_ranges": [
-      {
-        "end_line": 48,
-        "reason": "Definition 1.1 specifies the rational unit-interval codomain of a demand.",
-        "start_line": 43
-      },
-      {
-        "end_line": 831,
-        "reason": "Section 6 defines the demand on the clique complement and invokes minimality for an overcoloring.",
-        "start_line": 819
-      }
-    ],
+    "paper_focus_ranges": [],
     "paper_grounding": {
-      "basis_summary": "Definition 1.1 requires a demand to take rational values in [0,1]. Section 6 uses the reciprocal of the local clique-size and degree maximum as a demand on G-K, then uses minimality to color the smaller graph. The tablet already checks the required codomain and admissibility bounds; citing Demand makes the transition explicit.",
-      "consulted_cited_ranges": true
+      "basis_summary": "",
+      "consulted_cited_ranges": false
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The current Sound verifier found one missing proof-block citation in BaseCliqueOvercoloring. The node is repair-ready and the gap is local to the NL proof.",
-    "request_id": 142,
+    "reason": "BaseCliqueOvercoloring passed Sound after a proof-only citation repair. Both configured targets have approved coverage and the current review has no live blockers. The vetted tablet is ready for proof formalization.",
+    "request_id": 145,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:2f6f0de9576557f169cdb9df39fc8d2319e4e7f7632075df2f3f162e3c8018d4",
-        "kind": "Soundness",
-        "object": {
-          "node": "BaseCliqueOvercoloring",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_142_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_145_decision.context.json"
 }
