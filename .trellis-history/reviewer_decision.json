@@ -1,15 +1,16 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The revised DegreeTwoInTurtle proof passed Sound and completes the separator task. MinimumDegreeThree can now receive its first Sound review with that support verified.",
-    "comments": "Review MinimumDegreeThree against the actual essential restriction of each turtle. At degree four, the endpoints miss X and V3=X consists of two degree-three vertices; this is distinct from the skew-turtle case. Check the neighborhood counts and the identification of the second turtle through u1 in either orientation, rather than assuming relabeling is automatic. In particular, u is the unique higher-degree neighbor of u1, its two degree-three neighbors determine the middle pair, and their other degree-four neighbor identifies w. Check that the restored pair has just the three edges used in copying the old palettes from a,v, with demands measured using original degrees. No assumption that G has exactly eight vertices is needed. Leave the second-turtle task live. No worker assignment or reset is warranted before the first verdict.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "MinimumDegreeThree"
+    "reason": "Sound rejected MinimumDegreeThree for an implicit essential-restriction witness and missing blowup and fractional-coloring citations. The statement and existing support suffice for a targeted proof-only repair.",
+    "comments": "Edit only the proof block of Tablet/MinimumDegreeThree.tex. At lines 7-22 and 28-37 choose the actual \\noderef{Turtle} witness for each turtle. Cite \\noderef{EssentialCycleRestriction} for the endpoints, T=V2 union V3 union V4, n=|T|, and X defined by degree n-1 in T. Cite \\noderef{DangerousCycleBlowup} for disjointness, the size comparison, and the consecutive clique edges. By \\noderef{EssentialCycleBounds}, |V0|+|V2|<=2 and n<=2|X|=4. The parts V0 and V2 are singleton; the degree-four endpoints miss X, so |X|=2 forces V3=X and n=4. Count the prescribed neighbors to exhaust the degrees of the middle vertices and both endpoints. Identify the second turtle in either orientation by naming the endpoint incident with u1, which must be u. Its two degree-three neighbors force the middle pair p,q, whose other degree-four neighbor is w; the low partner cannot be v because v already sees a and w. If retaining reindexing, explicitly justify preservation of the essential restriction and the turtle conditions. At lines 42-50 cite \\noderef{FractionalColoring} for measurable palettes and literal edge disjointness. Copy a,v to u1,v1 using original-degree demands and check the three edges at the restored pair. Do not assume an eight-vertex graph. Leave Lean, statements, imports, and all other nodes unchanged. Return the revised proof for Sound review.",
+    "task_blocker_ids": [
+      "soundness:node:MinimumDegreeThree:sound-v2:eec5389a7f0ced0b21a21e33bda093b18dccd36957438ce41f25a6bbce0a15af"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "MinimumDegreeThree",
+    "next_mode": "targeted",
+    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -19,24 +20,18 @@
       {
         "start_line": 803,
         "end_line": 808,
-        "reason": "Section 5 identifies an overlapping second turtle and uses its low pair to extend a coloring of the proper deletion."
+        "reason": "Section 5 identifies the second turtle and extends a coloring by copying the palettes of the first low pair."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "With minimum degree two, the paper finds a second turtle through an additional degree-two neighbor of the first. The shared endpoints and middle pair identify the second low pair, which can be restored by copying the palettes of the first low pair. The local edge checks suffice for the extension."
+      "basis_summary": "The paper applies the turtle lemma through an additional degree-two neighbor. The common middle pair and endpoints determine the second low pair, and their local edge lists justify copying the first low pair's palettes after deletion. The proof repair makes those inferences explicit without requiring the total graph order."
     },
-    "dismissed_tasks": [
-      {
-        "id": "support-skew-turtle-gluing",
-        "reason": "The targeted proof repair landed and cycle 44 Sound approved the extraction premises, the essential restriction and separator counts, and the minimality and gluing steps."
-      }
-    ],
     "stuck_math_audit": {
-      "notes": "The separator proof has passed. Keep identify-second-turtle live pending the verdict on MinimumDegreeThree. Keep the distinction in pm-0007 between the actual low-degree set X in a turtle and in a skew-turtle.",
+      "notes": "The recorded Sound failure confirms identify-second-turtle. Keep that task live pending the repair. Apply pm-0007: in a turtle the degree-four endpoints miss X, unlike the verified skew-turtle case.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-44-request-112/probe.lean",
-        "result": "Scratch check passed: if the restored pair has the asserted neighborhoods, copying a and v at its two vertices and fixing all other vertices maps every edge to an original edge. This tests the last disjointness step without any assumption on the total graph order, not the second-turtle identification."
+        "path": ".trellis/stuck-math-audit/cycle-45-request-114/probe.lean",
+        "result": "Scratch check passed: from the asserted saturated neighborhoods, the only degree-three neighbors of u are p and q, and the only degree-four neighbor of p other than u is w. The probe checks these identification steps conditional on the neighborhood counts."
       }
     }
   },
@@ -49,56 +44,59 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Review MinimumDegreeThree against the actual essential restriction of each turtle. At degree four, the endpoints miss X and V3=X consists of two degree-three vertices; this is distinct from the skew-turtle case. Check the neighborhood counts and the identification of the second turtle through u1 in either orientation, rather than assuming relabeling is automatic. In particular, u is the unique higher-degree neighbor of u1, its two degree-three neighbors determine the middle pair, and their other degree-four neighbor identifies w. Check that the restored pair has just the three edges used in copying the old palettes from a,v, with demands measured using original degrees. No assumption that G has exactly eight vertices is needed. Leave the second-turtle task live. No worker assignment or reset is warranted before the first verdict.",
+    "comments": "Edit only the proof block of Tablet/MinimumDegreeThree.tex. At lines 7-22 and 28-37 choose the actual \\noderef{Turtle} witness for each turtle. Cite \\noderef{EssentialCycleRestriction} for the endpoints, T=V2 union V3 union V4, n=|T|, and X defined by degree n-1 in T. Cite \\noderef{DangerousCycleBlowup} for disjointness, the size comparison, and the consecutive clique edges. By \\noderef{EssentialCycleBounds}, |V0|+|V2|<=2 and n<=2|X|=4. The parts V0 and V2 are singleton; the degree-four endpoints miss X, so |X|=2 forces V3=X and n=4. Count the prescribed neighbors to exhaust the degrees of the middle vertices and both endpoints. Identify the second turtle in either orientation by naming the endpoint incident with u1, which must be u. Its two degree-three neighbors force the middle pair p,q, whose other degree-four neighbor is w; the low partner cannot be v because v already sees a and w. If retaining reindexing, explicitly justify preservation of the essential restriction and the turtle conditions. At lines 42-50 cite \\noderef{FractionalColoring} for measurable palettes and literal edge disjointness. Copy a,v to u1,v1 using original-degree demands and check the three edges at the restored pair. Do not assume an eight-vertex graph. Leave Lean, statements, imports, and all other nodes unchanged. Return the revised proof for Sound review.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 44,
+    "cycle": 45,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [
-      {
-        "id": "support-skew-turtle-gluing",
-        "reason": "The targeted proof repair landed and cycle 44 Sound approved the extraction premises, the essential restriction and separator counts, and the minimality and gluing steps."
-      }
-    ],
+    "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "MinimumDegreeThree",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
         "end_line": 808,
-        "reason": "Section 5 identifies an overlapping second turtle and uses its low pair to extend a coloring of the proper deletion.",
+        "reason": "Section 5 identifies the second turtle and extends a coloring by copying the palettes of the first low pair.",
         "start_line": 803
       }
     ],
     "paper_grounding": {
-      "basis_summary": "With minimum degree two, the paper finds a second turtle through an additional degree-two neighbor of the first. The shared endpoints and middle pair identify the second low pair, which can be restored by copying the palettes of the first low pair. The local edge checks suffice for the extension.",
+      "basis_summary": "The paper applies the turtle lemma through an additional degree-two neighbor. The common middle pair and endpoints determine the second low pair, and their local edge lists justify copying the first low pair's palettes after deletion. The proof repair makes those inferences explicit without requiring the total graph order.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The revised DegreeTwoInTurtle proof passed Sound and completes the separator task. MinimumDegreeThree can now receive its first Sound review with that support verified.",
-    "request_id": 112,
-    "request_sound_verifier_nodes": [
-      "MinimumDegreeThree"
-    ],
+    "reason": "Sound rejected MinimumDegreeThree for an implicit essential-restriction witness and missing blowup and fractional-coloring citations. The statement and existing support suffice for a targeted proof-only repair.",
+    "request_id": 114,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The separator proof has passed. Keep identify-second-turtle live pending the verdict on MinimumDegreeThree. Keep the distinction in pm-0007 between the actual low-degree set X in a turtle and in a skew-turtle.",
+      "notes": "The recorded Sound failure confirms identify-second-turtle. Keep that task live pending the repair. Apply pm-0007: in a turtle the degree-four endpoints miss X, unlike the verified skew-turtle case.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-44-request-112/probe.lean",
-        "result": "Scratch check passed: if the restored pair has the asserted neighborhoods, copying a and v at its two vertices and fixing all other vertices maps every edge to an original edge. This tests the last disjointness step without any assumption on the total graph order, not the second-turtle identification."
+        "path": ".trellis/stuck-math-audit/cycle-45-request-114/probe.lean",
+        "result": "Scratch check passed: from the asserted saturated neighborhoods, the only degree-three neighbors of u are p and q, and the only degree-four neighbor of p other than u is w. The probe checks these identification steps conditional on the neighborhood counts."
       }
     },
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:eec5389a7f0ced0b21a21e33bda093b18dccd36957438ce41f25a6bbce0a15af",
+        "kind": "Soundness",
+        "object": {
+          "node": "MinimumDegreeThree",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_112_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_114_decision.context.json"
 }
