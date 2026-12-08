@@ -1,29 +1,29 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "NoSimplicialVertex closed directly without new obligations. TightBrooksCounterexample has all prerequisites closed and establishes the demand normalization used in the rest of the paper's counterexample argument.",
-    "comments": "Close the Lean proof body of TightBrooksCounterexample. Build g(v) = 1/(degree(v)+1/2), using minimum degree at least two to justify its range. If v belongs to a clique K, then K is a proper subset of insert v (G.neighborFinset v): adjacency gives containment and equality would make v simplicial. Use Finset.card_lt_card and looplessness to obtain K.card <= G.degree v. Bound the clique sum of g by summing the constant reciprocal 1/(K.card+1/2) and show that the resulting ratio is at most one. The original vertex bounds give f <= g pointwise, so a coloring meeting g would meet f. Reuse h.smaller unchanged; it quantifies over every admissible demand on every smaller graph. Preserve the signature, TeX, and imports; no new node is needed.",
+    "reason": "TightBrooksCounterexample closed directly. MeasurableHall is a shared prerequisite of the clique and blowup arguments; its finite allocation and measurable realization are distinct proof tasks. This burst should close the realization work without creating new open nodes.",
+    "comments": "Factor out and fully prove the finite splitting of a null-measurable subset of [0,1] into pairwise literally disjoint measurable subpieces of prescribed nonnegative masses whose sum is at most its mass. Prove the helper by finite induction using ExactPaletteSubset and the additive measure identity for a cut and its remainder. Use the helper in MeasurableHall on each PaletteCell, indexed only by vertices eligible in that cell; a zero prescribed mass alone does not guarantee literal emptiness for an ineligible vertex. Assemble the per-vertex unions using PaletteCellPartition. If needed, leave the existence of the finite Hall allocation as a single local obligation in the active proof body, with row capacities and exact request sums stated explicitly. Do not add an open allocation node or a helper restating MeasurableHall. Preserve the vetted statement and TeX.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "TightBrooksCounterexample",
-    "next_active_coarse": "TightBrooksCounterexample",
+    "next_active": "MeasurableHall",
+    "next_active_coarse": "MeasurableHall",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": true,
+    "must_close_active": false,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 255,
-        "end_line": 259,
-        "reason": "The paper increases the demands only within the minimum-counterexample argument and proves that admissibility and minimality persist."
+        "start_line": 221,
+        "end_line": 228,
+        "reason": "The paper's Hall criterion for a fractional list coloring."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Absence of simplicial vertices makes the new reciprocal demands admissible on cliques. Increasing demands preserves uncolorability, and the smaller-order clause is unchanged. This is proof normalization, not a restriction on the main theorem's demands."
+      "basis_summary": "The paper invokes Hall's criterion to turn list-union measure bounds into a fractional list coloring. The tablet proof separates assigning masses to list-membership cells from realizing the assigned masses as actual disjoint subsets. The finite splitting step serves only the latter and does not repackage Hall."
     }
   },
   "response": {
@@ -35,35 +35,35 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of TightBrooksCounterexample. Build g(v) = 1/(degree(v)+1/2), using minimum degree at least two to justify its range. If v belongs to a clique K, then K is a proper subset of insert v (G.neighborFinset v): adjacency gives containment and equality would make v simplicial. Use Finset.card_lt_card and looplessness to obtain K.card <= G.degree v. Bound the clique sum of g by summing the constant reciprocal 1/(K.card+1/2) and show that the resulting ratio is at most one. The original vertex bounds give f <= g pointwise, so a coloring meeting g would meet f. Reuse h.smaller unchanged; it quantifies over every admissible demand on every smaller graph. Preserve the signature, TeX, and imports; no new node is needed.",
+    "comments": "Factor out and fully prove the finite splitting of a null-measurable subset of [0,1] into pairwise literally disjoint measurable subpieces of prescribed nonnegative masses whose sum is at most its mass. Prove the helper by finite induction using ExactPaletteSubset and the additive measure identity for a cut and its remainder. Use the helper in MeasurableHall on each PaletteCell, indexed only by vertices eligible in that cell; a zero prescribed mass alone does not guarantee literal emptiness for an ineligible vertex. Assemble the per-vertex unions using PaletteCellPartition. If needed, leave the existence of the finite Hall allocation as a single local obligation in the active proof body, with row capacities and exact request sums stated explicitly. Do not add an open allocation node or a helper restating MeasurableHall. Preserve the vetted statement and TeX.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 63,
+    "cycle": 64,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "TightBrooksCounterexample",
-    "next_active_coarse": "TightBrooksCounterexample",
+    "must_close_active": false,
+    "next_active": "MeasurableHall",
+    "next_active_coarse": "MeasurableHall",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 259,
-        "reason": "The paper increases the demands only within the minimum-counterexample argument and proves that admissibility and minimality persist.",
-        "start_line": 255
+        "end_line": 228,
+        "reason": "The paper's Hall criterion for a fractional list coloring.",
+        "start_line": 221
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Absence of simplicial vertices makes the new reciprocal demands admissible on cliques. Increasing demands preserves uncolorability, and the smaller-order clause is unchanged. This is proof normalization, not a restriction on the main theorem's demands.",
+      "basis_summary": "The paper invokes Hall's criterion to turn list-union measure bounds into a fractional list coloring. The tablet proof separates assigning masses to list-membership cells from realizing the assigned masses as actual disjoint subsets. The finite splitting step serves only the latter and does not repackage Hall.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "NoSimplicialVertex closed directly without new obligations. TightBrooksCounterexample has all prerequisites closed and establishes the demand normalization used in the rest of the paper's counterexample argument.",
-    "request_id": 155,
+    "reason": "TightBrooksCounterexample closed directly. MeasurableHall is a shared prerequisite of the clique and blowup arguments; its finite allocation and measurable realization are distinct proof tasks. This burst should close the realization work without creating new open nodes.",
+    "request_id": 157,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_155_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_157_decision.context.json"
 }
