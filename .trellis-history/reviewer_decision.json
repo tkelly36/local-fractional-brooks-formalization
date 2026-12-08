@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "MinimumNeighborDegree closed directly. SwitchablePalettePositive now has all prerequisites closed, including the full-clique list deficit and the degree cap, and supplies the positive-measure palette for the later exchanges.",
-    "comments": "Close the Lean proof body of SwitchablePalettePositive. Let A be the palette of u, W the union over the other colored neighbors of v, r the mass of A intersect W, and a = 1/(delta+1/2). Identify the palette union seen at v with A union W by erasing u from the filtered neighbor finset. Use finite subadditivity and the union/intersection identity to subtract r from the upper bound on seen mass. Reuse the outside-neighbor count and degree estimate pattern from the proof of BaseCliqueListDeficit to get mass(L(v)) >= (k-1/2)*a+r. For the removed mass it suffices to use Z = L(K) minus L(v): the strict full-union deficit gives r + mass(Z) < a/2, and A is disjoint from L(v) by adjacency, so A intersect (L(K) union W) is contained in Z union (A intersect W). Use containment in [0,1] for finite-measure side conditions. Exactness and MinimumNeighborDegree give mass(A) >= 1/(2*delta+1/2) > a/2. Preserve the signature, TeX, and imports; keep the measure bookkeeping local.",
+    "reason": "SwitchablePalettePositive closed without new obligations. LostPaletteSpecial now has closed prerequisites and is the first optimized-reduction exchange needed by LostPalettesDisjoint.",
+    "comments": "Close the Lean proof body of LostPaletteSpecial. From a positive-measure nonspecial lost set and a positive switchable palette, cut equal positive masses C and C' with ExactPaletteSubset. Replace only u's palette by its difference with C' union C. Prove all new palettes are subsets of the same overcoloring psi (so edge disjointness is inherited), and verify exact masses before invoking hopt.optimal. Prove the old full list union is retained pointwise: a point in C lost from a neighbor list is not special and therefore has a nonneighbor list witness, which is unchanged. Show C' belongs to the new list at v by its switchable conditions and is disjoint from the entire old union. Use the resulting strict increase to contradict the primary objective alone. Match the objective's double-complement subtype index to membership in K, and use the common unit interval for finite-measure side conditions. Keep the signature, TeX, and imports unchanged; no new nodes are needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "SwitchablePalettePositive",
-    "next_active_coarse": "SwitchablePalettePositive",
+    "next_active": "LostPaletteSpecial",
+    "next_active_coarse": "LostPaletteSpecial",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 852,
-        "end_line": 875,
-        "reason": "Repeated color, the full-clique list deficit, and the neighbor-degree bound imply strictly positive switchable mass."
+        "start_line": 877,
+        "end_line": 891,
+        "reason": "The equal-mass exchange proving lost color is special up to measure zero."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Repeated color is counted twice in the naive seen-mass sum and improves the individual list bound. The deficient full union then bounds the mass removed from the outside neighbor, and the degree cap makes its original palette larger than that bound. This argument only uses exactness of the coloring at this step."
+      "basis_summary": "The paper exchanges nonspecial lost color for switchable color. The nonneighbor lists keep any old colors displaced by the addition, while the removed switchable colors become newly available. The contradiction is to the primary maximum, and the conclusion is about measure zero rather than literal containment."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of SwitchablePalettePositive. Let A be the palette of u, W the union over the other colored neighbors of v, r the mass of A intersect W, and a = 1/(delta+1/2). Identify the palette union seen at v with A union W by erasing u from the filtered neighbor finset. Use finite subadditivity and the union/intersection identity to subtract r from the upper bound on seen mass. Reuse the outside-neighbor count and degree estimate pattern from the proof of BaseCliqueListDeficit to get mass(L(v)) >= (k-1/2)*a+r. For the removed mass it suffices to use Z = L(K) minus L(v): the strict full-union deficit gives r + mass(Z) < a/2, and A is disjoint from L(v) by adjacency, so A intersect (L(K) union W) is contained in Z union (A intersect W). Use containment in [0,1] for finite-measure side conditions. Exactness and MinimumNeighborDegree give mass(A) >= 1/(2*delta+1/2) > a/2. Preserve the signature, TeX, and imports; keep the measure bookkeeping local.",
+    "comments": "Close the Lean proof body of LostPaletteSpecial. From a positive-measure nonspecial lost set and a positive switchable palette, cut equal positive masses C and C' with ExactPaletteSubset. Replace only u's palette by its difference with C' union C. Prove all new palettes are subsets of the same overcoloring psi (so edge disjointness is inherited), and verify exact masses before invoking hopt.optimal. Prove the old full list union is retained pointwise: a point in C lost from a neighbor list is not special and therefore has a nonneighbor list witness, which is unchanged. Show C' belongs to the new list at v by its switchable conditions and is disjoint from the entire old union. Use the resulting strict increase to contradict the primary objective alone. Match the objective's double-complement subtype index to membership in K, and use the common unit interval for finite-measure side conditions. Keep the signature, TeX, and imports unchanged; no new nodes are needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 71,
+    "cycle": 72,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "SwitchablePalettePositive",
-    "next_active_coarse": "SwitchablePalettePositive",
+    "next_active": "LostPaletteSpecial",
+    "next_active_coarse": "LostPaletteSpecial",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 875,
-        "reason": "Repeated color, the full-clique list deficit, and the neighbor-degree bound imply strictly positive switchable mass.",
-        "start_line": 852
+        "end_line": 891,
+        "reason": "The equal-mass exchange proving lost color is special up to measure zero.",
+        "start_line": 877
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Repeated color is counted twice in the naive seen-mass sum and improves the individual list bound. The deficient full union then bounds the mass removed from the outside neighbor, and the degree cap makes its original palette larger than that bound. This argument only uses exactness of the coloring at this step.",
+      "basis_summary": "The paper exchanges nonspecial lost color for switchable color. The nonneighbor lists keep any old colors displaced by the addition, while the removed switchable colors become newly available. The contradiction is to the primary maximum, and the conclusion is about measure zero rather than literal containment.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "MinimumNeighborDegree closed directly. SwitchablePalettePositive now has all prerequisites closed, including the full-clique list deficit and the degree cap, and supplies the positive-measure palette for the later exchanges.",
-    "request_id": 172,
+    "reason": "SwitchablePalettePositive closed without new obligations. LostPaletteSpecial now has closed prerequisites and is the first optimized-reduction exchange needed by LostPalettesDisjoint.",
+    "request_id": 174,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_172_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_174_decision.context.json"
 }

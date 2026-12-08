@@ -59,10 +59,10 @@
 | SmallLowDegreePalette | proof | Available color with a small low-degree set | open |
 | SpecialPalette | definition | Special palette, Section 6 | closed |
 | SwitchablePalette | definition | Switchable palette, Section 6 | closed |
-| SwitchablePalettePositive | proof | Positive switchable measure | open |
+| SwitchablePalettePositive | proof | Positive switchable measure | closed |
 | ThreeVertexListExtension | proof | List extension on a three-vertex path | closed |
 | TightBrooksCounterexample | proof | Tighten a minimum counterexample's demands | closed |
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 35/60 closed
+**Summary:** 36/60 closed

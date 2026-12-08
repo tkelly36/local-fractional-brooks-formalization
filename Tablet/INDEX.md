@@ -58,10 +58,10 @@
 | SmallLowDegreePalette | lemma | proof | open | - | Available color with a small low-degree set | Preamble |
 | SpecialPalette | definition | definition | closed | - | Special palette, Section 6 | AvailablePalette |
 | SwitchablePalette | definition | definition | closed | - | Switchable palette, Section 6 | AvailablePalette |
-| SwitchablePalettePositive | lemma | proof | open | - | Positive switchable measure | BaseCliqueListDeficit, BaseCliqueThroughVertex, MinimumNeighborDegree, SwitchablePalette |
+| SwitchablePalettePositive | lemma | proof | closed | - | Positive switchable measure | BaseCliqueListDeficit, BaseCliqueThroughVertex, MinimumNeighborDegree, SwitchablePalette |
 | ThreeVertexListExtension | lemma | proof | closed | - | List extension on a three-vertex path | ExactPaletteSubset, MeasurableHall |
 | TightBrooksCounterexample | lemma | proof | closed | - | Tighten a minimum counterexample's demands | NoSimplicialVertex |
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 35 | **Open:** 25
+**Total:** 60 nodes | **Closed:** 36 | **Open:** 24
