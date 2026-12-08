@@ -24,7 +24,7 @@
 | DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | open |
 | DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | open |
 | Demand | definition | Demand function, Definition 1.1 | closed |
-| EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | open |
+| EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | closed |
 | EssentialCycleRestriction | definition | Essential restriction of a five-cycle blowup | closed |
 | ExactPaletteSubset | proof | Exact measurable selection | closed |
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | closed |
@@ -51,6 +51,7 @@
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
 | OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | closed |
+| OverweightSetLowDegreeCount | proof | - | closed |
 | PaletteCell | definition | Palette membership cell | closed |
 | PaletteCellPartition | proof | Finite palette partition | closed |
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
@@ -70,4 +71,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 54/65 closed
+**Summary:** 56/66 closed

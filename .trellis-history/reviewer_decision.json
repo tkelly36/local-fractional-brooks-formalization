@@ -1,49 +1,57 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueOutsidePositive and the shared identification lemma closed without deferred obligations. Advance to EssentialCycleBounds, the common prerequisite of the cycle palette and list estimates.",
-    "comments": "Close EssentialCycleBounds from the existing restriction and blowup fields. Fix T = P2 union P3 union P4, n = |T|, and X exactly as in he.low. Establish the disjoint-union card identities and the three explicit neighbor-finset inclusions first: for x in P2 use (P1 union P2 union P3).erase x, for x in P3 use T.erase x, and for u use P0 union P3. Apply MinimumNeighborDegree to a vertex of P0 adjacent to u and to v adjacent to w. Once you have n-1 <= degree x throughout T, use he.low for degree >= n off X, then split the overweight sum and apply OverweightSetDegreeBound. Derive n <= 2*|X| by bringing the strict rational inequality back to Nat. When u lies in X, use equality of the cardinalities to turn the inclusion P0 union P3 into the full neighbor finset. When X misses P3, use X nonempty and X contained in P2 union P4 to obtain n >= delta+2 and |P2| >= |X|-1, then use the bound on |P0|+|P2|. Keep the merged-neighbor count for the later CycleCommonPalette assignment, where IdentifiedEndpointPalette is already available.",
-    "task_blocker_ids": [],
+    "reason": "Uphold the substantiveness failure: the low-degree count is valid but follows from OverweightSetDegreeBound, which EssentialCycleBounds already applies. Remove the redundant helper and preserve the completed coarse proof.",
+    "comments": "Repair only EssentialCycleBounds and OverweightSetLowDegreeCount. Replace the helper call in the local proof of half with the already checked demand-sum calculation for X and T minus X, using the existing mass, near, lower, hXT and high facts as applicable. This follows the paper's count argument and the EssentialCycleBounds TeX proof, so keep that TeX and the protected Lean signature unchanged. Remove the helper import, delete both helper files, and remove or regenerate any index entries. No replacement node is needed. Keep EssentialCycleBounds mechanically closed and keep its pointwise degree-bound application.",
+    "task_blocker_ids": [
+      "nodecorr:node:OverweightSetLowDegreeCount:{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"lean_semantic_closure\":\"486827901ac9552ceb401f38dc41fe80b1255d58720ab9036b6424714a244251\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\"],\"preamble_tex\":\"\"}",
+      "substantiveness:node:OverweightSetLowDegreeCount:{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+    ],
     "reset_blocker_ids": [],
     "next_active": "EssentialCycleBounds",
-    "next_active_coarse": "EssentialCycleBounds",
-    "next_mode": "local",
+    "next_mode": "restructure",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
     "must_close_active": true,
-    "authorized_node_ids": [],
+    "authorized_node_ids": [
+      "EssentialCycleBounds",
+      "OverweightSetLowDegreeCount"
+    ],
     "paper_focus_ranges": [
+      {
+        "start_line": 301,
+        "end_line": 314,
+        "reason": "The paper's two-class demand-sum estimate, which can be carried out locally."
+      },
       {
         "start_line": 415,
         "end_line": 425,
-        "reason": "Overweight demands, neighbor counts, and the bound on the size of X."
-      },
-      {
-        "start_line": 427,
-        "end_line": 433,
-        "reason": "Equality cases for u in X and for X disjoint from the middle part."
+        "reason": "The separate pointwise degree bound and its companion half-size calculation for the essential restriction."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper first compares explicit neighborhoods with degrees to bound the size of the high parts and qualify the overweight-set estimate. It then uses equality of the neighborhood counts and the location of X for the final two clauses."
+      "basis_summary": "The paper's part (b) uses the half-size count on the actual low-degree filter. EssentialCycleBounds already states that calculation in its proof and carries the stronger pointwise bound separately; no additional standalone count statement is needed."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
+    "authorized_nodes": [
+      "EssentialCycleBounds",
+      "OverweightSetLowDegreeCount"
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close EssentialCycleBounds from the existing restriction and blowup fields. Fix T = P2 union P3 union P4, n = |T|, and X exactly as in he.low. Establish the disjoint-union card identities and the three explicit neighbor-finset inclusions first: for x in P2 use (P1 union P2 union P3).erase x, for x in P3 use T.erase x, and for u use P0 union P3. Apply MinimumNeighborDegree to a vertex of P0 adjacent to u and to v adjacent to w. Once you have n-1 <= degree x throughout T, use he.low for degree >= n off X, then split the overweight sum and apply OverweightSetDegreeBound. Derive n <= 2*|X| by bringing the strict rational inequality back to Nat. When u lies in X, use equality of the cardinalities to turn the inclusion P0 union P3 into the full neighbor finset. When X misses P3, use X nonempty and X contained in P2 union P4 to obtain n >= delta+2 and |P2| >= |X|-1, then use the bound on |P0|+|P2|. Keep the merged-neighbor count for the later CycleCommonPalette assignment, where IdentifiedEndpointPalette is already available.",
+    "comments": "Repair only EssentialCycleBounds and OverweightSetLowDegreeCount. Replace the helper call in the local proof of half with the already checked demand-sum calculation for X and T minus X, using the existing mass, near, lower, hXT and high facts as applicable. This follows the paper's count argument and the EssentialCycleBounds TeX proof, so keep that TeX and the protected Lean signature unchanged. Remove the helper import, delete both helper files, and remove or regenerate any index entries. No replacement node is needed. Keep EssentialCycleBounds mechanically closed and keep its pointwise degree-bound application.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 85,
+    "cycle": 86,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -52,36 +60,55 @@
     "kind": "review",
     "must_close_active": true,
     "next_active": "EssentialCycleBounds",
-    "next_active_coarse": "EssentialCycleBounds",
-    "next_mode": "Local",
+    "next_active_coarse": null,
+    "next_mode": "Restructure",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 425,
-        "reason": "Overweight demands, neighbor counts, and the bound on the size of X.",
-        "start_line": 415
+        "end_line": 314,
+        "reason": "The paper's two-class demand-sum estimate, which can be carried out locally.",
+        "start_line": 301
       },
       {
-        "end_line": 433,
-        "reason": "Equality cases for u in X and for X disjoint from the middle part.",
-        "start_line": 427
+        "end_line": 425,
+        "reason": "The separate pointwise degree bound and its companion half-size calculation for the essential restriction.",
+        "start_line": 415
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper first compares explicit neighborhoods with degrees to bound the size of the high parts and qualify the overweight-set estimate. It then uses equality of the neighborhood counts and the location of X for the final two clauses.",
+      "basis_summary": "The paper's part (b) uses the half-size count on the actual low-degree filter. EssentialCycleBounds already states that calculation in its proof and carries the stronger pointwise bound separately; no additional standalone count statement is needed.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueOutsidePositive and the shared identification lemma closed without deferred obligations. Advance to EssentialCycleBounds, the common prerequisite of the cycle palette and list estimates.",
-    "request_id": 208,
+    "reason": "Uphold the substantiveness failure: the low-degree count is valid but follows from OverweightSetDegreeBound, which EssentialCycleBounds already applies. Remove the redundant helper and preserve the completed coarse proof.",
+    "request_id": 211,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"lean_semantic_closure\":\"486827901ac9552ceb401f38dc41fe80b1255d58720ab9036b6424714a244251\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\"],\"preamble_tex\":\"\"}",
+        "kind": "NodeCorr",
+        "object": {
+          "node": "OverweightSetLowDegreeCount",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"4539e87a9ab093e44cfc7c847752cc7a3124ad112c36db86c3966f69c8707723\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "OverweightSetLowDegreeCount",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_208_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_211_decision.context.json"
 }
