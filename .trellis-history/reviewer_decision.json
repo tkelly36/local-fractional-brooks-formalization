@@ -1,16 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Sound rejected MinimumDegreeThree for an implicit essential-restriction witness and missing blowup and fractional-coloring citations. The statement and existing support suffice for a targeted proof-only repair.",
-    "comments": "Edit only the proof block of Tablet/MinimumDegreeThree.tex. At lines 7-22 and 28-37 choose the actual \\noderef{Turtle} witness for each turtle. Cite \\noderef{EssentialCycleRestriction} for the endpoints, T=V2 union V3 union V4, n=|T|, and X defined by degree n-1 in T. Cite \\noderef{DangerousCycleBlowup} for disjointness, the size comparison, and the consecutive clique edges. By \\noderef{EssentialCycleBounds}, |V0|+|V2|<=2 and n<=2|X|=4. The parts V0 and V2 are singleton; the degree-four endpoints miss X, so |X|=2 forces V3=X and n=4. Count the prescribed neighbors to exhaust the degrees of the middle vertices and both endpoints. Identify the second turtle in either orientation by naming the endpoint incident with u1, which must be u. Its two degree-three neighbors force the middle pair p,q, whose other degree-four neighbor is w; the low partner cannot be v because v already sees a and w. If retaining reindexing, explicitly justify preservation of the essential restriction and the turtle conditions. At lines 42-50 cite \\noderef{FractionalColoring} for measurable palettes and literal edge disjointness. Copy a,v to u1,v1 using original-degree demands and check the three edges at the restored pair. Do not assume an eight-vertex graph. Leave Lean, statements, imports, and all other nodes unchanged. Return the revised proof for Sound review.",
-    "task_blocker_ids": [
-      "soundness:node:MinimumDegreeThree:sound-v2:eec5389a7f0ced0b21a21e33bda093b18dccd36957438ce41f25a6bbce0a15af"
-    ],
+    "reason": "MinimumDegreeThree passed Sound and completes the last live audit task. With LostPalettesDisjoint now held, verify BaseCliqueListDeficit, which supports the switchable-palette step used in the loss argument.",
+    "comments": "Verify BaseCliqueListDeficit for an arbitrary exact coloring of G-K. Each outside neighbor of a base-clique vertex has degree at least delta+1, and there are exactly delta+1-k such neighbors. Check that the resulting individual list bound certifies Hall for every nonempty proper subset, with the empty case separate. If the full union also satisfied Hall, gluing would color G, so the strict deficit must be at the full clique. Leave the held LostPalettesDisjoint obligation live while its support is checked. No worker assignment or reset is warranted.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "MinimumDegreeThree",
-    "next_mode": "targeted",
-    "next_worker_context_mode": "resume",
+    "request_sound_verifier_node_ids": [
+      "BaseCliqueListDeficit"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -18,20 +17,27 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 803,
-        "end_line": 808,
-        "reason": "Section 5 identifies the second turtle and extends a coloring by copying the palettes of the first low pair."
+        "start_line": 833,
+        "end_line": 848,
+        "reason": "Section 6 uses individual available-color bounds to locate the Hall deficit at the whole base clique."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper applies the turtle lemma through an additional degree-two neighbor. The common middle pair and endpoints determine the second low pair, and their local edge lists justify copying the first low pair's palettes after deletion. The proof repair makes those inferences explicit without requiring the total graph order."
+      "basis_summary": "The paper bounds the color seen outside a base clique, then uses the resulting list lower bound and uncolorability to force a strict deficit for the total list union. This is the list estimate used before the palette exchanges."
     },
+    "dismissed_tasks": [
+      {
+        "id": "identify-second-turtle",
+        "reason": "The proof repair landed and cycle 46 Sound approved the witnesses, the second-turtle identification and the local palette extension."
+      }
+    ],
+    "dismiss_audit_plan": true,
     "stuck_math_audit": {
-      "notes": "The recorded Sound failure confirms identify-second-turtle. Keep that task live pending the repair. Apply pm-0007: in a turtle the degree-four endpoints miss X, unlike the verified skew-turtle case.",
+      "notes": "Both explicit tasks of the cycle 43 plan are now complete with Sound passes. Its Section 6 dependency order still informs this transition, starting with list deficit on the held target's support path.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-45-request-114/probe.lean",
-        "result": "Scratch check passed: from the asserted saturated neighborhoods, the only degree-three neighbors of u are p and q, and the only degree-four neighbor of p other than u is w. The probe checks these identification steps conditional on the neighborhood counts."
+        "path": ".trellis/stuck-math-audit/cycle-46-request-117/probe.lean",
+        "result": "Scratch check passed: for k<=delta+1 and t<=k-1, the individual lower bound (k+1/2)/(delta+3/2) strictly exceeds the proper-subset demand t/(delta+1/2)."
       }
     }
   },
@@ -44,59 +50,56 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/MinimumDegreeThree.tex. At lines 7-22 and 28-37 choose the actual \\noderef{Turtle} witness for each turtle. Cite \\noderef{EssentialCycleRestriction} for the endpoints, T=V2 union V3 union V4, n=|T|, and X defined by degree n-1 in T. Cite \\noderef{DangerousCycleBlowup} for disjointness, the size comparison, and the consecutive clique edges. By \\noderef{EssentialCycleBounds}, |V0|+|V2|<=2 and n<=2|X|=4. The parts V0 and V2 are singleton; the degree-four endpoints miss X, so |X|=2 forces V3=X and n=4. Count the prescribed neighbors to exhaust the degrees of the middle vertices and both endpoints. Identify the second turtle in either orientation by naming the endpoint incident with u1, which must be u. Its two degree-three neighbors force the middle pair p,q, whose other degree-four neighbor is w; the low partner cannot be v because v already sees a and w. If retaining reindexing, explicitly justify preservation of the essential restriction and the turtle conditions. At lines 42-50 cite \\noderef{FractionalColoring} for measurable palettes and literal edge disjointness. Copy a,v to u1,v1 using original-degree demands and check the three edges at the restored pair. Do not assume an eight-vertex graph. Leave Lean, statements, imports, and all other nodes unchanged. Return the revised proof for Sound review.",
+    "comments": "Verify BaseCliqueListDeficit for an arbitrary exact coloring of G-K. Each outside neighbor of a base-clique vertex has degree at least delta+1, and there are exactly delta+1-k such neighbors. Check that the resulting individual list bound certifies Hall for every nonempty proper subset, with the empty case separate. If the full union also satisfied Hall, gluing would color G, so the strict deficit must be at the full clique. Leave the held LostPalettesDisjoint obligation live while its support is checked. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 45,
+    "cycle": 46,
     "decision": "Continue",
     "difficulty_updates": {},
-    "dismiss_audit_plan": false,
-    "dismissed_tasks": [],
+    "dismiss_audit_plan": true,
+    "dismissed_tasks": [
+      {
+        "id": "identify-second-turtle",
+        "reason": "The proof repair landed and cycle 46 Sound approved the witnesses, the second-turtle identification and the local palette extension."
+      }
+    ],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "MinimumDegreeThree",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 808,
-        "reason": "Section 5 identifies the second turtle and extends a coloring by copying the palettes of the first low pair.",
-        "start_line": 803
+        "end_line": 848,
+        "reason": "Section 6 uses individual available-color bounds to locate the Hall deficit at the whole base clique.",
+        "start_line": 833
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper applies the turtle lemma through an additional degree-two neighbor. The common middle pair and endpoints determine the second low pair, and their local edge lists justify copying the first low pair's palettes after deletion. The proof repair makes those inferences explicit without requiring the total graph order.",
+      "basis_summary": "The paper bounds the color seen outside a base clique, then uses the resulting list lower bound and uncolorability to force a strict deficit for the total list union. This is the list estimate used before the palette exchanges.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Sound rejected MinimumDegreeThree for an implicit essential-restriction witness and missing blowup and fractional-coloring citations. The statement and existing support suffice for a targeted proof-only repair.",
-    "request_id": 114,
-    "request_sound_verifier_nodes": [],
+    "reason": "MinimumDegreeThree passed Sound and completes the last live audit task. With LostPalettesDisjoint now held, verify BaseCliqueListDeficit, which supports the switchable-palette step used in the loss argument.",
+    "request_id": 117,
+    "request_sound_verifier_nodes": [
+      "BaseCliqueListDeficit"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The recorded Sound failure confirms identify-second-turtle. Keep that task live pending the repair. Apply pm-0007: in a turtle the degree-four endpoints miss X, unlike the verified skew-turtle case.",
+      "notes": "Both explicit tasks of the cycle 43 plan are now complete with Sound passes. Its Section 6 dependency order still informs this transition, starting with list deficit on the held target's support path.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-45-request-114/probe.lean",
-        "result": "Scratch check passed: from the asserted saturated neighborhoods, the only degree-three neighbors of u are p and q, and the only degree-four neighbor of p other than u is w. The probe checks these identification steps conditional on the neighborhood counts."
+        "path": ".trellis/stuck-math-audit/cycle-46-request-117/probe.lean",
+        "result": "Scratch check passed: for k<=delta+1 and t<=k-1, the individual lower bound (k+1/2)/(delta+3/2) strictly exceeds the proper-subset demand t/(delta+1/2)."
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:eec5389a7f0ced0b21a21e33bda093b18dccd36957438ce41f25a6bbce0a15af",
-        "kind": "Soundness",
-        "object": {
-          "node": "MinimumDegreeThree",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_114_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_117_decision.context.json"
 }

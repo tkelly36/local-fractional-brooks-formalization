@@ -4,48 +4,109 @@ at every vertex. Its minimum degree is at least three.
 \end{lemma}
 \begin{proof}
 By \noderef{NoSimplicialVertex}, $G$ is nonempty and $\delta\ge2$.
-If $\delta=2$, choose a vertex of minimum degree and apply
-\noderef{DegreeTwoInTurtle} to find a turtle, with endpoints $u,w$
-and the adjacent degree-two pair $a,v$ (with $au,vw\in E(G)$).
-Here $V_0=\{a\}$ and $V_2=\{w\}$: $|V_0|+|V_2|\le2$ since
-$v$ has degree two, and $1\le|V_2|\le|V_0|$. Write $u_1,v_1$
-for the additional degree-two neighbors of $u,w$ respectively,
-outside $\{a,v\}$ as guaranteed by \noderef{Turtle}.
-Since $u$ has degree four and has neighbors $a,u_1$ and all of
-$V_3$, we have $|V_3|\le2$: any vertex of $V_3$ has degree
-at least $1+|V_3|$, and if $u_1\in V_3$ then $|V_3|=1$.
-Now $|V_3|$ cannot be at most one, for then $n=|V_3|+2\le3$,
-the degree-four endpoints are not in $X$, and $|X|\le |V_3|\le1$.
-So $V_3=\{p,q\}=X$, and $p,q$ have degree $n-1=3$.
-Each is adjacent exactly to the other and to $u,w$. The degree
-of $u$ now gives its neighborhood exactly as $\{a,u_1,p,q\}$,
-and that of $w$ as $\{v,v_1,p,q\}$.
+Suppose $\delta=2$. A minimum-degree vertex exists because $G$ is
+finite and nonempty. Apply \noderef{DegreeTwoInTurtle} to it,
+using the stated formula for $f$, to obtain a turtle $(V_i)_{i=0}^4$.
+Choose $v,u,w,X$ witnessing \noderef{Turtle}: this is an essential
+restriction with $|X|=2$, both endpoints $u,w$ of degree four,
+and degree-two neighbors $u_1$ of $u$ and $v_1$ of $w$ outside
+$V_0\cup V_1$. By \noderef{EssentialCycleRestriction},
+$V_1=\{v\}$, $V_4=\{u\}$, $w\in V_2$, and $uw\notin E(G)$.
+Write $T=V_2\cup V_3\cup V_4$ and $n=|T|$; that restriction
+defines $X=\{x\in T:d_G(x)=n-1\}$.
 
-By \noderef{BaseCliqueThroughVertex} and \noderef{BaseCliqueSize},
-$u_1$ has a degree-two neighbor (its base clique has size at
-least two). In particular $u_1\ne v_1$, because if they coincided,
-their two neighbors would be $u,w$ of degree four. Take a
-second turtle containing $u_1$ in its low-degree pair by
-\noderef{DegreeTwoInTurtle}. Either order of that pair is
-permitted by the definition: reversing the parts by $i\mapsto1-i$
-modulo five interchanges $V_0,V_1$ and $V_2,V_4$, which here are
-all singletons. Place $u_1$ in its $V_0$. The endpoint joined to
-it must be $u$, its unique neighbor of degree greater than two.
-The same degree count as above shows the second turtle's $V_3$
-consists of two degree-three neighbors of $u$, necessarily $p,q$.
-The other endpoint must be their common degree-four neighbor
-other than $u$, namely $w$. Its degree-two neighbor paired with
-$u_1$ is either $v$ or $v_1$; it cannot be $v$ because $v$ already
-has the neighbors $a,w$. Thus $u_1,v_1$ are adjacent and their
-other neighbors are exactly $u,w$, respectively.
+The turtle is a dangerous blowup, so \noderef{DangerousCycleBlowup}
+gives pairwise disjoint parts, $|V_2|\le |V_0|$, consecutive-part
+clique unions, and degree two on $V_0\cup V_1$. Apply
+\noderef{EssentialCycleBounds} to $(G,f)$ and the chosen blowup and
+restriction: $|V_0|+|V_2|\le2$ and $n\le2|X|=4$. Since $w\in V_2$,
+we have $1\le |V_2|\le |V_0|$, so $V_0=\{a\}$ for some $a$ and
+$V_2=\{w\}$. Disjointness gives $n=|V_3|+2$. The endpoints have
+degree four, which exceeds $n-1$, so $X\subseteq V_3$. Now
+$2=|X|\le |V_3|=n-2\le2$, giving $n=4$ and $V_3=X=\{p,q\}$
+for distinct degree-three vertices $p,q$.
 
-Color $G-\{u_1,v_1\}$ by the smaller-order property of
-\noderef{MinimumBrooksCounterexample} and restriction admissibility
-from \noderef{InducedAdmissibleBrooksDemand}. Assign to $u_1$
-the palette of $a$ and to $v_1$ the palette of $v$.
-These meet the demands, since all four vertices have degree two.
-Their palettes are disjoint from each other, as $a$ and $v$
-are adjacent, and disjoint from the palettes of $u,w$ respectively,
-as $au,vw$ are edges. There are no other edges to check at
-$u_1,v_1$, so this colors $G$, a contradiction.
+The cliques $V_2\cup V_3$ and $V_3\cup V_4$ give each of $p,q$
+three distinct neighbors: the other vertex and the two endpoints.
+These exhaust their degrees, so
+$N_G(p)=\{q,u,w\}$ and $N_G(q)=\{p,u,w\}$. The cliques
+$V_4\cup V_0$, $V_0\cup V_1$, and $V_1\cup V_2$ give the edges
+$au,av,vw$. At the degree-two vertices these exhaust the
+neighborhoods: $N_G(a)=\{v,u\}$ and $N_G(v)=\{a,w\}$.
+At $u$ the neighbors $a,p,q,u_1$ are distinct, because $u_1$
+is outside $V_0\cup V_1$ and has degree two, unlike $p,q$.
+For the same reasons $v,p,q,v_1$ are distinct neighbors of $w$.
+Since $u,w$ each have degree four, we have
+\[
+  N_G(u)=\{a,p,q,u_1\},\qquad N_G(w)=\{v,p,q,v_1\}.
+\]
+
+Since $u_1$ has minimum degree, \noderef{BaseCliqueThroughVertex}
+gives a base clique $K$ consisting of $u_1$ and its minimum-degree
+neighbors. By \noderef{BaseCliqueSize}, $2|K|\ge\delta+1=3$,
+so $u_1$ has a degree-two neighbor. Thus $u_1$ has exactly one
+neighbor of degree greater than two, namely $u$. In particular,
+$u_1\ne v_1$: otherwise $w$, distinct from $u$, would be a second
+degree-four neighbor of $u_1$.
+
+Apply \noderef{DegreeTwoInTurtle} to $u_1$ to obtain $(V'_i)_{i=0}^4$
+with $u_1\in V'_0\cup V'_1$. Choose its own \noderef{Turtle}
+witness $v',u',w',X'$; in particular $|X'|=2$ and
+$d_G(u')=d_G(w')=4$. By \noderef{EssentialCycleRestriction},
+$V'_1=\{v'\}$, $V'_4=\{u'\}$, $w'\in V'_2$, and $u'w'\notin E(G)$.
+Set $T'=V'_2\cup V'_3\cup V'_4$ and $n'=|T'|$, so
+$X'=\{x\in T':d_G(x)=n'-1\}$ by that same definition.
+By \noderef{DangerousCycleBlowup} the parts are disjoint, both
+low parts have degree two at each vertex, and $|V'_2|\le |V'_0|$.
+Again \noderef{EssentialCycleBounds} gives $|V'_0|+|V'_2|\le2$
+and $n'\le4$. As $w'\in V'_2$, both $V'_0=\{a'\}$ for some $a'$
+and $V'_2=\{w'\}$ are singletons. Consequently $|V'_3|=n'-2\le2$, and
+the degree-four endpoints miss $X'$ since $n'-1\le3$.
+Thus $X'\subseteq V'_3$ and $|X'|=2$ force $V'_3=X'$ and
+$n'=4$. Its two members have degree three and are adjacent to
+both endpoints by the consecutive-part cliques.
+
+Write $b$ for the member of $\{a',v'\}$ other than $u_1$.
+The consecutive-part cliques give the edges $a'v'$, $a'u'$, and
+$v'w'$. Let $e$ be the endpoint incident with $u_1$ on these
+edges: $e=u'$ if $u_1=a'$ and $e=w'$ if $u_1=v'$. Then $b$
+is adjacent to the other endpoint. Since $e$ has degree four
+and $u$ is the unique neighbor of $u_1$ of degree greater than
+two, $e=u$. The two degree-three vertices of $V'_3$ lie in
+$N_G(u)$, whose only degree-three members are $p,q$. Thus
+$V'_3=\{p,q\}$. The other endpoint is a degree-four neighbor of
+$p$ distinct from $u$, so $N_G(p)=\{q,u,w\}$ forces that endpoint
+to be $w$. Now $b$ is a degree-two neighbor of $w$, hence is
+$v$ or $v_1$ by the computed $N_G(w)$. But $b$ is adjacent to
+$u_1$, while $u_1\notin N_G(v)=\{a,w\}$: it is outside
+$\{a,v\}$ and has degree two, unlike $w$.
+Therefore $b=v_1$. The adjacencies just found and the degrees
+of $u_1,v_1$ give $N_G(u_1)=\{u,v_1\}$ and $N_G(v_1)=\{w,u_1\}$.
+
+Let $S=V(G)\setminus\{u_1,v_1\}$. It contains $a,v$ because
+both deleted vertices are outside the first low pair, and it
+contains $u,w$ because those endpoints have degree four.
+The demand $f$ is admissible
+on $G$ by \noderef{MinimumBrooksCounterexample}, so $f|_S$ is
+admissible on $G[S]$ by \noderef{InducedAdmissibleBrooksDemand}.
+Since $G[S]$ has strictly fewer vertices than $G$, the smaller-order
+clause of \noderef{MinimumBrooksCounterexample} gives a fractional
+coloring $\phi$ of $G[S]$ meeting $f|_S$. By
+\noderef{FractionalColoring}, its palettes are measurable subsets
+of $[0,1]$ and literally disjoint across edges of $G[S]$.
+Keep these palettes on $S$ and give $u_1$ the palette $\phi(a)$
+and $v_1$ the palette $\phi(v)$. Both copied palettes are measurable
+and meet the respective demands: $a,v,u_1,v_1$ all have degree
+two in $G$, so all four original demands are $1/(2+1/2)$.
+
+The edges inside $S$ retain disjoint palettes. By the two computed
+neighborhoods the only other edges are $u_1v_1$, $u_1u$, and $v_1w$.
+Their palette intersections are respectively
+$\phi(a)\cap\phi(v)$, $\phi(a)\cap\phi(u)$, and
+$\phi(v)\cap\phi(w)$. Each is empty since $av,au,vw$ are
+edges of $G[S]$ (all four endpoints lie in $S$).
+Thus the extended family is a fractional coloring of $G$ in
+the sense of \noderef{FractionalColoring} meeting $f$, contrary
+to \noderef{MinimumBrooksCounterexample}. Hence $\delta\ne2$,
+and since $\delta\ge2$ we have $\delta\ge3$.
 \end{proof}
