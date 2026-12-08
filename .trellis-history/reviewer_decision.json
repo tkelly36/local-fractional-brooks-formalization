@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "SwitchablePalettePositive closed without new obligations. LostPaletteSpecial now has closed prerequisites and is the first optimized-reduction exchange needed by LostPalettesDisjoint.",
-    "comments": "Close the Lean proof body of LostPaletteSpecial. From a positive-measure nonspecial lost set and a positive switchable palette, cut equal positive masses C and C' with ExactPaletteSubset. Replace only u's palette by its difference with C' union C. Prove all new palettes are subsets of the same overcoloring psi (so edge disjointness is inherited), and verify exact masses before invoking hopt.optimal. Prove the old full list union is retained pointwise: a point in C lost from a neighbor list is not special and therefore has a nonneighbor list witness, which is unchanged. Show C' belongs to the new list at v by its switchable conditions and is disjoint from the entire old union. Use the resulting strict increase to contradict the primary objective alone. Match the objective's double-complement subtype index to membership in K, and use the common unit interval for finite-measure side conditions. Keep the signature, TeX, and imports unchanged; no new nodes are needed.",
+    "reason": "LostPaletteSpecial closed directly without new obligations. LostPalettesDisjoint now has all prerequisites closed and supplies the measure-zero overlap bound needed to add lost masses in LostColorAverage.",
+    "comments": "Close the Lean proof body of LostPalettesDisjoint. From a positive lost-palette overlap discard the two null nonspecial parts via LostPaletteSpecial. Cover the remaining points by their intersections with common-neighbor lists and use finite subadditivity to find one such v with positive intersection. Cut equal positive masses m from that intersection and both switchable palettes at v. Reuse the proof pattern of LostPaletteSpecial for the simultaneous two-vertex update: domination by the same psi gives literal edge disjointness and the equal cuts preserve exact masses. For the primary objective, the new full list union contains the old union minus the single common addition C. The two removed pieces are disjoint (each switchable palette excludes the other vertex's palette) and outside the old union. Both become available at v by the complement formula: removal clears their original owner, the other neighbors did not use them, and the common addition is inside the old union. This gives a net gain of at least m. Preserve the statement, TeX, and imports, and keep the exchange bookkeeping local.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "LostPaletteSpecial",
-    "next_active_coarse": "LostPaletteSpecial",
+    "next_active": "LostPalettesDisjoint",
+    "next_active_coarse": "LostPalettesDisjoint",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 877,
-        "end_line": 891,
-        "reason": "The equal-mass exchange proving lost color is special up to measure zero."
+        "start_line": 893,
+        "end_line": 903,
+        "reason": "The two-vertex exchange that rules out positive-measure overlap of lost palettes."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper exchanges nonspecial lost color for switchable color. The nonneighbor lists keep any old colors displaced by the addition, while the removed switchable colors become newly available. The contradiction is to the primary maximum, and the conclusion is about measure zero rather than literal containment."
+      "basis_summary": "The paper restricts positive overlap to a common-neighbor list and trades the same added set for two disjoint switchable sets of equal mass. The old list union loses at most one copy of that mass and gains two, contradicting the first maximum. The result is measure-zero overlap, not literal disjointness."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of LostPaletteSpecial. From a positive-measure nonspecial lost set and a positive switchable palette, cut equal positive masses C and C' with ExactPaletteSubset. Replace only u's palette by its difference with C' union C. Prove all new palettes are subsets of the same overcoloring psi (so edge disjointness is inherited), and verify exact masses before invoking hopt.optimal. Prove the old full list union is retained pointwise: a point in C lost from a neighbor list is not special and therefore has a nonneighbor list witness, which is unchanged. Show C' belongs to the new list at v by its switchable conditions and is disjoint from the entire old union. Use the resulting strict increase to contradict the primary objective alone. Match the objective's double-complement subtype index to membership in K, and use the common unit interval for finite-measure side conditions. Keep the signature, TeX, and imports unchanged; no new nodes are needed.",
+    "comments": "Close the Lean proof body of LostPalettesDisjoint. From a positive lost-palette overlap discard the two null nonspecial parts via LostPaletteSpecial. Cover the remaining points by their intersections with common-neighbor lists and use finite subadditivity to find one such v with positive intersection. Cut equal positive masses m from that intersection and both switchable palettes at v. Reuse the proof pattern of LostPaletteSpecial for the simultaneous two-vertex update: domination by the same psi gives literal edge disjointness and the equal cuts preserve exact masses. For the primary objective, the new full list union contains the old union minus the single common addition C. The two removed pieces are disjoint (each switchable palette excludes the other vertex's palette) and outside the old union. Both become available at v by the complement formula: removal clears their original owner, the other neighbors did not use them, and the common addition is inside the old union. This gives a net gain of at least m. Preserve the statement, TeX, and imports, and keep the exchange bookkeeping local.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 72,
+    "cycle": 73,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "LostPaletteSpecial",
-    "next_active_coarse": "LostPaletteSpecial",
+    "next_active": "LostPalettesDisjoint",
+    "next_active_coarse": "LostPalettesDisjoint",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 891,
-        "reason": "The equal-mass exchange proving lost color is special up to measure zero.",
-        "start_line": 877
+        "end_line": 903,
+        "reason": "The two-vertex exchange that rules out positive-measure overlap of lost palettes.",
+        "start_line": 893
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper exchanges nonspecial lost color for switchable color. The nonneighbor lists keep any old colors displaced by the addition, while the removed switchable colors become newly available. The contradiction is to the primary maximum, and the conclusion is about measure zero rather than literal containment.",
+      "basis_summary": "The paper restricts positive overlap to a common-neighbor list and trades the same added set for two disjoint switchable sets of equal mass. The old list union loses at most one copy of that mass and gains two, contradicting the first maximum. The result is measure-zero overlap, not literal disjointness.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "SwitchablePalettePositive closed without new obligations. LostPaletteSpecial now has closed prerequisites and is the first optimized-reduction exchange needed by LostPalettesDisjoint.",
-    "request_id": 174,
+    "reason": "LostPaletteSpecial closed directly without new obligations. LostPalettesDisjoint now has all prerequisites closed and supplies the measure-zero overlap bound needed to add lost masses in LostColorAverage.",
+    "request_id": 176,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_174_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_176_decision.context.json"
 }

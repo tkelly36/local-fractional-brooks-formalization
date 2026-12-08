@@ -38,7 +38,7 @@
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
 | LostColorAverage | proof | Corrected strict lost-color average | open |
-| LostPaletteSpecial | proof | Lost color is special up to measure zero | open |
+| LostPaletteSpecial | proof | Lost color is special up to measure zero | closed |
 | LostPalettesDisjoint | proof | Lost colors intersect only in measure zero | open |
 | MeasurableHall | proof | Fractional Hall selection on measurable lists | closed |
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 36/60 closed
+**Summary:** 37/60 closed
