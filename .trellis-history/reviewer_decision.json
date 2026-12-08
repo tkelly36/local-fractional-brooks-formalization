@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "LostPalettesDisjoint passed Sound after the proof repair. The held target LostColorAverage uses it directly, has no current failure, and is dispatchable for a first Sound check without a worker turn.",
-    "comments": "Check that for each v in K the lost palettes of outside nonneighbors contribute their full masses to the list union without double counting, using LostPaletteSpecial and LostPalettesDisjoint. Then check the strict list-deficit bound and averaging: each u contributes its overcolor demand at exactly k-x_u clique vertices, and the final estimate retains the actual degree d_G(u). Leave all blocker IDs unassigned and do not reset any evidence.",
+    "reason": "LostColorAverage passed Sound. FinishingInequality is the held target and is dispatchable for its first Sound check. No repair or reset is warranted before that verdict.",
+    "comments": "Verify the positive-denominator reduction and the factorization of Phi(t)-Phi(T) for t >= T. Check the concavity reduction in x and both branches for the upper endpoint, especially the use of integrality to obtain k <= ell and then k = ell = (delta+1)/2. The comparison is made after clearing denominators; it does not replace d by delta+1 in the original rational summand.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "LostColorAverage"
+      "FinishingInequality"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,14 +17,19 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 905,
-        "end_line": 934,
-        "reason": "The lost-color union bound and its average over the base clique."
+        "start_line": 171,
+        "end_line": 182,
+        "reason": "The pointwise finishing claim and how summing it contradicts the strict lost-color average."
+      },
+      {
+        "start_line": 946,
+        "end_line": 982,
+        "reason": "The denominator reduction, comparison in t, and concave endpoint estimates."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper adds the lost masses for nonneighbors to each vertex's available-list mass, bounds that sum strictly by the clique list deficit, and averages using the exact nonneighbor counts. The final summand uses the original degree of each outside vertex. The newly verified disjointness supplies the no-double-counting step in this argument."
+      "basis_summary": "The paper applies the pointwise claim at the actual outside degrees and sums with total incidence ell*k to contradict the strict average. The appendix proves the claim by comparing the cleared expression at t with its value at T and then checking the endpoints of a concave quadratic in x. The tablet uses a factored difference for the same comparison in t."
     }
   },
   "response": {
@@ -36,10 +41,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check that for each v in K the lost palettes of outside nonneighbors contribute their full masses to the list union without double counting, using LostPaletteSpecial and LostPalettesDisjoint. Then check the strict list-deficit bound and averaging: each u contributes its overcolor demand at exactly k-x_u clique vertices, and the final estimate retains the actual degree d_G(u). Leave all blocker IDs unassigned and do not reset any evidence.",
+    "comments": "Verify the positive-denominator reduction and the factorization of Phi(t)-Phi(T) for t >= T. Check the concavity reduction in x and both branches for the upper endpoint, especially the use of integrality to obtain k <= ell and then k = ell = (delta+1)/2. The comparison is made after clearing denominators; it does not replace d by delta+1 in the original rational summand.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 52,
+    "cycle": 53,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -53,20 +58,25 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 934,
-        "reason": "The lost-color union bound and its average over the base clique.",
-        "start_line": 905
+        "end_line": 182,
+        "reason": "The pointwise finishing claim and how summing it contradicts the strict lost-color average.",
+        "start_line": 171
+      },
+      {
+        "end_line": 982,
+        "reason": "The denominator reduction, comparison in t, and concave endpoint estimates.",
+        "start_line": 946
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper adds the lost masses for nonneighbors to each vertex's available-list mass, bounds that sum strictly by the clique list deficit, and averages using the exact nonneighbor counts. The final summand uses the original degree of each outside vertex. The newly verified disjointness supplies the no-double-counting step in this argument.",
+      "basis_summary": "The paper applies the pointwise claim at the actual outside degrees and sums with total incidence ell*k to contradict the strict average. The appendix proves the claim by comparing the cleared expression at t with its value at T and then checking the endpoints of a concave quadratic in x. The tablet uses a factored difference for the same comparison in t.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "LostPalettesDisjoint passed Sound after the proof repair. The held target LostColorAverage uses it directly, has no current failure, and is dispatchable for a first Sound check without a worker turn.",
-    "request_id": 132,
+    "reason": "LostColorAverage passed Sound. FinishingInequality is the held target and is dispatchable for its first Sound check. No repair or reset is warranted before that verdict.",
+    "request_id": 134,
     "request_sound_verifier_nodes": [
-      "LostColorAverage"
+      "FinishingInequality"
     ],
     "reset": "None",
     "reset_blockers": [],
@@ -76,5 +86,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_132_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_134_decision.context.json"
 }
