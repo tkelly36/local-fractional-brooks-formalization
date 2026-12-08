@@ -8,7 +8,7 @@
 | AvailablePalette | definition | Available palette, Section 3.1 | closed |
 | AvailablePaletteMeasure | proof | Measure of an available palette | closed |
 | BaseClique | definition | Base clique, Section 2 | closed |
-| BaseCliqueIncidences | proof | Incidences at a base clique | open |
+| BaseCliqueIncidences | proof | Incidences at a base clique | closed |
 | BaseCliqueListDeficit | proof | Large individual lists and a deficient union | closed |
 | BaseCliqueNeighbors | definition | Two kinds of outside neighbors, Section 2 | closed |
 | BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | open |
@@ -66,4 +66,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 41/61 closed
+**Summary:** 42/61 closed

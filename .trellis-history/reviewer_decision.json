@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueOvercoloring closed directly without new obligations. Advance the coarse anchor to BaseCliqueIncidences, the last open prerequisite of LostColorAverage.",
-    "comments": "Close BaseCliqueIncidences against its existing definitions. For each v in K, partition its neighbor finset into K.erase v, A, and the adjacent vertices of U. Take cardinalities and use the base-clique degree equation to get delta + 1 = |K| + |A| + |N(v) intersect U| before handling Nat subtraction. For each u in U, use its neighbor and nonneighbor witnesses in K to bound the count. Then double-count incidences by rewriting filtered cardinalities as adjacency-indicator sums, commuting the two finite sums, and using adjacency symmetry. This also handles ell = 0; no positivity assumption or new open helper is needed.",
+    "reason": "BaseCliqueIncidences closed directly without adding obligations. Advance the coarse anchor to LostColorAverage, whose palette, optimization, and incidence inputs are now available in Lean.",
+    "comments": "Close the existing LostColorAverage proof with its statement and TeX unchanged. Work over the reals for the measure inequalities, then cast back to the rational goal. For each v in K, intersect each lost palette indexed by U minus N(v) with its special palette; LostPaletteSpecial preserves its mass, the intersections lie literally in the clique list union outside L(v), and LostPalettesDisjoint gives pairwise a.e. disjointness for finite additivity. Use BaseCliqueListDeficit and AvailablePaletteMeasure, partition the colored neighbors into A and the adjacent part of U, and bound the A demands using BaseCliqueThroughVertex and the incidence cardinality identity. Sum the resulting strict inequalities over nonempty K and commute the filtered sums, so each u has multiplicity k - x_u. For the induced degree identity, map the induced neighbor finset back by subtype inclusion and partition the original neighbor finset into neighbors inside and outside K. Use the additive degree identity to justify the casts and denominator positivity, and keep the actual degree d(u) in every summand.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueIncidences",
-    "next_active_coarse": "BaseCliqueIncidences",
+    "next_active": "LostColorAverage",
+    "next_active_coarse": "LostColorAverage",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 137,
-        "end_line": 142,
-        "reason": "Definitions of the outside vertex classes and the uniform neighbor count ell."
+        "start_line": 907,
+        "end_line": 923,
+        "reason": "Exact lost masses, the per-vertex list deficit, and the contribution from A."
       },
       {
-        "start_line": 178,
-        "end_line": 178,
-        "reason": "The pointwise incidence bounds and double count used in the average."
+        "start_line": 924,
+        "end_line": 933,
+        "reason": "Strict averaging and the induced-degree reciprocal bound."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper defines ell from the degree partition and counts K-U incidences as ell times the clique size. The node isolates these facts without the later lower bound on ell."
+      "basis_summary": "Section 6 first derives a strict estimate for each clique vertex from the same optimized reduction, then averages by nonneighbor multiplicity and substitutes the induced-degree bound without changing the original degrees."
     }
   },
   "response": {
@@ -40,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close BaseCliqueIncidences against its existing definitions. For each v in K, partition its neighbor finset into K.erase v, A, and the adjacent vertices of U. Take cardinalities and use the base-clique degree equation to get delta + 1 = |K| + |A| + |N(v) intersect U| before handling Nat subtraction. For each u in U, use its neighbor and nonneighbor witnesses in K to bound the count. Then double-count incidences by rewriting filtered cardinalities as adjacency-indicator sums, commuting the two finite sums, and using adjacency symmetry. This also handles ell = 0; no positivity assumption or new open helper is needed.",
+    "comments": "Close the existing LostColorAverage proof with its statement and TeX unchanged. Work over the reals for the measure inequalities, then cast back to the rational goal. For each v in K, intersect each lost palette indexed by U minus N(v) with its special palette; LostPaletteSpecial preserves its mass, the intersections lie literally in the clique list union outside L(v), and LostPalettesDisjoint gives pairwise a.e. disjointness for finite additivity. Use BaseCliqueListDeficit and AvailablePaletteMeasure, partition the colored neighbors into A and the adjacent part of U, and bound the A demands using BaseCliqueThroughVertex and the incidence cardinality identity. Sum the resulting strict inequalities over nonempty K and commute the filtered sums, so each u has multiplicity k - x_u. For the induced degree identity, map the induced neighbor finset back by subtype inclusion and partition the original neighbor finset into neighbors inside and outside K. Use the additive degree identity to justify the casts and denominator positivity, and keep the actual degree d(u) in every summand.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 76,
+    "cycle": 77,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueIncidences",
-    "next_active_coarse": "BaseCliqueIncidences",
+    "next_active": "LostColorAverage",
+    "next_active_coarse": "LostColorAverage",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 142,
-        "reason": "Definitions of the outside vertex classes and the uniform neighbor count ell.",
-        "start_line": 137
+        "end_line": 923,
+        "reason": "Exact lost masses, the per-vertex list deficit, and the contribution from A.",
+        "start_line": 907
       },
       {
-        "end_line": 178,
-        "reason": "The pointwise incidence bounds and double count used in the average.",
-        "start_line": 178
+        "end_line": 933,
+        "reason": "Strict averaging and the induced-degree reciprocal bound.",
+        "start_line": 924
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper defines ell from the degree partition and counts K-U incidences as ell times the clique size. The node isolates these facts without the later lower bound on ell.",
+      "basis_summary": "Section 6 first derives a strict estimate for each clique vertex from the same optimized reduction, then averages by nonneighbor multiplicity and substitutes the induced-degree bound without changing the original degrees.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueOvercoloring closed directly without new obligations. Advance the coarse anchor to BaseCliqueIncidences, the last open prerequisite of LostColorAverage.",
-    "request_id": 184,
+    "reason": "BaseCliqueIncidences closed directly without adding obligations. Advance the coarse anchor to LostColorAverage, whose palette, optimization, and incidence inputs are now available in Lean.",
+    "request_id": 186,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_184_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_186_decision.context.json"
 }
