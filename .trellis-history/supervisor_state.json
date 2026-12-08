@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 127,
+"event_count": 130,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -21038,7 +21038,7 @@
 "committed": {
 "$r": "27b3fde758a2d6c2"
 },
-"cycle": 35,
+"cycle": 36,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21199,9 +21199,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 35,
+"cycle": 36,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 35,
+"cycles_since_clean": 36,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21330,7 +21330,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 35,
+"last_sound_response_cycle": 36,
 "last_stuck_math_audit_dispatched_cycle": 33,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21494,6 +21494,20 @@
 "explanation": "The cited definitions give the disjoint partition of each clique vertex's neighbors and both bounds on x_u. The degree identity gives the cardinality bound and the common U-neighbor count; double-counting the K-to-U adjacent pairs then gives the claimed sum."
 },
 "summary": "The NL proof establishes all conclusions from the cited definitions and meets the paper's detail floor."
+}
+},
+"ClosedNeighborhoodDemand": {
+"v1": {
+"comments": "",
+"node": {
+"$s": "be4a27bb68a9503d"
+},
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "Induced restriction preserves admissibility, so vertex-count minimality gives a demand-meeting coloring after deleting v. Exact trimming makes the palette measure bound depend on the neighbor demands. If the closed-neighborhood sum is at most one, the measurable available palette meets v's demand; gluing it to the trimmed coloring contradicts uncolorability."
+},
+"summary": "The proof establishes the strict inequality from the cited statements and meets the detail level of Section 3.2."
 }
 },
 "CycleCommonPalette": {
@@ -21729,7 +21743,7 @@
 "process_memory_seq": 6,
 "progress_history": {
 "last_dispatched_index": 31,
-"next_index": 35,
+"next_index": 36,
 "snapshots": [
 {
 "present": [
@@ -22785,6 +22799,82 @@
 "Turtle"
 ],
 "snapshot_index": 34
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 35
 }
 ]
 },
@@ -22793,13 +22883,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 93,
+"request_seq": 95,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check the strict closed-neighborhood bound: establish admissibility of the restricted demand from that of the given pair, invoke smaller-order colorability on G-v, and trim before the available-list estimate. All neighbors remain in G-v. Under the contradictory non-strict bound, the list has at least the demand at v, so the measurable singleton assignment glues to the old coloring. No worker assignment or reset is warranted. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live.",
+"reviewer_comments": "Check BaseCliqueThroughVertex without assuming that the original demand attains its cap. Deleting the induced path leaves at most delta-1 colored neighbors at each endpoint and delta-2 at the middle, so the list bounds are 3a/2 and 5a/2 respectively for a=1/(delta+1/2). These meet the already verified ThreeVertexListExtension hypotheses, with request a dominating each actual demand. Check that gluing contradicts uncolorability and that maximality, not maximum cardinality, gives uniqueness once the minimum-degree neighbors form a clique. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live; no worker assignment or reset is warranted.",
 "reviewer_requested_sound_verifier_nodes": [
-{
-"$s": "be4a27bb68a9503d"
-}
+"BaseCliqueThroughVertex"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -22809,6 +22897,9 @@
 },
 "BaseCliqueIncidences": {
 "$s": "8911b5aabe0fa84a"
+},
+"ClosedNeighborhoodDemand": {
+"$s": "2df7becb86b8b8d8"
 },
 "CycleCommonPalette": {
 "$s": "51c76a7b095fe504"
@@ -22881,6 +22972,17 @@
 "BaseCliqueIncidences": {
 "fingerprints": {
 "$r": "73984ea313cbd5bd"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"ClosedNeighborhoodDemand": {
+"fingerprints": {
+"$r": "9be953d689258eb9"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -23453,6 +23555,7 @@
 "sound_status": {
 "AvailablePaletteMeasure": "Pass",
 "BaseCliqueIncidences": "Pass",
+"ClosedNeighborhoodDemand": "Pass",
 "CycleCommonPalette": "Pass",
 "CyclePartTwoList": "Pass",
 "DangerousCycleClassification": "Pass",
