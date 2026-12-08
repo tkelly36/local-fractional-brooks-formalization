@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on SinkCliqueArithmetic and request the first Sound review of the held, dispatch-eligible SecondCycleEndpointList.",
-    "comments": "SecondCycleEndpointList uses the corrected choice x=w (the paper's u-prime) when neither endpoint lies in X and |V2|>=2. This makes the closed-neighborhood degree cap at v available and leaves the degree tie rule for |V2|=1. The other case is x=u in X with w outside X. Check the neighbor counts under the stated deletion domain and the final non-turtle tie case. Scratch Lean checked the numerical degree cutoff, the overweight implication delta=2, and the residual slack 29/315. No worker repair or reset is warranted on the current evidence. Keep the separate classification proof-support task open.",
+    "reason": "Preserve the Sound pass on SecondCycleEndpointList and request the first Sound review of the held, dispatch-eligible OverweightSetDegreeBound.",
+    "comments": "The degree bound isolates u from the overweight sum and applies the admissible vertex bounds to Y and the remaining vertices. Membership u in X minus Y gives |Y| <= |X|-1, so the denominator is positive and strictness survives taking reciprocals. This is reusable support for EssentialCycleBounds and the degree bound at a minimum-degree neighbor. No worker assignment or reset is warranted. Keep the separate classification proof-support task live.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "SecondCycleEndpointList"
+      "OverweightSetDegreeBound"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,35 +17,30 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 529,
-        "end_line": 550,
-        "reason": "Corrected endpoint order and the colored-neighbor counts when both endpoints are outside X."
+        "start_line": 261,
+        "end_line": 270,
+        "reason": "The overweight-set hypotheses and strict degree bound."
       },
       {
-        "start_line": 569,
-        "end_line": 585,
-        "reason": "Degree cap and the exceptional minimum-degree-two case."
+        "start_line": 277,
+        "end_line": 292,
+        "reason": "The demand partition, common denominator, and neighborhood application."
       },
       {
-        "start_line": 587,
-        "end_line": 603,
-        "reason": "Second endpoint in X when the other endpoint is outside X."
-      },
-      {
-        "start_line": 1125,
-        "end_line": 1126,
-        "reason": "Why the large-V2 case must choose the paper's u-prime."
+        "start_line": 399,
+        "end_line": 416,
+        "reason": "Application to the essential restriction of a dangerous blowup."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The corrected manuscript fixes the second endpoint when neither belongs to X and V2 has at least two vertices, so the neighbor-degree estimate at v applies. It treats the degree tie and non-turtle bound in the singleton-V2 case, and uses a separate list estimate when u belongs to X and the other endpoint does not. The tablet packages these two extension cases without broadening the deletion domain."
+      "basis_summary": "The source separates one vertex from the higher-degree group in the overweight sum and obtains the strict upper degree bound by inversion. The tablet specializes this step to epsilon=1/2. The source applies it to the closed neighborhood and to the three parts of an essential restriction."
     },
     "stuck_math_audit": {
-      "notes": "The sink-clique support now has Sound passes for both the overlap proof and its standalone arithmetic. The endpoint diagnostic checked numerical steps, not graph counting or all proof dependencies. The classification proof-support task has not been completed.",
+      "notes": "The endpoint ordering proof has passed. The scratch check found no issue with the scalar step in its upstream overweight-set lemma. This does not discharge the remaining classification proof-support task.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-17-request-53/probe.lean",
-        "result": "Local scratch check passed for the degree upper bound 2*delta-1, the exceptional overweight bound forcing integral delta=2, and the exact slack 29/315."
+        "path": ".trellis/stuck-math-audit/cycle-18-request-55/probe.lean",
+        "result": "Local scratch check passed for the common-denominator identity, positivity, and strict reciprocal inequality over the rationals."
       }
     }
   },
@@ -58,10 +53,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "SecondCycleEndpointList uses the corrected choice x=w (the paper's u-prime) when neither endpoint lies in X and |V2|>=2. This makes the closed-neighborhood degree cap at v available and leaves the degree tie rule for |V2|=1. The other case is x=u in X with w outside X. Check the neighbor counts under the stated deletion domain and the final non-turtle tie case. Scratch Lean checked the numerical degree cutoff, the overweight implication delta=2, and the residual slack 29/315. No worker repair or reset is warranted on the current evidence. Keep the separate classification proof-support task open.",
+    "comments": "The degree bound isolates u from the overweight sum and applies the admissible vertex bounds to Y and the remaining vertices. Membership u in X minus Y gives |Y| <= |X|-1, so the denominator is positive and strictness survives taking reciprocals. This is reusable support for EssentialCycleBounds and the degree bound at a minimum-degree neighbor. No worker assignment or reset is warranted. Keep the separate classification proof-support task live.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 17,
+    "cycle": 18,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -75,49 +70,44 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 550,
-        "reason": "Corrected endpoint order and the colored-neighbor counts when both endpoints are outside X.",
-        "start_line": 529
+        "end_line": 270,
+        "reason": "The overweight-set hypotheses and strict degree bound.",
+        "start_line": 261
       },
       {
-        "end_line": 585,
-        "reason": "Degree cap and the exceptional minimum-degree-two case.",
-        "start_line": 569
+        "end_line": 292,
+        "reason": "The demand partition, common denominator, and neighborhood application.",
+        "start_line": 277
       },
       {
-        "end_line": 603,
-        "reason": "Second endpoint in X when the other endpoint is outside X.",
-        "start_line": 587
-      },
-      {
-        "end_line": 1126,
-        "reason": "Why the large-V2 case must choose the paper's u-prime.",
-        "start_line": 1125
+        "end_line": 416,
+        "reason": "Application to the essential restriction of a dangerous blowup.",
+        "start_line": 399
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The corrected manuscript fixes the second endpoint when neither belongs to X and V2 has at least two vertices, so the neighbor-degree estimate at v applies. It treats the degree tie and non-turtle bound in the singleton-V2 case, and uses a separate list estimate when u belongs to X and the other endpoint does not. The tablet packages these two extension cases without broadening the deletion domain.",
+      "basis_summary": "The source separates one vertex from the higher-degree group in the overweight sum and obtains the strict upper degree bound by inversion. The tablet specializes this step to epsilon=1/2. The source applies it to the closed neighborhood and to the three parts of an essential restriction.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on SinkCliqueArithmetic and request the first Sound review of the held, dispatch-eligible SecondCycleEndpointList.",
-    "request_id": 53,
+    "reason": "Preserve the Sound pass on SecondCycleEndpointList and request the first Sound review of the held, dispatch-eligible OverweightSetDegreeBound.",
+    "request_id": 55,
     "request_sound_verifier_nodes": [
-      "SecondCycleEndpointList"
+      "OverweightSetDegreeBound"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The sink-clique support now has Sound passes for both the overlap proof and its standalone arithmetic. The endpoint diagnostic checked numerical steps, not graph counting or all proof dependencies. The classification proof-support task has not been completed.",
+      "notes": "The endpoint ordering proof has passed. The scratch check found no issue with the scalar step in its upstream overweight-set lemma. This does not discharge the remaining classification proof-support task.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-17-request-53/probe.lean",
-        "result": "Local scratch check passed for the degree upper bound 2*delta-1, the exceptional overweight bound forcing integral delta=2, and the exact slack 29/315."
+        "path": ".trellis/stuck-math-audit/cycle-18-request-55/probe.lean",
+        "result": "Local scratch check passed for the common-denominator identity, positivity, and strict reciprocal inequality over the rationals."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_53_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_55_decision.context.json"
 }
