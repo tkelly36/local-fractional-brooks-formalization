@@ -1,0 +1,160 @@
+{
+  "raw": {
+    "decision": "continue",
+    "reason": "Both paper targets are unclaimed: the tablet contains only Preamble and there is no failed verifier judgment on a statement. Assign both coverage blockers to the first Global theorem-stating worker, beginning with their shared definitions and exact covering statements.",
+    "comments": "Start with audit task state-and-cover. Add paired definitions with real bodies for rational demands in [0,1] and the measurable coloring interface, and register distinct theorem and corollary covering nodes against the exact labels local fractional brooks and local independence brooks. Both statements quantify over finite simple graphs (including the empty graph), arbitrary such f, the vertex bound f(v) <= 1/(deg_G(v)+1/2), and the bound sum_{v in K} f(v) <= 1 for EVERY clique K. The first conclusion is an actual family of Lebesgue-measurable subsets of [0,1], with mass at least f(v) and literal disjointness on edges. The second is sum_v f(v) <= alpha(G), using Mathlib indepNum cast to the demand arithmetic. Put the bounds in both actual theorem signatures and expose the paired definition imports and citations. No surrogates or proof-stage hypotheses in the public claims. Cast degrees before adding halves and taking reciprocals.\n\nStart the supporting DAG with exact-mass selection and trimming, finite palette membership cells and the independence counting bridge, then list gluing and the minimum-counterexample preliminaries as scope permits. Corollary 1.3 uses Theorem 1.2 plus the bridge: each nonempty membership cell represents an independent set, and summing its mass times its size gives the sum of the witness masses. Theorem 1.2 proceeds by minimum vertex count over all admissible graph/demand pairs, and tight demands are justified only after excluding simplicial vertices. Keep Sections 4-5 (base-clique structural bounds) and Section 6 (optimized reduction and strict lost-color average with actual degrees) as separate branches meeting at the corrected finishing inequality and incidence sum. Register the public statements now; do not wait for all the branches or hide them in a single equivalent wrapper. Honor the initial-scaffold versus later proof-block rules, and keep the audit tasks live until their substantive work is present.",
+    "task_blocker_ids": [
+      "paperfaithfulness:target:local fractional brooks:",
+      "paperfaithfulness:target:local independence brooks:"
+    ],
+    "reset_blocker_ids": [],
+    "next_active": "",
+    "next_mode": "global",
+    "reset": "none",
+    "reset_node": "",
+    "difficulty_updates": {},
+    "allow_new_obligations": true,
+    "must_close_active": false,
+    "paper_focus_ranges": [
+      {
+        "start_line": 43,
+        "end_line": 53,
+        "reason": "Demand range, literal measurable coloring, and the independent-set consequence"
+      },
+      {
+        "start_line": 68,
+        "end_line": 76,
+        "reason": "Exact statements and proof direction of both configured targets"
+      },
+      {
+        "start_line": 160,
+        "end_line": 182,
+        "reason": "The corrected lost-color inequality and the final join of the two proof branches"
+      },
+      {
+        "start_line": 212,
+        "end_line": 228,
+        "reason": "Trimming is a proof convention separate from the public interface; extension and Hall are distinct supports"
+      },
+      {
+        "start_line": 236,
+        "end_line": 257,
+        "reason": "Neighborhood bound and no simplicial vertices precede tight-demand normalization"
+      },
+      {
+        "start_line": 1175,
+        "end_line": 1175,
+        "reason": "Every reduction decreases vertex count, so edge-count minimization is unnecessary"
+      }
+    ],
+    "paper_grounding": {
+      "consulted_cited_ranges": true,
+      "basis_summary": "Definition 1.1 and the two public claims require the full arbitrary-demand interface, not the exact-measure and tight-demand conventions introduced in Section 3. The corollary follows from the fractional theorem. Section 2 joins the structural bounds and the strict degree-sensitive average via a separate arithmetic claim; Appendix B confirms minimum vertex count suffices."
+    },
+    "stuck_math_audit": {
+      "notes": "Initial planning, not a failed mathematical statement. The existing plan is live in full. The advisory scratch check passed: the exact proposed finite graph signatures elaborate, the empty graph admits the vacuous witness, and a singleton example distinguishes a null intersection from literal disjointness. No theorem proof or canonical build is claimed.",
+      "reviewer_lean_product": {
+        "probe_path": ".trellis/stuck-math-audit/cycle-1-request-2/probe.lean",
+        "diagnostic": "With specific Clique, Lebesgue.Basic and Measure.Real imports, a rational interval subtype, NullMeasurableSet with respect to volume, and volume.real typecheck. Using (G.neighborSet v).ncard avoids an extra adjacency-decidability parameter, and the probe checks equality with G.degree v in the presence of a neighborhood Fintype. The check-job ran in local advisory mode."
+      }
+    }
+  },
+  "response": {
+    "allow_new_obligations": true,
+    "assumption_authoring_request": false,
+    "audit_request": null,
+    "authorized_nodes": [],
+    "cleanup_dismiss_tasks": [],
+    "cleanup_next_task": null,
+    "cleanup_request_reaudit": false,
+    "clear_human_input": false,
+    "comments": "Start with audit task state-and-cover. Add paired definitions with real bodies for rational demands in [0,1] and the measurable coloring interface, and register distinct theorem and corollary covering nodes against the exact labels local fractional brooks and local independence brooks. Both statements quantify over finite simple graphs (including the empty graph), arbitrary such f, the vertex bound f(v) <= 1/(deg_G(v)+1/2), and the bound sum_{v in K} f(v) <= 1 for EVERY clique K. The first conclusion is an actual family of Lebesgue-measurable subsets of [0,1], with mass at least f(v) and literal disjointness on edges. The second is sum_v f(v) <= alpha(G), using Mathlib indepNum cast to the demand arithmetic. Put the bounds in both actual theorem signatures and expose the paired definition imports and citations. No surrogates or proof-stage hypotheses in the public claims. Cast degrees before adding halves and taking reciprocals.\n\nStart the supporting DAG with exact-mass selection and trimming, finite palette membership cells and the independence counting bridge, then list gluing and the minimum-counterexample preliminaries as scope permits. Corollary 1.3 uses Theorem 1.2 plus the bridge: each nonempty membership cell represents an independent set, and summing its mass times its size gives the sum of the witness masses. Theorem 1.2 proceeds by minimum vertex count over all admissible graph/demand pairs, and tight demands are justified only after excluding simplicial vertices. Keep Sections 4-5 (base-clique structural bounds) and Section 6 (optimized reduction and strict lost-color average with actual degrees) as separate branches meeting at the corrected finishing inequality and incidence sum. Register the public statements now; do not wait for all the branches or hide them in a single equivalent wrapper. Honor the initial-scaffold versus later proof-block rules, and keep the audit tasks live until their substantive work is present.",
+    "confirm_protected_semantic_change_scope": false,
+    "consume_global_repair_grant": false,
+    "cycle": 1,
+    "decision": "Continue",
+    "difficulty_updates": {},
+    "dismiss_audit_plan": false,
+    "dismissed_tasks": [],
+    "global_repair_request": null,
+    "kind": "review",
+    "must_close_active": false,
+    "next_active": null,
+    "next_active_coarse": null,
+    "next_mode": "Global",
+    "next_worker_context_mode": "resume",
+    "paper_focus_ranges": [
+      {
+        "end_line": 53,
+        "reason": "Demand range, literal measurable coloring, and the independent-set consequence",
+        "start_line": 43
+      },
+      {
+        "end_line": 76,
+        "reason": "Exact statements and proof direction of both configured targets",
+        "start_line": 68
+      },
+      {
+        "end_line": 182,
+        "reason": "The corrected lost-color inequality and the final join of the two proof branches",
+        "start_line": 160
+      },
+      {
+        "end_line": 228,
+        "reason": "Trimming is a proof convention separate from the public interface; extension and Hall are distinct supports",
+        "start_line": 212
+      },
+      {
+        "end_line": 257,
+        "reason": "Neighborhood bound and no simplicial vertices precede tight-demand normalization",
+        "start_line": 236
+      },
+      {
+        "end_line": 1175,
+        "reason": "Every reduction decreases vertex count, so edge-count minimization is unnecessary",
+        "start_line": 1175
+      }
+    ],
+    "paper_grounding": {
+      "basis_summary": "Definition 1.1 and the two public claims require the full arbitrary-demand interface, not the exact-measure and tight-demand conventions introduced in Section 3. The corollary follows from the fractional theorem. Section 2 joins the structural bounds and the strict degree-sensitive average via a separate arithmetic claim; Appendix B confirms minimum vertex count suffices.",
+      "consulted_cited_ranges": true
+    },
+    "protected_semantic_change_nodes": [],
+    "reason": "Both paper targets are unclaimed: the tablet contains only Preamble and there is no failed verifier judgment on a statement. Assign both coverage blockers to the first Global theorem-stating worker, beginning with their shared definitions and exact covering statements.",
+    "request_id": 2,
+    "request_sound_verifier_nodes": [],
+    "reset": "None",
+    "reset_blockers": [],
+    "reset_node": null,
+    "status": "Ok",
+    "stuck_math_audit": {
+      "notes": "Initial planning, not a failed mathematical statement. The existing plan is live in full. The advisory scratch check passed: the exact proposed finite graph signatures elaborate, the empty graph admits the vacuous witness, and a singleton example distinguishes a null intersection from literal disjointness. No theorem proof or canonical build is claimed.",
+      "reviewer_lean_product": {
+        "diagnostic": "With specific Clique, Lebesgue.Basic and Measure.Real imports, a rational interval subtype, NullMeasurableSet with respect to volume, and volume.real typecheck. Using (G.neighborSet v).ncard avoids an extra adjacency-decidability parameter, and the probe checks equality with G.degree v in the presence of a neighborhood Fintype. The check-job ran in local advisory mode.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-1-request-2/probe.lean"
+      }
+    },
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "",
+        "kind": "PaperFaithfulness",
+        "object": {
+          "otype": "target",
+          "target": "local fractional brooks"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "",
+        "kind": "PaperFaithfulness",
+        "object": {
+          "otype": "target",
+          "target": "local independence brooks"
+        }
+      }
+    ],
+    "work_style_hint": "none"
+  },
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_2_decision.context.json"
+}

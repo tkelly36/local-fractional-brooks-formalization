@@ -1,0 +1,635 @@
+{
+"$format": "trellis-shared-state/1",
+"event_count": 2,
+"metadata": {
+"repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
+"config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
+"native_history_kinds": [
+"review:theorem_stating",
+"stuck_math_audit"
+],
+"initial_planning_seeded": true,
+"trust_journal_path": null,
+"trust_actor_key_manifest_path": null,
+"trust_gate_presentation_path": null,
+"trust_seed_manifest_path": null,
+"trust_seed_definition_bundle_path": null,
+"trust_evidence_tool_manifest_path": null,
+"trust_evidence_tool_root_path": null,
+"trust_seed_transaction_id": null,
+"trust_advance_gate_episode_id": null,
+"trust_manifest_authority_roots": {},
+"coverage_replanning_seeded": true,
+"plan_review_cadence_seeded": true,
+"theorem_verifier_only_continuation_seeded": true,
+"verifier_only_admission_seeded": true,
+"coarse_task_retention_seeded": true,
+"conditional_binding_syntax_seeded": true,
+"audit_routing_consistency_seeded": true,
+"audit_lifecycle_retention_seeded": true,
+"conditional_coexistence_seeded": true,
+"modeling_approval_protection_seeded": true,
+"audited_polarity_binding_seeded": true,
+"lean_statement_transforms_seeded": true
+},
+"commands": [
+{
+"command": "commit_checkpoint"
+}
+],
+"$strings": {
+"35b5052f9b678fd9": "b46d99ee7274900a0edf2c6a385a21593a343d41ba9220f213659dec1a089ee9",
+"77b873e7477d9e09": "237288819cefc0e2f9683c0517f7b3a7e1de3abf716fbdf4c1c57417ad139bd0",
+"bb7063a8f077eaf7": "initial planning: fresh run \u2014 plan the DAG before the first worker burst"
+},
+"$pool": {
+"1b4c6da5d238bf22": {
+"artifact_bundle": {
+"$r": "635f736939bd09b4"
+},
+"declaration_manifest": [],
+"direct_imports": [
+"Init"
+],
+"exact_declaration_uses": [],
+"premise_owners": [],
+"principal_declaration": "",
+"replay_declaration_manifest": [],
+"source_sha256": {
+"$s": "35b5052f9b678fd9"
+},
+"visibility_manifests": [
+{
+"declarations": [],
+"level": "exported"
+}
+]
+},
+"20719087ff001f01": {
+"corr_current_fingerprints": {
+"Preamble": ""
+},
+"coverage": {
+"$r": "2d74dc2186e4ca6e"
+},
+"deviation_current_fingerprints": {},
+"open_nodes": [],
+"paper_current_fingerprints": {
+"$r": "d8522e16a263d399"
+},
+"placeholder_definition_nodes": [],
+"present_nodes": [
+"Preamble"
+],
+"protected_closure_nodes_per_target": {},
+"sketch_proof_nodes": [],
+"sound_current_fingerprint_parts": {},
+"sound_current_fingerprints": {},
+"substantiveness_current_fingerprints": {},
+"target_fingerprints": {
+"Preamble": ""
+}
+},
+"2d74dc2186e4ca6e": {
+"local fractional brooks": [],
+"local independence brooks": []
+},
+"482f6a260af97011": {
+"exported": "64b899a7a654128a476691c08a6e77f8f745ddb0a2a72ce520096948463a99c0"
+},
+"635f736939bd09b4": [
+{
+"$r": "bd306774fb25cb05"
+}
+],
+"749390a515eb19b9": {
+"accepted_at_snapshot_id": "revalidate-cycle-0",
+"active_decl_hash": {
+"$s": "35b5052f9b678fd9"
+},
+"active_statement_hash": "",
+"approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
+"closure_version": "patch_c_v1",
+"kernel_axioms": [],
+"kernel_semantic_hashes": {},
+"lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+"lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
+"lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+"node": "Preamble",
+"node_certificate": {
+"$r": "985a530f6d99081b"
+},
+"node_certificate_evidence": {
+"$r": "1b4c6da5d238bf22"
+},
+"preamble_hash": {
+"$s": "35b5052f9b678fd9"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {},
+"strict_theorem_deps": {},
+"toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
+},
+"985a530f6d99081b": {
+"artifact_bundle": {
+"$r": "635f736939bd09b4"
+},
+"artifact_bundle_root": "fc2b3c79068d037906b1451e31730924df21ed7ba0cc6668a2606ac984b733f3",
+"axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
+"build_root": "0f429c021246ab2567c0ab9c5f6cf171994dba896aa1a2f91f96b7c333fa2402",
+"certified_node_root": "9190d7fd6870d05be690ec11f2ca599de4eb5f584e10aebcf4269561bea6ff97",
+"declaration_manifest": [],
+"declaration_manifest_root": "81596d1f72a14c66b4b91b50639537666c2a802154533f8ed57dc59565475830",
+"dependency_certificate_roots": {},
+"exact_use_witnesses": [],
+"local_module_root": "3d9dc40970547f799d503eb8059224c0e69f8288745542fd088e07be6f47361c",
+"logic_root": "1057b46df448b81d68f6e66e66440a71c0815c2f7671dcd038e890f7f15e4320",
+"module_name": "Tablet.Preamble",
+"module_owner": false,
+"node": "Preamble",
+"observed_declaration_uses": [],
+"principal_declaration": "",
+"semantic_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+"source_sha256": {
+"$s": "35b5052f9b678fd9"
+},
+"toolchain_root": "e9b77cbd26f25cab7b8481bf4d9997ed6b16e0ed0708d5c5fca7b87fd5ea6847",
+"version": "node-certificate-v2",
+"visibility_manifest_roots": {
+"$r": "482f6a260af97011"
+},
+"visibility_manifests": [
+{
+"declarations": [],
+"level": "exported"
+}
+]
+},
+"bd306774fb25cb05": {
+"level": "exported",
+"sha256": {
+"$s": "77b873e7477d9e09"
+},
+"size_bytes": 1376
+},
+"c95105b09a50416d": {
+"Preamble": {
+"$r": "749390a515eb19b9"
+}
+},
+"d8522e16a263d399": {
+"local fractional brooks": "",
+"local independence brooks": ""
+}
+},
+"checkpoint": {
+"active_node": null,
+"committed": {
+"$r": "20719087ff001f01"
+},
+"cycle": 1,
+"gate_kind": "None",
+"phase": "TheoremStating"
+},
+"state": {
+"active_coarse_node": null,
+"active_node": null,
+"approved_targets": {
+"configured_targets": [],
+"coverage": {},
+"protected_closure_nodes": []
+},
+"assumption_authoring": null,
+"attempt": 0,
+"audit_burst_retry_count": 0,
+"audit_lifecycle_retention_enabled": true,
+"audit_plan": {
+"cone_clean_node": null,
+"initial_plan": true,
+"need_input_audit": false,
+"probe_paths": [],
+"report": "## Claim being audited\nThe only present node is the bootstrap Preamble. Both paper-faithfulness blockers are empty target coverage, not evidence against either theorem. Use the corrected paper.tex: Definition 1.1 (lines 43-53), Theorem 1.2 (68-70), Corollary 1.3 (74-76), and Appendix B. State both targets as soon as their shared definitions exist. The proof order is **local fractional brooks first, local independence brooks from it**. Do not import an independence Brooks result to get the fractional theorem; the implication used here goes the other way. Section 1.2's problem and conjectures, the fractional chromatic number, weighted LP duality, and classical Brooks are not prerequisites.\n\n**Public statements.** Use a finite simple graph, including the empty graph, and rational demands f(v) in [0,1]. Both signatures must say that for every vertex f(v) <= 1/(deg_G(v)+1/2) and for every clique K the sum of f on K is <= 1. The first conclusion is existence of a family of Lebesgue-measurable subsets of [0,1] of measure **at least** f(v), with actual disjointness on every edge. The second is sum_v f(v) <= alpha(G), with a numeric cast, not a rounding convention. Use Mathlib's SimpleGraph, finite cliques, and SimpleGraph.indepNum. For the palette one can use sets of reals contained in Set.Icc 0 1 and NullMeasurableSet with respect to volume (the Lebesgue completion); Borel witnesses suffice by inclusion. Keep degrees and cardinalities natural for counting, but cast before reciprocals, signed differences, and halves. No nonempty, minimum-degree, tightness, or optimality assumptions on the targets.\n\n**Shared lower layer.** A measurable A in the unit interval has a measurable subset of any real mass t between 0 and its mass: x maps to the mass of A intersect [0,x], a 1-Lipschitz function with endpoints 0 and mass(A). This gives exact trimming and finite splitting, including zero masses. For any finite family of palettes, its membership patterns partition [0,1] into finitely many measurable cells. These two facts do three jobs: realize the selections in fractional Hall, realize the vectors in the optimization proof, and count independent vertices for the corollary. If using a finite internal coloring model, prove realization as literal sets before using it to cover a target. Do not assume a common denominator for measures of arbitrary lists.\n\n**Proof DAG.** Restriction, exact trimming, available lists, and gluing (Section 3.1) feed a minimum-counterexample argument. Minimize vertex count among all admissible graph/demand pairs; eligibility for induction is not restricted to induced subgraphs or to the original demands. First use a coloring of G-v to prove the strict closed-neighborhood demand bound, then exclude simplicial vertices. Only now change demands to g(v)=1/(deg_G(v)+1/2). For v in a nonempty clique Q, deg_G(v) >= |Q|: equality to |Q|-1 would make v simplicial. Thus the clique sum of g is at most |Q|/(|Q|+1/2)<1, and minimum degree at least two makes g a demand in [0,1]. A g-coloring would color f, and the same graph still has minimum counterexample order. Work at epsilon=1/2 from here. This reduction changes the demanded numbers; trimming changes the witnesses. They are separate proofs.\n\nThe common graph lemmas give degree bounds on neighbors, a count of higher-degree neighbors, the sink-clique overlap obstruction, and the minimum-degree clique structure. A base clique is inclusion-maximal among cliques of minimum-degree vertices, not a largest clique of G. Choose one through a minimum-degree vertex in the nonempty counterexample. Write k=|K|, A for the outside dominators, U for the other outside neighbors, ell=delta+1-k-|A|, x_u=|K intersect N(u)|, and D=max of x_u on U (zero on empty U). Count the K-U incidences both ways: each v in K contributes ell, so sum_U x_u=k*ell. Two different arguments now meet at Section 2:\n\n1. **Structure (Sections 4-5).** Deleting vertices, identifying a nonedge, and adding edges after deletion give the extension arguments. A new overweight clique can force a dangerous five-part blowup; Section 4 classifies its part sizes and the degree-two exceptions, it does not rule out every blowup. Section 5 uses this classification, the positive-ell lemma and the turtle arguments to prove delta>=3 and 2<=ell, D<=ell<=(delta+1)/2. Retain k>=(delta+1)/2 and deg_G(u)>=delta+1 on U as separate inputs to the finish.\n2. **Lost color (Section 6).** On the induced graph H=G-K, use f_K(u)=1/max(omega_H(u),deg_H(u)+1/2), with omega_H(u) the largest clique size *through u*. Check the vertex and clique bounds in H before invoking minimality, and f_K>=f before thinning. Attain the optimized reduction of an exact overcoloring, prove positive switchable mass, lost color contained in special color up to null sets, and pairwise null intersections of lost colors by measurable exchanges. Hall failure on K supplies the strict inequality; averaging over its vertices supplies Lemma 'lost color average' with the actual degrees d(u), not a uniform replacement. This branch uses the shared minimum-degree structure but need not wait for the full blowup classification.\n\n**Join and finish.** Put B=(ell+1/2)/(delta+3/2)-k/((delta+3/2)(delta+1/2)). Lemma 'lost color average' gives B < sum_U F(x_u,d(u)), where F(x,d)=[x(d+1/2-k)+k/2]/[k(d+1/2)(d+1-x)]. The corrected finishing claim gives F(x,d)<=x*B/(ell*k) on the graph-derived range. The incidence identity forces the same sum to be <= B. This contradiction finishes Theorem 1.2. For Corollary 1.3, each palette point belongs to an independent set; integrate its cardinality over a palette of mass one, or double-count the finite pattern masses. This short argument can be proved as soon as the coloring interface is stated. Attach each later helper to a consumer in the two target cones; the tasks below describe dependencies, not a requirement to create every paper label as a node.",
+"revision_audit": false,
+"route_tex": "",
+"tasks": [
+{
+"body": "Start with the paired demand and fractional-coloring definitions needed by Definition 1.1, then add distinct covering declarations for 'local fractional brooks' and 'local independence brooks' with their exact common hypotheses and respective conclusions. Register both target claims; do not wait for Sections 4-6 to get coverage. Use the finite graph and Lebesgue interfaces in the report. Pair each principal declaration with one FILESPEC statement, exactly one -- BODY line immediately after its delimiter, and a proof block for a theorem-like node. Use actual theorem signatures, not Prop aliases. Keep later proof dependencies in the relevant target cones, with rigorous NL arguments or closed proofs under the phase rules.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "state-and-cover",
+"title": "State and claim both targets"
+},
+{
+"body": "Prove measurable exact-mass selection inside a set, finite partition with prescribed masses, demand monotonicity, and thinning an at-least coloring to an exact subcoloring. Use the finite partition P_R by the set R of vertices using a color. For the corollary, double count: sum_v f(v) <= sum_R mass(P_R)*|R| <= indepNum(G), since each nonempty cell indexes an independent R and the masses sum to one. Mathlib has SimpleGraph.IsIndepSet.card_le_indepNum. Wire Corollary 1.3 to this bridge and Theorem 1.2.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "palette-and-independence",
+"title": "Prove the palette primitives and counting bridge"
+},
+{
+"body": "Define restriction to an induced graph, the palette seen at a vertex, its complementary list L_phi, and list-respecting extensions. Prove the seen-mass upper bound for exact partial colors and the gluing proposition. Prove Section 3.1's fractional Hall selection instead of assuming Edwards-King: use list-membership cells T of real capacities mass(P_T). Maximize total allocation in the finite closed bounded system with nonnegative flows only from eligible cells, cell sums <= capacities and vertex sums <= requests. From an underfilled vertex reach eligible cells and then vertices using positive flow there. A reachable slack cell gives an augmenting path; otherwise all reachable cells are saturated and serve only reachable vertices, contradicting their Hall inequality. Split each cell into the allocated pieces; this gives genuinely disjoint measurable selections. Real internal requests allow residual masses after splitting. Use only the three-vertex path case of KP19: for equal demand a the endpoint lists have mass >=3a/2 and the middle list >=5a/2. If the endpoint intersection has mass >=a use a common a; otherwise give both its whole mass r<a, remove it from all lists, and apply disjoint selection to requests a-r,a,a-r. The two remaining endpoint lists are disjoint and together have mass >=3a-2r, and the middle list alone has mass >=5a/2-r, giving the other needed Hall bounds.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "partial-and-list",
+"title": "Build the measurable extension lemmas"
+},
+{
+"body": "Use strong induction on vertex count over arbitrary smaller finite graphs and all admissible rational demands, or choose minimum n on representatives Fin n and transport by isomorphism. Treat the empty graph first. Establish restriction to vertex deletions, neighborhood demand >1, no simplicial vertices, delta>=2, then the tight-demand replacement proved in the report (Section 3.2; Appendix B.2). Preserve the universal smaller-order hypothesis when replacing f. For each later modified graph, verify smaller order and its own degree and clique inequalities; e.g. a new clique in an edge-added graph need not be a clique of G.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "normalize-counterexample",
+"title": "Reduce to a tight minimum counterexample"
+},
+{
+"body": "From the strict neighborhood bound derive Section 3.2's bounds for a high-degree neighbor and their count. Prove the sink-clique estimate from a common reserved palette, list gluing, Hall, and its own Appendix A inequality. Use the three-vertex path extension to rule out an induced path of minimum-degree vertices. Deduce that the minimum-degree components are cliques, giving uniqueness of the base clique through a minimum-degree vertex, outside neighbors of strictly higher degree, and 2*k>=delta+1 by the count of higher-degree neighbors. Prove the A/U neighborhood partition, k+ell<=delta+1, 1<=x_u<=k-1 on U, and the incidence identity. These lemmas serve both branches.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "base-and-degrees",
+"title": "Establish the common base-clique estimates"
+},
+{
+"body": "Use Section 4's five disjoint parts with consecutive unions cliques, singleton V1 and V4, specified degree conditions and |V2|<=|V0|; do not impose nonedges between nonconsecutive parts. Dangerous means the demand on V2 union V3 union V4 exceeds one. Extract an essential restriction with nonadjacent u,u' and the exact degree-defined set X. Prove its counting bounds and the coloring of the smaller graph identifying u,u'; use the corrected merged demand (1/2)/max(d(u)+d(u')-2|X|+1/2,delta+1/2) with signed arithmetic. Keep a common measurable palette reserved through the ordered extensions and apply the sink-clique obstruction to X intersect V3. Factor out neighbor-demand bounds valid on partial domains, including the case |X intersect V3|=1 with u in X. When neither endpoint is in X and |V2|>=2, color u' second. Deliver 2|V0|=2|V2|=delta and the turtle/skew-turtle alternative at delta=2. Discharge the associated Appendix A numeric claims separately at integer parameters with exact inequalities, not approximate roots or bounded tests.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "classify-blowups",
+"title": "Classify dangerous five-cycle blowups"
+},
+{
+"body": "Section 5: rule out ell=0 by identifying two nonadjacent dominators and using the sink bound. When x_u>=ell, delete {v} union (N(u) intersect K) for a missed v in K and add edges from u to N(v) intersect U. List failure and minimality force an overweight new clique Q; take V2=Q intersect N(v) intersect U, a nonempty subset, not the whole neighborhood. Use Section 4's classification. Handle degree two via skew-turtle gluing along a clique and the repeated turtle recoloring. For gluing, exact colors on the shared clique give matching masses for its disjoint colors and the unused remainder: in each such class split the palette by the two sides' pattern distributions and couple them, ignoring zero-mass classes. This constructs a combined witness without assuming a pointwise permutation between arbitrary null sets. Conclude delta>=3, ell>=2 and D<=ell<=(delta+1)/2. In particular equality D=ell is allowed despite the label 'ell at most D'.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "structural-bounds",
+"title": "Derive the structural bounds on K"
+},
+{
+"body": "This branch can start after the common estimates. Obtain an exact f_K-overcoloring psi by minimality on G-K. For the cell P_S of points used by precisely S in psi, introduce real t(S,R)>=0 for R subset S. Rows sum to mass(P_S); impose column marginals sum_{S,R containing u} t(S,R)=f(u), where the condition is u in R. Thinning gives feasibility, finite splitting of each actual P_S proves realizability, and R subset S preserves disjointness. Both objectives (mass of the union of the lists on K, then the sum of their masses) are linear in the coordinates, determined by which vertices of K have no neighbor in R. Prove attainment by compactness and then compactness of the first maximizing face; realize the maximizing vector. Exact reductions suffice also if comparing with at-least reductions, since further thinning only increases lists. Neither nonemptiness alone nor finiteness of the index set proves attainment.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "optimized-reduction",
+"title": "Construct an optimized reduction"
+},
+{
+"body": "Section 6: Hall failure gives a strict upper bound on the union of lists on K because every proper subset already has enough color. Define lost, special, repeated, and switchable color for the optimized reduction. Prove positive switchable measure using the corrected set difference, then use equal-mass swaps to obtain almost-everywhere inclusion of lost in special and null intersections for distinct lost sets. For u in U its lost mass is f_K(u)-f(u) by exactness. Sum the list inequality first at v in K, then average over v, counting k-x_u nonneighbors. Use f_K(u)>=1/(d_G(u)+1-x_u) to obtain precisely B < sum_U F(x_u,d_G(u)) from the report, retaining strictness.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "lost-color-average",
+"title": "Derive the strict lost-color inequality"
+},
+{
+"body": "Prove the independent arithmetic leaf 'finishing claim' (Section 2 and Appendix A): delta>=3, ell>=2, 2k>=delta+1, k+ell<=delta+1, 1<=x<=min(ell,k-1), d>=delta+1. Clear positive denominators, prove the resulting quadratic difference is nondecreasing in t=d+1/2 for t>=delta+3/2; at that endpoint it is a positive factor times a concave quadratic in x. Check x=1 and x=min(ell,k-1), using integrality in the split ell<=k-1 or k<=ell. Apply the bound term by term and sum using sum_U x_u=k*ell; this contradicts the strict inequality, proving Theorem 1.2 for the original demands. Discharge Corollary 1.3 through the earlier counting bridge. No external result or comparison from the old KP20 finishing argument is needed.",
+"dismissed": false,
+"dismissed_at_cycle": null,
+"dismissed_reason": "",
+"id": "finish-targets",
+"title": "Join the bounds and finish both targets"
+}
+],
+"trigger_at_write": {
+"$s": "bb7063a8f077eaf7"
+},
+"written_at_cycle": 1,
+"written_by_request": 1
+},
+"audit_routing_consistency_enabled": true,
+"audited_polarity_binding_enabled": true,
+"cleanup_active_task": null,
+"cleanup_audit_burst_count": 0,
+"cleanup_audit_round": 1,
+"cleanup_audit_scratchpad": "",
+"cleanup_audit_tasks": [],
+"cleanup_consecutive_invalid_workers": 0,
+"cleanup_force_done": false,
+"coarse_dag_nodes": [],
+"coarse_task_retention_enabled": true,
+"committed": {
+"$r": "20719087ff001f01"
+},
+"committed_deps": {
+"Preamble": []
+},
+"committed_deviation_files": {},
+"committed_local_closure_failures": {},
+"committed_local_closure_records": {
+"$r": "c95105b09a50416d"
+},
+"committed_local_closure_unverified_nodes": [],
+"committed_node_deviation_claims": {},
+"committed_node_kinds": {
+"Preamble": "Preamble"
+},
+"committed_proof_nodes": [],
+"committed_target_claims": {
+"Preamble": []
+},
+"conditional_binding_syntax_enabled": true,
+"conditional_coexistence_enabled": true,
+"configured_targets": [
+"local fractional brooks",
+"local independence brooks"
+],
+"consecutive_transport_failure_count": 0,
+"consecutive_transport_failure_halt_threshold": 5,
+"consecutive_transport_failure_node": null,
+"corr_approved_fingerprints": {
+"Preamble": ""
+},
+"corr_fingerprint_schema_version": 5,
+"corr_status": {
+"Preamble": "Pass"
+},
+"coverage_replanning_source": {
+"kind": "paper_manuscript",
+"paper_tex_path": "paper/paper.tex"
+},
+"cycle": 1,
+"cycles_in_coarse_repair_mode": 0,
+"cycles_since_clean": 1,
+"cycles_since_shallow_coarse_closed_count_increase": 0,
+"deps": {
+"Preamble": []
+},
+"deterministic_worker_rejection_reasons": [],
+"deviation_approved_fingerprints": {},
+"deviation_files": {},
+"deviation_status": {},
+"easy_attempts": {
+"Preamble": 0
+},
+"easy_max_retries": 2,
+"ever_shallow_coarse_closed": [],
+"force_review_after_cone_clean": false,
+"force_stuck_math_audit_after_rewind": false,
+"gap_human_escalation": null,
+"gap_plan_budget_gap_key": null,
+"gap_plan_reject_count": 0,
+"gate_from_invalid_attempt": false,
+"gate_kind": "None",
+"global_repair_mode_enabled": true,
+"has_ever_been_clean": false,
+"held_target": null,
+"human_input_outstanding": false,
+"in_flight_request": null,
+"invalid_attempt": false,
+"last_audit_request_cycle": null,
+"last_clean_commit": null,
+"last_clean_corr_approved_fingerprints": {},
+"last_clean_corr_status": {},
+"last_clean_deps": {},
+"last_clean_deviation_approved_fingerprints": {},
+"last_clean_deviation_files": {},
+"last_clean_deviation_status": {},
+"last_clean_live": {
+"corr_current_fingerprints": {},
+"coverage": {},
+"deviation_current_fingerprints": {},
+"open_nodes": [],
+"paper_current_fingerprints": {},
+"placeholder_definition_nodes": [],
+"present_nodes": [],
+"protected_closure_nodes_per_target": {},
+"sketch_proof_nodes": [],
+"sound_current_fingerprint_parts": {},
+"sound_current_fingerprints": {},
+"substantiveness_current_fingerprints": {},
+"target_fingerprints": {}
+},
+"last_clean_local_closure_failures": {},
+"last_clean_local_closure_mirror_ready": false,
+"last_clean_local_closure_records": {},
+"last_clean_local_closure_unverified_nodes": [],
+"last_clean_node_deviation_claims": {},
+"last_clean_node_kinds": {},
+"last_clean_paper_approved_fingerprints": {},
+"last_clean_paper_status": {},
+"last_clean_proof_nodes": [],
+"last_clean_rewind_count": 0,
+"last_clean_sound_approved_fingerprints": {},
+"last_clean_sound_status": {},
+"last_clean_substantiveness_approved_fingerprints": {},
+"last_clean_substantiveness_status": {},
+"last_clean_target_claims": {},
+"last_clean_verifier_mirror_ready": false,
+"last_reviewer_global_repair_request_cycle": null,
+"last_stuck_math_audit_dispatched_cycle": 1,
+"latest_assumptions_lane_evidence": [],
+"latest_audit_rejection_reason": "",
+"latest_corr_review_nodes": [],
+"latest_corr_reviewer_evidence": {},
+"latest_deviation_review_ids": [],
+"latest_deviation_reviewer_evidence": {},
+"latest_global_repair_audit_decline_cycle": null,
+"latest_global_repair_audit_decline_reason": "",
+"latest_paper_review_targets": [],
+"latest_paper_reviewer_evidence": {},
+"latest_review_rejection_reasons": [],
+"latest_sound_review_nodes": [],
+"latest_sound_reviewer_evidence": {},
+"latest_stuck_math_audit_rejection_reason": "",
+"latest_substantiveness_review_nodes": [],
+"latest_substantiveness_reviewer_evidence": {},
+"latest_worker_comments": "",
+"latest_worker_needs_restructure_suggested_nodes": [],
+"latest_worker_summary": "",
+"latest_worker_under_model_disproof": "",
+"latest_worker_under_model_reasoning": "",
+"latest_worker_under_model_route_opinion": "",
+"lean_statement_transforms_enabled": true,
+"live": {
+"$r": "20719087ff001f01"
+},
+"local_closure_failures": {},
+"local_closure_records": {
+"$r": "c95105b09a50416d"
+},
+"local_closure_unverified_nodes": [],
+"max_theorem_invalid_attempt": 2,
+"modeling_approval_protection_enabled": true,
+"modeling_human_approved": false,
+"node_deviation_claims": {},
+"node_difficulty": {
+"Preamble": "Hard"
+},
+"node_kinds": {
+"Preamble": "Preamble"
+},
+"node_rank": {},
+"paper_approved_fingerprints": {
+"$r": "d8522e16a263d399"
+},
+"paper_status": {
+"local fractional brooks": "Fail",
+"local independence brooks": "Fail"
+},
+"pending_assumption_draft": null,
+"pending_audit_request": null,
+"pending_authoring_candidate": "",
+"pending_global_repair_grant": null,
+"pending_global_repair_request": null,
+"pending_protected_reapproval_nodes": [],
+"pending_protected_semantic_scope_confirmation": null,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Global",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": null,
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 53,
+"reason": "Demand range, literal measurable coloring, and the independent-set consequence",
+"start_line": 43
+},
+{
+"end_line": 76,
+"reason": "Exact statements and proof direction of both configured targets",
+"start_line": 68
+},
+{
+"end_line": 182,
+"reason": "The corrected lost-color inequality and the final join of the two proof branches",
+"start_line": 160
+},
+{
+"end_line": 228,
+"reason": "Trimming is a proof convention separate from the public interface; extension and Hall are distinct supports",
+"start_line": 212
+},
+{
+"end_line": 257,
+"reason": "Neighborhood bound and no simplicial vertices precede tight-demand normalization",
+"start_line": 236
+},
+{
+"end_line": 1175,
+"reason": "Every reduction decreases vertex count, so edge-count minimization is unnecessary",
+"start_line": 1175
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": "",
+"kind": "PaperFaithfulness",
+"object": {
+"otype": "target",
+"target": "local fractional brooks"
+}
+},
+{
+"deferred": false,
+"fingerprint": "",
+"kind": "PaperFaithfulness",
+"object": {
+"otype": "target",
+"target": "local independence brooks"
+}
+}
+],
+"work_style_hint": "none"
+},
+"pending_worker_audit_request": null,
+"phase": "TheoremStating",
+"plan_review_cadence_enabled": true,
+"post_advance_routing_pending": false,
+"previous_corr_lane_findings": {},
+"previous_paper_lane_findings": {},
+"previous_sound_lane_findings": {},
+"previous_substantiveness_lane_findings": {},
+"process_memory_seq": 3,
+"progress_history": {
+"last_dispatched_index": null,
+"next_index": 1,
+"snapshots": [
+{
+"present": [
+"Preamble"
+],
+"progressed": [
+"Preamble"
+],
+"snapshot_index": 0
+}
+]
+},
+"proof_edit_mode": "Local",
+"proof_invalid_review_threshold": 2,
+"proof_nodes": [],
+"request_seq": 2,
+"retry_outcome_kind": "None",
+"reviewer_comments": "Start with audit task state-and-cover. Add paired definitions with real bodies for rational demands in [0,1] and the measurable coloring interface, and register distinct theorem and corollary covering nodes against the exact labels local fractional brooks and local independence brooks. Both statements quantify over finite simple graphs (including the empty graph), arbitrary such f, the vertex bound f(v) <= 1/(deg_G(v)+1/2), and the bound sum_{v in K} f(v) <= 1 for EVERY clique K. The first conclusion is an actual family of Lebesgue-measurable subsets of [0,1], with mass at least f(v) and literal disjointness on edges. The second is sum_v f(v) <= alpha(G), using Mathlib indepNum cast to the demand arithmetic. Put the bounds in both actual theorem signatures and expose the paired definition imports and citations. No surrogates or proof-stage hypotheses in the public claims. Cast degrees before adding halves and taking reciprocals.\n\nStart the supporting DAG with exact-mass selection and trimming, finite palette membership cells and the independence counting bridge, then list gluing and the minimum-counterexample preliminaries as scope permits. Corollary 1.3 uses Theorem 1.2 plus the bridge: each nonempty membership cell represents an independent set, and summing its mass times its size gives the sum of the witness masses. Theorem 1.2 proceeds by minimum vertex count over all admissible graph/demand pairs, and tight demands are justified only after excluding simplicial vertices. Keep Sections 4-5 (base-clique structural bounds) and Section 6 (optimized reduction and strict lost-color average with actual degrees) as separate branches meeting at the corrected finishing inequality and incidence sum. Register the public statements now; do not wait for all the branches or hide them in a single equivalent wrapper. Honor the initial-scaffold versus later proof-block rules, and keep the audit tasks live until their substantive work is present.",
+"reviewer_requested_sound_verifier_nodes": [],
+"revision_context": null,
+"shallow_coarse_closed_count": 0,
+"sound_approved_fingerprints": {},
+"sound_assessment_schema_version": 1,
+"sound_assessments": {},
+"sound_status": {},
+"stage": "Start",
+"stuck_math_audit": {
+"active": true,
+"active_since_cycle": 0,
+"assumptions_lane": null,
+"gap_plan_critique": null,
+"gap_research": null,
+"initial_planning": null,
+"last_reviewer_lean_product": null,
+"need_input_audit": null,
+"revision_planning": null,
+"trigger": {
+"$s": "bb7063a8f077eaf7"
+},
+"trigger_blockers": []
+},
+"stuck_math_audit_burst_retry_count": 0,
+"substantiveness_approved_fingerprints": {},
+"substantiveness_consecutive_no_progress_requests": 0,
+"substantiveness_status": {},
+"superseded_audit_plan": null,
+"tablet_target": "lean",
+"target_claims": {
+"Preamble": []
+},
+"target_edit_mode": "Global",
+"theorem_verifier_only_continuation_enabled": true,
+"transport_attempt": 0,
+"transport_invalid_review_threshold": 5,
+"trust_base": {
+"active_revision_lane_id": null,
+"advance_gate_episode_id": null,
+"approved_evidence_tool_input_root": null,
+"authored_semantic_root": null,
+"current_human_approval_event_hash": null,
+"evidence_tool_manifest_sha256": null,
+"format_version": 0,
+"gate_commit_pending": false,
+"last_fail_closed_reason": null,
+"mode": "disabled",
+"routine_gate_state": "not_presented",
+"seed_definition_bundle_sha256": null,
+"seed_manifest_sha256": null
+},
+"undermodel_deferral_count": 0,
+"verifier_lanes": [
+"v1"
+],
+"verifier_only_admission_enabled": true
+}
+}
