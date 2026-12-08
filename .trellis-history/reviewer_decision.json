@@ -1,15 +1,16 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "CyclePartTwoList passed Sound on its stated partial domain. DangerousCycleClassification can now receive its first Sound review with its palette and list-bound support in place.",
-    "comments": "Review the classification proof against the paper's extension sequence. Check the empty-B skew-turtle identification and the non-turtle premise at the second endpoint against the corresponding definitions. Check each extension on its enlarged induced domain, including the use of AvailablePalette and FractionalColoring with GlueFractionalColoring, and follow the same measurable set C through the Hall step, the later extensions, and the restriction for SinkCliqueOverlap. In particular, keep w second when both endpoints miss X and |V2| is at least two. Leave the held MinimumDegreeThree obligation and both outstanding audit tasks live. No worker assignment or reset is warranted this turn.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [
-      "DangerousCycleClassification"
+    "reason": "The Sound verifier rejected DangerousCycleClassification for four missing proof-block definition citations. The supporting statements are already present, so assign a targeted proof-only repair.",
+    "comments": "Edit only the proof block of Tablet/DangerousCycleClassification.tex. At current lines 19-23, cite \\noderef{SkewTurtle}: the empty-B degree-two case forces X={u,w}, and their degrees are n-1; the prescribed degree lower bound gives n>=4 while n<=2|X|=4. At lines 71-74, cite \\noderef{Turtle} to rule out a turtle when delta is not two, for the SecondCycleEndpointList application. At the extensions, cite \\noderef{AvailablePalette} for the list formula and why it is unchanged against the same colored domain inside each enlarged induced graph, and \\noderef{FractionalColoring} for the measurable singleton palettes and the disjoint Hall palettes before gluing. At lines 65-67, use the list formula: the old palettes are unchanged, the first endpoint is a nonneighbor of the second, and the new clique palettes avoid C. At lines 83-86, use both definitions: the old coloring makes each former endpoint palette disjoint from all its remaining colored neighbors, so the restricted lists both contain the original C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound with d=n-1. Make no Lean, statement, import, or helper changes. Return the revised proof for Sound review.",
+    "task_blocker_ids": [
+      "soundness:node:DangerousCycleClassification:sound-v2:7baccb0e33fc6514834d9d870ae8a4f29ddff34cd678cd000ad0c6f1fcc66e4f"
     ],
-    "next_active": "",
-    "next_mode": "global",
+    "reset_blocker_ids": [],
+    "request_sound_verifier_node_ids": [],
+    "next_active": "DangerousCycleClassification",
+    "next_mode": "targeted",
+    "next_worker_context_mode": "resume",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,20 +18,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 670,
-        "end_line": 695,
-        "reason": "Section 4 classification: the empty-B exception, endpoint order, Hall extension avoiding C, and the final contradiction using the same C."
+        "start_line": 671,
+        "end_line": 694,
+        "reason": "Section 4's classification proof: the exceptional configuration and the extensions and restriction preserving the same common palette."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper colors the first endpoint with C, avoids C on V0 union V1, and retains C at the second endpoint before finishing the extension and restricting for the sink lemma. This is the parent argument supported by the now-verified partial-domain list bound."
+      "basis_summary": "The paper handles the empty-B skew-turtle first, then uses the same C at both endpoints while avoiding it on the Hall clique. Its final restriction retains C in both endpoint lists, contradicting the strict sink bound. The verifier's missing citations justify steps in that sequence without changing it."
     },
     "stuck_math_audit": {
-      "notes": "The neighborhood-count task remains dismissed. The classification and skew-turtle gluing tasks remain live; the classification supports have advanced, but its own proof still needs a verifier verdict. The arithmetic probe checks the exceptional cardinalities and both Hall thresholds, not the classification proof or its citations.",
+      "notes": "This is the remaining classification proof repair in classify-blowups. Keep that task live until the repair lands, and keep support-skew-turtle-gluing live for its downstream work. No structural change is indicated.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-31-request-84/probe.lean",
-        "result": "Scratch check passed. The empty-B counts and endpoint degree conditions force m=2, n=4, and both degrees equal to three. The two colored-neighbor bounds yield the required Hall thresholds after excluding C."
+        "path": ".trellis/stuck-math-audit/cycle-32-request-86/probe.lean",
+        "result": "Scratch check passed. The two set containments follow from the available-list formula: added adjacent palettes disjoint from C leave it available, and the original edge disjointness puts a removed endpoint's entire former palette into its list on the remaining domain."
       }
     }
   },
@@ -43,10 +44,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Review the classification proof against the paper's extension sequence. Check the empty-B skew-turtle identification and the non-turtle premise at the second endpoint against the corresponding definitions. Check each extension on its enlarged induced domain, including the use of AvailablePalette and FractionalColoring with GlueFractionalColoring, and follow the same measurable set C through the Hall step, the later extensions, and the restriction for SinkCliqueOverlap. In particular, keep w second when both endpoints miss X and |V2| is at least two. Leave the held MinimumDegreeThree obligation and both outstanding audit tasks live. No worker assignment or reset is warranted this turn.",
+    "comments": "Edit only the proof block of Tablet/DangerousCycleClassification.tex. At current lines 19-23, cite \\noderef{SkewTurtle}: the empty-B degree-two case forces X={u,w}, and their degrees are n-1; the prescribed degree lower bound gives n>=4 while n<=2|X|=4. At lines 71-74, cite \\noderef{Turtle} to rule out a turtle when delta is not two, for the SecondCycleEndpointList application. At the extensions, cite \\noderef{AvailablePalette} for the list formula and why it is unchanged against the same colored domain inside each enlarged induced graph, and \\noderef{FractionalColoring} for the measurable singleton palettes and the disjoint Hall palettes before gluing. At lines 65-67, use the list formula: the old palettes are unchanged, the first endpoint is a nonneighbor of the second, and the new clique palettes avoid C. At lines 83-86, use both definitions: the old coloring makes each former endpoint palette disjoint from all its remaining colored neighbors, so the restricted lists both contain the original C. Preserve the endpoint order, the arbitrary partial-domain use of CyclePartTwoList, and the sink bound with d=n-1. Make no Lean, statement, import, or helper changes. Return the revised proof for Sound review.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 31,
+    "cycle": 32,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -54,40 +55,48 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": null,
+    "next_active": "DangerousCycleClassification",
     "next_active_coarse": null,
-    "next_mode": "Global",
+    "next_mode": "Targeted",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 695,
-        "reason": "Section 4 classification: the empty-B exception, endpoint order, Hall extension avoiding C, and the final contradiction using the same C.",
-        "start_line": 670
+        "end_line": 694,
+        "reason": "Section 4's classification proof: the exceptional configuration and the extensions and restriction preserving the same common palette.",
+        "start_line": 671
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper colors the first endpoint with C, avoids C on V0 union V1, and retains C at the second endpoint before finishing the extension and restricting for the sink lemma. This is the parent argument supported by the now-verified partial-domain list bound.",
+      "basis_summary": "The paper handles the empty-B skew-turtle first, then uses the same C at both endpoints while avoiding it on the Hall clique. Its final restriction retains C in both endpoint lists, contradicting the strict sink bound. The verifier's missing citations justify steps in that sequence without changing it.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "CyclePartTwoList passed Sound on its stated partial domain. DangerousCycleClassification can now receive its first Sound review with its palette and list-bound support in place.",
-    "request_id": 84,
-    "request_sound_verifier_nodes": [
-      "DangerousCycleClassification"
-    ],
+    "reason": "The Sound verifier rejected DangerousCycleClassification for four missing proof-block definition citations. The supporting statements are already present, so assign a targeted proof-only repair.",
+    "request_id": 86,
+    "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The neighborhood-count task remains dismissed. The classification and skew-turtle gluing tasks remain live; the classification supports have advanced, but its own proof still needs a verifier verdict. The arithmetic probe checks the exceptional cardinalities and both Hall thresholds, not the classification proof or its citations.",
+      "notes": "This is the remaining classification proof repair in classify-blowups. Keep that task live until the repair lands, and keep support-skew-turtle-gluing live for its downstream work. No structural change is indicated.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-31-request-84/probe.lean",
-        "result": "Scratch check passed. The empty-B counts and endpoint degree conditions force m=2, n=4, and both degrees equal to three. The two colored-neighbor bounds yield the required Hall thresholds after excluding C."
+        "path": ".trellis/stuck-math-audit/cycle-32-request-86/probe.lean",
+        "result": "Scratch check passed. The two set containments follow from the available-list formula: added adjacent palettes disjoint from C leave it available, and the original edge disjointness puts a removed endpoint's entire former palette into its list on the remaining domain."
       }
     },
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "sound-v2:7baccb0e33fc6514834d9d870ae8a4f29ddff34cd678cd000ad0c6f1fcc66e4f",
+        "kind": "Soundness",
+        "object": {
+          "node": "DangerousCycleClassification",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_84_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_86_decision.context.json"
 }
