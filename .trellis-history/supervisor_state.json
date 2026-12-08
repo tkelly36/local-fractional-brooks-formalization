@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 101,
+"event_count": 105,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -241,6 +241,7 @@
 "513681b2b4d7772d": "FractionalColoring.measurable",
 "5142d8f1fce60cce": "9b30a4ab8bb8b7f40e5472e80fa09083b9390e206761fd44e6cb8345b83aa783",
 "51ade10f2e956d8e": "{\"own_tex\":\"c2325b0fa1c1f4c9902d32220e107622377c01488517955c6af2f2fd34b95278\",\"lean_semantic_closure\":\"18fc6cd69f4963316f11efd8a8899d50924331ef9a48f519ff8adc5cc5918563\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
+"51c76a7b095fe504": "sound-v2:37c5814071e705837e575fb92c689e43cd2c559aaccb7ad980ca659cb0edb10d",
 "51fb50a84a41e046": "cd931e8e187bb56f2b967acab727b8be387b3bad96e18002338761cf1da183b0",
 "521f65681eac04b6": "b6388ca37627da204047cf05a622ac1496131f99ba8e4a2e2f3e2646fda8a168",
 "52998a66b1c21265": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -357,7 +358,6 @@
 "858dc6dc613afa64": "110a739189ec68410737475a28537bb34c9c4f64b11eb8d55e52e18539d9a408",
 "85ea291263f67c03": "0a279b00967104ee80b406850f6ccceb7c4296f6519081e80b589ac3d20d81df",
 "866350fd7450c818": "sound-v2:6f863ae849cff3e22250638fa0bd1ef6e9efb3cc43f6f01b9d53fb7558de3a5a",
-"86c87491f8cc49c4": "sound-v2:839014aac388c0a6e9457f5b90a6290ca42524f1f34eb54115856bd66bbd20ce",
 "8779ec3786ea740c": "{\"own_tex\":\"c147bc86559c9297e9f92848af3a9070e8c8f290d0734abb29c5c88153bcc84e\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "87a7d15bc4586995": "ThreeVertexListExtension",
 "87ddc92c6568d501": "14febdd27a5cb25b273278eb2bcf6830e9d5505bf6d70defbb1ffede7dc64f26",
@@ -383,6 +383,7 @@
 "8ff9e88f4dfc46d8": "7958d6a171c5a7307135baa72bab4b17a82a3746bcb512e8481264ed82b51f41",
 "902620bea76f8604": "sound-v2:bd004fd766ce790689324400dad0431543706abe1532c16cac46a11ad38f32fa",
 "90937fb78e1da0d6": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
+"90b23d697930b691": "20798e193f3f83a4a5762144835a88143ae81b3b37dad9d06d3523088936f7b2",
 "90bb6bc9f0657070": "40d0275a33b0989c4d143e8114dfc570431b4cfdd3e336c5b6ef12da443b9ce5",
 "90c0635b5a593c59": "2699af1c90fe5b8b8c8c82fbb03518dcfb8e8d79e24647e7e3e50ddf25444cd2",
 "91559d6372d49fd7": "6c178749efb4e4747541a1c321d47f33e894d9e17d490482acf6c080f68e0ca3",
@@ -518,7 +519,6 @@
 "c8a5857d69111411": "52c4b96cc04033eabdc1cd36ea505866d76764c3dfbdde72e4e4afd3855cc6cb",
 "ca9013368be0d7ca": "6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98",
 "cab6d3e4e2fafdaa": "sound-v2:550614d3a059fb609395078ea5bbe01bffea874858e282f44d05c12f96b1b037",
-"cb01ff1ea9034382": "8b84ed0778c0f4ff24d971aea3c77fb8a5f48e419d5240c79cf2e3c18621d2f3",
 "cb31a26f2b4e5e73": "af17add315931b029bc2e8dd4a566a44abf57741948cd94994b883a4a398dea5",
 "cc80c93a2c526ab9": "{\"own_tex\":\"3e093ef3149394535f654f34a2dd713cb191ffd9aceb94d31dc69b906cc06ccb\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "cd54b98e0378e32b": "sound-v2:dd4f6aea2c7634ce350de8eace1cb3071e1658e67766aa68801697f06311241a",
@@ -556,6 +556,7 @@
 "dc6feb6b4515b45d": "BaseCliqueStructuralBounds",
 "dcbabda85544c6d2": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
 "dcfc493b6b3c67ec": "{\"own_tex\":\"c3d2a1f4ea0676e45540039f2518d4696239d499690f905d5b482584e4b57f5f\",\"lean_semantic_closure\":\"08c5eea5bdfc5cb646943e5206e25a5b68fb88eddcbc1725251ec39cd9d93126\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
+"dd18a1cbb60525c6": "worker-result-local-closure-issuance-cycle-28",
 "dd30fa9ccda54f72": "ba0b335b4b714ca84080f18b6add3974621a136ee326846c5a7dc54835f49717",
 "ddd89bce2c2ddb33": "ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd",
 "de1aa17242450a23": "{\"own_tex\":\"a42781d98acdc6ac62574edbab66633871b9e4fe13c84d913069d27353f888c5\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -4403,6 +4404,96 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"3069b2d355ac02ee": {
+"corr_current_fingerprints": {
+"$r": "01718cdc8bab22d5"
+},
+"coverage": {
+"$r": "3f9c4f2f17640f43"
+},
+"deviation_current_fingerprints": {},
+"open_nodes": {
+"$r": "67cb5f79e97f03aa"
+},
+"paper_current_fingerprints": {
+"$r": "f20b6a99cc336967"
+},
+"placeholder_definition_nodes": [],
+"present_nodes": {
+"$r": "4e82a2db97bea865"
+},
+"protected_closure_nodes_per_target": {
+"$r": "4499d443cc5587dc"
+},
+"sketch_proof_nodes": [],
+"sound_current_fingerprint_parts": {
+"$r": "caf06f3ebb01ea85"
+},
+"sound_current_fingerprints": {
+"$r": "d7203cbe0468214b"
+},
+"substantiveness_current_fingerprints": {
+"$r": "f372cc5f7387e406"
+},
+"target_fingerprints": {
+"$r": "01718cdc8bab22d5"
+}
+},
+"308cdd1e5359fb5e": {
+"accepted_at_snapshot_id": {
+"$s": "dd18a1cbb60525c6"
+},
+"active_decl_hash": {
+"$s": "6c4ace143bb63509"
+},
+"active_statement_hash": "04a02082a7a4789c880ce157f6e3fe2fbaf94680bbd3d0006c5519a3e1481887",
+"approved_axioms_hash": {
+"$s": "dcbabda85544c6d2"
+},
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": {
+"$s": "4a9695e602e92476"
+},
+"closure_version": "patch_c_v1",
+"kernel_axioms": {
+"$r": "1980968932da883d"
+},
+"kernel_semantic_hashes": {
+"$r": "d152bafcc1a9539b"
+},
+"lake_executable_hash": {
+"$s": "6eb9202e934e0861"
+},
+"lake_manifest_hash": {
+"$s": "bf3ed8814aacccc4"
+},
+"lean_executable_hash": {
+"$s": "5a2778d0a0ed328c"
+},
+"node": {
+"$s": "420ddbe3eb016637"
+},
+"node_certificate": {
+"$r": "be3747548c1bf0de"
+},
+"node_certificate_evidence": {
+"$r": "ded98860afc853e8"
+},
+"preamble_hash": {
+"$s": "8b68d1347c3b475e"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {
+"$r": "866f1bb4863ba779"
+},
+"strict_theorem_deps": {},
+"toolchain_hash": {
+"$s": "da4fc0388adf0949"
+}
+},
 "30df2298600cf6d8": {
 "combined_sound_fp": {
 "$s": "902620bea76f8604"
@@ -4539,6 +4630,191 @@
 },
 "3340462a3f41b129": {
 "exported": "1244b13e507d0719a1e81a98166d8202a849a002754ccfe62f35c8025a328e44"
+},
+"3342e5f8636b549c": {
+"AdmissibleBrooksDemand": {
+"$r": "d2d46eb8588de991"
+},
+"AvailablePalette": {
+"$r": "2bffa48ff420fa2a"
+},
+"AvailablePaletteMeasure": {
+"$r": "46679764a8901c7d"
+},
+"BaseClique": {
+"$r": "605f90085c3eeb68"
+},
+"BaseCliqueIncidences": {
+"$r": "861206ec3b80d389"
+},
+"BaseCliqueListDeficit": {
+"$r": "88bc3af73b56dae6"
+},
+"BaseCliqueNeighbors": {
+"$r": "87d6c066eaec4a1f"
+},
+"BaseCliqueOutsidePositive": {
+"$r": "cb7033a8e5194b40"
+},
+"BaseCliqueOvercoloring": {
+"$r": "47567bb37930e7c9"
+},
+"BaseCliqueSize": {
+"$r": "0ed185bdef12a605"
+},
+"BaseCliqueStructuralBounds": {
+"$r": "1e5aa49865085c18"
+},
+"BaseCliqueThroughVertex": {
+"$r": "efd0b3b95bae77ed"
+},
+"ClosedNeighborhoodDemand": {
+"$r": "94c747e3d25e22b1"
+},
+"ColoringIndependentBound": {
+"$r": "ede55eaa032ff82c"
+},
+"CycleCommonPalette": {
+"$r": "d45433f5d36ee9d5"
+},
+"CyclePartTwoList": {
+"$r": "f2647e88637db97f"
+},
+"DangerousCycleBlowup": {
+"$r": "906268fa412154eb"
+},
+"DangerousCycleClassification": {
+"$r": "308cdd1e5359fb5e"
+},
+"DegreeTwoInTurtle": {
+"$r": "d844474baf0dcb47"
+},
+"Demand": {
+"$r": "58393b5a7f30f801"
+},
+"EssentialCycleBounds": {
+"$r": "207b5c1723b61983"
+},
+"EssentialCycleRestriction": {
+"$r": "51fe27c760e9bab4"
+},
+"ExactPaletteSubset": {
+"$r": "f7c8d10b5163e919"
+},
+"ExistsOptimizedReduction": {
+"$r": "7f7ffe722a505712"
+},
+"ExtractDangerousCycleBlowup": {
+"$r": "247d906e0110dc17"
+},
+"FinishingInequality": {
+"$r": "da62c69efc2a8627"
+},
+"FirstCycleEndpointList": {
+"$r": "1b79fcb06615871d"
+},
+"FractionalColoring": {
+"$r": "5ca801403b402ccb"
+},
+"GlueColoringsOnClique": {
+"$r": "e15ff09f56d49d67"
+},
+"GlueFractionalColoring": {
+"$r": "4f4b78209f36c513"
+},
+"InducedAdmissibleBrooksDemand": {
+"$r": "b436bbac24835129"
+},
+"LocalFractionalBrooks": {
+"$r": "d62b5fafb9be52a3"
+},
+"LocalIndependenceBrooks": {
+"$r": "0b59cd939856bfd8"
+},
+"LostColorAverage": {
+"$r": "3c12f1fe73581389"
+},
+"LostPaletteSpecial": {
+"$r": "9cac4b5d0609d2d3"
+},
+"LostPalettesDisjoint": {
+"$r": "bda265ff9510c643"
+},
+"MeasurableHall": {
+"$r": "8d9ec5536a8ff7c9"
+},
+"MinimumBrooksCounterexample": {
+"$r": "fd2d15edeaf71753"
+},
+"MinimumDegreeThree": {
+"$r": "ad5d712fd490111f"
+},
+"MinimumNeighborCount": {
+"$r": "f0e90dc4890dd1a2"
+},
+"MinimumNeighborDegree": {
+"$r": "e4151977c776ae2b"
+},
+"NoSimplicialVertex": {
+"$r": "a04e9ebc02bb7e0d"
+},
+"OptimizedReduction": {
+"$r": "b9755d7368a460c0"
+},
+"OvercoloringDemand": {
+"$r": "7bb7b0eac1f12de3"
+},
+"OverweightSetDegreeBound": {
+"$r": "4793b5090affd30d"
+},
+"PaletteCell": {
+"$r": "505de8e529e7b73f"
+},
+"PaletteCellPartition": {
+"$r": "740b6b6b4ef48468"
+},
+"Preamble": {
+"$r": "07c4bc7e92540f59"
+},
+"SecondCycleEndpointList": {
+"$r": "0a353668c7f88d24"
+},
+"SelectMinimumBrooksCounterexample": {
+"$r": "c0abe172a3edffe8"
+},
+"SinkCliqueArithmetic": {
+"$r": "ac219db0673902fb"
+},
+"SinkCliqueOverlap": {
+"$r": "ad5a42985832c028"
+},
+"SkewTurtle": {
+"$r": "a97956648307065c"
+},
+"SmallLowDegreePalette": {
+"$r": "3871001c77dd48df"
+},
+"SpecialPalette": {
+"$r": "ea61010230fb656d"
+},
+"SwitchablePalette": {
+"$r": "332f49da3157fca3"
+},
+"SwitchablePalettePositive": {
+"$r": "7820843441c226e5"
+},
+"ThreeVertexListExtension": {
+"$r": "2c47d9a68242ce55"
+},
+"TightBrooksCounterexample": {
+"$r": "6f6c383af2936753"
+},
+"TrimFractionalColoring": {
+"$r": "c1f238b7c12b38d9"
+},
+"Turtle": {
+"$r": "fe42733c447a6d5d"
+}
 },
 "33441674c137fe4d": {
 "kind": "theorem",
@@ -6014,41 +6290,6 @@
 "Tablet.MinimumNeighborDegree",
 "Tablet.SwitchablePalette"
 ],
-"49e2aecc9c156037": {
-"corr_current_fingerprints": {
-"$r": "01718cdc8bab22d5"
-},
-"coverage": {
-"$r": "3f9c4f2f17640f43"
-},
-"deviation_current_fingerprints": {},
-"open_nodes": {
-"$r": "67cb5f79e97f03aa"
-},
-"paper_current_fingerprints": {
-"$r": "f20b6a99cc336967"
-},
-"placeholder_definition_nodes": [],
-"present_nodes": {
-"$r": "4e82a2db97bea865"
-},
-"protected_closure_nodes_per_target": {
-"$r": "4499d443cc5587dc"
-},
-"sketch_proof_nodes": [],
-"sound_current_fingerprint_parts": {
-"$r": "973cf069544d755a"
-},
-"sound_current_fingerprints": {
-"$r": "efd6a8beb549a183"
-},
-"substantiveness_current_fingerprints": {
-"$r": "f372cc5f7387e406"
-},
-"target_fingerprints": {
-"$r": "01718cdc8bab22d5"
-}
-},
 "49e47c0c88fcd553": {
 "AdmissibleBrooksDemand": "de175c198d467bb4",
 "Demand": "851cbaa9a414efe0",
@@ -10483,191 +10724,6 @@
 "830366f29f7aac8b": {
 "exported": "3a5784b7efc7f7de21617bd44716542c363d829b20bf494fe5e589cf9680f12c"
 },
-"8319788a41172dac": {
-"AdmissibleBrooksDemand": {
-"$r": "d2d46eb8588de991"
-},
-"AvailablePalette": {
-"$r": "2bffa48ff420fa2a"
-},
-"AvailablePaletteMeasure": {
-"$r": "46679764a8901c7d"
-},
-"BaseClique": {
-"$r": "605f90085c3eeb68"
-},
-"BaseCliqueIncidences": {
-"$r": "861206ec3b80d389"
-},
-"BaseCliqueListDeficit": {
-"$r": "88bc3af73b56dae6"
-},
-"BaseCliqueNeighbors": {
-"$r": "87d6c066eaec4a1f"
-},
-"BaseCliqueOutsidePositive": {
-"$r": "cb7033a8e5194b40"
-},
-"BaseCliqueOvercoloring": {
-"$r": "47567bb37930e7c9"
-},
-"BaseCliqueSize": {
-"$r": "0ed185bdef12a605"
-},
-"BaseCliqueStructuralBounds": {
-"$r": "1e5aa49865085c18"
-},
-"BaseCliqueThroughVertex": {
-"$r": "efd0b3b95bae77ed"
-},
-"ClosedNeighborhoodDemand": {
-"$r": "94c747e3d25e22b1"
-},
-"ColoringIndependentBound": {
-"$r": "ede55eaa032ff82c"
-},
-"CycleCommonPalette": {
-"$r": "b22c27f77c9b6b37"
-},
-"CyclePartTwoList": {
-"$r": "f2647e88637db97f"
-},
-"DangerousCycleBlowup": {
-"$r": "906268fa412154eb"
-},
-"DangerousCycleClassification": {
-"$r": "9faa50b668b051f2"
-},
-"DegreeTwoInTurtle": {
-"$r": "d844474baf0dcb47"
-},
-"Demand": {
-"$r": "58393b5a7f30f801"
-},
-"EssentialCycleBounds": {
-"$r": "207b5c1723b61983"
-},
-"EssentialCycleRestriction": {
-"$r": "51fe27c760e9bab4"
-},
-"ExactPaletteSubset": {
-"$r": "f7c8d10b5163e919"
-},
-"ExistsOptimizedReduction": {
-"$r": "7f7ffe722a505712"
-},
-"ExtractDangerousCycleBlowup": {
-"$r": "247d906e0110dc17"
-},
-"FinishingInequality": {
-"$r": "da62c69efc2a8627"
-},
-"FirstCycleEndpointList": {
-"$r": "1b79fcb06615871d"
-},
-"FractionalColoring": {
-"$r": "5ca801403b402ccb"
-},
-"GlueColoringsOnClique": {
-"$r": "e15ff09f56d49d67"
-},
-"GlueFractionalColoring": {
-"$r": "4f4b78209f36c513"
-},
-"InducedAdmissibleBrooksDemand": {
-"$r": "b436bbac24835129"
-},
-"LocalFractionalBrooks": {
-"$r": "d62b5fafb9be52a3"
-},
-"LocalIndependenceBrooks": {
-"$r": "0b59cd939856bfd8"
-},
-"LostColorAverage": {
-"$r": "3c12f1fe73581389"
-},
-"LostPaletteSpecial": {
-"$r": "9cac4b5d0609d2d3"
-},
-"LostPalettesDisjoint": {
-"$r": "bda265ff9510c643"
-},
-"MeasurableHall": {
-"$r": "8d9ec5536a8ff7c9"
-},
-"MinimumBrooksCounterexample": {
-"$r": "fd2d15edeaf71753"
-},
-"MinimumDegreeThree": {
-"$r": "ad5d712fd490111f"
-},
-"MinimumNeighborCount": {
-"$r": "f0e90dc4890dd1a2"
-},
-"MinimumNeighborDegree": {
-"$r": "e4151977c776ae2b"
-},
-"NoSimplicialVertex": {
-"$r": "a04e9ebc02bb7e0d"
-},
-"OptimizedReduction": {
-"$r": "b9755d7368a460c0"
-},
-"OvercoloringDemand": {
-"$r": "7bb7b0eac1f12de3"
-},
-"OverweightSetDegreeBound": {
-"$r": "4793b5090affd30d"
-},
-"PaletteCell": {
-"$r": "505de8e529e7b73f"
-},
-"PaletteCellPartition": {
-"$r": "740b6b6b4ef48468"
-},
-"Preamble": {
-"$r": "07c4bc7e92540f59"
-},
-"SecondCycleEndpointList": {
-"$r": "0a353668c7f88d24"
-},
-"SelectMinimumBrooksCounterexample": {
-"$r": "c0abe172a3edffe8"
-},
-"SinkCliqueArithmetic": {
-"$r": "ac219db0673902fb"
-},
-"SinkCliqueOverlap": {
-"$r": "ad5a42985832c028"
-},
-"SkewTurtle": {
-"$r": "a97956648307065c"
-},
-"SmallLowDegreePalette": {
-"$r": "3871001c77dd48df"
-},
-"SpecialPalette": {
-"$r": "ea61010230fb656d"
-},
-"SwitchablePalette": {
-"$r": "332f49da3157fca3"
-},
-"SwitchablePalettePositive": {
-"$r": "7820843441c226e5"
-},
-"ThreeVertexListExtension": {
-"$r": "2c47d9a68242ce55"
-},
-"TightBrooksCounterexample": {
-"$r": "6f6c383af2936753"
-},
-"TrimFractionalColoring": {
-"$r": "c1f238b7c12b38d9"
-},
-"Turtle": {
-"$r": "fe42733c447a6d5d"
-}
-},
 "832cdb3fc9f23e84": {
 "PaletteCell": {
 "$s": "b2e45c5d918c9f74"
@@ -11472,17 +11528,6 @@
 },
 "semantics": "principal_assumption",
 "visibility": "exported"
-},
-"89ad5a58392a04f3": {
-"combined_sound_fp": {
-"$s": "86c87491f8cc49c4"
-},
-"dep_statement_hashes": {
-"$r": "d051fc595d94fb86"
-},
-"own_tex_hash": {
-"$s": "cb01ff1ea9034382"
-}
 },
 "89d49f5e71027da0": [
 {
@@ -12307,6 +12352,17 @@
 "reached_declaration": "BaseCliqueIncidences",
 "visibility": "exported"
 },
+"93dad354c49fbb08": {
+"combined_sound_fp": {
+"$s": "51c76a7b095fe504"
+},
+"dep_statement_hashes": {
+"$r": "dc31c4192a0a91c1"
+},
+"own_tex_hash": {
+"$s": "90b23d697930b691"
+}
+},
 "93f4e007c08c78de": {
 "artifact_bundle": {
 "$r": "f00be2e9dc57f568"
@@ -12708,188 +12764,6 @@
 "$r": "976b8f6d7884a1cd"
 }
 ],
-"973cf069544d755a": {
-"AdmissibleBrooksDemand": {
-"$r": "5768dc8f1b6af9c1"
-},
-"AvailablePalette": {
-"$r": "0a8fd92f31bc056f"
-},
-"AvailablePaletteMeasure": {
-"$r": "6f8bc8dfcdd8105a"
-},
-"BaseClique": {
-"$r": "2b3ffe1bfe1de99f"
-},
-"BaseCliqueIncidences": {
-"$r": "73984ea313cbd5bd"
-},
-"BaseCliqueListDeficit": {
-"$r": "30df2298600cf6d8"
-},
-"BaseCliqueNeighbors": {
-"$r": "75c1e9aa6ed4a6c7"
-},
-"BaseCliqueOutsidePositive": {
-"$r": "ebac7a1ae80f3d5d"
-},
-"BaseCliqueOvercoloring": {
-"$r": "4ad89aaa4ef1524b"
-},
-"BaseCliqueSize": {
-"$r": "d563ce13e11c7258"
-},
-"BaseCliqueStructuralBounds": {
-"$r": "67f80a4d8acd2e3d"
-},
-"BaseCliqueThroughVertex": {
-"$r": "aa05f601fff3dc27"
-},
-"ClosedNeighborhoodDemand": {
-"$r": "9be953d689258eb9"
-},
-"ColoringIndependentBound": {
-"$r": "66756744f6e03955"
-},
-"CycleCommonPalette": {
-"$r": "89ad5a58392a04f3"
-},
-"CyclePartTwoList": {
-"$r": "b40543ff44c0e59f"
-},
-"DangerousCycleBlowup": {
-"$r": "fdd8de62f5c6fd70"
-},
-"DangerousCycleClassification": {
-"$r": "155e4ab81ecfc95a"
-},
-"DegreeTwoInTurtle": {
-"$r": "3a2528f77fc8e073"
-},
-"Demand": {
-"$r": "52c4c50904e019af"
-},
-"EssentialCycleBounds": {
-"$r": "6ba3b698619a4bcd"
-},
-"EssentialCycleRestriction": {
-"$r": "fa4daccf745f683b"
-},
-"ExactPaletteSubset": {
-"$r": "b277940b5ef9f182"
-},
-"ExistsOptimizedReduction": {
-"$r": "71c36b8e565ae0eb"
-},
-"ExtractDangerousCycleBlowup": {
-"$r": "a733c6ed068df088"
-},
-"FinishingInequality": {
-"$r": "552ad85aabc97932"
-},
-"FirstCycleEndpointList": {
-"$r": "452ed761e677cb38"
-},
-"FractionalColoring": {
-"$r": "5b749a1788ed3c71"
-},
-"GlueColoringsOnClique": {
-"$r": "9b43287834bc9baf"
-},
-"GlueFractionalColoring": {
-"$r": "27398ecaee9bf31d"
-},
-"InducedAdmissibleBrooksDemand": {
-"$r": "08432d7942b968f3"
-},
-"LocalFractionalBrooks": {
-"$r": "cb19e7c1a7552436"
-},
-"LocalIndependenceBrooks": {
-"$r": "b78fefe546e661cd"
-},
-"LostColorAverage": {
-"$r": "32ac8e047f86914e"
-},
-"LostPaletteSpecial": {
-"$r": "1274301da4faf3c3"
-},
-"LostPalettesDisjoint": {
-"$r": "5b1b68c1ae7bae06"
-},
-"MeasurableHall": {
-"$r": "d76af8077dba7b62"
-},
-"MinimumBrooksCounterexample": {
-"$r": "cced1f96393104cb"
-},
-"MinimumDegreeThree": {
-"$r": "d395b924a075a1bc"
-},
-"MinimumNeighborCount": {
-"$r": "807a735182274edb"
-},
-"MinimumNeighborDegree": {
-"$r": "5efe37b0d2cd49b0"
-},
-"NoSimplicialVertex": {
-"$r": "9d54ff409834bfbb"
-},
-"OptimizedReduction": {
-"$r": "b1c3c44c2d69d3cf"
-},
-"OvercoloringDemand": {
-"$r": "171c4262e5b70f8e"
-},
-"OverweightSetDegreeBound": {
-"$r": "368e4118fc48e2c2"
-},
-"PaletteCell": {
-"$r": "2c9be7b354838f88"
-},
-"PaletteCellPartition": {
-"$r": "f76872040d3fc941"
-},
-"SecondCycleEndpointList": {
-"$r": "7be2098db32e76c4"
-},
-"SelectMinimumBrooksCounterexample": {
-"$r": "7fa94a95afbf82f7"
-},
-"SinkCliqueArithmetic": {
-"$r": "2dee8480d4a6247f"
-},
-"SinkCliqueOverlap": {
-"$r": "45bdb2dd9a2ae177"
-},
-"SkewTurtle": {
-"$r": "8853ed542a4d9d79"
-},
-"SmallLowDegreePalette": {
-"$r": "832ceec366986349"
-},
-"SpecialPalette": {
-"$r": "041541fdec0ef0bc"
-},
-"SwitchablePalette": {
-"$r": "e8f8ef0c98ed2c76"
-},
-"SwitchablePalettePositive": {
-"$r": "a3cf20efeddc6ef8"
-},
-"ThreeVertexListExtension": {
-"$r": "e3eb80a5aa7795d5"
-},
-"TightBrooksCounterexample": {
-"$r": "651cb2f8e1adce52"
-},
-"TrimFractionalColoring": {
-"$r": "bdfee21774a842f5"
-},
-"Turtle": {
-"$r": "05e3a7849e42aa4e"
-}
-},
 "974a9e1e81a1b236": {
 "kind": "definition",
 "name": "FractionalColoring.casesOn"
@@ -13547,61 +13421,6 @@
 "reached_declaration": "Demand",
 "semantics": "principal_assumption",
 "visibility": "exported"
-},
-"9faa50b668b051f2": {
-"accepted_at_snapshot_id": {
-"$s": "6e8fa6d9920b164a"
-},
-"active_decl_hash": {
-"$s": "6c4ace143bb63509"
-},
-"active_statement_hash": "04a02082a7a4789c880ce157f6e3fe2fbaf94680bbd3d0006c5519a3e1481887",
-"approved_axioms_hash": {
-"$s": "dcbabda85544c6d2"
-},
-"axcheck_status": "Agreed",
-"boundary_theorems": {},
-"checker_script_hash": {
-"$s": "4a9695e602e92476"
-},
-"closure_version": "patch_c_v1",
-"kernel_axioms": {
-"$r": "1980968932da883d"
-},
-"kernel_semantic_hashes": {
-"$r": "d152bafcc1a9539b"
-},
-"lake_executable_hash": {
-"$s": "6eb9202e934e0861"
-},
-"lake_manifest_hash": {
-"$s": "bf3ed8814aacccc4"
-},
-"lean_executable_hash": {
-"$s": "5a2778d0a0ed328c"
-},
-"node": {
-"$s": "420ddbe3eb016637"
-},
-"node_certificate": {
-"$r": "be3747548c1bf0de"
-},
-"node_certificate_evidence": {
-"$r": "ded98860afc853e8"
-},
-"preamble_hash": {
-"$s": "8b68d1347c3b475e"
-},
-"seed_support_definition_deps": {},
-"seed_support_evidence_root": null,
-"seed_support_file_hashes": {},
-"strict_definition_deps": {
-"$r": "866f1bb4863ba779"
-},
-"strict_theorem_deps": {},
-"toolchain_hash": {
-"$s": "da4fc0388adf0949"
-}
 },
 "9fe4dce4bd91ce66": {
 "kind": "definition",
@@ -14885,59 +14704,6 @@
 "dep_statement_hashes": {},
 "own_tex_hash": {
 "$s": "d2a451c30aa18731"
-}
-},
-"b22c27f77c9b6b37": {
-"accepted_at_snapshot_id": {
-"$s": "0d7e36fb25b59937"
-},
-"active_decl_hash": {
-"$s": "b9d54269082831e2"
-},
-"active_statement_hash": "0ab3acdfc0e3ca77ef732fb1ab0031ef0eb5f169b7cd397c084988033bcf0c8a",
-"approved_axioms_hash": {
-"$s": "dcbabda85544c6d2"
-},
-"axcheck_status": "Agreed",
-"boundary_theorems": {},
-"checker_script_hash": {
-"$s": "4a9695e602e92476"
-},
-"closure_version": "patch_c_v1",
-"kernel_axioms": {
-"$r": "1980968932da883d"
-},
-"kernel_semantic_hashes": {
-"$r": "f571766f03b9cde5"
-},
-"lake_executable_hash": {
-"$s": "6eb9202e934e0861"
-},
-"lake_manifest_hash": {
-"$s": "bf3ed8814aacccc4"
-},
-"lean_executable_hash": {
-"$s": "5a2778d0a0ed328c"
-},
-"node": "CycleCommonPalette",
-"node_certificate": {
-"$r": "242174042b0f13a9"
-},
-"node_certificate_evidence": {
-"$r": "57c2fa19faa23721"
-},
-"preamble_hash": {
-"$s": "8b68d1347c3b475e"
-},
-"seed_support_definition_deps": {},
-"seed_support_evidence_root": null,
-"seed_support_file_hashes": {},
-"strict_definition_deps": {
-"$r": "5de3e24f781cf292"
-},
-"strict_theorem_deps": {},
-"toolchain_hash": {
-"$s": "da4fc0388adf0949"
 }
 },
 "b26baf25859eb62d": {
@@ -16941,6 +16707,188 @@
 "kind": "theorem",
 "name": "OptimizedReduction.optimal"
 },
+"caf06f3ebb01ea85": {
+"AdmissibleBrooksDemand": {
+"$r": "5768dc8f1b6af9c1"
+},
+"AvailablePalette": {
+"$r": "0a8fd92f31bc056f"
+},
+"AvailablePaletteMeasure": {
+"$r": "6f8bc8dfcdd8105a"
+},
+"BaseClique": {
+"$r": "2b3ffe1bfe1de99f"
+},
+"BaseCliqueIncidences": {
+"$r": "73984ea313cbd5bd"
+},
+"BaseCliqueListDeficit": {
+"$r": "30df2298600cf6d8"
+},
+"BaseCliqueNeighbors": {
+"$r": "75c1e9aa6ed4a6c7"
+},
+"BaseCliqueOutsidePositive": {
+"$r": "ebac7a1ae80f3d5d"
+},
+"BaseCliqueOvercoloring": {
+"$r": "4ad89aaa4ef1524b"
+},
+"BaseCliqueSize": {
+"$r": "d563ce13e11c7258"
+},
+"BaseCliqueStructuralBounds": {
+"$r": "67f80a4d8acd2e3d"
+},
+"BaseCliqueThroughVertex": {
+"$r": "aa05f601fff3dc27"
+},
+"ClosedNeighborhoodDemand": {
+"$r": "9be953d689258eb9"
+},
+"ColoringIndependentBound": {
+"$r": "66756744f6e03955"
+},
+"CycleCommonPalette": {
+"$r": "93dad354c49fbb08"
+},
+"CyclePartTwoList": {
+"$r": "b40543ff44c0e59f"
+},
+"DangerousCycleBlowup": {
+"$r": "fdd8de62f5c6fd70"
+},
+"DangerousCycleClassification": {
+"$r": "155e4ab81ecfc95a"
+},
+"DegreeTwoInTurtle": {
+"$r": "3a2528f77fc8e073"
+},
+"Demand": {
+"$r": "52c4c50904e019af"
+},
+"EssentialCycleBounds": {
+"$r": "6ba3b698619a4bcd"
+},
+"EssentialCycleRestriction": {
+"$r": "fa4daccf745f683b"
+},
+"ExactPaletteSubset": {
+"$r": "b277940b5ef9f182"
+},
+"ExistsOptimizedReduction": {
+"$r": "71c36b8e565ae0eb"
+},
+"ExtractDangerousCycleBlowup": {
+"$r": "a733c6ed068df088"
+},
+"FinishingInequality": {
+"$r": "552ad85aabc97932"
+},
+"FirstCycleEndpointList": {
+"$r": "452ed761e677cb38"
+},
+"FractionalColoring": {
+"$r": "5b749a1788ed3c71"
+},
+"GlueColoringsOnClique": {
+"$r": "9b43287834bc9baf"
+},
+"GlueFractionalColoring": {
+"$r": "27398ecaee9bf31d"
+},
+"InducedAdmissibleBrooksDemand": {
+"$r": "08432d7942b968f3"
+},
+"LocalFractionalBrooks": {
+"$r": "cb19e7c1a7552436"
+},
+"LocalIndependenceBrooks": {
+"$r": "b78fefe546e661cd"
+},
+"LostColorAverage": {
+"$r": "32ac8e047f86914e"
+},
+"LostPaletteSpecial": {
+"$r": "1274301da4faf3c3"
+},
+"LostPalettesDisjoint": {
+"$r": "5b1b68c1ae7bae06"
+},
+"MeasurableHall": {
+"$r": "d76af8077dba7b62"
+},
+"MinimumBrooksCounterexample": {
+"$r": "cced1f96393104cb"
+},
+"MinimumDegreeThree": {
+"$r": "d395b924a075a1bc"
+},
+"MinimumNeighborCount": {
+"$r": "807a735182274edb"
+},
+"MinimumNeighborDegree": {
+"$r": "5efe37b0d2cd49b0"
+},
+"NoSimplicialVertex": {
+"$r": "9d54ff409834bfbb"
+},
+"OptimizedReduction": {
+"$r": "b1c3c44c2d69d3cf"
+},
+"OvercoloringDemand": {
+"$r": "171c4262e5b70f8e"
+},
+"OverweightSetDegreeBound": {
+"$r": "368e4118fc48e2c2"
+},
+"PaletteCell": {
+"$r": "2c9be7b354838f88"
+},
+"PaletteCellPartition": {
+"$r": "f76872040d3fc941"
+},
+"SecondCycleEndpointList": {
+"$r": "7be2098db32e76c4"
+},
+"SelectMinimumBrooksCounterexample": {
+"$r": "7fa94a95afbf82f7"
+},
+"SinkCliqueArithmetic": {
+"$r": "2dee8480d4a6247f"
+},
+"SinkCliqueOverlap": {
+"$r": "45bdb2dd9a2ae177"
+},
+"SkewTurtle": {
+"$r": "8853ed542a4d9d79"
+},
+"SmallLowDegreePalette": {
+"$r": "832ceec366986349"
+},
+"SpecialPalette": {
+"$r": "041541fdec0ef0bc"
+},
+"SwitchablePalette": {
+"$r": "e8f8ef0c98ed2c76"
+},
+"SwitchablePalettePositive": {
+"$r": "a3cf20efeddc6ef8"
+},
+"ThreeVertexListExtension": {
+"$r": "e3eb80a5aa7795d5"
+},
+"TightBrooksCounterexample": {
+"$r": "651cb2f8e1adce52"
+},
+"TrimFractionalColoring": {
+"$r": "bdfee21774a842f5"
+},
+"Turtle": {
+"$r": "05e3a7849e42aa4e"
+}
+},
 "cb19e7c1a7552436": {
 "combined_sound_fp": {
 "$s": "2cffb73a623784f4"
@@ -17198,23 +17146,6 @@
 "reached_declaration": "BaseClique",
 "semantics": "principal_assumption",
 "visibility": "exported"
-},
-"d051fc595d94fb86": {
-"AvailablePalette": {
-"$s": "1ea7efa028e490ce"
-},
-"EssentialCycleBounds": {
-"$s": "327a057150dc582c"
-},
-"EssentialCycleRestriction": {
-"$s": "b2ea0105181585d5"
-},
-"MinimumBrooksCounterexample": {
-"$s": "ca9013368be0d7ca"
-},
-"TrimFractionalColoring": {
-"$s": "5d84f4dfdd502c71"
-}
 },
 "d0b13299f1f5594e": {
 "artifact_bundle": {
@@ -17542,6 +17473,59 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
+"d45433f5d36ee9d5": {
+"accepted_at_snapshot_id": {
+"$s": "dd18a1cbb60525c6"
+},
+"active_decl_hash": {
+"$s": "b9d54269082831e2"
+},
+"active_statement_hash": "0ab3acdfc0e3ca77ef732fb1ab0031ef0eb5f169b7cd397c084988033bcf0c8a",
+"approved_axioms_hash": {
+"$s": "dcbabda85544c6d2"
+},
+"axcheck_status": "Agreed",
+"boundary_theorems": {},
+"checker_script_hash": {
+"$s": "4a9695e602e92476"
+},
+"closure_version": "patch_c_v1",
+"kernel_axioms": {
+"$r": "1980968932da883d"
+},
+"kernel_semantic_hashes": {
+"$r": "f571766f03b9cde5"
+},
+"lake_executable_hash": {
+"$s": "6eb9202e934e0861"
+},
+"lake_manifest_hash": {
+"$s": "bf3ed8814aacccc4"
+},
+"lean_executable_hash": {
+"$s": "5a2778d0a0ed328c"
+},
+"node": "CycleCommonPalette",
+"node_certificate": {
+"$r": "242174042b0f13a9"
+},
+"node_certificate_evidence": {
+"$r": "57c2fa19faa23721"
+},
+"preamble_hash": {
+"$s": "8b68d1347c3b475e"
+},
+"seed_support_definition_deps": {},
+"seed_support_evidence_root": null,
+"seed_support_file_hashes": {},
+"strict_definition_deps": {
+"$r": "5de3e24f781cf292"
+},
+"strict_theorem_deps": {},
+"toolchain_hash": {
+"$s": "da4fc0388adf0949"
+}
+},
 "d4891cee46e34911": {
 "artifact_bundle": {
 "$r": "286ce2c1d6f05262"
@@ -17784,6 +17768,188 @@
 "kind": "theorem",
 "name": {
 "$s": "49c27553832bdd2c"
+}
+},
+"d7203cbe0468214b": {
+"AdmissibleBrooksDemand": {
+"$s": "77df75b1487fb020"
+},
+"AvailablePalette": {
+"$s": "05cb21f8f35bf9c6"
+},
+"AvailablePaletteMeasure": {
+"$s": "bdfa63fe154e48d3"
+},
+"BaseClique": {
+"$s": "6aa53215922959f2"
+},
+"BaseCliqueIncidences": {
+"$s": "8911b5aabe0fa84a"
+},
+"BaseCliqueListDeficit": {
+"$s": "902620bea76f8604"
+},
+"BaseCliqueNeighbors": {
+"$s": "181b4cb60f526b8f"
+},
+"BaseCliqueOutsidePositive": {
+"$s": "1a816ab44ad87b36"
+},
+"BaseCliqueOvercoloring": {
+"$s": "6882b0bcdde041c3"
+},
+"BaseCliqueSize": {
+"$s": "2a84d838b27ab00e"
+},
+"BaseCliqueStructuralBounds": {
+"$s": "4666c1db67951f49"
+},
+"BaseCliqueThroughVertex": {
+"$s": "446903402c0d72da"
+},
+"ClosedNeighborhoodDemand": {
+"$s": "2df7becb86b8b8d8"
+},
+"ColoringIndependentBound": {
+"$s": "24d724a0a98eb758"
+},
+"CycleCommonPalette": {
+"$s": "51c76a7b095fe504"
+},
+"CyclePartTwoList": {
+"$s": "2cdb7261e2af989c"
+},
+"DangerousCycleBlowup": {
+"$s": "4c757dd771c8208c"
+},
+"DangerousCycleClassification": {
+"$s": "3b51663396c0fea2"
+},
+"DegreeTwoInTurtle": {
+"$s": "9a5817d1bfb87a55"
+},
+"Demand": {
+"$s": "cd54b98e0378e32b"
+},
+"EssentialCycleBounds": {
+"$s": "fee57195976de2fb"
+},
+"EssentialCycleRestriction": {
+"$s": "1ed319c82ff42be0"
+},
+"ExactPaletteSubset": {
+"$s": "f14344bfa1b2d0bb"
+},
+"ExistsOptimizedReduction": {
+"$s": "6df15c0ec54a34e4"
+},
+"ExtractDangerousCycleBlowup": {
+"$s": "eeac476fdf59f606"
+},
+"FinishingInequality": {
+"$s": "248240874e42abfc"
+},
+"FirstCycleEndpointList": {
+"$s": "b4eef7038a8ef991"
+},
+"FractionalColoring": {
+"$s": "1930d2ecf5f8a16c"
+},
+"GlueColoringsOnClique": {
+"$s": "25c8b186df51255b"
+},
+"GlueFractionalColoring": {
+"$s": "1458f493951aa485"
+},
+"InducedAdmissibleBrooksDemand": {
+"$s": "72a3e6ffde55462f"
+},
+"LocalFractionalBrooks": {
+"$s": "2cffb73a623784f4"
+},
+"LocalIndependenceBrooks": {
+"$s": "a9cb76a5fc046c04"
+},
+"LostColorAverage": {
+"$s": "0bfe596e92ad0f1b"
+},
+"LostPaletteSpecial": {
+"$s": "ff913fefc4aa29ae"
+},
+"LostPalettesDisjoint": {
+"$s": "2a7b7836b5ee95e1"
+},
+"MeasurableHall": {
+"$s": "6cb8f3564cc0bac2"
+},
+"MinimumBrooksCounterexample": {
+"$s": "657c4cdd8d676e6c"
+},
+"MinimumDegreeThree": {
+"$s": "bed4ec5ab2a2d571"
+},
+"MinimumNeighborCount": {
+"$s": "1f39e25f07fffbe1"
+},
+"MinimumNeighborDegree": {
+"$s": "5eff6777dee0dab4"
+},
+"NoSimplicialVertex": {
+"$s": "5596f1a11838d55d"
+},
+"OptimizedReduction": {
+"$s": "5de5468a9c5f1179"
+},
+"OvercoloringDemand": {
+"$s": "03fc40f0fde538ca"
+},
+"OverweightSetDegreeBound": {
+"$s": "48f60d08b6b816c7"
+},
+"PaletteCell": {
+"$s": "4432494ffc2b3e93"
+},
+"PaletteCellPartition": {
+"$s": "70bdf15829d25a1b"
+},
+"SecondCycleEndpointList": {
+"$s": "2a0b6b0d5ad578e7"
+},
+"SelectMinimumBrooksCounterexample": {
+"$s": "53591e1a1bd66f60"
+},
+"SinkCliqueArithmetic": {
+"$s": "22ed77a4de2df89a"
+},
+"SinkCliqueOverlap": {
+"$s": "3da7ba7086f3e97b"
+},
+"SkewTurtle": {
+"$s": "71744ccf560e9afe"
+},
+"SmallLowDegreePalette": {
+"$s": "4ede3868e28dff79"
+},
+"SpecialPalette": {
+"$s": "866350fd7450c818"
+},
+"SwitchablePalette": {
+"$s": "8a69cffc82b95497"
+},
+"SwitchablePalettePositive": {
+"$s": "cab6d3e4e2fafdaa"
+},
+"ThreeVertexListExtension": {
+"$s": "3425c2f7a9e5e621"
+},
+"TightBrooksCounterexample": {
+"$s": "08eb44f253f0a153"
+},
+"TrimFractionalColoring": {
+"$s": "3a771bf5f974b9e5"
+},
+"Turtle": {
+"$s": "4304f6ba2e1ad59c"
 }
 },
 "d76af8077dba7b62": {
@@ -18225,6 +18391,35 @@
 "$s": "a83388595a267fe0"
 },
 "size_bytes": 15552
+},
+"dc31c4192a0a91c1": {
+"AdmissibleBrooksDemand": {
+"$s": "f752299d186d72fc"
+},
+"AvailablePalette": {
+"$s": "1ea7efa028e490ce"
+},
+"DangerousCycleBlowup": {
+"$s": "ddd89bce2c2ddb33"
+},
+"Demand": {
+"$s": "546b8df13c084a33"
+},
+"EssentialCycleBounds": {
+"$s": "327a057150dc582c"
+},
+"EssentialCycleRestriction": {
+"$s": "b2ea0105181585d5"
+},
+"FractionalColoring": {
+"$s": "f6fa4b31a117a895"
+},
+"MinimumBrooksCounterexample": {
+"$s": "ca9013368be0d7ca"
+},
+"TrimFractionalColoring": {
+"$s": "5d84f4dfdd502c71"
+}
 },
 "dc660e47b497d5c9": {
 "consumer": "FirstCycleEndpointList",
@@ -19537,188 +19732,6 @@
 "$s": "da4fc0388adf0949"
 }
 },
-"efd6a8beb549a183": {
-"AdmissibleBrooksDemand": {
-"$s": "77df75b1487fb020"
-},
-"AvailablePalette": {
-"$s": "05cb21f8f35bf9c6"
-},
-"AvailablePaletteMeasure": {
-"$s": "bdfa63fe154e48d3"
-},
-"BaseClique": {
-"$s": "6aa53215922959f2"
-},
-"BaseCliqueIncidences": {
-"$s": "8911b5aabe0fa84a"
-},
-"BaseCliqueListDeficit": {
-"$s": "902620bea76f8604"
-},
-"BaseCliqueNeighbors": {
-"$s": "181b4cb60f526b8f"
-},
-"BaseCliqueOutsidePositive": {
-"$s": "1a816ab44ad87b36"
-},
-"BaseCliqueOvercoloring": {
-"$s": "6882b0bcdde041c3"
-},
-"BaseCliqueSize": {
-"$s": "2a84d838b27ab00e"
-},
-"BaseCliqueStructuralBounds": {
-"$s": "4666c1db67951f49"
-},
-"BaseCliqueThroughVertex": {
-"$s": "446903402c0d72da"
-},
-"ClosedNeighborhoodDemand": {
-"$s": "2df7becb86b8b8d8"
-},
-"ColoringIndependentBound": {
-"$s": "24d724a0a98eb758"
-},
-"CycleCommonPalette": {
-"$s": "86c87491f8cc49c4"
-},
-"CyclePartTwoList": {
-"$s": "2cdb7261e2af989c"
-},
-"DangerousCycleBlowup": {
-"$s": "4c757dd771c8208c"
-},
-"DangerousCycleClassification": {
-"$s": "3b51663396c0fea2"
-},
-"DegreeTwoInTurtle": {
-"$s": "9a5817d1bfb87a55"
-},
-"Demand": {
-"$s": "cd54b98e0378e32b"
-},
-"EssentialCycleBounds": {
-"$s": "fee57195976de2fb"
-},
-"EssentialCycleRestriction": {
-"$s": "1ed319c82ff42be0"
-},
-"ExactPaletteSubset": {
-"$s": "f14344bfa1b2d0bb"
-},
-"ExistsOptimizedReduction": {
-"$s": "6df15c0ec54a34e4"
-},
-"ExtractDangerousCycleBlowup": {
-"$s": "eeac476fdf59f606"
-},
-"FinishingInequality": {
-"$s": "248240874e42abfc"
-},
-"FirstCycleEndpointList": {
-"$s": "b4eef7038a8ef991"
-},
-"FractionalColoring": {
-"$s": "1930d2ecf5f8a16c"
-},
-"GlueColoringsOnClique": {
-"$s": "25c8b186df51255b"
-},
-"GlueFractionalColoring": {
-"$s": "1458f493951aa485"
-},
-"InducedAdmissibleBrooksDemand": {
-"$s": "72a3e6ffde55462f"
-},
-"LocalFractionalBrooks": {
-"$s": "2cffb73a623784f4"
-},
-"LocalIndependenceBrooks": {
-"$s": "a9cb76a5fc046c04"
-},
-"LostColorAverage": {
-"$s": "0bfe596e92ad0f1b"
-},
-"LostPaletteSpecial": {
-"$s": "ff913fefc4aa29ae"
-},
-"LostPalettesDisjoint": {
-"$s": "2a7b7836b5ee95e1"
-},
-"MeasurableHall": {
-"$s": "6cb8f3564cc0bac2"
-},
-"MinimumBrooksCounterexample": {
-"$s": "657c4cdd8d676e6c"
-},
-"MinimumDegreeThree": {
-"$s": "bed4ec5ab2a2d571"
-},
-"MinimumNeighborCount": {
-"$s": "1f39e25f07fffbe1"
-},
-"MinimumNeighborDegree": {
-"$s": "5eff6777dee0dab4"
-},
-"NoSimplicialVertex": {
-"$s": "5596f1a11838d55d"
-},
-"OptimizedReduction": {
-"$s": "5de5468a9c5f1179"
-},
-"OvercoloringDemand": {
-"$s": "03fc40f0fde538ca"
-},
-"OverweightSetDegreeBound": {
-"$s": "48f60d08b6b816c7"
-},
-"PaletteCell": {
-"$s": "4432494ffc2b3e93"
-},
-"PaletteCellPartition": {
-"$s": "70bdf15829d25a1b"
-},
-"SecondCycleEndpointList": {
-"$s": "2a0b6b0d5ad578e7"
-},
-"SelectMinimumBrooksCounterexample": {
-"$s": "53591e1a1bd66f60"
-},
-"SinkCliqueArithmetic": {
-"$s": "22ed77a4de2df89a"
-},
-"SinkCliqueOverlap": {
-"$s": "3da7ba7086f3e97b"
-},
-"SkewTurtle": {
-"$s": "71744ccf560e9afe"
-},
-"SmallLowDegreePalette": {
-"$s": "4ede3868e28dff79"
-},
-"SpecialPalette": {
-"$s": "866350fd7450c818"
-},
-"SwitchablePalette": {
-"$s": "8a69cffc82b95497"
-},
-"SwitchablePalettePositive": {
-"$s": "cab6d3e4e2fafdaa"
-},
-"ThreeVertexListExtension": {
-"$s": "3425c2f7a9e5e621"
-},
-"TightBrooksCounterexample": {
-"$s": "08eb44f253f0a153"
-},
-"TrimFractionalColoring": {
-"$s": "3a771bf5f974b9e5"
-},
-"Turtle": {
-"$s": "4304f6ba2e1ad59c"
-}
-},
 "efe4332479272d69": {
 "consumer": "CyclePartTwoList",
 "declaration_kind": "definition",
@@ -20949,17 +20962,17 @@
 }
 },
 "checkpoint": {
-"active_node": "CycleCommonPalette",
+"active_node": null,
 "committed": {
-"$r": "49e2aecc9c156037"
+"$r": "3069b2d355ac02ee"
 },
-"cycle": 27,
+"cycle": 28,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": "CycleCommonPalette",
+"active_node": null,
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -21021,7 +21034,7 @@
 "coarse_dag_nodes": [],
 "coarse_task_retention_enabled": true,
 "committed": {
-"$r": "49e2aecc9c156037"
+"$r": "3069b2d355ac02ee"
 },
 "committed_deps": {
 "$r": "8f246e59e425afee"
@@ -21029,7 +21042,7 @@
 "committed_deviation_files": {},
 "committed_local_closure_failures": {},
 "committed_local_closure_records": {
-"$r": "8319788a41172dac"
+"$r": "3342e5f8636b549c"
 },
 "committed_local_closure_unverified_nodes": [],
 "committed_node_deviation_claims": {},
@@ -21122,9 +21135,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 27,
+"cycle": 28,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 27,
+"cycles_since_clean": 28,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21253,7 +21266,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 27,
+"last_sound_response_cycle": 28,
 "last_stuck_math_audit_dispatched_cycle": 23,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21271,19 +21284,19 @@
 "latest_stuck_math_audit_rejection_reason": "",
 "latest_substantiveness_review_nodes": [],
 "latest_substantiveness_reviewer_evidence": {},
-"latest_worker_comments": "Soundness audit (node | quoted statement clause used):\nMinimumBrooksCounterexample | \"$f$ is admissible for $G$ as in \\noderef{AdmissibleBrooksDemand}.\"\nAdmissibleBrooksDemand | \"$f(v)\\le 1/(d_G(v)+1/2)$ at every vertex $v$\".\nDangerousCycleBlowup | \"pairwise disjoint subsets $V_0,\\ldots,V_4$ of vertices such that each $V_i\\cup V_{i+1}$ is a clique\"; \"all vertices of $V_0\\cup V_1$ have degree $\\delta$\"; \"all vertices of $V_2\\cup V_4$ have degree at least $\\delta+1$\"; \"$|V_2|\\le|V_0|$\"; \"the demand sum on $V_2\\cup V_3\\cup V_4$ exceeds one.\"\nEssentialCycleRestriction | \"$V_1=\\{v\\}$, $V_4=\\{u\\}$, $w\\in V_2$\"; \"$X=\\{x\\in V_2\\cup V_3\\cup V_4:d_G(x)=|V_2\\cup V_3\\cup V_4|-1\\}$.\"\nMinimumNeighborDegree | \"let $v$ be a vertex of minimum degree $\\delta$, and let $u\\in N_G(v)$. Then $d_G(u)\\le2\\delta$.\"\nOverweightSetDegreeBound | \"$Y\\subseteq X\\subseteq V(G)$, $\\sum_{v\\in X}f(v)>1$, every vertex of $Y$ has degree at least $|X|-1$, and every vertex of $X\\setminus Y$ has degree at least $|X|$\" implies its stated strict bound for $u\\in X\\setminus Y$; the proof uses $T$ for its $X$ and the restriction's $X$ for its $Y$.\nNoSimplicialVertex is not used in the NL proof and its import was preserved. The proof is ready for Sound review; CycleCommonPalette, classification, and later audit tasks were left open.",
+"latest_worker_comments": "Ready for Sound re-verification before classification. No statement, Lean, import, or node changes. Statement-level soundness audit (proof use | cited clause):\nMerge geometry and counts | DangerousCycleBlowup: 'pairwise disjoint subsets'; 'each $V_i\\cup V_{i+1}$ is a clique'; '$|V_2|\\le|V_0|$'. EssentialCycleRestriction: '$V_1=\\{v\\}$, $V_4=\\{u\\}$, $w\\in V_2$, $uw\\notin E(G)$' and '$X=\\{x\\in V_2\\cup V_3\\cup V_4:d_G(x)=|V_2\\cup V_3\\cup V_4|-1\\}$'.\nNeighborhood exhaustion and size estimates | EssentialCycleBounds: 'If $u\\in X$, then $|V_0|=|V_2|$'; '$n\\le2\\delta+1$' and '$n\\le2m$'.\nMerged demand | Demand: 'a function $f\\colon V\\to\\mathbb{Q}$ with $0\\le f(v)\\le 1$ for every $v\\in V$'.\nAdmissibility | MinimumBrooksCounterexample: '$f$ is admissible for $G$'; AdmissibleBrooksDemand: '$f(v)\\le 1/(d_G(v)+1/2)$ at every vertex $v$, and $\\sum_{v\\in K}f(v)\\le1$ for every clique $K\\subseteq V(G)$'.\nColoring and exactness | MinimumBrooksCounterexample: 'Every finite simple graph $H$ of strictly smaller vertex count than $G$, with any demand $g$ admissible for $H$, has a fractional coloring $\\psi$ with $\\mu(\\psi(w))\\ge g(w)$ at every vertex.' TrimFractionalColoring: 'There is a fractional coloring $\\psi$ of $G$ satisfying $\\psi(v)\\subseteq\\phi(v)$ and $\\mu(\\psi(v))=f(v)$ for every vertex $v$.'\nRestriction and palette transfer | FractionalColoring: 'Lebesgue-measurable subsets of the real interval $[0,1]$, such that $\\phi(u)\\cap\\phi(v)=\\varnothing$ for every edge $uv$ of $G$.' AvailablePalette: '$L_\\phi(v)=[0,1]\\setminus\\bigcup_{u\\in S\\cap N_G(v)}\\phi(u)$' and 'each list is a Lebesgue-measurable subset of $[0,1]$.'",
 "latest_worker_needs_restructure_suggested_nodes": [],
-"latest_worker_summary": "Repaired the EssentialCycleBounds TeX proof with explicit statement-level citations and checkable neighbor counts and size estimates. The statement, Lean file, and imports are unchanged.",
+"latest_worker_summary": "Revised only the CycleCommonPalette proof block: explicit deleted-neighbor counts, admissibility of the signed-maximum demand, exact coloring by minimality and trimming, and transfer to the two available lists.",
 "latest_worker_under_model_disproof": "",
 "latest_worker_under_model_reasoning": "",
 "latest_worker_under_model_route_opinion": "",
 "lean_statement_transforms_enabled": true,
 "live": {
-"$r": "49e2aecc9c156037"
+"$r": "3069b2d355ac02ee"
 },
 "local_closure_failures": {},
 "local_closure_records": {
-"$r": "8319788a41172dac"
+"$r": "3342e5f8636b549c"
 },
 "local_closure_unverified_nodes": [],
 "max_theorem_invalid_attempt": 2,
@@ -21373,48 +21386,8 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": {
-"allow_new_obligations": true,
-"authorized_nodes": [],
-"consumed_global_repair_grant": false,
-"mode": "Targeted",
-"must_close_active": false,
-"next_worker_context_mode": "resume",
-"node": "CycleCommonPalette",
-"orphan_cleanup_nodes": [],
-"paper_focus_ranges": [
-{
-"end_line": 457,
-"reason": "The merged graph, corrected demand, and deleted-neighbor counts.",
-"start_line": 444
-},
-{
-"end_line": 470,
-"reason": "Vertex and clique admissibility, smaller-order colorability, and transfer of the shared palette.",
-"start_line": 459
-},
-{
-"end_line": 1135,
-"reason": "Corrections to the merged demand denominator and the endpoint neighbor count.",
-"start_line": 1134
-}
-],
-"protected_semantic_change_nodes": [],
-"task_blockers": [
-{
-"deferred": false,
-"fingerprint": {
-"$s": "86c87491f8cc49c4"
-},
-"kind": "Soundness",
-"object": {
-"node": "CycleCommonPalette",
-"otype": "node"
-}
-}
-],
-"work_style_hint": "none"
-},
+"pending_task": null,
+"pending_verifier_only_continuation": true,
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21449,14 +21422,14 @@
 },
 "CycleCommonPalette": {
 "v1": {
-"comments": "1. Lines 28\u201345 use disjointness, consecutive-part cliques, and the size comparison |V_0| >= |V_2| without \\noderef{DangerousCycleBlowup}. The statement of EssentialCycleBounds does not supply these facts.\n2. Lines 25\u201326 and 54\u201356 need \\noderef{Demand} to justify that the inherited values and the new rational value together form a demand on H.\n3. Lines 48\u201355 need \\noderef{AdmissibleBrooksDemand} for the vertex and clique bounds on f and for the conclusion that g is admissible on H. The existing \\noderef{MinimumBrooksCounterexample} supplies admissibility of f and the smaller-order property, not the defining inequalities.\n4. Lines 56\u201359 use edge disjointness from \\noderef{FractionalColoring} to put the palette at z inside both available lists; cite it explicitly. No further mathematical gap was found.",
+"comments": "",
 "node": "CycleCommonPalette",
-"overall": "REJECT",
+"overall": "APPROVE",
 "soundness": {
-"decision": "STRUCTURAL",
-"explanation": "The degree bound for the merged vertex uses the dangerous-blowup definition without citing it in the proof, and the application of minimality leaves other definition dependencies uncited. The underlying degree counts, clique estimate, and measure comparison are valid."
+"decision": "SOUND",
+"explanation": "The revised proof explicitly cites the definitions needed for the deletion counts, demand construction, admissibility, and edge disjointness. The two endpoint cases bound the merged vertex degree, and the resulting half-sized demand gives the clique bound. Minimality and exact trimming yield a palette contained in both available lists, with the required measure."
 },
-"summary": "The argument is mathematically valid once its definition dependencies are made explicit, but it does not satisfy the proof-block citation rule as written."
+"summary": "The natural-language proof establishes the common-palette bound at the paper's level of detail and resolves all four prior citation gaps."
 }
 },
 "EssentialCycleBounds": {
@@ -21628,7 +21601,7 @@
 "process_memory_seq": 5,
 "progress_history": {
 "last_dispatched_index": 21,
-"next_index": 27,
+"next_index": 28,
 "snapshots": [
 {
 "present": [
@@ -22319,6 +22292,70 @@
 "$r": "1b89177a2c2f3bbb"
 },
 "snapshot_index": 26
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"DangerousCycleBlowup",
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 27
 }
 ]
 },
@@ -22327,10 +22364,12 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 75,
+"request_seq": 78,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Edit only the proof block of Tablet/CycleCommonPalette.tex. At the merge and deleted-neighbor counts, cite \\noderef{DangerousCycleBlowup} for disjointness, the prescribed cliques and |V0|>=|V2|, and \\noderef{EssentialCycleRestriction} for the endpoint placements, nonedge and definition of X. Cite \\noderef{Demand} when assembling g from the inherited rational values in [0,1] and the new value, which lies there because M>=delta+1/2. Obtain admissibility of (G,f) from \\noderef{MinimumBrooksCounterexample}; cite \\noderef{AdmissibleBrooksDemand} for the old vertex and clique bounds and to conclude g is admissible on H after checking both inequalities. Then use the smaller-order clause and existing exact trimming. To place the palette of z in both lists, explicitly cite \\noderef{FractionalColoring} for containment in [0,1] and disjointness along each edge from z to a surviving old neighbor, and \\noderef{AvailablePalette} for the two complements. Keep the corrected maximum with signed subtraction, the both-endpoints-in-X bound d_H(z)<=n-m<=delta, and the existing clique estimate. No new imports, nodes, Lean edits, or statement changes. Send the revised proof to Sound before moving to classification.",
-"reviewer_requested_sound_verifier_nodes": [],
+"reviewer_comments": "Check the finite-union estimate in AvailablePaletteMeasure before FirstCycleEndpointList and CyclePartTwoList. The only palettes counted are those of colored neighbors. They need not be disjoint from each other: subadditivity bounds the forbidden union, and subtracting its measure from one gives the available-list estimate, including the empty-union case. This also supports ClosedNeighborhoodDemand. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle audit tasks live. No worker assignment or reset is warranted.",
+"reviewer_requested_sound_verifier_nodes": [
+"AvailablePaletteMeasure"
+],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -22338,7 +22377,7 @@
 "$s": "8911b5aabe0fa84a"
 },
 "CycleCommonPalette": {
-"$s": "86c87491f8cc49c4"
+"$s": "51c76a7b095fe504"
 },
 "EssentialCycleBounds": {
 "$s": "fee57195976de2fb"
@@ -22395,12 +22434,14 @@
 },
 "CycleCommonPalette": {
 "fingerprints": {
-"$r": "89ad5a58392a04f3"
+"$r": "93dad354c49fbb08"
 },
-"lane_votes": {},
-"origin": "ReviewerAction",
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
 "reviewer_action_id": null,
-"status": "ReviewerPinnedFail"
+"status": "VerifierPass"
 },
 "EssentialCycleBounds": {
 "fingerprints": {
@@ -22633,9 +22674,9 @@
 },
 "CycleCommonPalette": {
 "own_tex_fingerprint": {
-"$s": "cb01ff1ea9034382"
+"$s": "90b23d697930b691"
 },
-"stable_since_snapshot_index": 1
+"stable_since_snapshot_index": 27
 },
 "CyclePartTwoList": {
 "own_tex_fingerprint": {
@@ -22910,7 +22951,7 @@
 },
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
-"CycleCommonPalette": "Fail",
+"CycleCommonPalette": "Pass",
 "EssentialCycleBounds": "Pass",
 "MeasurableHall": "Pass",
 "MinimumNeighborCount": "Pass",
@@ -23221,7 +23262,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Targeted",
+"target_edit_mode": "Global",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,

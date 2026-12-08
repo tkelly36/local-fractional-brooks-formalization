@@ -11,52 +11,114 @@ the restricted demand on $G-(V_0\cup X\cup\{v,u,w\})$ such that
 \]
 \end{lemma}
 \begin{proof}
-Let $T=V_2\cup V_3\cup V_4$, $m=|X|$, and let $H$ be the graph
-on the surviving vertices and a new vertex $z$. Keep the edges
-among surviving vertices unchanged, and join $z$ to a survivor if
-that vertex was adjacent to $u$ or $w$. Thus $H$ is obtained by
-deleting $(V_0\cup X\cup\{v\})\setminus\{u,w\}$ and identifying
-the distinct nonadjacent endpoints. On $H$ keep the old demands
-and set
+Let $T=V_2\cup V_3\cup V_4$ and $m=|X|$. By
+\noderef{DangerousCycleBlowup} the five parts are pairwise disjoint,
+consecutive parts have clique union, and $|V_0|\ge |V_2|$.
+By \noderef{EssentialCycleRestriction}, $V_1=\{v\}$, $V_4=\{u\}$,
+$w\in V_2$, $uw\notin E(G)$, and $X=\{x\in T:d_G(x)=n-1\}$.
+In particular the endpoints $u,w$ are distinct and nonadjacent.
+Set $D=(V_0\cup X\cup\{v\})\setminus\{u,w\}$ and
+$S=V(G)\setminus(D\cup\{u,w\})=V(G)\setminus(V_0\cup X\cup\{v,u,w\})$.
+Let $H$ be the finite simple graph on $S$ and a new vertex $z$,
+with the edges of $G[S]$ on $S$ and with
+$N_H(z)=S\cap(N_G(u)\cup N_G(w))$. Thus $H$ deletes $D$ and
+identifies the endpoints. For a survivor $s\in S$, the neighbors
+in $S$ are unchanged, and a neighbor $z$, if present, replaces at least
+one old neighbor in $\{u,w\}$. Hence $d_H(s)\le d_G(s)$.
+
+Define $g(s)=f(s)$ for $s\in S$ and set
 \[
  g(z)=\frac{1/2}{M},\qquad
  M=\max\{d_G(u)+d_G(w)-2m+1/2,\delta+1/2\}.
 \]
-This is a rational in $[0,1]$. Each surviving old vertex loses
-neighbors or sees two replaced by one, never gaining degree.
+The subtraction in $M$ is in the rationals, without truncation.
+The inherited values are rational in $[0,1]$ by \noderef{Demand},
+and $g(z)$ is rational with $0<g(z)\le 1$ because
+$M\ge\delta+1/2\ge1/2$. Thus $g$ is a demand on $H$ by
+\noderef{Demand}.
 
-If at least one endpoint is outside $X$, the deleted neighbors of $u$
-include $V_0\cup(X\cap V_3)$ and those of $w$ include
-$\{v\}\cup ((X\cap(V_2\cup V_3))\setminus\{w\})$.
-If $u\notin X$, the first count is at least $m$ by $|V_0|\ge|V_2|$,
-and the second is at least $m$ even when it loses $w$.
-If $u\in X$ and $w\notin X$, the first count is still at least $m$:
-$|V_0|\ge|V_2|\ge|X\cap V_2|+1$. The second is at least $m$ since
-it loses neither an element of $X\cap(V_2\cup V_3)$ nor the new
-count from $v$, which replaces $u$ in the count. Hence in these
-cases $d_H(z)\le d_G(u)+d_G(w)-2m$.
-If both endpoints belong to $X$, their neighbors are exhausted
-by $V_0\cup V_3$ for $u$, and by $\{v\}\cup(V_2\setminus\{w\})\cup V_3$
-for $w$: the bound of \noderef{EssentialCycleBounds} gives
-$|V_0|=|V_2|$ in this case, and each specified neighborhood has
-size $n-1$, which is the full degree of its endpoint by
-\noderef{EssentialCycleRestriction}.
-Their surviving neighbors are all in $T\setminus X$. Here
-$d_H(z)\le n-m\le\delta$ by $n\le2\delta+1$ and $2m\ge n$.
-Thus in all cases $M\ge d_H(z)+1/2$.
+We show that $M\ge d_H(z)+1/2$. The consecutive clique unions
+$V_3\cup V_4$, $V_4\cup V_0$, $V_1\cup V_2$ and $V_2\cup V_3$
+from \noderef{DangerousCycleBlowup}, with the endpoint placements
+from \noderef{EssentialCycleRestriction}, give
+\[
+ V_0\cup(X\cap V_3)\subseteq N_G(u)\cap D,\qquad
+ \{v\}\cup((X\cap(V_2\cup V_3))\setminus\{w\})\subseteq N_G(w)\cap D .
+\]
+Indeed, the displayed vertices lie in the deletion set before
+excluding the endpoints, and neither displayed set contains $u$ or $w$
+by the disjointness of the parts and the removal of $w$ from the second
+set. Let $a=|X\cap V_2|$ and $b=|X\cap V_3|$. The two displayed sets
+have sizes $|V_0|+b$ and $1+a+b-\mathbf{1}_{w\in X}$, respectively,
+where the indicator is $1$ if $w\in X$ and $0$ otherwise. Also
+$m=a+b+\mathbf{1}_{u\in X}$, since $X\subseteq T$ and $V_4=\{u\}$.
 
-The old vertex inequalities now follow from admissibility and
-the new vertex obeys even $g(z)\le (1/2)/(d_H(z)+1/2)$.
-A clique not containing $z$ inherits its old demand bound. If a
-clique of size $r$ contains $z$, its other vertices have degree at
-least $r-1$ in $H$ and hence in $G$. As $d_H(z)\ge r-1$, the sum
-is at most $(r-1)/(r-1/2)+(1/2)/(r-1/2)=1$.
-The graph has smaller order since two vertices were replaced by one.
-Apply the smaller-order property from \noderef{MinimumBrooksCounterexample}
-and exact trimming by \noderef{TrimFractionalColoring}. Restrict to
-the surviving old vertices to obtain $\phi$. By the definition of the
-edges incident to $z$, its whole palette lies in both lists
-from \noderef{AvailablePalette}. Finally $2m\ge n$ implies
-$M\le\max\{d_G(u)+d_G(w)-n+1/2,\delta+1/2\}$,
-which proves the claimed lower bound.
+If $u\notin X$, then $m=a+b$, and both sizes are at least $m$:
+$|V_0|\ge |V_2|\ge a$ and $1-\mathbf{1}_{w\in X}\ge0$.
+If $u\in X$ and $w\notin X$, then $m=a+b+1$, and the second
+size equals $m$. The first size is at least $m$ because
+$w\in V_2\setminus X$ gives $|V_0|\ge|V_2|\ge a+1$.
+In either case the survivors adjacent to each endpoint number at most
+its old degree minus $m$. Taking the union of these two surviving
+neighbor sets gives $d_H(z)\le d_G(u)+d_G(w)-2m$.
+
+If both endpoints belong to $X$, the same consecutive clique unions
+give $V_0\cup V_3\subseteq N_G(u)$ and
+$\{v\}\cup(V_2\setminus\{w\})\cup V_3\subseteq N_G(w)$.
+Apply \noderef{EssentialCycleBounds} to $(G,f)$ and the given blowup
+and restriction: since $u\in X$ it gives $|V_0|=|V_2|$. Both displayed
+neighbor subsets therefore have size $|V_2|+|V_3|=n-1$, using
+disjointness and the singleton parts. Since $u,w\in X$, both degrees
+are $n-1$ by \noderef{EssentialCycleRestriction}, so the subsets
+are the full neighborhoods. Removing $V_0$, $v$ and $X$ leaves
+all surviving neighbors in $T\setminus X$. Thus $d_H(z)\le n-m$.
+By \noderef{EssentialCycleBounds}, $n\le2\delta+1$ and $n\le2m$,
+so $2(n-m)\le n\le2\delta+1$. As $n-m$ and $\delta$ are integers,
+$n-m\le\delta$. This proves the desired $M\ge d_H(z)+1/2$ in the
+both-endpoints case as well.
+
+The hypothesis on $(G,f)$ gives admissibility of $f$ on $G$ by
+\noderef{MinimumBrooksCounterexample}. By \noderef{AdmissibleBrooksDemand},
+each $s\in S$ satisfies
+\[
+ g(s)=f(s)\le\frac{1}{d_G(s)+1/2}\le\frac{1}{d_H(s)+1/2}.
+\]
+The new vertex satisfies the stronger bound
+$g(z)\le (1/2)/(d_H(z)+1/2)$ by the bound on $M$.
+For a clique $K$ in $H$ not containing $z$, the unchanged edges on $S$
+make $K$ a clique in $G$, and its $g$-sum equals its $f$-sum, at
+most $1$ by \noderef{AdmissibleBrooksDemand}. If $z\in K$, put $r=|K|$.
+Every vertex of $K$ has degree at least $r-1$ in $H$. Each of the
+$r-1$ old vertices thus contributes at most $1/(r-1/2)$ by the
+old vertex bound, and $z$ contributes at most $(1/2)/(r-1/2)$.
+The sum is at most $(r-1)/(r-1/2)+(1/2)/(r-1/2)=1$.
+With both the vertex and clique inequalities proved, $g$ is admissible
+on $H$ by \noderef{AdmissibleBrooksDemand}.
+
+Since $S$ omits the two distinct endpoints, $|V(H)|=|S|+1<|V(G)|$.
+The smaller-order clause of \noderef{MinimumBrooksCounterexample} now
+gives a fractional coloring of $H$ meeting $g$. By
+\noderef{TrimFractionalColoring}, take such a coloring $\psi$ with
+$\mu(\psi(t))=g(t)$ for each $t\in V(H)$. Its restriction $\phi=\psi|_S$
+retains the measurable palettes and edge disjointness required by
+\noderef{FractionalColoring}, since $H[S]=G[S]$. It is exact for the
+restricted demand because $\mu(\phi(s))=g(s)=f(s)$ for $s\in S$.
+
+By \noderef{FractionalColoring}, $\psi(z)\subseteq[0,1]$ and
+$\psi(z)\cap\phi(s)=\varnothing$ for each $s\in N_H(z)$, because
+$zs$ is an edge of $H$ and $\phi(s)=\psi(s)$.
+Every vertex in $S\cap N_G(u)$ and every vertex in $S\cap N_G(w)$
+belongs to $N_H(z)$. Thus $\psi(z)$ avoids each of the two unions
+of neighbor palettes, so it lies in both complements $L_\phi(u)$
+and $L_\phi(w)$ defined by \noderef{AvailablePalette}. These lists are
+measurable subsets of $[0,1]$ by the same definition, so their
+intersection has measure at least $\mu(\psi(z))$ by monotonicity.
+Finally $2m\ge n$ by \noderef{EssentialCycleBounds}, so
+$M\le\max\{d_G(u)+d_G(w)-n+1/2,\delta+1/2\}$. Both denominators
+are positive; hence
+\[
+ \mu(L_\phi(u)\cap L_\phi(w))\ge \mu(\psi(z))=g(z)
+ \ge \frac{1/2}{\max\{d_G(u)+d_G(w)-n+1/2,\delta+1/2\}},
+\]
+as required.
 \end{proof}
