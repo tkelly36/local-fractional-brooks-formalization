@@ -11,17 +11,30 @@ common subset $B\subseteq C$ of measure $a$ by \noderef{ExactPaletteSubset}.
 Then $\mu(L_1\setminus B)\ge 5a/2-a\ge a$, so the same lemma gives the
 middle palette of mass $a$ in $L_1\setminus B$.
 
-If $r<a$, give both endpoints $C$ initially, delete $C$ from all three
-lists, and request residual masses $a-r,a,a-r$, respectively. The
-residual endpoint lists are disjoint and each has measure at least
-$3a/2-r\ge a-r$. Together they have measure at least $3a-2r\ge2(a-r)$.
-The middle list has measure at least $5a/2-r\ge a$, which also bounds
-from below the total request $2a-r$ of any pair that includes the
-middle. The union of all three residual lists has measure at least
-$3a-2r$, as it contains the union of the endpoint lists. This equals
-the total request. These are all nonempty subsets; the empty subset
-has zero request and zero union measure. Apply \noderef{MeasurableHall}
-for disjoint residual selections. Add $C$ back only to the endpoints;
-the middle has no point of $C$, so the two required disjointness
-conditions hold and the endpoint masses become $(a-r)+r=a$.
+If $r<a$, reserve $C$ for both endpoints and let $M_i=L_i\setminus C$.
+The $M_i$ are measurable subsets of $[0,1]$, and the residual requests
+are $a-r,a,a-r$, all nonnegative. Since $\mu(L_i\cap C)\le r$,
+removing $C$ costs each list at most $r$ in measure. In particular,
+each endpoint list has measure at least $3a/2-r\ge a-r$ and the
+middle list has measure at least $5a/2-r\ge a$, using $r<a$ and $a\ge0$.
+
+The endpoint lists $M_0,M_2$ are disjoint because $C=L_0\cap L_2$.
+Thus $\mu(M_0\cup M_2)=\mu(M_0)+\mu(M_2)\ge 3a-2r\ge 2(a-r)$.
+For each endpoint $i\in\{0,2\}$, the pair union $M_i\cup M_1$
+contains $M_1$, so
+\[
+  \mu(M_i\cup M_1)\ge\mu(M_1)\ge 5a/2-r\ge 2a-r=a+(a-r),
+\]
+where the last inequality uses $a\ge0$. The union of all three
+residual lists contains $M_0\cup M_2$ and hence has measure at least
+$3a-2r$, the total residual request. The empty subset has zero request
+and zero union measure, so these checks cover every subset.
+
+Apply \noderef{MeasurableHall} to obtain pairwise disjoint measurable
+$Q_i\subseteq M_i$ of the requested masses. Set $P_1=Q_1$ and
+$P_i=Q_i\cup C$ for $i\in\{0,2\}$. Each endpoint palette is measurable
+and contained in $L_i$, and its mass is $(a-r)+r=a$ since $Q_i$ is
+disjoint from $C$. The middle palette lies in $L_1$, has mass $a$,
+and is disjoint from both endpoint palettes because it avoids $C$ and
+both residual endpoint selections.
 \end{proof}

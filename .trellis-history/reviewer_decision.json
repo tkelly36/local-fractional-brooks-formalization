@@ -1,14 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The plan-review audit ran before the targeted worker. ThreeVertexListExtension still has the original mixed-pair comparison and the same pinned Sound failure. The revised audit confirms the local repair, so reissue it in Targeted mode rather than reverify unchanged text.",
-    "comments": "Carry out audit task repair-path-hall-pairs in the proof block of ThreeVertexListExtension.tex only. In the r<a case let M_i=L_i minus C. Removing C costs the middle list at most r. For each endpoint i=0,2 the pair union contains M_1, so its measure is at least mu(M_1) >= 5a/2-r >= 2a-r = a+(a-r). The last inequality is from a>=0. The singleton estimate mu(M_1)>=a is insufficient for a mixed pair, as recorded in pm-0004. Keep the two endpoint lists disjoint after removing C; their union supplies the separate triple bound 3a-2r. Retain the other Hall checks, the large-intersection case, and the reconstruction adding C only to the endpoints. Preserve the Lean file, both statements, existing support, and target claims. After the proof changes, let Sound assess the new text. Keep classify-blowups live as separate proof-support work; the audit's citation findings there are not current Sound failures and are outside this task.",
-    "task_blocker_ids": [
-      "soundness:node:ThreeVertexListExtension:sound-v2:a5e560c0a7baa2516263f475fe721c64b67d1db976f47b2095ef39a0bd5822f1"
-    ],
+    "reason": "The repaired ThreeVertexListExtension passed the kernel-scheduled Sound check. The newly held SwitchablePalettePositive is eligible and unverified, not failed. Request its Sound evaluation without a worker assignment or an evidence reset.",
+    "comments": "Retain the path lemma's Sound pass: the worker now bounds each mixed union by the residual middle list and separately uses the endpoint union for the triple. Submit SwitchablePalettePositive next. Its proof uses the strict union deficit, removes at most the repeated mass plus the mass of the nonneighbor lists outside L_phi(v), and uses the neighbor degree bound to leave positive mass. No repair is being assigned on the basis of an Unknown verdict. The separate classify-blowups audit task stays live; it does not block this lost-color branch.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "ThreeVertexListExtension",
-    "next_mode": "targeted",
+    "request_sound_verifier_node_ids": [
+      "SwitchablePalettePositive"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -16,32 +17,33 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 221,
-        "end_line": 228,
-        "reason": "Hall requires available union mass to bound the total request from above"
+        "start_line": 835,
+        "end_line": 847,
+        "reason": "The strict union deficit supplies the loss budget"
       },
       {
-        "start_line": 700,
-        "end_line": 712,
-        "reason": "The three-vertex extension is the coloring step of the minimum-degree reduction"
-      },
-      {
-        "start_line": 1178,
-        "end_line": 1178,
-        "reason": "Only the three-vertex path case of the cited result is used"
+        "start_line": 852,
+        "end_line": 875,
+        "reason": "The definition and positive-measure proof for the switchable palette"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 3.1 states the Hall condition in the required direction, and Section 5 uses the path extension to obtain the minimum-degree clique structure. The audit's replacement explicitly checks both mixed pairs with the full residual middle-list bound and preserves the original decomposition."
+      "basis_summary": "Section 6 first bounds the total list union strictly below the clique demand. For a chosen outside neighbor of a base-clique vertex, it uses this deficit to bound the total measure removed from the palette and the degree estimate to show the remaining switchable measure is positive. The current proof should receive its own Sound assessment."
     },
     "stuck_math_audit": {
-      "notes": "The current plan agrees with request 37, and neither of its two live tasks has yet been carried out. Advisory Lean checks distinguish the inadequate singleton estimate from the valid bound using the full residual middle list and containment in the mixed-pair union. No new audit, statement change, or reset is needed.",
+      "notes": "The latest targeted repair passed Sound, and the held proof is an ordinary unverified obligation. A local advisory Lean probe checks the final positivity inequality from d(u)<=2 delta and the strict upper bound on the lost mass; it does not use or prove the open switchable-palette lemma.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-11-request-39/probe.lean",
-        "diagnostic": "The two arithmetic checks passed without invoking an open tablet theorem."
+        "probe_path": ".trellis/stuck-math-audit/cycle-12-request-42/probe.lean",
+        "diagnostic": "Advisory scratch checking passed for the final reciprocal comparison and strict positivity."
       }
-    }
+    },
+    "dismissed_tasks": [
+      {
+        "id": "repair-path-hall-pairs",
+        "reason": "Worker 40 explicitly repaired both mixed-pair Hall inequalities and preserved the separate triple check. Sound request 41 approved the revised proof."
+      }
+    ]
   },
   "response": {
     "allow_new_obligations": true,
@@ -52,69 +54,61 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Carry out audit task repair-path-hall-pairs in the proof block of ThreeVertexListExtension.tex only. In the r<a case let M_i=L_i minus C. Removing C costs the middle list at most r. For each endpoint i=0,2 the pair union contains M_1, so its measure is at least mu(M_1) >= 5a/2-r >= 2a-r = a+(a-r). The last inequality is from a>=0. The singleton estimate mu(M_1)>=a is insufficient for a mixed pair, as recorded in pm-0004. Keep the two endpoint lists disjoint after removing C; their union supplies the separate triple bound 3a-2r. Retain the other Hall checks, the large-intersection case, and the reconstruction adding C only to the endpoints. Preserve the Lean file, both statements, existing support, and target claims. After the proof changes, let Sound assess the new text. Keep classify-blowups live as separate proof-support work; the audit's citation findings there are not current Sound failures and are outside this task.",
+    "comments": "Retain the path lemma's Sound pass: the worker now bounds each mixed union by the residual middle list and separately uses the endpoint union for the triple. Submit SwitchablePalettePositive next. Its proof uses the strict union deficit, removes at most the repeated mass plus the mass of the nonneighbor lists outside L_phi(v), and uses the neighbor degree bound to leave positive mass. No repair is being assigned on the basis of an Unknown verdict. The separate classify-blowups audit task stays live; it does not block this lost-color branch.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 11,
+    "cycle": 12,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [],
+    "dismissed_tasks": [
+      {
+        "id": "repair-path-hall-pairs",
+        "reason": "Worker 40 explicitly repaired both mixed-pair Hall inequalities and preserved the separate triple check. Sound request 41 approved the revised proof."
+      }
+    ],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "ThreeVertexListExtension",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 228,
-        "reason": "Hall requires available union mass to bound the total request from above",
-        "start_line": 221
+        "end_line": 847,
+        "reason": "The strict union deficit supplies the loss budget",
+        "start_line": 835
       },
       {
-        "end_line": 712,
-        "reason": "The three-vertex extension is the coloring step of the minimum-degree reduction",
-        "start_line": 700
-      },
-      {
-        "end_line": 1178,
-        "reason": "Only the three-vertex path case of the cited result is used",
-        "start_line": 1178
+        "end_line": 875,
+        "reason": "The definition and positive-measure proof for the switchable palette",
+        "start_line": 852
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 3.1 states the Hall condition in the required direction, and Section 5 uses the path extension to obtain the minimum-degree clique structure. The audit's replacement explicitly checks both mixed pairs with the full residual middle-list bound and preserves the original decomposition.",
+      "basis_summary": "Section 6 first bounds the total list union strictly below the clique demand. For a chosen outside neighbor of a base-clique vertex, it uses this deficit to bound the total measure removed from the palette and the degree estimate to show the remaining switchable measure is positive. The current proof should receive its own Sound assessment.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The plan-review audit ran before the targeted worker. ThreeVertexListExtension still has the original mixed-pair comparison and the same pinned Sound failure. The revised audit confirms the local repair, so reissue it in Targeted mode rather than reverify unchanged text.",
-    "request_id": 39,
-    "request_sound_verifier_nodes": [],
+    "reason": "The repaired ThreeVertexListExtension passed the kernel-scheduled Sound check. The newly held SwitchablePalettePositive is eligible and unverified, not failed. Request its Sound evaluation without a worker assignment or an evidence reset.",
+    "request_id": 42,
+    "request_sound_verifier_nodes": [
+      "SwitchablePalettePositive"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The current plan agrees with request 37, and neither of its two live tasks has yet been carried out. Advisory Lean checks distinguish the inadequate singleton estimate from the valid bound using the full residual middle list and containment in the mixed-pair union. No new audit, statement change, or reset is needed.",
+      "notes": "The latest targeted repair passed Sound, and the held proof is an ordinary unverified obligation. A local advisory Lean probe checks the final positivity inequality from d(u)<=2 delta and the strict upper bound on the lost mass; it does not use or prove the open switchable-palette lemma.",
       "reviewer_lean_product": {
-        "diagnostic": "The two arithmetic checks passed without invoking an open tablet theorem.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-11-request-39/probe.lean"
+        "diagnostic": "Advisory scratch checking passed for the final reciprocal comparison and strict positivity.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-12-request-42/probe.lean"
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:a5e560c0a7baa2516263f475fe721c64b67d1db976f47b2095ef39a0bd5822f1",
-        "kind": "Soundness",
-        "object": {
-          "node": "ThreeVertexListExtension",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_39_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_42_decision.context.json"
 }
