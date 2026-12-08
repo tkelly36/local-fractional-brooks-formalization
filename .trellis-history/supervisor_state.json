@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 36,
+"event_count": 39,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -5209,6 +5209,43 @@
 },
 "size_bytes": 22808
 },
+"3cacd4d6a1255925": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SkewTurtle",
+"SpecialPalette",
+"SwitchablePalette",
+"TrimFractionalColoring",
+"Turtle"
+],
 "3cb93e5cefd71284": {
 "consumer": "BaseCliqueListDeficit",
 "declaration_kind": "inductive",
@@ -20538,17 +20575,21 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": {
+"$s": "98afb9eda73c5d54"
+},
 "committed": {
 "$r": "5dd6fd87b7884222"
 },
-"cycle": 7,
+"cycle": 8,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": {
+"$s": "98afb9eda73c5d54"
+},
 "approved_targets": {
 "configured_targets": [],
 "coverage": {},
@@ -20767,9 +20808,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 7,
+"cycle": 8,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 7,
+"cycles_since_clean": 8,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -20900,7 +20941,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 7,
+"last_sound_response_cycle": 8,
 "last_stuck_math_audit_dispatched_cycle": 1,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21020,8 +21061,47 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
-"pending_verifier_only_continuation": true,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Targeted",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": {
+"$s": "98afb9eda73c5d54"
+},
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 51,
+"reason": "Definition 1.1 includes rationality and the unit-interval range",
+"start_line": 43
+},
+{
+"end_line": 259,
+"reason": "The paper proves admissibility before replacing the original demands",
+"start_line": 248
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [
+{
+"deferred": false,
+"fingerprint": {
+"$s": "7cb24dc58c93312a"
+},
+"kind": "Soundness",
+"object": {
+"node": {
+"$s": "98afb9eda73c5d54"
+},
+"otype": "node"
+}
+}
+],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "TheoremStating",
 "plan_review_cadence_enabled": true,
@@ -21065,13 +21145,27 @@
 },
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
 }
+},
+"TightBrooksCounterexample": {
+"v1": {
+"comments": "1. Lines 8-9 verify rationality and the range of g and thereby use the definition in \\noderef{Demand}; that definition is not cited in the proof block. No other blocking gap was found: the cited no-simplicial-vertex statement gives the clique bound, a coloring meeting g would also meet f, and the smaller-order clause is unchanged.",
+"node": {
+"$s": "98afb9eda73c5d54"
+},
+"overall": "REJECT",
+"soundness": {
+"decision": "STRUCTURAL",
+"explanation": "The proof uses the definition of a demand function to infer that the rational values of g in [0,1] make g a demand function. The citation to \\noderef{Demand} appears only in the lemma statement, not in the proof block as required."
+},
+"summary": "The mathematical argument meets the paper's detail floor, but the proof block omits a required definition citation."
+}
 }
 },
 "previous_substantiveness_lane_findings": {},
 "process_memory_seq": 3,
 "progress_history": {
 "last_dispatched_index": null,
-"next_index": 7,
+"next_index": 8,
 "snapshots": [
 {
 "present": [
@@ -21248,44 +21342,19 @@
 "present": {
 "$r": "4e82a2db97bea865"
 },
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-{
-"$s": "f73fdf2b26d03cb9"
+"progressed": {
+"$r": "3cacd4d6a1255925"
 },
-"DangerousCycleBlowup",
-"Demand",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-"FractionalColoring",
-"GlueFractionalColoring",
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"OptimizedReduction",
-"OvercoloringDemand",
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-{
-"$s": "3b39cc520ef03555"
-},
-"SkewTurtle",
-"SpecialPalette",
-"SwitchablePalette",
-"TrimFractionalColoring",
-"Turtle"
-],
 "snapshot_index": 6
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "3cacd4d6a1255925"
+},
+"snapshot_index": 7
 }
 ]
 },
@@ -21294,14 +21363,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 30,
+"request_seq": 32,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Keep the approved MeasurableHall verdict and let the held TightBrooksCounterexample be assessed next. The proof applies non-simpliciality before normalizing demands: each clique through v is a proper subset of its closed neighborhood, so its size is at most the degree of v. The smaller-order quantification is preserved on the same graph. This is an internal proof step, not a restriction on either public target. Leave other Unknown obligations to ordinary verification.",
-"reviewer_requested_sound_verifier_nodes": [
-{
-"$s": "98afb9eda73c5d54"
-}
-],
+"reviewer_comments": "In the first paragraph of the proof of TightBrooksCounterexample, explicitly cite \\noderef{Demand} when concluding that g is a demand function from its rational values in [0,1]. The citation in the theorem statement alone does not count. Demand is already in the Lean import closure through AdmissibleBrooksDemand. Retain the NoSimplicialVertex citation and the existing clique bound, monotonicity, and smaller-order argument. Preserve the statement block, Lean signature, and target claims. No other proof or support node was found defective in this review; do not broaden the repair or request reverification of the old proof.",
+"reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
 "sound_approved_fingerprints": {
@@ -21310,6 +21375,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"TightBrooksCounterexample": {
+"$s": "7cb24dc58c93312a"
 }
 },
 "sound_assessment_schema_version": 1,
@@ -21335,6 +21403,15 @@
 "origin": "VerifierPanel",
 "reviewer_action_id": null,
 "status": "VerifierPass"
+},
+"TightBrooksCounterexample": {
+"fingerprints": {
+"$r": "e939cc17624c16d8"
+},
+"lane_votes": {},
+"origin": "ReviewerAction",
+"reviewer_action_id": null,
+"status": "ReviewerPinnedFail"
 }
 },
 "sound_backlog_stability": {
@@ -21701,7 +21778,8 @@
 },
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
-"MeasurableHall": "Pass"
+"MeasurableHall": "Pass",
+"TightBrooksCounterexample": "Fail"
 },
 "stage": "Start",
 "stuck_math_audit": {
@@ -21970,7 +22048,7 @@
 "target_claims": {
 "$r": "87851bef048fd245"
 },
-"target_edit_mode": "Global",
+"target_edit_mode": "Targeted",
 "theorem_verifier_only_continuation_enabled": true,
 "transport_attempt": 0,
 "transport_invalid_review_threshold": 5,
