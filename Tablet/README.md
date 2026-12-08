@@ -60,9 +60,9 @@
 | SpecialPalette | definition | Special palette, Section 6 | closed |
 | SwitchablePalette | definition | Switchable palette, Section 6 | closed |
 | SwitchablePalettePositive | proof | Positive switchable measure | open |
-| ThreeVertexListExtension | proof | List extension on a three-vertex path | open |
+| ThreeVertexListExtension | proof | List extension on a three-vertex path | closed |
 | TightBrooksCounterexample | proof | Tighten a minimum counterexample's demands | closed |
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 30/60 closed
+**Summary:** 31/60 closed

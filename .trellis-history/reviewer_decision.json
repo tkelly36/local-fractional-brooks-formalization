@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "MeasurableHall remains closed after its redundant helper nodes were removed. ThreeVertexListExtension now has closed prerequisites and supplies the list extension used by BaseCliqueThroughVertex.",
-    "comments": "Close the Lean proof body of ThreeVertexListExtension. Let C be the endpoint-list intersection and r its mass. For r >= a, cut a common endpoint palette of mass a and take the middle palette from its complement in L 1. For r < a, reserve C at both endpoints, subtract it from all lists, and use MeasurableHall for requests (a-r, a, a-r). Bound removal by r using finite volume in [0,1]. For a middle-endpoint pair use the full middle bound 5*a/2-r >= 2*a-r, not just the middle singleton bound. The disjoint endpoint residual lists supply 3*a-2*r for both the endpoint pair and the three-list union. Check the subsets of Fin 3 by membership or kernel-checked enumeration; then put C back only at the endpoints and prove exact masses and literal edge disjointness. Preserve the statement, TeX, and imports; keep the case bookkeeping local.",
+    "reason": "ThreeVertexListExtension closed directly without new obligations. BaseCliqueThroughVertex now has all proof prerequisites closed and turns the path extension into the unique base clique needed downstream.",
+    "comments": "Close the Lean proof body of BaseCliqueThroughVertex. For nonadjacent minimum-degree neighbors u,w of v, delete {u,v,w}; reuse the restriction, smaller-order coloring, and exact trimming pattern from the ClosedNeighborhoodDemand proof. With a = 1/(minDegree + 1/2), use admissibility and degree monotonicity to bound all demands by a, without assuming tightness. In AvailablePaletteMeasure, map the filtered neighbor finset back to V; adjoining the known deleted neighbors gives cardinality plus one at each endpoint and plus two at the middle, bounded by the original degree. This avoids relying on truncated subtraction. Use a*(minDegree + 1/2) = 1 to get the three list bounds. Index the deleted subtype by Fin 3, carry the chosen palettes back, and check edges using adjacency to v and nonadjacency of u,w before gluing. Finish with the fact that any minimum-degree clique containing v is contained in the canonical K; it yields both maximality and uniqueness. Preserve the vetted statement, TeX, and imports; keep proof bookkeeping local.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "ThreeVertexListExtension",
-    "next_active_coarse": "ThreeVertexListExtension",
+    "next_active": "BaseCliqueThroughVertex",
+    "next_active_coarse": "BaseCliqueThroughVertex",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -17,13 +17,13 @@
     "paper_focus_ranges": [
       {
         "start_line": 700,
-        "end_line": 710,
-        "reason": "The minimum-degree clique argument reduces to coloring a three-vertex path from its available lists."
+        "end_line": 712,
+        "reason": "Exclude a path of three minimum-degree vertices, then deduce the unique base clique through each minimum-degree vertex."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper restores a path of three minimum-degree vertices using the endpoint and middle list bounds. With tight demands and epsilon = 1/2 those bounds are 3a/2 and 5a/2. The tablet proof explicitly reuses the common endpoint palette, then handles the remaining requests by measurable Hall."
+      "basis_summary": "The paper deletes an induced three-vertex path with minimum-degree vertices, bounds its available lists using the neighbors removed, and extends the coloring to contradict minimality. Its uniqueness conclusion follows because the canonical clique contains every minimum-degree clique through the given vertex."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of ThreeVertexListExtension. Let C be the endpoint-list intersection and r its mass. For r >= a, cut a common endpoint palette of mass a and take the middle palette from its complement in L 1. For r < a, reserve C at both endpoints, subtract it from all lists, and use MeasurableHall for requests (a-r, a, a-r). Bound removal by r using finite volume in [0,1]. For a middle-endpoint pair use the full middle bound 5*a/2-r >= 2*a-r, not just the middle singleton bound. The disjoint endpoint residual lists supply 3*a-2*r for both the endpoint pair and the three-list union. Check the subsets of Fin 3 by membership or kernel-checked enumeration; then put C back only at the endpoints and prove exact masses and literal edge disjointness. Preserve the statement, TeX, and imports; keep the case bookkeeping local.",
+    "comments": "Close the Lean proof body of BaseCliqueThroughVertex. For nonadjacent minimum-degree neighbors u,w of v, delete {u,v,w}; reuse the restriction, smaller-order coloring, and exact trimming pattern from the ClosedNeighborhoodDemand proof. With a = 1/(minDegree + 1/2), use admissibility and degree monotonicity to bound all demands by a, without assuming tightness. In AvailablePaletteMeasure, map the filtered neighbor finset back to V; adjoining the known deleted neighbors gives cardinality plus one at each endpoint and plus two at the middle, bounded by the original degree. This avoids relying on truncated subtraction. Use a*(minDegree + 1/2) = 1 to get the three list bounds. Index the deleted subtype by Fin 3, carry the chosen palettes back, and check edges using adjacency to v and nonadjacency of u,w before gluing. Finish with the fact that any minimum-degree clique containing v is contained in the canonical K; it yields both maximality and uniqueness. Preserve the vetted statement, TeX, and imports; keep proof bookkeeping local.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 66,
+    "cycle": 67,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "ThreeVertexListExtension",
-    "next_active_coarse": "ThreeVertexListExtension",
+    "next_active": "BaseCliqueThroughVertex",
+    "next_active_coarse": "BaseCliqueThroughVertex",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 710,
-        "reason": "The minimum-degree clique argument reduces to coloring a three-vertex path from its available lists.",
+        "end_line": 712,
+        "reason": "Exclude a path of three minimum-degree vertices, then deduce the unique base clique through each minimum-degree vertex.",
         "start_line": 700
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper restores a path of three minimum-degree vertices using the endpoint and middle list bounds. With tight demands and epsilon = 1/2 those bounds are 3a/2 and 5a/2. The tablet proof explicitly reuses the common endpoint palette, then handles the remaining requests by measurable Hall.",
+      "basis_summary": "The paper deletes an induced three-vertex path with minimum-degree vertices, bounds its available lists using the neighbors removed, and extends the coloring to contradict minimality. Its uniqueness conclusion follows because the canonical clique contains every minimum-degree clique through the given vertex.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "MeasurableHall remains closed after its redundant helper nodes were removed. ThreeVertexListExtension now has closed prerequisites and supplies the list extension used by BaseCliqueThroughVertex.",
-    "request_id": 162,
+    "reason": "ThreeVertexListExtension closed directly without new obligations. BaseCliqueThroughVertex now has all proof prerequisites closed and turns the path extension into the unique base clique needed downstream.",
+    "request_id": 164,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_162_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_164_decision.context.json"
 }
