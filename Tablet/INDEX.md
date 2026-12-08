@@ -37,7 +37,7 @@
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
 | LostColorAverage | lemma | proof | open | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostPalettesDisjoint |
 | LostPaletteSpecial | lemma | proof | closed | - | Lost color is special up to measure zero | OptimizedReduction, SpecialPalette, SwitchablePalettePositive |
-| LostPalettesDisjoint | lemma | proof | open | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
+| LostPalettesDisjoint | lemma | proof | closed | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
 | MeasurableHall | lemma | proof | closed | - | Fractional Hall selection on measurable lists | ExactPaletteSubset, PaletteCellPartition |
 | MinimumBrooksCounterexample | definition | definition | closed | - | Minimum counterexample, Section 3.2 | AdmissibleBrooksDemand, FractionalColoring |
 | MinimumDegreeThree | lemma | proof | open | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 37 | **Open:** 23
+**Total:** 60 nodes | **Closed:** 38 | **Open:** 22

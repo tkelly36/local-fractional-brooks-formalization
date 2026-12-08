@@ -1,29 +1,29 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "LostPaletteSpecial closed directly without new obligations. LostPalettesDisjoint now has all prerequisites closed and supplies the measure-zero overlap bound needed to add lost masses in LostColorAverage.",
-    "comments": "Close the Lean proof body of LostPalettesDisjoint. From a positive lost-palette overlap discard the two null nonspecial parts via LostPaletteSpecial. Cover the remaining points by their intersections with common-neighbor lists and use finite subadditivity to find one such v with positive intersection. Cut equal positive masses m from that intersection and both switchable palettes at v. Reuse the proof pattern of LostPaletteSpecial for the simultaneous two-vertex update: domination by the same psi gives literal edge disjointness and the equal cuts preserve exact masses. For the primary objective, the new full list union contains the old union minus the single common addition C. The two removed pieces are disjoint (each switchable palette excludes the other vertex's palette) and outside the old union. Both become available at v by the complement formula: removal clears their original owner, the other neighbors did not use them, and the common addition is inside the old union. This gives a net gain of at least m. Preserve the statement, TeX, and imports, and keep the exchange bookkeeping local.",
+    "reason": "LostPalettesDisjoint closed directly. ExistsOptimizedReduction is the remaining attainment argument needed to apply the completed exchanges in LostColorAverage. Its pattern realization can be closed separately from the compactness and maximization argument.",
+    "comments": "Work on ExistsOptimizedReduction, preserving its statement and TeX. Prioritize a mechanically closed realization lemma: for any prescribed nonnegative joint masses b[T,R] with R subset T, the original-cell row totals and exact vertex marginals, construct an exact reduction of the same psi whose joint cells (original pattern T, retained pattern R) have those masses. Use PaletteCellPartition for the original cells and MeasurableHall with constant lists inside each original cell. Assign the null remainder of each row to its empty retained pattern, so pointwise reconstruction and literal edge disjointness follow, even on null cells. Wire this result into the active proof. If registering a helper, state the realization of arbitrary prescribed joint masses, not the constant-list splitting corollary of Hall or another optimized-existence wrapper. For the remaining proof, extract joint masses from every competing exact reduction, compute both objectives by their retained-pattern coefficients, and maximize the second on the compact face of primary maximizers. The active proof may remain open at those steps; do not introduce new open nodes or settle for a feasible thinning or a supremum.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "LostPalettesDisjoint",
-    "next_active_coarse": "LostPalettesDisjoint",
+    "next_active": "ExistsOptimizedReduction",
+    "next_active_coarse": "ExistsOptimizedReduction",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": true,
+    "must_close_active": false,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 893,
-        "end_line": 903,
-        "reason": "The two-vertex exchange that rules out positive-measure overlap of lost palettes."
+        "start_line": 824,
+        "end_line": 831,
+        "reason": "The ordered objectives and compact polytope of joint original and retained pattern masses."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper restricts positive overlap to a common-neighbor list and trades the same added set for two disjoint switchable sets of equal mass. The old list union loses at most one copy of that mass and gains two, contradicting the first maximum. The result is measure-zero overlap, not literal disjointness."
+      "basis_summary": "The paper attains both maxima using a compact polytope of retained-pattern masses inside the original palette cells. Realizing arbitrary feasible rows inside those same cells is a distinct subargument and ensures that a maximizing array yields an actual exact reduction."
     }
   },
   "response": {
@@ -35,35 +35,35 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of LostPalettesDisjoint. From a positive lost-palette overlap discard the two null nonspecial parts via LostPaletteSpecial. Cover the remaining points by their intersections with common-neighbor lists and use finite subadditivity to find one such v with positive intersection. Cut equal positive masses m from that intersection and both switchable palettes at v. Reuse the proof pattern of LostPaletteSpecial for the simultaneous two-vertex update: domination by the same psi gives literal edge disjointness and the equal cuts preserve exact masses. For the primary objective, the new full list union contains the old union minus the single common addition C. The two removed pieces are disjoint (each switchable palette excludes the other vertex's palette) and outside the old union. Both become available at v by the complement formula: removal clears their original owner, the other neighbors did not use them, and the common addition is inside the old union. This gives a net gain of at least m. Preserve the statement, TeX, and imports, and keep the exchange bookkeeping local.",
+    "comments": "Work on ExistsOptimizedReduction, preserving its statement and TeX. Prioritize a mechanically closed realization lemma: for any prescribed nonnegative joint masses b[T,R] with R subset T, the original-cell row totals and exact vertex marginals, construct an exact reduction of the same psi whose joint cells (original pattern T, retained pattern R) have those masses. Use PaletteCellPartition for the original cells and MeasurableHall with constant lists inside each original cell. Assign the null remainder of each row to its empty retained pattern, so pointwise reconstruction and literal edge disjointness follow, even on null cells. Wire this result into the active proof. If registering a helper, state the realization of arbitrary prescribed joint masses, not the constant-list splitting corollary of Hall or another optimized-existence wrapper. For the remaining proof, extract joint masses from every competing exact reduction, compute both objectives by their retained-pattern coefficients, and maximize the second on the compact face of primary maximizers. The active proof may remain open at those steps; do not introduce new open nodes or settle for a feasible thinning or a supremum.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 73,
+    "cycle": 74,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "LostPalettesDisjoint",
-    "next_active_coarse": "LostPalettesDisjoint",
+    "must_close_active": false,
+    "next_active": "ExistsOptimizedReduction",
+    "next_active_coarse": "ExistsOptimizedReduction",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 903,
-        "reason": "The two-vertex exchange that rules out positive-measure overlap of lost palettes.",
-        "start_line": 893
+        "end_line": 831,
+        "reason": "The ordered objectives and compact polytope of joint original and retained pattern masses.",
+        "start_line": 824
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper restricts positive overlap to a common-neighbor list and trades the same added set for two disjoint switchable sets of equal mass. The old list union loses at most one copy of that mass and gains two, contradicting the first maximum. The result is measure-zero overlap, not literal disjointness.",
+      "basis_summary": "The paper attains both maxima using a compact polytope of retained-pattern masses inside the original palette cells. Realizing arbitrary feasible rows inside those same cells is a distinct subargument and ensures that a maximizing array yields an actual exact reduction.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "LostPaletteSpecial closed directly without new obligations. LostPalettesDisjoint now has all prerequisites closed and supplies the measure-zero overlap bound needed to add lost masses in LostColorAverage.",
-    "request_id": 176,
+    "reason": "LostPalettesDisjoint closed directly. ExistsOptimizedReduction is the remaining attainment argument needed to apply the completed exchanges in LostColorAverage. Its pattern realization can be closed separately from the compactness and maximization argument.",
+    "request_id": 178,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_176_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_178_decision.context.json"
 }
