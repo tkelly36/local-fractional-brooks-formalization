@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The held ThreeVertexListExtension has a verified local Sound failure in its mixed-pair Hall check. The proper inequality follows from the existing hypotheses, so assign a targeted TeX proof repair without changing any statement or dependency.",
-    "comments": "Repair the r<a case of ThreeVertexListExtension.tex, lines 18-20. Set M_i=L_i minus C and r=mu(C). The middle list loses at most r, so mu(M_1)>=5a/2-r. For each i in {0,2}, the union M_1 union M_i contains M_1; its mass is therefore at least 5a/2-r >= a+(a-r)=2a-r, since a>=0. This proves Hall for the two middle-endpoint pairs. Do not use the weaker singleton estimate mu(M_1)>=a for either pair, and state the comparison in the direction of a lower bound on available mass. Preserve the endpoint pair, triple, and reconstruction checks and the existing ExactPaletteSubset and MeasurableHall dependencies. Leave the statement block, Lean file, and target claims unchanged. Do not reset or reverify the unrepaired proof.",
+    "reason": "The plan-review audit ran before the targeted worker. ThreeVertexListExtension still has the original mixed-pair comparison and the same pinned Sound failure. The revised audit confirms the local repair, so reissue it in Targeted mode rather than reverify unchanged text.",
+    "comments": "Carry out audit task repair-path-hall-pairs in the proof block of ThreeVertexListExtension.tex only. In the r<a case let M_i=L_i minus C. Removing C costs the middle list at most r. For each endpoint i=0,2 the pair union contains M_1, so its measure is at least mu(M_1) >= 5a/2-r >= 2a-r = a+(a-r). The last inequality is from a>=0. The singleton estimate mu(M_1)>=a is insufficient for a mixed pair, as recorded in pm-0004. Keep the two endpoint lists disjoint after removing C; their union supplies the separate triple bound 3a-2r. Retain the other Hall checks, the large-intersection case, and the reconstruction adding C only to the endpoints. Preserve the Lean file, both statements, existing support, and target claims. After the proof changes, let Sound assess the new text. Keep classify-blowups live as separate proof-support work; the audit's citation findings there are not current Sound failures and are outside this task.",
     "task_blocker_ids": [
       "soundness:node:ThreeVertexListExtension:sound-v2:a5e560c0a7baa2516263f475fe721c64b67d1db976f47b2095ef39a0bd5822f1"
     ],
@@ -18,28 +18,28 @@
       {
         "start_line": 221,
         "end_line": 228,
-        "reason": "Hall requires demand sum at most union mass for each subset"
+        "reason": "Hall requires available union mass to bound the total request from above"
       },
       {
         "start_line": 700,
         "end_line": 712,
-        "reason": "The manuscript uses this path coloring to prove the structure of minimum-degree vertices"
+        "reason": "The three-vertex extension is the coloring step of the minimum-degree reduction"
       },
       {
         "start_line": 1178,
         "end_line": 1178,
-        "reason": "Only the three-vertex case of the cited list lemma is needed"
+        "reason": "Only the three-vertex path case of the cited result is used"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper uses a three-vertex path extension in its minimum-degree reduction. The tablet obtains the extension by the measurable Hall condition on residual lists. The mixed-pair inequality is a check of that exact condition, not a change to the path lemma or the paper's route."
+      "basis_summary": "Section 3.1 states the Hall condition in the required direction, and Section 5 uses the path extension to obtain the minimum-degree clique structure. The audit's replacement explicitly checks both mixed pairs with the full residual middle-list bound and preserves the original decomposition."
     },
     "stuck_math_audit": {
-      "notes": "Advisory scratch Lean checked the actual mixed-pair measure inequality using loss at most mu(C), containment of the residual middle list in the pair union, and nonnegativity of a. It imports only the preamble and does not invoke the open extension theorem or Hall. The proof repair is local.",
+      "notes": "The current plan agrees with request 37, and neither of its two live tasks has yet been carried out. Advisory Lean checks distinguish the inadequate singleton estimate from the valid bound using the full residual middle list and containment in the mixed-pair union. No new audit, statement change, or reset is needed.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-10-request-37/probe.lean",
-        "diagnostic": "The corrected inequality a+(a-r) <= mu((M minus C) union (E minus C)) was checked for either endpoint in the local advisory checker."
+        "probe_path": ".trellis/stuck-math-audit/cycle-11-request-39/probe.lean",
+        "diagnostic": "The two arithmetic checks passed without invoking an open tablet theorem."
       }
     }
   },
@@ -52,10 +52,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Repair the r<a case of ThreeVertexListExtension.tex, lines 18-20. Set M_i=L_i minus C and r=mu(C). The middle list loses at most r, so mu(M_1)>=5a/2-r. For each i in {0,2}, the union M_1 union M_i contains M_1; its mass is therefore at least 5a/2-r >= a+(a-r)=2a-r, since a>=0. This proves Hall for the two middle-endpoint pairs. Do not use the weaker singleton estimate mu(M_1)>=a for either pair, and state the comparison in the direction of a lower bound on available mass. Preserve the endpoint pair, triple, and reconstruction checks and the existing ExactPaletteSubset and MeasurableHall dependencies. Leave the statement block, Lean file, and target claims unchanged. Do not reset or reverify the unrepaired proof.",
+    "comments": "Carry out audit task repair-path-hall-pairs in the proof block of ThreeVertexListExtension.tex only. In the r<a case let M_i=L_i minus C. Removing C costs the middle list at most r. For each endpoint i=0,2 the pair union contains M_1, so its measure is at least mu(M_1) >= 5a/2-r >= 2a-r = a+(a-r). The last inequality is from a>=0. The singleton estimate mu(M_1)>=a is insufficient for a mixed pair, as recorded in pm-0004. Keep the two endpoint lists disjoint after removing C; their union supplies the separate triple bound 3a-2r. Retain the other Hall checks, the large-intersection case, and the reconstruction adding C only to the endpoints. Preserve the Lean file, both statements, existing support, and target claims. After the proof changes, let Sound assess the new text. Keep classify-blowups live as separate proof-support work; the audit's citation findings there are not current Sound failures and are outside this task.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 10,
+    "cycle": 11,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -70,37 +70,37 @@
     "paper_focus_ranges": [
       {
         "end_line": 228,
-        "reason": "Hall requires demand sum at most union mass for each subset",
+        "reason": "Hall requires available union mass to bound the total request from above",
         "start_line": 221
       },
       {
         "end_line": 712,
-        "reason": "The manuscript uses this path coloring to prove the structure of minimum-degree vertices",
+        "reason": "The three-vertex extension is the coloring step of the minimum-degree reduction",
         "start_line": 700
       },
       {
         "end_line": 1178,
-        "reason": "Only the three-vertex case of the cited list lemma is needed",
+        "reason": "Only the three-vertex path case of the cited result is used",
         "start_line": 1178
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper uses a three-vertex path extension in its minimum-degree reduction. The tablet obtains the extension by the measurable Hall condition on residual lists. The mixed-pair inequality is a check of that exact condition, not a change to the path lemma or the paper's route.",
+      "basis_summary": "Section 3.1 states the Hall condition in the required direction, and Section 5 uses the path extension to obtain the minimum-degree clique structure. The audit's replacement explicitly checks both mixed pairs with the full residual middle-list bound and preserves the original decomposition.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The held ThreeVertexListExtension has a verified local Sound failure in its mixed-pair Hall check. The proper inequality follows from the existing hypotheses, so assign a targeted TeX proof repair without changing any statement or dependency.",
-    "request_id": 37,
+    "reason": "The plan-review audit ran before the targeted worker. ThreeVertexListExtension still has the original mixed-pair comparison and the same pinned Sound failure. The revised audit confirms the local repair, so reissue it in Targeted mode rather than reverify unchanged text.",
+    "request_id": 39,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Advisory scratch Lean checked the actual mixed-pair measure inequality using loss at most mu(C), containment of the residual middle list in the pair union, and nonnegativity of a. It imports only the preamble and does not invoke the open extension theorem or Hall. The proof repair is local.",
+      "notes": "The current plan agrees with request 37, and neither of its two live tasks has yet been carried out. Advisory Lean checks distinguish the inadequate singleton estimate from the valid bound using the full residual middle list and containment in the mixed-pair union. No new audit, statement change, or reset is needed.",
       "reviewer_lean_product": {
-        "diagnostic": "The corrected inequality a+(a-r) <= mu((M minus C) union (E minus C)) was checked for either endpoint in the local advisory checker.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-10-request-37/probe.lean"
+        "diagnostic": "The two arithmetic checks passed without invoking an open tablet theorem.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-11-request-39/probe.lean"
       }
     },
     "task_blockers": [
@@ -116,5 +116,5 @@
     ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_37_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_39_decision.context.json"
 }
