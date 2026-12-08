@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "FinishingInequality closed directly without new obligations. Advance to MinimumNeighborCount, the remaining prerequisite for BaseCliqueSize and its uses in the structural argument.",
-    "comments": "Close MinimumNeighborCount in place. Split neighborFinset v by degree v < degree u and its negation; the minimum-degree hypothesis makes the second class exactly degree v. Use the filter cardinality identity before casting and count v separately in that second class, since v is not its own neighbor. Bound the two demand sums from h.admissible.1, with positive reciprocal denominators, and use ClosedNeighborhoodDemand for the strict lower bound. With a = degree v + 1/2 and r the higher-degree count, rewrite the upper bound as ((degree v + 1)*(a + 1) - r)/(a*(a + 1)), entirely over the rationals. Clearing that positive denominator gives r < (a + 1)/2. No tight-demand hypothesis is needed.",
+    "reason": "MinimumNeighborCount closed directly with no new obligations. Advance to BaseCliqueSize, which can now be proved from its two closed imports and supplies the size bound for the structural branch.",
+    "comments": "Close BaseCliqueSize in place. Pick v in K and use BaseCliqueThroughVertex to rewrite K as the insertion of v into the equal-degree neighbor filter. The minimum-degree property identifies the complementary filter with the strictly higher-degree filter counted by MinimumNeighborCount. Since v is not its own neighbor, the complementary filter cardinalities give the additive identity K.card + r = delta + 1 in Nat. Cast that identity to the rationals and combine it with the strict bound on r. For the second conjunct, first derive delta < 2*K.card over the rationals, cast back to Nat, then use integrality to get delta + 1 <= 2*K.card.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "MinimumNeighborCount",
-    "next_active_coarse": "MinimumNeighborCount",
+    "next_active": "BaseCliqueSize",
+    "next_active_coarse": "BaseCliqueSize",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,19 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 298,
-        "end_line": 316,
-        "reason": "Demand-sum split and its specialization to a closed neighborhood."
-      },
-      {
-        "start_line": 722,
-        "end_line": 726,
-        "reason": "The neighbor count supplies the base-clique size bound."
+        "start_line": 714,
+        "end_line": 727,
+        "reason": "The size estimate combines the higher-degree neighbor count with the minimum-degree clique description."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper counts higher-degree neighbors by splitting the closed-neighborhood demand sum into two degree classes. The tablet uses the minimum-degree case at epsilon = 1/2."
+      "basis_summary": "At epsilon = 1/2 the paper bounds the clique size by subtracting the higher-degree count from delta + 1, then uses integrality for the second bound."
     }
   },
   "response": {
@@ -40,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close MinimumNeighborCount in place. Split neighborFinset v by degree v < degree u and its negation; the minimum-degree hypothesis makes the second class exactly degree v. Use the filter cardinality identity before casting and count v separately in that second class, since v is not its own neighbor. Bound the two demand sums from h.admissible.1, with positive reciprocal denominators, and use ClosedNeighborhoodDemand for the strict lower bound. With a = degree v + 1/2 and r the higher-degree count, rewrite the upper bound as ((degree v + 1)*(a + 1) - r)/(a*(a + 1)), entirely over the rationals. Clearing that positive denominator gives r < (a + 1)/2. No tight-demand hypothesis is needed.",
+    "comments": "Close BaseCliqueSize in place. Pick v in K and use BaseCliqueThroughVertex to rewrite K as the insertion of v into the equal-degree neighbor filter. The minimum-degree property identifies the complementary filter with the strictly higher-degree filter counted by MinimumNeighborCount. Since v is not its own neighbor, the complementary filter cardinalities give the additive identity K.card + r = delta + 1 in Nat. Cast that identity to the rationals and combine it with the strict bound on r. For the second conjunct, first derive delta < 2*K.card over the rationals, cast back to Nat, then use integrality to get delta + 1 <= 2*K.card.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 79,
+    "cycle": 80,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -51,29 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "MinimumNeighborCount",
-    "next_active_coarse": "MinimumNeighborCount",
+    "next_active": "BaseCliqueSize",
+    "next_active_coarse": "BaseCliqueSize",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 316,
-        "reason": "Demand-sum split and its specialization to a closed neighborhood.",
-        "start_line": 298
-      },
-      {
-        "end_line": 726,
-        "reason": "The neighbor count supplies the base-clique size bound.",
-        "start_line": 722
+        "end_line": 727,
+        "reason": "The size estimate combines the higher-degree neighbor count with the minimum-degree clique description.",
+        "start_line": 714
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper counts higher-degree neighbors by splitting the closed-neighborhood demand sum into two degree classes. The tablet uses the minimum-degree case at epsilon = 1/2.",
+      "basis_summary": "At epsilon = 1/2 the paper bounds the clique size by subtracting the higher-degree count from delta + 1, then uses integrality for the second bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "FinishingInequality closed directly without new obligations. Advance to MinimumNeighborCount, the remaining prerequisite for BaseCliqueSize and its uses in the structural argument.",
-    "request_id": 192,
+    "reason": "MinimumNeighborCount closed directly with no new obligations. Advance to BaseCliqueSize, which can now be proved from its two closed imports and supplies the size bound for the structural branch.",
+    "request_id": 194,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_192_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_194_decision.context.json"
 }

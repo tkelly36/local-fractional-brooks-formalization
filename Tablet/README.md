@@ -44,7 +44,7 @@
 | MeasurableHall | proof | Fractional Hall selection on measurable lists | closed |
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
-| MinimumNeighborCount | proof | Number of higher-degree neighbors | open |
+| MinimumNeighborCount | proof | Number of higher-degree neighbors | closed |
 | MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | closed |
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
@@ -67,4 +67,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 45/62 closed
+**Summary:** 46/62 closed
