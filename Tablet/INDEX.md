@@ -11,7 +11,7 @@
 | BaseCliqueNeighbors | definition | definition | closed | - | Two kinds of outside neighbors, Section 2 | Preamble |
 | BaseCliqueOutsidePositive | lemma | proof | open | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, BaseCliqueThroughVertex, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
 | BaseCliqueOvercoloring | lemma | proof | closed | - | An exact overcoloring of the complement | BaseClique, NoSimplicialVertex, OvercoloringDemand, TrimFractionalColoring |
-| BaseCliqueSize | lemma | proof | open | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
+| BaseCliqueSize | lemma | proof | closed | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
 | BaseCliqueStructuralBounds | lemma | proof | open | - | Structural bounds at a base clique | BaseCliqueIncidences, BaseCliqueSize, DangerousCycleClassification, ExtractDangerousCycleBlowup |
 | BaseCliqueThroughVertex | lemma | proof | closed | - | Base cliques through minimum-degree vertices | AvailablePaletteMeasure, BaseClique, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, ThreeVertexListExtension, TrimFractionalColoring |
 | ClosedNeighborhoodDemand | lemma | proof | closed | - | Strict closed-neighborhood demand | AvailablePaletteMeasure, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, TrimFractionalColoring |
@@ -66,4 +66,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 62 nodes | **Closed:** 46 | **Open:** 16
+**Total:** 62 nodes | **Closed:** 47 | **Open:** 15

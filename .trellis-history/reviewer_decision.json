@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "MinimumNeighborCount closed directly with no new obligations. Advance to BaseCliqueSize, which can now be proved from its two closed imports and supplies the size bound for the structural branch.",
-    "comments": "Close BaseCliqueSize in place. Pick v in K and use BaseCliqueThroughVertex to rewrite K as the insertion of v into the equal-degree neighbor filter. The minimum-degree property identifies the complementary filter with the strictly higher-degree filter counted by MinimumNeighborCount. Since v is not its own neighbor, the complementary filter cardinalities give the additive identity K.card + r = delta + 1 in Nat. Cast that identity to the rationals and combine it with the strict bound on r. For the second conjunct, first derive delta < 2*K.card over the rationals, cast back to Nat, then use integrality to get delta + 1 <= 2*K.card.",
+    "reason": "BaseCliqueSize closed directly without new obligations. Advance to SinkCliqueArithmetic, an independent arithmetic prerequisite of SinkCliqueOverlap, which serves both BaseCliqueOutsidePositive and DangerousCycleClassification.",
+    "comments": "Close SinkCliqueArithmetic in place. Cast the degree bounds to the rationals, then take D = d + 1/2, s = p - d, t = q - d and B = D + s + t there. Establish positivity and use (D+s)*(D+t) = D*B + s*t to compare the sum of the two endpoint reciprocals with 1/D + 1/B. Rewrite the maximum as max(B-1, delta+1/2), prove it is positive and at most B, and apply reciprocal antitonicity to this maximum and to D <= B. Combining the comparisons finishes by linear arithmetic. No split on the maximum or new obligation is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueSize",
-    "next_active_coarse": "BaseCliqueSize",
+    "next_active": "SinkCliqueArithmetic",
+    "next_active_coarse": "SinkCliqueArithmetic",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 714,
-        "end_line": 727,
-        "reason": "The size estimate combines the higher-degree neighbor count with the minimum-degree clique description."
+        "start_line": 984,
+        "end_line": 994,
+        "reason": "The appendix bounds the sum of reciprocals and compares the remaining denominators."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "At epsilon = 1/2 the paper bounds the clique size by subtracting the higher-degree count from delta + 1, then uses integrality for the second bound."
+      "basis_summary": "The appendix factors the shifted degrees to bound the two reciprocals together, then compares each remaining denominator to the same larger one. The tablet expresses the minimum of positive reciprocals via a maximum in the denominator."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close BaseCliqueSize in place. Pick v in K and use BaseCliqueThroughVertex to rewrite K as the insertion of v into the equal-degree neighbor filter. The minimum-degree property identifies the complementary filter with the strictly higher-degree filter counted by MinimumNeighborCount. Since v is not its own neighbor, the complementary filter cardinalities give the additive identity K.card + r = delta + 1 in Nat. Cast that identity to the rationals and combine it with the strict bound on r. For the second conjunct, first derive delta < 2*K.card over the rationals, cast back to Nat, then use integrality to get delta + 1 <= 2*K.card.",
+    "comments": "Close SinkCliqueArithmetic in place. Cast the degree bounds to the rationals, then take D = d + 1/2, s = p - d, t = q - d and B = D + s + t there. Establish positivity and use (D+s)*(D+t) = D*B + s*t to compare the sum of the two endpoint reciprocals with 1/D + 1/B. Rewrite the maximum as max(B-1, delta+1/2), prove it is positive and at most B, and apply reciprocal antitonicity to this maximum and to D <= B. Combining the comparisons finishes by linear arithmetic. No split on the maximum or new obligation is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 80,
+    "cycle": 81,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueSize",
-    "next_active_coarse": "BaseCliqueSize",
+    "next_active": "SinkCliqueArithmetic",
+    "next_active_coarse": "SinkCliqueArithmetic",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 727,
-        "reason": "The size estimate combines the higher-degree neighbor count with the minimum-degree clique description.",
-        "start_line": 714
+        "end_line": 994,
+        "reason": "The appendix bounds the sum of reciprocals and compares the remaining denominators.",
+        "start_line": 984
       }
     ],
     "paper_grounding": {
-      "basis_summary": "At epsilon = 1/2 the paper bounds the clique size by subtracting the higher-degree count from delta + 1, then uses integrality for the second bound.",
+      "basis_summary": "The appendix factors the shifted degrees to bound the two reciprocals together, then compares each remaining denominator to the same larger one. The tablet expresses the minimum of positive reciprocals via a maximum in the denominator.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "MinimumNeighborCount closed directly with no new obligations. Advance to BaseCliqueSize, which can now be proved from its two closed imports and supplies the size bound for the structural branch.",
-    "request_id": 194,
+    "reason": "BaseCliqueSize closed directly without new obligations. Advance to SinkCliqueArithmetic, an independent arithmetic prerequisite of SinkCliqueOverlap, which serves both BaseCliqueOutsidePositive and DangerousCycleClassification.",
+    "request_id": 196,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_194_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_196_decision.context.json"
 }
