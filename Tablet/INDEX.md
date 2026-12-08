@@ -32,7 +32,7 @@
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
 | GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
 | GlueFractionalColoring | lemma | proof | closed | - | Gluing across the available lists | AvailablePalette |
-| InducedAdmissibleBrooksDemand | lemma | proof | open | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
+| InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
 | LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueIncidences, BaseCliqueOutsidePositive, BaseCliqueStructuralBounds, BaseCliqueThroughVertex, Demand, FinishingInequality, FractionalColoring, LostColorAverage, MinimumDegreeThree, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
 | LostColorAverage | lemma | proof | open | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostPalettesDisjoint |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 25 | **Open:** 35
+**Total:** 60 nodes | **Closed:** 26 | **Open:** 34

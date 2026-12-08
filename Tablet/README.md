@@ -34,7 +34,7 @@
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
 | GlueFractionalColoring | proof | Gluing across the available lists | closed |
-| InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | open |
+| InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
 | LostColorAverage | proof | Corrected strict lost-color average | open |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 25/60 closed
+**Summary:** 26/60 closed

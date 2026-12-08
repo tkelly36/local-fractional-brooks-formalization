@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "AvailablePaletteMeasure closed directly without new obligations. InducedAdmissibleBrooksDemand has no open proof prerequisites, and its closure makes ClosedNeighborhoodDemand ready to formalize using the new palette bound.",
-    "comments": "Close the Lean proof body of InducedAdmissibleBrooksDemand without new nodes. For the vertex bound, the subtype graph embedding induces an injection on neighbor sets; compare their cardinalities, then use positivity and reciprocal antitonicity over the rationals. For the clique bound, map the Finset along the subtype embedding, use SimpleGraph.isClique_induce_iff, and transport the demand sum with Finset.sum_map. Preserve the statement, TeX, and imports.",
+    "reason": "InducedAdmissibleBrooksDemand closed directly without new obligations. ClosedNeighborhoodDemand now has no open proof prerequisites and is the next step in the minimum-counterexample argument.",
+    "comments": "Close the proof body of ClosedNeighborhoodDemand using the existing nodes. Delete v and use Fintype.card_subtype_lt with v as the excluded witness. Apply restriction admissibility and minimality, then trim the smaller coloring to exact demand before applying AvailablePaletteMeasure. Reindex the filtered neighbor finset on the subtype by mapping Subtype.val: membership is adjacency, and looplessness puts every neighbor in V minus {v}. Rewrite the masses by exactness and cast the rational demand inequality to the reals. On the singleton uncolored side use the entire available palette, with no adjacency cases, then apply GlueFractionalColoring to contradict uncolorability. Preserve the statement, TeX, and imports; no new node is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "InducedAdmissibleBrooksDemand",
-    "next_active_coarse": "InducedAdmissibleBrooksDemand",
+    "next_active": "ClosedNeighborhoodDemand",
+    "next_active_coarse": "ClosedNeighborhoodDemand",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 242,
+        "start_line": 236,
         "end_line": 244,
-        "reason": "The closed-neighborhood argument applies minimality to the restricted demand on the graph with one vertex deleted."
+        "reason": "The paper's closed-neighborhood demand proposition and one-vertex extension proof."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper colors G minus v by minimality and then uses the available list to restore v. Restriction admissibility justifies that first step, independently of the already formalized palette bound."
+      "basis_summary": "The paper rules out a closed-neighborhood demand sum at most one by coloring G minus v by minimality and assigning v its available list. The closed support nodes now provide admissibility of the restriction, exact masses, the available-list bound, and gluing."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of InducedAdmissibleBrooksDemand without new nodes. For the vertex bound, the subtype graph embedding induces an injection on neighbor sets; compare their cardinalities, then use positivity and reciprocal antitonicity over the rationals. For the clique bound, map the Finset along the subtype embedding, use SimpleGraph.isClique_induce_iff, and transport the demand sum with Finset.sum_map. Preserve the statement, TeX, and imports.",
+    "comments": "Close the proof body of ClosedNeighborhoodDemand using the existing nodes. Delete v and use Fintype.card_subtype_lt with v as the excluded witness. Apply restriction admissibility and minimality, then trim the smaller coloring to exact demand before applying AvailablePaletteMeasure. Reindex the filtered neighbor finset on the subtype by mapping Subtype.val: membership is adjacency, and looplessness puts every neighbor in V minus {v}. Rewrite the masses by exactness and cast the rational demand inequality to the reals. On the singleton uncolored side use the entire available palette, with no adjacency cases, then apply GlueFractionalColoring to contradict uncolorability. Preserve the statement, TeX, and imports; no new node is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 60,
+    "cycle": 61,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "InducedAdmissibleBrooksDemand",
-    "next_active_coarse": "InducedAdmissibleBrooksDemand",
+    "next_active": "ClosedNeighborhoodDemand",
+    "next_active_coarse": "ClosedNeighborhoodDemand",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
         "end_line": 244,
-        "reason": "The closed-neighborhood argument applies minimality to the restricted demand on the graph with one vertex deleted.",
-        "start_line": 242
+        "reason": "The paper's closed-neighborhood demand proposition and one-vertex extension proof.",
+        "start_line": 236
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper colors G minus v by minimality and then uses the available list to restore v. Restriction admissibility justifies that first step, independently of the already formalized palette bound.",
+      "basis_summary": "The paper rules out a closed-neighborhood demand sum at most one by coloring G minus v by minimality and assigning v its available list. The closed support nodes now provide admissibility of the restriction, exact masses, the available-list bound, and gluing.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "AvailablePaletteMeasure closed directly without new obligations. InducedAdmissibleBrooksDemand has no open proof prerequisites, and its closure makes ClosedNeighborhoodDemand ready to formalize using the new palette bound.",
-    "request_id": 149,
+    "reason": "InducedAdmissibleBrooksDemand closed directly without new obligations. ClosedNeighborhoodDemand now has no open proof prerequisites and is the next step in the minimum-counterexample argument.",
+    "request_id": 151,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_149_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_151_decision.context.json"
 }

@@ -1,11 +1,10 @@
 {
   "raw": {
     "outcome": "valid",
-    "summary": "Closed AvailablePaletteMeasure by splitting the unit interval at the union of the colored neighbors' palettes and applying finite subadditivity.",
-    "comments": "Only the active Lean proof body changed; no helpers or new obligations.",
-    "deleted_nodes": [],
+    "summary": "Closed the Lean proof of InducedAdmissibleBrooksDemand without adding nodes or changing the statement, TeX, or imports.",
+    "comments": "The vertex bound follows from the induced copy's degree comparison and rational reciprocal antitonicity. The clique bound follows by mapping the clique through the subtype embedding and transporting its demand sum with Finset.sum_map. Both the incremental check and the targeted Lake build passed.",
     "target_claim_updates": {},
-    "difficulty_updates": {}
+    "deleted_nodes": []
   },
   "response": {
     "acceptance_check_passed": true,
@@ -15,8 +14,8 @@
     "authored_citation_locator": "",
     "authored_claim_class": "",
     "authored_rust_justification": "",
-    "comments": "Only the active Lean proof body changed; no helpers or new obligations.",
-    "cycle": 60,
+    "comments": "The vertex bound follows from the induced copy's degree comparison and rational reciprocal antitonicity. The clique bound follows by mapping the clique through the subtype embedding and transporting its demand sum with Finset.sum_map. Both the incremental check and the targeted Lake build passed.",
+    "cycle": 61,
     "deleted_nodes": [],
     "dep_updates": {},
     "deterministic_rejection_reasons": [],
@@ -28,310 +27,9 @@
     "local_closure_revalidation": {
       "refreshed": [
         [
-          "AvailablePaletteMeasure",
-          {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
-            "active_decl_hash": "b92fa43374c39248734280ff9fe67331ad78f8f4dcae24e2a00316f4083376ee",
-            "active_statement_hash": "ac203e4dc8f6d42b25637f4f219780a795b20138c1c6d935842772d9468264d2",
-            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
-            "axcheck_status": "Agreed",
-            "boundary_theorems": {},
-            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
-            "closure_version": "patch_c_v1",
-            "kernel_axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ],
-            "kernel_semantic_hashes": {
-              "AvailablePalette": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"lean_semantic_closure\":\"07afdc71583f7431b18014c8379dcf645373353a0e4881ace63fff32c3b3eace\",\"lean_relevant_definition_descendants\":{\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}"
-            },
-            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
-            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
-            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "AvailablePaletteMeasure",
-            "node_certificate": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "45c42742f96ce9008a4b63f08a665016b714bc3174bbf5447e275913577b15a2",
-                  "size_bytes": 97312
-                }
-              ],
-              "artifact_bundle_root": "8b4481e9f4a4ffc2be046ef3757c280908c1212fb37a745a90d6c36f99931660",
-              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "1cc262c96e45861de88c3ce6a49df992a81cad5d6b048b73256752dc4f0e0b34",
-              "certified_node_root": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePalette.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_3"
-                }
-              ],
-              "declaration_manifest_root": "3943ee9b9a1e8e0e2b1e66b8f3ab5106420f7759d16802b2133894b5c4815b33",
-              "dependency_certificate_roots": {
-                "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63"
-              },
-              "exact_use_witnesses": [
-                {
-                  "consumer": "AvailablePaletteMeasure",
-                  "declaration_kind": "definition",
-                  "membership_witness": "aa58438f8d8a4138ed33eff28e21f21fba39731e73b2d51e3270b5cc5ee531f8",
-                  "owner": "AvailablePalette",
-                  "owner_root": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                  "reached_declaration": "AvailablePalette",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "AvailablePaletteMeasure",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "AvailablePaletteMeasure",
-                  "declaration_kind": "definition",
-                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "AvailablePaletteMeasure",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "AvailablePaletteMeasure",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "9961f0101482777bd17a9d59306133574a5af9ba29dbe671c52eee9266f932a9",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.measurable",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                }
-              ],
-              "local_module_root": "341fbc77bf131bd8edf2ba786e17fc88980e6db8f77801c1a80aa584d10bd751",
-              "logic_root": "4e8f2fa7516f2bf2abb514357e1202e1c0fc4271fda165d18664ce72434cc62a",
-              "module_name": "Tablet.AvailablePaletteMeasure",
-              "module_owner": false,
-              "node": "AvailablePaletteMeasure",
-              "observed_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.measurable",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                }
-              ],
-              "principal_declaration": "AvailablePaletteMeasure",
-              "semantic_root": "9ca62f7af3bcbb898f0efdf8333666026c06d305cabd69caa1273778e78718a3",
-              "source_sha256": "b92fa43374c39248734280ff9fe67331ad78f8f4dcae24e2a00316f4083376ee",
-              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
-              "version": "node-certificate-v2",
-              "visibility_manifest_roots": {
-                "exported": "dffab0fe9d2408b17d4ac66fa317989c2bad0151a8871ba14309aaa90495f960"
-              },
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePalette.eq_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure._simp_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure._simp_1_3"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "node_certificate_evidence": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "45c42742f96ce9008a4b63f08a665016b714bc3174bbf5447e275913577b15a2",
-                  "size_bytes": 97312
-                }
-              ],
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePalette.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_3"
-                }
-              ],
-              "direct_imports": [
-                "Init",
-                "Tablet.AvailablePalette"
-              ],
-              "exact_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.measurable",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                }
-              ],
-              "premise_owners": [],
-              "principal_declaration": "AvailablePaletteMeasure",
-              "replay_declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePalette.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "AvailablePaletteMeasure._simp_1_3"
-                }
-              ],
-              "source_sha256": "b92fa43374c39248734280ff9fe67331ad78f8f4dcae24e2a00316f4083376ee",
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePalette.eq_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure._simp_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "AvailablePaletteMeasure._simp_1_3"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
-            "seed_support_definition_deps": {},
-            "seed_support_evidence_root": null,
-            "seed_support_file_hashes": {},
-            "strict_definition_deps": {
-              "AvailablePalette": "7bd3608194f5e003",
-              "FractionalColoring": "fdba1f4b760bebc2"
-            },
-            "strict_theorem_deps": {
-              "FractionalColoring": "e48aef0d8a3a73c9"
-            },
-            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
-          }
-        ],
-        [
           "BaseCliqueListDeficit",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "f8c41336bd401a5bf0d87bcfc06df5b40f5798d3a564c0e62d4ab406eda615e2",
             "active_statement_hash": "a855f31b8069d5e3725a7b2beaeddbd854af1e09482be378e50edb83fb7f2492",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -366,8 +64,8 @@
               ],
               "artifact_bundle_root": "04465175df8041902b833879cf8fdbfb266d847994f4e619cfe3b5b7062ae093",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "53b3079039aeda87518090ee339f3070f9b6bd767e0e814af428db144b9bc01e",
-              "certified_node_root": "1fe8c0b6899765dd5dde3ca12169a53ae66da8efc03f98563d8d2855fd173910",
+              "build_root": "89236d10cacf489cbb812d564d13abf0f267c3dea56f6ffec962b990472128ad",
+              "certified_node_root": "f08c5b81e7a0820347d6b75c4c672d800d00afd2b4495acd6ce295cf801e5b52",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -378,7 +76,7 @@
               "dependency_certificate_roots": {
                 "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MeasurableHall": "88e2634184d726f124b367b90258b83aa49a2cc72107faad59016c28f4a1e36d",
@@ -447,7 +145,7 @@
                 }
               ],
               "local_module_root": "19eb35688edeb9b831a81e2a576a3291c96a8884bdd058e8307ed974c7440146",
-              "logic_root": "52f8a96804259615594ca8de7f5128518ca61b86bcd9b8be19394e110e9727c1",
+              "logic_root": "0754310d4653f9ca67ce7907fc635725cf7f863a7eac0435a9c20fdf3bc76f6e",
               "module_name": "Tablet.BaseCliqueListDeficit",
               "module_owner": false,
               "node": "BaseCliqueListDeficit",
@@ -605,7 +303,7 @@
         [
           "BaseCliqueOutsidePositive",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "f2df6a5e6d9320847cb0f873ac8c1f681fab97f91d9aeba34dec3a7665c615b3",
             "active_statement_hash": "656d9e1c0bea6fcad77a6f3572ad7f5d5c47ee2c156d49b440e00f9d4fb0b78f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -639,8 +337,8 @@
               ],
               "artifact_bundle_root": "0a2042381fe8ab060fb27227dc1e93c285a009a7b93ab0df39cafc7cbe1681f9",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "a3abfa91c94be82eb5a816e2e5040cac6710e328db5e9124fa1cf0f254d02152",
-              "certified_node_root": "dfe529b07250ae72499d4950bdcd3ba45d1d5282b50b999918bc83dce3571b93",
+              "build_root": "5ad2c58eaaca4c39b58d053c3d51f65aac140e3b6756a5045b0feccb6a3de11c",
+              "certified_node_root": "4e48f07087fd9224c915750c005d5a033a841e4861177e160aa6a07d6b0fe947",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -652,12 +350,12 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueSize": "b2faea98c11bfedec5538898456864bd328888888d5ff349d4321365b7cfaa36",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueSize": "95bfb6f3d050cf14ca2cc3fea960e0515f171d3962547091753616ce5d17b4a3",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumNeighborDegree": "e4a20d44e0c1aa4ef3a9fcb6129abf9b43855471b729de3b367a1d475aa0a377",
-                "SinkCliqueOverlap": "6f23107dda034580be8d52c2d3a48facf2a7dfd5f1b473a2687d40e9fe150ca2",
+                "MinimumNeighborDegree": "0f598905e4111e1ed421b077119e54ada038dc9b765feb840f40124a7393e83a",
+                "SinkCliqueOverlap": "98800f035c2014b04da18a4684dae212ec88f97f71bcd8adde38cb3238b29f15",
                 "SmallLowDegreePalette": "2da032cc6b78c42848b7d3f4598a699fe497d5d0762d56cdedbbbb8d749b80fd"
               },
               "exact_use_witnesses": [
@@ -703,7 +401,7 @@
                 }
               ],
               "local_module_root": "121fc1f108348be7f1c62542312c0afd6c4d8dda9ddd64f6a388fd752a4ec281",
-              "logic_root": "b30eeeb5bdc2a0835ae9752eb735066042c07644f2e6e32ccc795d2994bfc496",
+              "logic_root": "00f2e577015b741481953df68c03c43f432ef6a9e438ee8349a69edc3a100077",
               "module_name": "Tablet.BaseCliqueOutsidePositive",
               "module_owner": false,
               "node": "BaseCliqueOutsidePositive",
@@ -840,7 +538,7 @@
         [
           "BaseCliqueOvercoloring",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "3f4994efa14142facea895c5661e74075006df70aa31858bbfe0a397e20f7dcd",
             "active_statement_hash": "4e390e387868f18fb69119cdc1b2216383802c1e489671684634cfb2eed79bed",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -875,8 +573,8 @@
               ],
               "artifact_bundle_root": "f438e5e45d8a8a6d62b10788f33d0c0aa4aa796abb392879cc18dcf46e7a7185",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "033c24e6f2b59982c1ad0dd197107dcb119c5880f42e35b23afbcbe1f27db2de",
-              "certified_node_root": "3272466a2a375ad4e00c3d894550822aa8899c42504ae3d2bdf9528d6a1d0560",
+              "build_root": "14bbb16113f92b2537ea7fb110053eb3897b92013a86b3746b33b29af7f620e1",
+              "certified_node_root": "69fe2539169c8013ab3924e3ae6bf8999c96326078bf948999c5414d22666f4b",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -889,7 +587,7 @@
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "NoSimplicialVertex": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40",
+                "NoSimplicialVertex": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b",
                 "OvercoloringDemand": "7938fb7b2e0afa6637161cd49074ef11226685da2dc5081c01595fb509da3b84",
                 "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
               },
@@ -956,7 +654,7 @@
                 }
               ],
               "local_module_root": "2b508c629e78dab62bb8c0f950788d2a33d1ffb3b6de7788c8ad0b89c512a884",
-              "logic_root": "d873f8503f1b1f5976b43aa949f92222851f8b93b8442f4970696b4b89920cb7",
+              "logic_root": "2f2e848c8b3e623a6b6958a93338e4a7b631acbd8f5edcb21d2a291f8499d7c5",
               "module_name": "Tablet.BaseCliqueOvercoloring",
               "module_owner": false,
               "node": "BaseCliqueOvercoloring",
@@ -1116,7 +814,7 @@
         [
           "BaseCliqueSize",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "5fd2352972e2661f060ca1d3dfb52d357e5ba185d9dfbe8533dc961f4a6ca1e6",
             "active_statement_hash": "a46e68a9e7c5829f138fd88011395b87e6897f9bfffcbf9af7a2f38fad6c33d9",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1149,8 +847,8 @@
               ],
               "artifact_bundle_root": "0726404841519fa8d8d1323d59d2d8798bdeef9cb26971fd3559231e2305b9d5",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "c0368d23d9919b7566e3d2d43723e80b4aad1ee175c4743640009f0ae2247ecf",
-              "certified_node_root": "b2faea98c11bfedec5538898456864bd328888888d5ff349d4321365b7cfaa36",
+              "build_root": "868cb1b39295ee8e6ed699888e6dc30cdbce19dc644eb6927d17d69ff05855db",
+              "certified_node_root": "95bfb6f3d050cf14ca2cc3fea960e0515f171d3962547091753616ce5d17b4a3",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -1160,10 +858,10 @@
               "declaration_manifest_root": "f19e853c091d4a5ebc6883d5cdd58937561a65b74277e9ac1ecd9fa93e21a6b7",
               "dependency_certificate_roots": {
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumNeighborCount": "23a759f314b00c3491263202fd4d8eb4c256ce8c320b1e76864d386203cd56e9"
+                "MinimumNeighborCount": "e750101509e80040d00579284f4e374021fe78d43c6375be7a745612260aa1a6"
               },
               "exact_use_witnesses": [
                 {
@@ -1198,7 +896,7 @@
                 }
               ],
               "local_module_root": "c2d1b7261bf1eea03c0fea557a9cf23b9db6017cccf0fbf30c670ae4b87402b7",
-              "logic_root": "3022e7698d48b57ef398b5acc7121dd9857faff872c1dd7d601ce6dba38a8d3d",
+              "logic_root": "ee57d94a9cf23b76293eb59c2b070d9da6cac37526701ee8407631e9c6a9c0a4",
               "module_name": "Tablet.BaseCliqueSize",
               "module_owner": false,
               "node": "BaseCliqueSize",
@@ -1318,7 +1016,7 @@
         [
           "BaseCliqueStructuralBounds",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "3561da09199e50298f2d869f01fff26e21166a82660b17d28ec430a90cad3646",
             "active_statement_hash": "684723b7e2dbd27a4df0a589e58b033a6d8456a2f2cb61e5227fa3c147ab5850",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1352,8 +1050,8 @@
               ],
               "artifact_bundle_root": "716e7384a662b4ede2241ee58d978388f4494e9afd737a11543b07755cab4aba",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "3009ca972d97ba34dfa4b427298cec8f6e1683b87aeb03314c228cc8e5d4aa90",
-              "certified_node_root": "2be33f4486005b7a98e6d3102939a0264f0938b3e08f8f01da5f04d806f32e4c",
+              "build_root": "3474576eb76dda1b4be2797ab121682c2cbc4482ec6a641a6744fadd9c18eb90",
+              "certified_node_root": "529dae05649c828f8868bebc78f87b9accb05e75d8e54b1cf9b026ebcb7c2f6e",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -1369,10 +1067,10 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueSize": "b2faea98c11bfedec5538898456864bd328888888d5ff349d4321365b7cfaa36",
-                "DangerousCycleClassification": "b555d99758c7cc4c26fdbbe2f6c364ebc353affdc67a42448c17335c681e73f0",
+                "BaseCliqueSize": "95bfb6f3d050cf14ca2cc3fea960e0515f171d3962547091753616ce5d17b4a3",
+                "DangerousCycleClassification": "7433212a103d07b48531a5b965474379648420ccd93db3dc4629ae42c91e133d",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractDangerousCycleBlowup": "49b6188abc0fb5207d1bd76d7200b6ce9aca15c9000dea79620b99ffabfcd04b",
+                "ExtractDangerousCycleBlowup": "e7c8fc524366c75f95bd6270581ab483080ced22fa9044f5819ca02d79d64c24",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
               "exact_use_witnesses": [
@@ -1418,7 +1116,7 @@
                 }
               ],
               "local_module_root": "aef49e7d616d89bdaa0942a0bbd421ecfeaf6d5c0a408d3cecc03a3c548c4a76",
-              "logic_root": "a2b8c7f642a17f1f207bf4a4d6bc688f06311b0d6a264d590d9399807ebcf806",
+              "logic_root": "5116e3aa7923106aaa77c3456d62ac0c32e8823a19fa00081f0784fd7442bebe",
               "module_name": "Tablet.BaseCliqueStructuralBounds",
               "module_owner": false,
               "node": "BaseCliqueStructuralBounds",
@@ -1569,7 +1267,7 @@
         [
           "BaseCliqueThroughVertex",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "ba452105047a2e9dacd420731f5154ca10ca44910e87ee49a80819ee252bc9a2",
             "active_statement_hash": "6eda5bcdba0e7e9771044956af34cb2b5898303d25d5ed5a476dabea6a178b0c",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1602,8 +1300,8 @@
               ],
               "artifact_bundle_root": "0bb91ce27b0e8db05a1053c72ba295ec9a53d7ce06171f67fd7893fc97dad5eb",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "c6a8c976a65f0fd7db9384171dd100fad4e1e92e48256f34ed3a55885b7da5fa",
-              "certified_node_root": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+              "build_root": "5772006c4fc198be6ad93e73ad653d4498df63857b5e01eab61459f132fc3710",
+              "certified_node_root": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -1616,7 +1314,7 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "GlueFractionalColoring": "a9d3ad9c5c54ed202b1c4da385829928e0e43ffde06d8565862860d1d2a2b8fc",
-                "InducedAdmissibleBrooksDemand": "c500b99a3b0024b4bc629e4f29d27c355516aad4f29661e4add5ab56b0076ec8",
+                "InducedAdmissibleBrooksDemand": "f912ba96b337b361cd14c2d458578b578287dab4db73f4a464d831123d42d74d",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "ThreeVertexListExtension": "365a909b3f8fb61d941d3fd77e24a6b2e4501584cd6e27dd32617dba64074f25",
                 "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
@@ -1654,7 +1352,7 @@
                 }
               ],
               "local_module_root": "fb2edb955cd583cc7783fbc8c96b8437a7bca1019326df731383a28b7cfc45a5",
-              "logic_root": "b425a986e21f2a6f8b45e0810d3a71b7aacd5cfd85524b1c1844258fe1ce5880",
+              "logic_root": "88b8ad7702f1b6a2f9bdfd115f419a0055419427c32ef5d73cf1498f0cc8d869",
               "module_name": "Tablet.BaseCliqueThroughVertex",
               "module_owner": false,
               "node": "BaseCliqueThroughVertex",
@@ -1779,7 +1477,7 @@
         [
           "ClosedNeighborhoodDemand",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "aaf94bf9170f1203f797697ee9a774da06c9501a72995d1f3137fe46b6175c52",
             "active_statement_hash": "704b7893eb44d2859d1486d3f93d606be673a3feea904a7ce70cb5b6839955d7",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1811,8 +1509,8 @@
               ],
               "artifact_bundle_root": "5277c90dbef1a9e70ef22c6580b18ed3f703d746e3f0d9b657e8dbbdbf3e6d7f",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "4dea8299b77cf90da1a9e3cac9c7de6cd01aad2a7aee6ab252384f66519354d3",
-              "certified_node_root": "8fe8a896f90d76acb475f1bcbfc3b9653168bfdd1f8d759473193817b6435a9d",
+              "build_root": "accae9a7a0e14f0340328de2308749583c137179251f2402f79337dea57d38dc",
+              "certified_node_root": "44913f2789eae18a2006dcfaaf500f0e2cd001d9fa2ccb4c2f93c5ab8adffd2e",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -1824,7 +1522,7 @@
                 "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "GlueFractionalColoring": "a9d3ad9c5c54ed202b1c4da385829928e0e43ffde06d8565862860d1d2a2b8fc",
-                "InducedAdmissibleBrooksDemand": "c500b99a3b0024b4bc629e4f29d27c355516aad4f29661e4add5ab56b0076ec8",
+                "InducedAdmissibleBrooksDemand": "f912ba96b337b361cd14c2d458578b578287dab4db73f4a464d831123d42d74d",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
               },
@@ -1851,7 +1549,7 @@
                 }
               ],
               "local_module_root": "3ffd2df723e428339c4a75711075e9f863059e7cee3358dbdd64f14f7ced4eab",
-              "logic_root": "5fa628a2fca2992cbb54a8021088486d932afc2196eea260873eb394786d8cc5",
+              "logic_root": "394dac9fa7a3d477b356778546697648af9e027cd7ea4a1243889f3accfb50b9",
               "module_name": "Tablet.ClosedNeighborhoodDemand",
               "module_owner": false,
               "node": "ClosedNeighborhoodDemand",
@@ -1961,7 +1659,7 @@
         [
           "CycleCommonPalette",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "b732d3037aa68dab250a48cb75871cb0173b1fbf9217612dfd186d042c9b38d6",
             "active_statement_hash": "0ab3acdfc0e3ca77ef732fb1ab0031ef0eb5f169b7cd397c084988033bcf0c8a",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1997,8 +1695,8 @@
               ],
               "artifact_bundle_root": "ae6fb392d484b287b4a5cf5c462c0a87b363c8540c82e740fcea51fada54adfc",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "29b74329e8542c8d45907079e889f5a4b0740dae071a2018fd741f128843b112",
-              "certified_node_root": "9ddf4e067760f29f96019cdffe9e08f1f976f41c965b2d64c3d7528fcbd7b642",
+              "build_root": "d2b9beca869bbce4fe77a093a485608793300faa52ad7d6d918d71b34e278ba2",
+              "certified_node_root": "fe69446ce2159e051c2fc2a42ac222b68be6907281d61b6ab07b645ad9795b7e",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -2010,7 +1708,7 @@
                 "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "EssentialCycleBounds": "a4b46b62a3d59e32846f91768df63f0273f95f942b64daee4d148cf8056a0bea",
+                "EssentialCycleBounds": "4fcf433c78441d7bd3d8d563f7f3472ee57eabe1a5bc87fea2d092d9ed19a510",
                 "EssentialCycleRestriction": "98f0fe05bfd52e3a01455431c66f8ca4c11eb75d52431b5e0e4324f7c804f578",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
@@ -2089,7 +1787,7 @@
                 }
               ],
               "local_module_root": "44703f6ea7767c17b6076cc7003d4ba97abd4abf778234f6ae7766b34f6ca1f7",
-              "logic_root": "30d588f4bdb2d8a2df3f4c10b60f0d21e893f3822acd54ff48653ed01740b59d",
+              "logic_root": "38bb2c6b7f5363e8f3e2e2e36544489cea7ad08ab7eb71b6cafc43155b9b3fc3",
               "module_name": "Tablet.CycleCommonPalette",
               "module_owner": false,
               "node": "CycleCommonPalette",
@@ -2261,7 +1959,7 @@
         [
           "CyclePartTwoList",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "1ffc3120af0aaa151622bac7e0f1fc7ff133326963e674e71e62e4da1320c418",
             "active_statement_hash": "05464af4418e67bc1af3dec7315937ec8333a258a4177bbb6179f0a9e3012d41",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -2297,8 +1995,8 @@
               ],
               "artifact_bundle_root": "e90bec1850837bd19363f2ea89395aed5b3182d3c591bb9d2478b4e4722bfe8a",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "1f6e37c884a2d494eb07dd52115c4ec88239cc45816caa976a08848039122c6e",
-              "certified_node_root": "2f5e54188ee6b42d9a19d63762f2cfda722f1502965ace60793d1707a80ef325",
+              "build_root": "12061f87862df6a7379c54f02d1eab6af618f2fc0d1e2a6d723bd7dffa321b55",
+              "certified_node_root": "73791fdeb82356eba8f51587853daca0ccdba65b9212b3b8f7972a90f0b69d0d",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -2311,7 +2009,7 @@
                 "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "EssentialCycleBounds": "a4b46b62a3d59e32846f91768df63f0273f95f942b64daee4d148cf8056a0bea",
+                "EssentialCycleBounds": "4fcf433c78441d7bd3d8d563f7f3472ee57eabe1a5bc87fea2d092d9ed19a510",
                 "EssentialCycleRestriction": "98f0fe05bfd52e3a01455431c66f8ca4c11eb75d52431b5e0e4324f7c804f578",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
@@ -2389,7 +2087,7 @@
                 }
               ],
               "local_module_root": "7a38b2443a2b452b9e76dcb07046102673edfce7e441112bab89ac9174e10c03",
-              "logic_root": "8ea6bb4d398217481f45217df0d7e3a7f98c51cbde67c9ac4029dde0e7740eb5",
+              "logic_root": "baa0bf7eb585948fffd8b2197c0bd0ced8cdcad47f56151d88f1b2f27787cc7e",
               "module_name": "Tablet.CyclePartTwoList",
               "module_owner": false,
               "node": "CyclePartTwoList",
@@ -2560,7 +2258,7 @@
         [
           "DangerousCycleClassification",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "31dc71bd8760916f2112c3e84c60398020dc5a8a0008c0e006614acdd019636e",
             "active_statement_hash": "04a02082a7a4789c880ce157f6e3fe2fbaf94680bbd3d0006c5519a3e1481887",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -2595,8 +2293,8 @@
               ],
               "artifact_bundle_root": "7842b74afbefd7c072fbfb64dd2808f573e568ea06db351c28d4ef2b6be0bdb4",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "5fda51b424c39aa268b89eb71c2298652d283fe482f21724004a958a67f69440",
-              "certified_node_root": "b555d99758c7cc4c26fdbbe2f6c364ebc353affdc67a42448c17335c681e73f0",
+              "build_root": "26dc8e21f3982f2d58efe0660e80149869935bb3a62cfe028759c69579917f81",
+              "certified_node_root": "7433212a103d07b48531a5b965474379648420ccd93db3dc4629ae42c91e133d",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -2605,14 +2303,14 @@
               ],
               "declaration_manifest_root": "82cc28824e6702cc543563a1ae4aa2ee3bcf6c8871f9fb5a8efc2243cfc201d6",
               "dependency_certificate_roots": {
-                "CycleCommonPalette": "9ddf4e067760f29f96019cdffe9e08f1f976f41c965b2d64c3d7528fcbd7b642",
-                "CyclePartTwoList": "2f5e54188ee6b42d9a19d63762f2cfda722f1502965ace60793d1707a80ef325",
+                "CycleCommonPalette": "fe69446ce2159e051c2fc2a42ac222b68be6907281d61b6ab07b645ad9795b7e",
+                "CyclePartTwoList": "73791fdeb82356eba8f51587853daca0ccdba65b9212b3b8f7972a90f0b69d0d",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "FirstCycleEndpointList": "a80451bef67b99619a2c5a88c2cd701a7b3660e00039103156f08e9bdc153f00",
+                "FirstCycleEndpointList": "6fe6ca1d58dfe22f912c5ad173c3ce1e5da256e7eace2d10e42dd70d8d5b9b19",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "SecondCycleEndpointList": "a08f237abe5650a4873514bec819065b8539ac19c5bd8ddd4827695bfb9492dc",
-                "SinkCliqueOverlap": "6f23107dda034580be8d52c2d3a48facf2a7dfd5f1b473a2687d40e9fe150ca2",
+                "SecondCycleEndpointList": "ff26735558da2bfc289cc25f96954b577fbcbb71f3eeb4bd2d7d011b582d348e",
+                "SinkCliqueOverlap": "98800f035c2014b04da18a4684dae212ec88f97f71bcd8adde38cb3238b29f15",
                 "SkewTurtle": "13090716049a39da5fdcc703115735b622a898824ba03ea7daee0284e42ad0d8",
                 "Turtle": "8f39b8fbd0e645b89175f0909a9826c0cc7397ee48ab602768382048d4e573f9"
               },
@@ -2669,7 +2367,7 @@
                 }
               ],
               "local_module_root": "cba0656096ee6c9a35d0cb0970848ff7eeec4917bfaf0e6bbb64cc2a7625a162",
-              "logic_root": "da8c2d950f966ad10f384b424e659aa85f4a16c9d71c4e792b69e2cbfe7662f9",
+              "logic_root": "c8810abdf7f9cdf09d060375b05172c2785eda6f857d683d1a7783e65fc572fc",
               "module_name": "Tablet.DangerousCycleClassification",
               "module_owner": false,
               "node": "DangerousCycleClassification",
@@ -2819,7 +2517,7 @@
         [
           "DegreeTwoInTurtle",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "1f98f5ad6742605611fb9f03c108d9be968f7e827e345fa53600ad4d88d573be",
             "active_statement_hash": "12f2990419d5cbff3de8677cce5ca447a7c84db75eb33faec98b53072a79b4d7",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -2852,8 +2550,8 @@
               ],
               "artifact_bundle_root": "b8183bf31a002569ccdd0169ab052f6f11db6797193378a4f092677d4d4cca8c",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "99a9c89c0e9b51d81952c2af97cd8bd8cf24ec19be333cbc2e311ea73708d54b",
-              "certified_node_root": "53d9164ab31492cc2f45f1eec5152e2b62f240cd935514a47e7b4bf5e4884010",
+              "build_root": "458b5e30d9e1b25c29590355d2b52b8433c4908e7ab35bc87df89cee8249fcaf",
+              "certified_node_root": "e7f51999d74580b2691bb1425f0516c168fb46d18ae694923781780aef23e20d",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -2862,10 +2560,10 @@
               ],
               "declaration_manifest_root": "f7c564dcdcaad3f7ad28fc3a6039c1f246f1891b81b64a0c3fe9aeb70587feed",
               "dependency_certificate_roots": {
-                "BaseCliqueOutsidePositive": "dfe529b07250ae72499d4950bdcd3ba45d1d5282b50b999918bc83dce3571b93",
-                "DangerousCycleClassification": "b555d99758c7cc4c26fdbbe2f6c364ebc353affdc67a42448c17335c681e73f0",
+                "BaseCliqueOutsidePositive": "4e48f07087fd9224c915750c005d5a033a841e4861177e160aa6a07d6b0fe947",
+                "DangerousCycleClassification": "7433212a103d07b48531a5b965474379648420ccd93db3dc4629ae42c91e133d",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractDangerousCycleBlowup": "49b6188abc0fb5207d1bd76d7200b6ce9aca15c9000dea79620b99ffabfcd04b",
+                "ExtractDangerousCycleBlowup": "e7c8fc524366c75f95bd6270581ab483080ced22fa9044f5819ca02d79d64c24",
                 "GlueColoringsOnClique": "fca4b3a5b3c2421fc20d449d2d5bf20b3f5c8c244d2c94785abc40c3f50afe54",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "Turtle": "8f39b8fbd0e645b89175f0909a9826c0cc7397ee48ab602768382048d4e573f9"
@@ -2903,7 +2601,7 @@
                 }
               ],
               "local_module_root": "5c091b4f3d9e63f514ef0c388d6ccec9eb768d5f2ce708c9716f4c494dc4dc4b",
-              "logic_root": "4a442147ecd2e5d7c0602ae144814aed3abf1d474883fdfbc7a8015dbd6d05f6",
+              "logic_root": "bcc16ea376a8746c64370a86f6190318d6f7d876861e9f84ded3d034a0d3dd25",
               "module_name": "Tablet.DegreeTwoInTurtle",
               "module_owner": false,
               "node": "DegreeTwoInTurtle",
@@ -3025,7 +2723,7 @@
         [
           "EssentialCycleBounds",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "42211df06b77f4116b7db69b2b446fc0dff2f76181abda40d412f35960f68146",
             "active_statement_hash": "a6cc4ba130dcbf6cad92aa18b40a4283c43448206bca8d4be049890c747009b1",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -3059,8 +2757,8 @@
               ],
               "artifact_bundle_root": "d09db5f9bf7d4e4dcc7518ea830c549638640a77e750ecba4e164bf27653cd5d",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "8ce352ff800bd924841ba6139d86eb6125ccc13fbcb9a958df3f6f1e3edb933f",
-              "certified_node_root": "a4b46b62a3d59e32846f91768df63f0273f95f942b64daee4d148cf8056a0bea",
+              "build_root": "d861d02977876874de30e4e6d4e96bae414f2424296b589d7e945f850f508f65",
+              "certified_node_root": "4fcf433c78441d7bd3d8d563f7f3472ee57eabe1a5bc87fea2d092d9ed19a510",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -3073,8 +2771,8 @@
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "EssentialCycleRestriction": "98f0fe05bfd52e3a01455431c66f8ca4c11eb75d52431b5e0e4324f7c804f578",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumNeighborDegree": "e4a20d44e0c1aa4ef3a9fcb6129abf9b43855471b729de3b367a1d475aa0a377",
-                "NoSimplicialVertex": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40"
+                "MinimumNeighborDegree": "0f598905e4111e1ed421b077119e54ada038dc9b765feb840f40124a7393e83a",
+                "NoSimplicialVertex": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b"
               },
               "exact_use_witnesses": [
                 {
@@ -3119,7 +2817,7 @@
                 }
               ],
               "local_module_root": "4676c0c7483df3a699d7d081ea256da63f1c13964c3e43c4a4a814007b5fc54c",
-              "logic_root": "b4b50b0f16697583b318556fec8c24ae4f3c1b451022b95779908fec9e1ec781",
+              "logic_root": "c4b1f81daf8824be9dfae68d324dd44f796393a041ddeabd755648a40899e9f6",
               "module_name": "Tablet.EssentialCycleBounds",
               "module_owner": false,
               "node": "EssentialCycleBounds",
@@ -3251,238 +2949,9 @@
           }
         ],
         [
-          "ExistsOptimizedReduction",
-          {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
-            "active_decl_hash": "68030b203c1e74df2ef800347caeba534c8a66ad3afd77670418b50dff800521",
-            "active_statement_hash": "1f0a0fca3cc08b4f610fb8e0bf09b31d1368e7ade52b207eab7737f3c8bc1d05",
-            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
-            "axcheck_status": "Agreed",
-            "boundary_theorems": {},
-            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
-            "closure_version": "patch_c_v1",
-            "kernel_axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext",
-              "sorryAx"
-            ],
-            "kernel_semantic_hashes": {
-              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
-              "OptimizedReduction": "{\"own_tex\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\",\"lean_semantic_closure\":\"92e8a049e8cda43939e1ea95b0d28a67263777aa6d3df366eb55a0a52d3544da\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
-            },
-            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
-            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
-            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "ExistsOptimizedReduction",
-            "node_certificate": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "0a279b00967104ee80b406850f6ccceb7c4296f6519081e80b589ac3d20d81df",
-                  "size_bytes": 19872
-                }
-              ],
-              "artifact_bundle_root": "1e828131e4134777089fbf247ce1ac7ef9f3602baad018e73df790450ba68775",
-              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "5cfb72dc7347974a7d9ef784388109f64abe73eea0d432d6fe7b331a501e25ae",
-              "certified_node_root": "0b89f7e2da04103c2b5d6222286099b8a0cb1dbaf87e9cbfc149ccfb6a7a5282",
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExistsOptimizedReduction"
-                }
-              ],
-              "declaration_manifest_root": "86b5bd5e00683bc0b32722426c9a7d33de3013423fd1c3b13cd5c6edca23632f",
-              "dependency_certificate_roots": {
-                "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "MeasurableHall": "88e2634184d726f124b367b90258b83aa49a2cc72107faad59016c28f4a1e36d",
-                "OptimizedReduction": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                "PaletteCellPartition": "015ebceb85283188f62ce1cce184f3b2ca1918a3593d7001f934836c19057f7b",
-                "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
-              },
-              "exact_use_witnesses": [
-                {
-                  "consumer": "ExistsOptimizedReduction",
-                  "declaration_kind": "definition",
-                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
-                  "owner": "Demand",
-                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                  "reached_declaration": "Demand",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExistsOptimizedReduction",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExistsOptimizedReduction",
-                  "declaration_kind": "definition",
-                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExistsOptimizedReduction",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "632dcb7e2ecc1eb3e4f4d647b8b75d388c1e902bd290ee70b6f944a7b8c4fa82",
-                  "owner": "OptimizedReduction",
-                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                  "reached_declaration": "OptimizedReduction",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                }
-              ],
-              "local_module_root": "6f94cb0ff3152ad08a8c4cff478029c6696ea528739c4c0fe656f934779ae2e9",
-              "logic_root": "f2dbeac6c17a1b86a8f833849af862b3135b9e59cc8ee266855cc43d4567f152",
-              "module_name": "Tablet.ExistsOptimizedReduction",
-              "module_owner": false,
-              "node": "ExistsOptimizedReduction",
-              "observed_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction",
-                  "visibility": "exported"
-                }
-              ],
-              "principal_declaration": "ExistsOptimizedReduction",
-              "semantic_root": "30e8bc99b6a32fe9f657fe861c600313413ac3cd9736b1328cf027624c520e8f",
-              "source_sha256": "68030b203c1e74df2ef800347caeba534c8a66ad3afd77670418b50dff800521",
-              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
-              "version": "node-certificate-v2",
-              "visibility_manifest_roots": {
-                "exported": "e23817e1b1e869fe4d4708aa28639c3e704c160c38cb6384a447586195ef56e9"
-              },
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExistsOptimizedReduction"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "node_certificate_evidence": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "0a279b00967104ee80b406850f6ccceb7c4296f6519081e80b589ac3d20d81df",
-                  "size_bytes": 19872
-                }
-              ],
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExistsOptimizedReduction"
-                }
-              ],
-              "direct_imports": [
-                "Init",
-                "Tablet.AvailablePaletteMeasure",
-                "Tablet.MeasurableHall",
-                "Tablet.OptimizedReduction",
-                "Tablet.PaletteCellPartition",
-                "Tablet.TrimFractionalColoring"
-              ],
-              "exact_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction",
-                  "visibility": "exported"
-                }
-              ],
-              "premise_owners": [],
-              "principal_declaration": "ExistsOptimizedReduction",
-              "replay_declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExistsOptimizedReduction"
-                }
-              ],
-              "source_sha256": "68030b203c1e74df2ef800347caeba534c8a66ad3afd77670418b50dff800521",
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExistsOptimizedReduction"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
-            "seed_support_definition_deps": {},
-            "seed_support_evidence_root": null,
-            "seed_support_file_hashes": {},
-            "strict_definition_deps": {
-              "Demand": "851cbaa9a414efe0",
-              "FractionalColoring": "fdba1f4b760bebc2",
-              "OptimizedReduction": "ac593c3044bb240e"
-            },
-            "strict_theorem_deps": {},
-            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
-          }
-        ],
-        [
           "ExtractDangerousCycleBlowup",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "7961864bfbdd49572bcd50e2f750a475bb7575d14d0201e3f34d807a62b97910",
             "active_statement_hash": "e86cd85e9bec0291b50391015f7d340e1ffc71543980f2d7324a83b32d26dcbd",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -3517,8 +2986,8 @@
               ],
               "artifact_bundle_root": "8bd485d0b2bd6d4a94238acbe910210e9d01b7fd66a33041caf5d9b310ded267",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "fc135d5cda1e0ffa3be734ae77cee06b7b24a4dd0345d6d2336bd8f0e078c979",
-              "certified_node_root": "49b6188abc0fb5207d1bd76d7200b6ce9aca15c9000dea79620b99ffabfcd04b",
+              "build_root": "fc94c21b43610c2045af94748dc7e1793907b70524813cafe6f418fd455c3bf4",
+              "certified_node_root": "e7c8fc524366c75f95bd6270581ab483080ced22fa9044f5819ca02d79d64c24",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -3534,7 +3003,7 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MeasurableHall": "88e2634184d726f124b367b90258b83aa49a2cc72107faad59016c28f4a1e36d",
@@ -3593,7 +3062,7 @@
                 }
               ],
               "local_module_root": "a4787b6ebac6ec9402dd533e0db3fec16010132e6b2d0b528407f2cc471c9d38",
-              "logic_root": "217a471806707880492515ab53cb9a048a4b400b5c807f3863edf56976cab04b",
+              "logic_root": "8e739a10d21fcc78d7e318dd54d2f724c610dde959ca01b4d1fb4054c2e5ea58",
               "module_name": "Tablet.ExtractDangerousCycleBlowup",
               "module_owner": false,
               "node": "ExtractDangerousCycleBlowup",
@@ -3757,7 +3226,7 @@
         [
           "FirstCycleEndpointList",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "ceca6daf72daf889526dc78fb403efaf84fdd3ba69b2d5204c8dc1d739250567",
             "active_statement_hash": "24e678943d49a702e8f2299cdcfb31028e4c2ac650864096fedbc10831eb1751",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -3793,8 +3262,8 @@
               ],
               "artifact_bundle_root": "b37bc38d6aead39079861c23e789ff885178203d1863a6726783a4d6c1776dcb",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "09c310013190aab1580080f40e6a4494f7467510df273650f4dcdd976e7eedcc",
-              "certified_node_root": "a80451bef67b99619a2c5a88c2cd701a7b3660e00039103156f08e9bdc153f00",
+              "build_root": "4e109b68a48674111fff4a9ba65ea6e88f72d474c91875b5031b0fd3925fced6",
+              "certified_node_root": "6fe6ca1d58dfe22f912c5ad173c3ce1e5da256e7eace2d10e42dd70d8d5b9b19",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -3807,7 +3276,7 @@
                 "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "EssentialCycleBounds": "a4b46b62a3d59e32846f91768df63f0273f95f942b64daee4d148cf8056a0bea",
+                "EssentialCycleBounds": "4fcf433c78441d7bd3d8d563f7f3472ee57eabe1a5bc87fea2d092d9ed19a510",
                 "EssentialCycleRestriction": "98f0fe05bfd52e3a01455431c66f8ca4c11eb75d52431b5e0e4324f7c804f578",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
@@ -3886,7 +3355,7 @@
                 }
               ],
               "local_module_root": "a43c2544ecf5569a828dae8f820c3ea2f6f0c80417cbf372202626a24f695d50",
-              "logic_root": "b13848f7411e531fbc3e110108677b040b9d0a3350b823c163c7606d92da9f82",
+              "logic_root": "140dfea1b9b06c46a4f5071dff3009fabc8ce20de0712e987daad1460bff91cd",
               "module_name": "Tablet.FirstCycleEndpointList",
               "module_owner": false,
               "node": "FirstCycleEndpointList",
@@ -4056,9 +3525,182 @@
           }
         ],
         [
+          "InducedAdmissibleBrooksDemand",
+          {
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
+            "active_decl_hash": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
+            "active_statement_hash": "1d3e8c7b05f3a91fe75f8546ead0d011a1c3130d577835bea44e1aa75db9d37d",
+            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
+            "axcheck_status": "Agreed",
+            "boundary_theorems": {},
+            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
+            "closure_version": "patch_c_v1",
+            "kernel_axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "kernel_semantic_hashes": {
+              "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
+              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}"
+            },
+            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
+            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "node": "InducedAdmissibleBrooksDemand",
+            "node_certificate": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "7844fd0d2ab96097e23fe8900ad2076855383b8eb5f3c9cbd0e2901e880a31f3",
+                  "size_bytes": 61992
+                }
+              ],
+              "artifact_bundle_root": "d535bd71ab50c67e9967b393b5f28deeffcce5fddac8d1271c96a1800d7ec2d5",
+              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
+              "build_root": "2ac557354904a951a5165e9d817476be689f7b77c0b821aee628a602d38d32bb",
+              "certified_node_root": "f912ba96b337b361cd14c2d458578b578287dab4db73f4a464d831123d42d74d",
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "InducedAdmissibleBrooksDemand"
+                }
+              ],
+              "declaration_manifest_root": "587aed884b230e6fed4c57ca3405716064a3e6e1fa148c86b920958cb5816451",
+              "dependency_certificate_roots": {
+                "AdmissibleBrooksDemand": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
+                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845"
+              },
+              "exact_use_witnesses": [
+                {
+                  "consumer": "InducedAdmissibleBrooksDemand",
+                  "declaration_kind": "definition",
+                  "membership_witness": "293cc57237f45ce97d7922987a080e9ee1f65506c04d5df9d60800d2ca64d1fa",
+                  "owner": "AdmissibleBrooksDemand",
+                  "owner_root": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
+                  "reached_declaration": "AdmissibleBrooksDemand",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "InducedAdmissibleBrooksDemand",
+                  "declaration_kind": "definition",
+                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
+                  "owner": "Demand",
+                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                  "reached_declaration": "Demand",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                }
+              ],
+              "local_module_root": "7f6d1166610dc7d1c8d6912c8c36d035cb41dea7514be2f14d21be76dfe4f03a",
+              "logic_root": "4fbcfcb7dc7e316fa8d26de4538951c9a799c89ed5ad16e8e6db648c84094376",
+              "module_name": "Tablet.InducedAdmissibleBrooksDemand",
+              "module_owner": false,
+              "node": "InducedAdmissibleBrooksDemand",
+              "observed_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AdmissibleBrooksDemand",
+                  "reached_declaration": "AdmissibleBrooksDemand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                }
+              ],
+              "principal_declaration": "InducedAdmissibleBrooksDemand",
+              "semantic_root": "cb7bbf39b91821f52b5d2f39ecbfe799e4fc95c9ad44a0e217c361e53dca2f3e",
+              "source_sha256": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
+              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
+              "version": "node-certificate-v2",
+              "visibility_manifest_roots": {
+                "exported": "6c1ccb4fd062dae744591a7a72a1cc24d4be01b70f2697e6a5857364c22f26bd"
+              },
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "InducedAdmissibleBrooksDemand"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "node_certificate_evidence": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "7844fd0d2ab96097e23fe8900ad2076855383b8eb5f3c9cbd0e2901e880a31f3",
+                  "size_bytes": 61992
+                }
+              ],
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "InducedAdmissibleBrooksDemand"
+                }
+              ],
+              "direct_imports": [
+                "Init",
+                "Tablet.AdmissibleBrooksDemand"
+              ],
+              "exact_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AdmissibleBrooksDemand",
+                  "reached_declaration": "AdmissibleBrooksDemand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                }
+              ],
+              "premise_owners": [],
+              "principal_declaration": "InducedAdmissibleBrooksDemand",
+              "replay_declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "InducedAdmissibleBrooksDemand"
+                }
+              ],
+              "source_sha256": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "InducedAdmissibleBrooksDemand"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
+            "seed_support_definition_deps": {},
+            "seed_support_evidence_root": null,
+            "seed_support_file_hashes": {},
+            "strict_definition_deps": {
+              "AdmissibleBrooksDemand": "de175c198d467bb4",
+              "Demand": "851cbaa9a414efe0"
+            },
+            "strict_theorem_deps": {},
+            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
+          }
+        ],
+        [
           "LocalFractionalBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
             "active_statement_hash": "32aa3b5a8a99a7c4677ba1da237c92b06fc37dea95b6a601517c8b1c38c0d07f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -4103,8 +3745,8 @@
               ],
               "artifact_bundle_root": "1fae0b00aa0a5d6e0228d8fa4dc4a6bb918e4d4fd079ea7bac78886e2dbac6ca",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "92d75f043f607a04308123482c693a6350f709363c51109cca28ee3f84442f7a",
-              "certified_node_root": "0c0347ddc3d0e4256117a4768287869c1c60b7277c1bdaa492c0b214fb16cf4b",
+              "build_root": "063beb311dafabe2e42d7c4791d9cfa24e980f4a487af398e6eeec8f5a8e2033",
+              "certified_node_root": "75b240f735484740c4439ba1f3b9e36b2f9d191e8de5b2228777a45be6b6a3d1",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -4140,19 +3782,19 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueOutsidePositive": "dfe529b07250ae72499d4950bdcd3ba45d1d5282b50b999918bc83dce3571b93",
-                "BaseCliqueSize": "b2faea98c11bfedec5538898456864bd328888888d5ff349d4321365b7cfaa36",
-                "BaseCliqueStructuralBounds": "2be33f4486005b7a98e6d3102939a0264f0938b3e08f8f01da5f04d806f32e4c",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueOutsidePositive": "4e48f07087fd9224c915750c005d5a033a841e4861177e160aa6a07d6b0fe947",
+                "BaseCliqueSize": "95bfb6f3d050cf14ca2cc3fea960e0515f171d3962547091753616ce5d17b4a3",
+                "BaseCliqueStructuralBounds": "529dae05649c828f8868bebc78f87b9accb05e75d8e54b1cf9b026ebcb7c2f6e",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FinishingInequality": "759b8b5f619dcbecb8edc07493a3ce45bb4983b0e3c2dd6c8412d594079bdfe1",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LostColorAverage": "cd455b7d53f15f6825c5967ea7ee8b5b065fddc15997ab5763e7f87147657a75",
+                "LostColorAverage": "785b8b61e2fd04719c4bdc4083de9790480af1a49bf0791748b27896bdb7d68e",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumDegreeThree": "a230195a729542511fcefc371e95c3060cfcb0bd241245607b19dce26e8d26c9",
-                "NoSimplicialVertex": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40",
+                "MinimumDegreeThree": "6a769513aca1bd451e2528bf98c901dd5c63c22804c032f16a6b225dfe341f72",
+                "NoSimplicialVertex": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b",
                 "SelectMinimumBrooksCounterexample": "c8dfcaf1f0415b02ae7d4f96c63fa3c411be92a6756c1cf2a959d2a8df8e4c5d",
-                "TightBrooksCounterexample": "9c5db503ee06bcae01cebbd89264769f5c3dbc63170907f437a0e841f9cb2bc7"
+                "TightBrooksCounterexample": "68969b3e47078ffaa8a78de4b583bb688ff0078f42f867f7c3bc88e7bd2a9154"
               },
               "exact_use_witnesses": [
                 {
@@ -4210,7 +3852,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "a544f78100fc65d393380bc33c03a8b6849eed32fd9c5397d5cf52ce6793d619",
                   "owner": "BaseCliqueOutsidePositive",
-                  "owner_root": "dfe529b07250ae72499d4950bdcd3ba45d1d5282b50b999918bc83dce3571b93",
+                  "owner_root": "4e48f07087fd9224c915750c005d5a033a841e4861177e160aa6a07d6b0fe947",
                   "reached_declaration": "BaseCliqueOutsidePositive",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4220,7 +3862,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "531af7374a5db3fc7bf32baa04de8e649c0f1d460bda0045b43dcbc8fddaab9b",
                   "owner": "BaseCliqueSize",
-                  "owner_root": "b2faea98c11bfedec5538898456864bd328888888d5ff349d4321365b7cfaa36",
+                  "owner_root": "95bfb6f3d050cf14ca2cc3fea960e0515f171d3962547091753616ce5d17b4a3",
                   "reached_declaration": "BaseCliqueSize",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4230,7 +3872,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "26a0fd3acd4633dad39a5a98ce3e5f6f26ef8ef2dd7326bbb4baa1f13702ca74",
                   "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "2be33f4486005b7a98e6d3102939a0264f0938b3e08f8f01da5f04d806f32e4c",
+                  "owner_root": "529dae05649c828f8868bebc78f87b9accb05e75d8e54b1cf9b026ebcb7c2f6e",
                   "reached_declaration": "BaseCliqueStructuralBounds",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4240,7 +3882,7 @@
                   "declaration_kind": "definition",
                   "membership_witness": "49166d01b322a7ff7d1e02e99082121fa5d9cdd5cc22dfc8d4e629790153b02a",
                   "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "2be33f4486005b7a98e6d3102939a0264f0938b3e08f8f01da5f04d806f32e4c",
+                  "owner_root": "529dae05649c828f8868bebc78f87b9accb05e75d8e54b1cf9b026ebcb7c2f6e",
                   "reached_declaration": "BaseCliqueStructuralBounds.match_1",
                   "semantics": "semantic_definition_use",
                   "visibility": "exported"
@@ -4250,7 +3892,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "9aa9ee5ce66e4f20f669f908e7c95c7dc627eb523aa1a92913176b79ab09e30f",
                   "owner": "BaseCliqueThroughVertex",
-                  "owner_root": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                  "owner_root": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                   "reached_declaration": "BaseCliqueThroughVertex",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4300,7 +3942,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "f2e5c9ff0d6092e28f36e9dfe1deb6d498a64f00a23a706f900d45f85619693d",
                   "owner": "LostColorAverage",
-                  "owner_root": "cd455b7d53f15f6825c5967ea7ee8b5b065fddc15997ab5763e7f87147657a75",
+                  "owner_root": "785b8b61e2fd04719c4bdc4083de9790480af1a49bf0791748b27896bdb7d68e",
                   "reached_declaration": "LostColorAverage",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4320,7 +3962,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "dda7b46627adcd2ab6fa28df289ceb0ae6948150073c198564bd73e279380c43",
                   "owner": "MinimumDegreeThree",
-                  "owner_root": "a230195a729542511fcefc371e95c3060cfcb0bd241245607b19dce26e8d26c9",
+                  "owner_root": "6a769513aca1bd451e2528bf98c901dd5c63c22804c032f16a6b225dfe341f72",
                   "reached_declaration": "MinimumDegreeThree",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4330,7 +3972,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "702546ceb8d2f2e572b349bb66da8b40f554e390718b54b582f1ac092664b8d6",
                   "owner": "NoSimplicialVertex",
-                  "owner_root": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40",
+                  "owner_root": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b",
                   "reached_declaration": "NoSimplicialVertex",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -4350,14 +3992,14 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "4a7b080d1802db45421448e2b4ddbfa7eb296f0c4fe215b4c3c36f339da36362",
                   "owner": "TightBrooksCounterexample",
-                  "owner_root": "9c5db503ee06bcae01cebbd89264769f5c3dbc63170907f437a0e841f9cb2bc7",
+                  "owner_root": "68969b3e47078ffaa8a78de4b583bb688ff0078f42f867f7c3bc88e7bd2a9154",
                   "reached_declaration": "TightBrooksCounterexample",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 }
               ],
               "local_module_root": "bae3a6c86129dca819e587f711a0913ad1167be4219ff6c57b551eb49d6b0184",
-              "logic_root": "fb95bc7a4997b2f76a7ba3925c2baa1fcfb2808417d565a6021feef399ea7586",
+              "logic_root": "def9cb080f40f2912c9d915474da2c65b1a17bc1d360288f17499c6523d7692f",
               "module_name": "Tablet.LocalFractionalBrooks",
               "module_owner": false,
               "node": "LocalFractionalBrooks",
@@ -4803,7 +4445,7 @@
         [
           "LocalIndependenceBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "ccdebb12331bc9b9df8c2e34b38532a2716cf2cb5caed5ba22ea08be80135618",
             "active_statement_hash": "6271132c69eb0a3542fcae6053b6be633e5c0451a11b39091c5c9f51c7b5d646",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -4836,8 +4478,8 @@
               ],
               "artifact_bundle_root": "26362a467dd3548d83711ec78dddec2660154f5958b7b958c1f3030606e74b79",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "1f9ee5f8152964e091dd8c94b0ad2d3d1ef0ff2de48784e7a475ac4d84248c4a",
-              "certified_node_root": "9599ee6dcc3a87f017e11458a463eabd26d372cbd1d90144e9b80bc207b6bc09",
+              "build_root": "108c849ac0ab7f4966341f9b4579b636cae2b84d89da570bb2a2ce3ae29abb3f",
+              "certified_node_root": "ee9bc5c7e0032fba7200068d78432c2c303fcd5f4558a273c841833872d13a68",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -4849,7 +4491,7 @@
                 "ColoringIndependentBound": "9fda959afc1d97c334b13d904eabb1dde0a5c47a4dbe151b42a9d0e8e1298d57",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LocalFractionalBrooks": "0c0347ddc3d0e4256117a4768287869c1c60b7277c1bdaa492c0b214fb16cf4b"
+                "LocalFractionalBrooks": "75b240f735484740c4439ba1f3b9e36b2f9d191e8de5b2228777a45be6b6a3d1"
               },
               "exact_use_witnesses": [
                 {
@@ -4897,14 +4539,14 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "4995e093e3ab07a235aaab80580f31e8f0ac6ad88bebe4da7b3d90db04121130",
                   "owner": "LocalFractionalBrooks",
-                  "owner_root": "0c0347ddc3d0e4256117a4768287869c1c60b7277c1bdaa492c0b214fb16cf4b",
+                  "owner_root": "75b240f735484740c4439ba1f3b9e36b2f9d191e8de5b2228777a45be6b6a3d1",
                   "reached_declaration": "LocalFractionalBrooks",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 }
               ],
               "local_module_root": "487b5cf8640726591001c57df0814d25b53aa8eb5f1fc39292546ac303b27e91",
-              "logic_root": "7d609f3b1e744d2d7bcb603b7c94fdcfe6f5cbec8aa15232fb105fbe4cf15a29",
+              "logic_root": "f4af3b6218fec825a2a7e6e0fe1bb2b4b97ec8413c96207194384a3a96d8707f",
               "module_name": "Tablet.LocalIndependenceBrooks",
               "module_owner": false,
               "node": "LocalIndependenceBrooks",
@@ -5051,7 +4693,7 @@
         [
           "LostColorAverage",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "39a2138ae8c6de977f84a832afeaa675961436c532d3cd3949fec5739ddcbe72",
             "active_statement_hash": "52f4db17787d98203f459cfaa74e734d0cc74ef702a6bf79242ff5bc6ad326a7",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -5085,8 +4727,8 @@
               ],
               "artifact_bundle_root": "c730245690608b5f224c36bc9d56ba1feea5981eee12c153af365a2435d097e1",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "b43904535f74c9a7ddd9ff4aaee7d5d63d1b682bdd0fdee3c7df92e4749c3970",
-              "certified_node_root": "cd455b7d53f15f6825c5967ea7ee8b5b065fddc15997ab5763e7f87147657a75",
+              "build_root": "a2b857167a4030c54fc014dc0fe28c58e19ac592914c31d8d8472c55f216fb97",
+              "certified_node_root": "785b8b61e2fd04719c4bdc4083de9790480af1a49bf0791748b27896bdb7d68e",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -5102,11 +4744,11 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueOvercoloring": "3272466a2a375ad4e00c3d894550822aa8899c42504ae3d2bdf9528d6a1d0560",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueOvercoloring": "69fe2539169c8013ab3924e3ae6bf8999c96326078bf948999c5414d22666f4b",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "ExistsOptimizedReduction": "0b89f7e2da04103c2b5d6222286099b8a0cb1dbaf87e9cbfc149ccfb6a7a5282",
-                "LostPalettesDisjoint": "d111c5b1d4615c02668c2d388ae88eca87c35df2925f01d2201e5c62a8091c52",
+                "LostPalettesDisjoint": "4b8016b7222ba4917807cf1feaa9f5dfefc715647f053dc3c8adf742f305a7c0",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
               "exact_use_witnesses": [
@@ -5152,7 +4794,7 @@
                 }
               ],
               "local_module_root": "2dbfd9ec607702c8b21003ef5bb760cd21b045c3113847c4326b5f9202f26f9a",
-              "logic_root": "c82684eb72dd8c847180a2140cc3a9620720a68497ba2df0dd73d650a7f2dcb1",
+              "logic_root": "72c5c2fb4d167850511a34c115e6fb0971c48a390749e1f5800619e3cfd06678",
               "module_name": "Tablet.LostColorAverage",
               "module_owner": false,
               "node": "LostColorAverage",
@@ -5304,7 +4946,7 @@
         [
           "LostPaletteSpecial",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "56c0e0224328d7a7b1d957441a2d10c7c05c43d41c712ab4f57954eb481a357a",
             "active_statement_hash": "c95137cb30e1b6395a22b13882d85b662196d9f953001f5fc24e6b14a9fc0d14",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -5340,8 +4982,8 @@
               ],
               "artifact_bundle_root": "52bc86e274cc147a515e2ab5073ccbcbf7bffad45a5e16b98ffe584a60d18f57",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "3672a6423888ba4bb6652ed930cf84d03aa7ce2e4a11d2b92d0ab6d91af618f3",
-              "certified_node_root": "3cee26342ebcca32ee48cdd50ceca47eb4b1546a6b17270ad3f858a377913eea",
+              "build_root": "7b4f25d8e8c11e4b061de944f07bcecd62c4bfeb55445913be892592f8683204",
+              "certified_node_root": "6214cb7dcd8258cc703942e28ab154821098df08430d61953fee96367173778d",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -5356,7 +4998,7 @@
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "OptimizedReduction": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
                 "SpecialPalette": "e8724e14055f885fec6783c242bf4177e7177d4ad675f403bdfa9226cf27ccb2",
-                "SwitchablePalettePositive": "0388fc8f855622139ccf05475eb4313ba10a87f4d6fde8526ca2f4b7528f77f0"
+                "SwitchablePalettePositive": "da9ae43b305dfd90cd9689d5ec7bd6e9874d6de35b73db8b51b7c6f601904335"
               },
               "exact_use_witnesses": [
                 {
@@ -5431,7 +5073,7 @@
                 }
               ],
               "local_module_root": "ff6c29f136f9c3e84bac307130a9fb728f34bf328e1337333b9db237930fa2c6",
-              "logic_root": "15d45dbc516292b652fb6966a4c95eec790839a36cdd5dab25a193ac1896cbb9",
+              "logic_root": "586ca7d7ceb2052fe53805c4eb249c38e8c812e6480b94acaae5c08cffa25c19",
               "module_name": "Tablet.LostPaletteSpecial",
               "module_owner": false,
               "node": "LostPaletteSpecial",
@@ -5603,7 +5245,7 @@
         [
           "LostPalettesDisjoint",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "1a6613b450a9dc58e4dc2a5f311804f1e90d0e9d9c5a514adbab09cb011e968a",
             "active_statement_hash": "9dfca5c7ecf5883326a1b169e51cf061f63fa5a73770b66872bcff94479d6bc5",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -5638,8 +5280,8 @@
               ],
               "artifact_bundle_root": "ca86c945bfa7719e90378581c15480584316e1fa8eb2cee247150d6f66c4f1bc",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "2962155215e0ce9716dbd0052d5e580b459422ec791aabe09cd43cc6663625ef",
-              "certified_node_root": "d111c5b1d4615c02668c2d388ae88eca87c35df2925f01d2201e5c62a8091c52",
+              "build_root": "1d7db8707d82c4920c83c205441b7e6f6cf1c07983fac5de764bf3975605fe74",
+              "certified_node_root": "4b8016b7222ba4917807cf1feaa9f5dfefc715647f053dc3c8adf742f305a7c0",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -5651,7 +5293,7 @@
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LostPaletteSpecial": "3cee26342ebcca32ee48cdd50ceca47eb4b1546a6b17270ad3f858a377913eea",
+                "LostPaletteSpecial": "6214cb7dcd8258cc703942e28ab154821098df08430d61953fee96367173778d",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "OptimizedReduction": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833"
               },
@@ -5718,7 +5360,7 @@
                 }
               ],
               "local_module_root": "1dcb0f0d6118afad2af620cfa4907bade0ab546fdccba9a0449973c0b4b70084",
-              "logic_root": "bad69d670ad63a0b2f02018ff66619432703ddbe2e0cf825106bd425db374d04",
+              "logic_root": "5156035e15cee546d45919344e3938ad9ed303ac60ee8370d62cd0a58f695b2e",
               "module_name": "Tablet.LostPalettesDisjoint",
               "module_owner": false,
               "node": "LostPalettesDisjoint",
@@ -5875,7 +5517,7 @@
         [
           "MinimumDegreeThree",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
             "active_statement_hash": "47532e6312afa73bed3db3a8fa3721659489f3e6c6eab9197a355634fe7a5d89",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -5907,8 +5549,8 @@
               ],
               "artifact_bundle_root": "fa21b5461321a5ccb98faaaac31b84abc4db8f8aa2354690a99c253b7504466b",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "61036b3e52c9807a5bcd4d1aa1c71d5da0a68ce0626a66216ed5f33198edc1f7",
-              "certified_node_root": "a230195a729542511fcefc371e95c3060cfcb0bd241245607b19dce26e8d26c9",
+              "build_root": "4e40608324b2f3539171ef89b9b2a005ebf9b89fcef1246f9ef721dd4812620b",
+              "certified_node_root": "6a769513aca1bd451e2528bf98c901dd5c63c22804c032f16a6b225dfe341f72",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -5917,7 +5559,7 @@
               ],
               "declaration_manifest_root": "263e7c9fdae135c783e1cbc0aa78a6841310f1a4835d3071f1da96c4ecc4ef94",
               "dependency_certificate_roots": {
-                "DegreeTwoInTurtle": "53d9164ab31492cc2f45f1eec5152e2b62f240cd935514a47e7b4bf5e4884010",
+                "DegreeTwoInTurtle": "e7f51999d74580b2691bb1425f0516c168fb46d18ae694923781780aef23e20d",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
@@ -5944,7 +5586,7 @@
                 }
               ],
               "local_module_root": "805072df19ebc55c57fb619edb98154e4303e53c8309a4da4ba5675cf9a23016",
-              "logic_root": "1c9f6ec0859cf91f9b49f3b06680212200b567645907d030c74d31028b1032dd",
+              "logic_root": "712468ef7bda9d970f328cbe6a1bafaec59fe6cf88bc89c110f208b45da85639",
               "module_name": "Tablet.MinimumDegreeThree",
               "module_owner": false,
               "node": "MinimumDegreeThree",
@@ -6050,7 +5692,7 @@
         [
           "MinimumNeighborCount",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "92ab79b643df13787b0f5f5a5ece4234fe741351c1a6e76ce8981bb19fb19ef7",
             "active_statement_hash": "579015eed7c23139057cf71c2d96327cd7855f3b8727202c68038dbde70a78ab",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -6082,8 +5724,8 @@
               ],
               "artifact_bundle_root": "7c76792405c99d877866c29dea441466f754c16ab81e20bf0b9a09bc6c2eb81d",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "5a6ddc07c4764ae1059f43551973952ea7db544bb1909dcf7ba8e9ea3abbb0d7",
-              "certified_node_root": "23a759f314b00c3491263202fd4d8eb4c256ce8c320b1e76864d386203cd56e9",
+              "build_root": "91a15085b195fc98c1021fd728871d63da361fdc64e69ca2403dfa1a24b424f7",
+              "certified_node_root": "e750101509e80040d00579284f4e374021fe78d43c6375be7a745612260aa1a6",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -6092,7 +5734,7 @@
               ],
               "declaration_manifest_root": "d6d5ed6dd4f03ffaf78c1a60b9c61d19fd266d2b316ce7cac5cc44878d9a0b88",
               "dependency_certificate_roots": {
-                "ClosedNeighborhoodDemand": "8fe8a896f90d76acb475f1bcbfc3b9653168bfdd1f8d759473193817b6435a9d",
+                "ClosedNeighborhoodDemand": "44913f2789eae18a2006dcfaaf500f0e2cd001d9fa2ccb4c2f93c5ab8adffd2e",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
@@ -6119,7 +5761,7 @@
                 }
               ],
               "local_module_root": "d464d5856f45cf4a0ba1a3942314663dc72f1f5c200fdb6eb4873e3b416844c9",
-              "logic_root": "eba4cd1341ee36cecaa0e32b51224712498dca5bdf60807eb9b1f684cf673dc7",
+              "logic_root": "6867221c25796cf4550ad76cc46f05851120f4476551e37473b70edc4cf374c5",
               "module_name": "Tablet.MinimumNeighborCount",
               "module_owner": false,
               "node": "MinimumNeighborCount",
@@ -6225,7 +5867,7 @@
         [
           "MinimumNeighborDegree",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "74f7c29cd4387f6bb32969c6d5f642fedae2e5b22ba1720da6a4183e65075be3",
             "active_statement_hash": "a848da6f65c33e0f70664bc8deb7c88f22e15021e009f934a3c006c3966a4d9f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -6257,8 +5899,8 @@
               ],
               "artifact_bundle_root": "7c285a719b07ae4e33f8cddefd543ac324fb02b9bd827f38d10e4a1f268d7c30",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "82a6d941e7517021413392af158c66fb995ed47e2728ec0f9ec7c4c2b06ef7c4",
-              "certified_node_root": "e4a20d44e0c1aa4ef3a9fcb6129abf9b43855471b729de3b367a1d475aa0a377",
+              "build_root": "4dfd1017d4aa1a677ad292681b844e90b3b11861f322cba1fd48438347349d83",
+              "certified_node_root": "0f598905e4111e1ed421b077119e54ada038dc9b765feb840f40124a7393e83a",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -6267,7 +5909,7 @@
               ],
               "declaration_manifest_root": "d28b5fde901a78960fdc0cbab07d617fae980701ab03e34591137901e3872891",
               "dependency_certificate_roots": {
-                "ClosedNeighborhoodDemand": "8fe8a896f90d76acb475f1bcbfc3b9653168bfdd1f8d759473193817b6435a9d",
+                "ClosedNeighborhoodDemand": "44913f2789eae18a2006dcfaaf500f0e2cd001d9fa2ccb4c2f93c5ab8adffd2e",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "OverweightSetDegreeBound": "f68f225002dd16457424b2a38b087db30cfb530b2b84095d41d052503ce4e9c1"
@@ -6295,7 +5937,7 @@
                 }
               ],
               "local_module_root": "568748d07bf48fd9ec04d99de1d0aba26d4e3d29593ae02647fcb1002592e407",
-              "logic_root": "196b3196ffeaa4742698a9dc3153d873d9e44d327c0a00ddac7a19c22e82961d",
+              "logic_root": "a44b4dc1db89d0cd063dad9af9c344e2cf9f0e94857f9bb33b5ec07dc7dbf580",
               "module_name": "Tablet.MinimumNeighborDegree",
               "module_owner": false,
               "node": "MinimumNeighborDegree",
@@ -6402,7 +6044,7 @@
         [
           "NoSimplicialVertex",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "5afb16c002aac3dda4b90a8b46df404fa3cad6adb4f9a037315c381507c91f3d",
             "active_statement_hash": "52d395c35e88f679e495c1088fee0ce4e0c82bb16e4dd82309080634c739d32f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -6434,8 +6076,8 @@
               ],
               "artifact_bundle_root": "2df5e36c631e4ab412f91da158fa7e4cb2c0e199fdaf7e352613b75bdba56310",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "081b1b41758770222113176c4039e4c8003e74cac216aa6c70ee03352123c57b",
-              "certified_node_root": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40",
+              "build_root": "9a466c446ff0e20253b57c08c29525b3400e53ae59e9cc43eccbc0e30328786b",
+              "certified_node_root": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -6444,7 +6086,7 @@
               ],
               "declaration_manifest_root": "8b842fafb65da0dea61da4c49c724d8628625ae26d1590351b18db3680d87059",
               "dependency_certificate_roots": {
-                "ClosedNeighborhoodDemand": "8fe8a896f90d76acb475f1bcbfc3b9653168bfdd1f8d759473193817b6435a9d",
+                "ClosedNeighborhoodDemand": "44913f2789eae18a2006dcfaaf500f0e2cd001d9fa2ccb4c2f93c5ab8adffd2e",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
@@ -6471,7 +6113,7 @@
                 }
               ],
               "local_module_root": "9ae0eba970229c4bdd494d3095ffc2cbf313178c0055f176a61a4a8a5bf3d283",
-              "logic_root": "50f3e6f9fb1711eaddbc97506e5a9aed54c2665b04962adc9c52874878bd139d",
+              "logic_root": "2b864380438b85451397b7984b7e7253af0af7268ea6583051231eb7a3ac0411",
               "module_name": "Tablet.NoSimplicialVertex",
               "module_owner": false,
               "node": "NoSimplicialVertex",
@@ -6577,7 +6219,7 @@
         [
           "SecondCycleEndpointList",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "b534ff3f67f575b2c4fd54b2c52fce420f462d015855fc006aa8abc4b0bf5d21",
             "active_statement_hash": "f8ce89ce71b68fd929555885a3fb894d79471a291ebf2fa4ac96d3ee5bd64588",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -6614,8 +6256,8 @@
               ],
               "artifact_bundle_root": "1f1fe08d719abedac078ce74a58affda181e060583989bddbd315f902fd29805",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "500e8bbabcb782f4732b9708b4d0703a7c3288e6b0bbbbb7f3c1ebf616d00745",
-              "certified_node_root": "a08f237abe5650a4873514bec819065b8539ac19c5bd8ddd4827695bfb9492dc",
+              "build_root": "9c4d5e72168ba8813f5e80c22cc1b599d15ae79521a079cde899d292a9d9bb3b",
+              "certified_node_root": "ff26735558da2bfc289cc25f96954b577fbcbb71f3eeb4bd2d7d011b582d348e",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -6628,7 +6270,7 @@
                 "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "EssentialCycleBounds": "a4b46b62a3d59e32846f91768df63f0273f95f942b64daee4d148cf8056a0bea",
+                "EssentialCycleBounds": "4fcf433c78441d7bd3d8d563f7f3472ee57eabe1a5bc87fea2d092d9ed19a510",
                 "EssentialCycleRestriction": "98f0fe05bfd52e3a01455431c66f8ca4c11eb75d52431b5e0e4324f7c804f578",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
@@ -6718,7 +6360,7 @@
                 }
               ],
               "local_module_root": "605c5d056faae50443a743916606c8d8372812c79493e0257c4804b9e855735b",
-              "logic_root": "0b764ac6558381ad48cfb544aa15392755ba00b17a7849c9b1cce6854773e29b",
+              "logic_root": "b06d3d655f925690b222182637643bf2613d0f82359067acab01bba34dfe2b4a",
               "module_name": "Tablet.SecondCycleEndpointList",
               "module_owner": false,
               "node": "SecondCycleEndpointList",
@@ -6904,7 +6546,7 @@
         [
           "SinkCliqueOverlap",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "3b8998ab7c7dcdc0bbec9c0d7cbece1c02981bbae179b31f19d3d93c97f1f977",
             "active_statement_hash": "55280221aaec801f90bcfb16f8db0625758e0bf6acf6dc4c7204c7f9e48d08ce",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -6938,8 +6580,8 @@
               ],
               "artifact_bundle_root": "d39e1c4bb349cec6ea5f8a54912557a263753e486aa7b5b69279d83fc9853ad8",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "e1853426a9147f59c2bda0fc593c95f646baec178065e5ee17a43da207d6b963",
-              "certified_node_root": "6f23107dda034580be8d52c2d3a48facf2a7dfd5f1b473a2687d40e9fe150ca2",
+              "build_root": "d66626a6ba058e3386854910d5b117308de193ca8503d12631b7e996ce9bae8d",
+              "certified_node_root": "98800f035c2014b04da18a4684dae212ec88f97f71bcd8adde38cb3238b29f15",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -6953,7 +6595,7 @@
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MeasurableHall": "88e2634184d726f124b367b90258b83aa49a2cc72107faad59016c28f4a1e36d",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "NoSimplicialVertex": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40",
+                "NoSimplicialVertex": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b",
                 "SinkCliqueArithmetic": "d86acd3c50170d17af2cbf3e8357e0aaa21f3a17373d10f830f64ff77c6ce589"
               },
               "exact_use_witnesses": [
@@ -7009,7 +6651,7 @@
                 }
               ],
               "local_module_root": "d23769895ddc2fd68fda3c3a346cb31e8771fe00715c96e1b0253f84f01cb438",
-              "logic_root": "d1e3dac721e85e9c8af96f690d74645771cf19c5eb0422ccc7d138a234b83975",
+              "logic_root": "5e13e2295bb4f5f00e1c8cec10364cd9aae234046fda10dced8f2529bc080101",
               "module_name": "Tablet.SinkCliqueOverlap",
               "module_owner": false,
               "node": "SinkCliqueOverlap",
@@ -7155,7 +6797,7 @@
         [
           "SwitchablePalettePositive",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "b67f88dfe1ecd57293329b089d675332a77f8ab34628fcb375077f20b166b9dc",
             "active_statement_hash": "4aa129b3d3696087b074b5e23c3a5e997cc3fe8beb5a7939fe6e18a4ddfd3fd0",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -7190,8 +6832,8 @@
               ],
               "artifact_bundle_root": "cee837b05a6cdfc7138a9768f7bcb4920cbced9ffbbe51fd4341d53950030985",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "c60ee51a1a335b3b43dbc91499cce091d73e5ab8f2aa7f7927b4fac53e4d1490",
-              "certified_node_root": "0388fc8f855622139ccf05475eb4313ba10a87f4d6fde8526ca2f4b7528f77f0",
+              "build_root": "053d631e7fa54fd4b46db756bf0890b7070ffd7ea257718844dff3042d12143a",
+              "certified_node_root": "da9ae43b305dfd90cd9689d5ec7bd6e9874d6de35b73db8b51b7c6f601904335",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -7201,12 +6843,12 @@
               "declaration_manifest_root": "bd7c03b5e14874412e391d47dcb0de0c9d3dabe0de5c2bd855e7921cc3dbaa74",
               "dependency_certificate_roots": {
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueListDeficit": "1fe8c0b6899765dd5dde3ca12169a53ae66da8efc03f98563d8d2855fd173910",
-                "BaseCliqueThroughVertex": "16d7a4ed43d9aa938351c31df88936118b820a36abaa21e4cc2164d6faa3aa1b",
+                "BaseCliqueListDeficit": "f08c5b81e7a0820347d6b75c4c672d800d00afd2b4495acd6ce295cf801e5b52",
+                "BaseCliqueThroughVertex": "6780426842f2eb8506e7e6cf13c689c2d1935be87b0e879752112c3d8361e1ab",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumNeighborDegree": "e4a20d44e0c1aa4ef3a9fcb6129abf9b43855471b729de3b367a1d475aa0a377",
+                "MinimumNeighborDegree": "0f598905e4111e1ed421b077119e54ada038dc9b765feb840f40124a7393e83a",
                 "SwitchablePalette": "f8dd183cfad6cf8899d28e63b01e4d8e66d661194f5f739d286b65099e0425ba"
               },
               "exact_use_witnesses": [
@@ -7272,7 +6914,7 @@
                 }
               ],
               "local_module_root": "1d9b6f66e12ae2cf6cc52264c3f460e54756a3179512fe6b9c77f2a2835ff3bf",
-              "logic_root": "d17417de1ec327cc78c22d26faf959836796859b4d3c76429a58f3afe0746ccd",
+              "logic_root": "ff06e5dcf9f753da4091bf5db65b9af19337e784ebc22c3d99e7e27b3c098c6f",
               "module_name": "Tablet.SwitchablePalettePositive",
               "module_owner": false,
               "node": "SwitchablePalettePositive",
@@ -7432,7 +7074,7 @@
         [
           "TightBrooksCounterexample",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-60",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-61",
             "active_decl_hash": "21bcfc8bdc0812d79f3ff3cddb2d2d78260a4f7054f6f8fb3c10af9f347125ab",
             "active_statement_hash": "c3ccce5dcbd109ea0868e61b6fcddbc2c97066fe2386aef1ffe07e6c8c156798",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -7464,8 +7106,8 @@
               ],
               "artifact_bundle_root": "f7970f7923f74e076094c856d8c5306921848262dff5542c240089dba5e303aa",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "43bad76614d6fcb7e76776d129187193468deee4fc5d106fd711d7ebdba0fd52",
-              "certified_node_root": "9c5db503ee06bcae01cebbd89264769f5c3dbc63170907f437a0e841f9cb2bc7",
+              "build_root": "2a707fe77f5e41a92a5e7fb1fa35a78937abe0d85ed0c4fd0e997020e978b5f4",
+              "certified_node_root": "68969b3e47078ffaa8a78de4b583bb688ff0078f42f867f7c3bc88e7bd2a9154",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -7476,7 +7118,7 @@
               "dependency_certificate_roots": {
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "NoSimplicialVertex": "1a62b59605eb5adce587f4911f0154135bddb86b432edcec8773e3f32f2b9f40"
+                "NoSimplicialVertex": "d9a3112c52bdfb9ac4084d5776702132613877287272ac6641220a321f647f8b"
               },
               "exact_use_witnesses": [
                 {
@@ -7501,7 +7143,7 @@
                 }
               ],
               "local_module_root": "98fee0e7d78491dbd8012517b059f3679f0947d473eec723978524afc40a70b7",
-              "logic_root": "9d781b6796b9c4ba5af642e5b1670dc1d4b0fabdd3b438ad8afdd06d85ba2ced",
+              "logic_root": "84370216be8a1f2a807e505041ad034de772b23e795c9b1bed52a6fc7ff0cd24",
               "module_name": "Tablet.TightBrooksCounterexample",
               "module_owner": false,
               "node": "TightBrooksCounterexample",
@@ -7613,7 +7255,7 @@
     "outcome": "Valid",
     "proof_node_updates": {},
     "protected_semantic_change_nodes": [],
-    "request_id": 148,
+    "request_id": 150,
     "snapshot": {
       "corr_current_fingerprints": {
         "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
@@ -7706,7 +7348,6 @@
         "FinishingInequality",
         "FirstCycleEndpointList",
         "GlueColoringsOnClique",
-        "InducedAdmissibleBrooksDemand",
         "LostColorAverage",
         "LostPaletteSpecial",
         "LostPalettesDisjoint",
@@ -8593,7 +8234,7 @@
     "staged_assumption_lean_statement": "",
     "staged_assumption_nl_statement": "",
     "status": "Ok",
-    "summary": "Closed AvailablePaletteMeasure by splitting the unit interval at the union of the colored neighbors' palettes and applying finite subadditivity.",
+    "summary": "Closed the Lean proof of InducedAdmissibleBrooksDemand without adding nodes or changing the statement, TeX, or imports.",
     "target_claim_updates": {},
     "transport_failure": false,
     "under_model_disproof": "",
@@ -8661,8 +8302,8 @@
     "GlueColoringsOnClique.tex": "49b65ab31de264b612df22e4fd619932b14b2e419432a7069c3d1163a4ac653e",
     "GlueFractionalColoring.lean": "5f058d2d440b8fb35afe057b412f82fb16e9b421071413bec888cd811f5879bb",
     "GlueFractionalColoring.tex": "2f5792918c789724dba3f015c133a85c6546564239893f7a052abc3f4b0fcfe1",
-    "INDEX.md": "f579e62cb4b1acd3c2296186c4d60246f4c4f7c991742d326aedd9413b028b9a",
-    "InducedAdmissibleBrooksDemand.lean": "0dae5296bcb3bd88d15130fc2f3b5272c7dd5a46b59351138ebb5a665a1608f5",
+    "INDEX.md": "f834e2fee73251eb77cb6f5ed6b2cf752f398f20078ae304fa37e89349727212",
+    "InducedAdmissibleBrooksDemand.lean": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
     "InducedAdmissibleBrooksDemand.tex": "33817af62fa09f777eeb91ccd1dd462ab9290423dfdb75cd788d19426d3450ca",
     "LocalFractionalBrooks.lean": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
     "LocalFractionalBrooks.tex": "d40b333a90e55357b705a5af80633f78894feb60500cbbd447032967c4ce0612",
@@ -8698,7 +8339,7 @@
     "PaletteCellPartition.tex": "f70673f60c6105cc433e3f66e1d64aa5151548e4a1d6398ddf9634b44e7c4b75",
     "Preamble.lean": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
     "Preamble.tex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "README.md": "0fa002d72c32714d50d1adb68a51eaa8794af963701e91c76bce86923b6108b1",
+    "README.md": "2b1bb8874f8348c75692d091bb71256cb8f18408d990a081624a09b2390460fe",
     "SecondCycleEndpointList.lean": "b534ff3f67f575b2c4fd54b2c52fce420f462d015855fc006aa8abc4b0bf5d21",
     "SecondCycleEndpointList.tex": "1ada499584f6308b5d4c83e24abfc58155b4736a571f3ad8ace84d2b70909dec",
     "SelectMinimumBrooksCounterexample.lean": "fbb9755b0ff29a2f16b6ac1ee21fd61ee553f55b4ff609bc1f2133e7c73ed30c",
@@ -8972,11 +8613,11 @@
       },
       "INDEX.md": {
         "kind": "file",
-        "sha256": "f579e62cb4b1acd3c2296186c4d60246f4c4f7c991742d326aedd9413b028b9a"
+        "sha256": "f834e2fee73251eb77cb6f5ed6b2cf752f398f20078ae304fa37e89349727212"
       },
       "InducedAdmissibleBrooksDemand.lean": {
         "kind": "file",
-        "sha256": "0dae5296bcb3bd88d15130fc2f3b5272c7dd5a46b59351138ebb5a665a1608f5"
+        "sha256": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0"
       },
       "InducedAdmissibleBrooksDemand.tex": {
         "kind": "file",
@@ -9120,7 +8761,7 @@
       },
       "README.md": {
         "kind": "file",
-        "sha256": "0fa002d72c32714d50d1adb68a51eaa8794af963701e91c76bce86923b6108b1"
+        "sha256": "2b1bb8874f8348c75692d091bb71256cb8f18408d990a081624a09b2390460fe"
       },
       "SecondCycleEndpointList.lean": {
         "kind": "file",
@@ -9233,7 +8874,7 @@
     },
     "reference": {}
   },
-  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_148_result.acceptance.json",
+  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_150_result.acceptance.json",
   "authoritative_repo_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/supervisor/repo",
   "errors": [],
   "validation_errors": [],
