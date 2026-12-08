@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 33,
+"event_count": 36,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20542,7 +20542,7 @@
 "committed": {
 "$r": "5dd6fd87b7884222"
 },
-"cycle": 6,
+"cycle": 7,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20767,9 +20767,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 6,
+"cycle": 7,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 6,
+"cycles_since_clean": 7,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -20900,7 +20900,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 6,
+"last_sound_response_cycle": 7,
 "last_stuck_math_audit_dispatched_cycle": 1,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21053,13 +21053,25 @@
 },
 "summary": "The NL proof establishes all conclusions from the cited definitions and meets the paper's detail floor."
 }
+},
+"MeasurableHall": {
+"v1": {
+"comments": "",
+"node": "MeasurableHall",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The compact allocation problem attains a maximum. From a deficient request, a reachable row with slack permits a feasible increase along a simple path. If there is no such row, the reachable indices receive exactly the mass of their list union by \\noderef{PaletteCellPartition}, contradicting the Hall bound. Successive applications of \\noderef{ExactPaletteSubset} to measurable remainders realize the allocation with literal disjointness and the requested masses."
+},
+"summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
+}
 }
 },
 "previous_substantiveness_lane_findings": {},
 "process_memory_seq": 3,
 "progress_history": {
 "last_dispatched_index": null,
-"next_index": 6,
+"next_index": 7,
 "snapshots": [
 {
 "present": [
@@ -21231,6 +21243,49 @@
 "Turtle"
 ],
 "snapshot_index": 5
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SkewTurtle",
+"SpecialPalette",
+"SwitchablePalette",
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 6
 }
 ]
 },
@@ -21239,11 +21294,10 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 28,
+"request_seq": 30,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
+"reviewer_comments": "Keep the approved MeasurableHall verdict and let the held TightBrooksCounterexample be assessed next. The proof applies non-simpliciality before normalizing demands: each clique through v is a proper subset of its closed neighborhood, so its size is at most the degree of v. The smaller-order quantification is preserved on the same graph. This is an internal proof step, not a restriction on either public target. Leave other Unknown obligations to ordinary verification.",
 "reviewer_requested_sound_verifier_nodes": [
-"MeasurableHall",
 {
 "$s": "98afb9eda73c5d54"
 }
@@ -21253,6 +21307,9 @@
 "sound_approved_fingerprints": {
 "BaseCliqueIncidences": {
 "$s": "8911b5aabe0fa84a"
+},
+"MeasurableHall": {
+"$s": "6cb8f3564cc0bac2"
 }
 },
 "sound_assessment_schema_version": 1,
@@ -21260,6 +21317,17 @@
 "BaseCliqueIncidences": {
 "fingerprints": {
 "$r": "73984ea313cbd5bd"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"MeasurableHall": {
+"fingerprints": {
+"$r": "d76af8077dba7b62"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -21632,7 +21700,8 @@
 }
 },
 "sound_status": {
-"BaseCliqueIncidences": "Pass"
+"BaseCliqueIncidences": "Pass",
+"MeasurableHall": "Pass"
 },
 "stage": "Start",
 "stuck_math_audit": {

@@ -1,13 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The statement lanes are clear and BaseCliqueIncidences passed Sound. The held TightBrooksCounterexample proof is still Unknown, not failed, and the contract permits Sound dispatch without a worker. Continue with verification only.",
-    "comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
+    "reason": "MeasurableHall passed Sound in request 29. The held TightBrooksCounterexample is still unverified but dispatchable, with no failed verdict or independently identified proof gap. Request its Sound verification alone, without worker work or a reset.",
+    "comments": "Keep the approved MeasurableHall verdict and let the held TightBrooksCounterexample be assessed next. The proof applies non-simpliciality before normalizing demands: each clique through v is a proper subset of its closed neighborhood, so its size is at most the degree of v. The smaller-order quantification is preserved on the same graph. This is an internal proof step, not a restriction on either public target. Leave other Unknown obligations to ordinary verification.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "TightBrooksCounterexample",
-      "MeasurableHall"
+      "TightBrooksCounterexample"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -18,33 +17,22 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 221,
-        "end_line": 228,
-        "reason": "Fractional Hall supplies the list selection used by both branches"
-      },
-      {
         "start_line": 246,
         "end_line": 259,
-        "reason": "The held proof replaces demands only after excluding simplicial vertices"
+        "reason": "The non-simpliciality argument and admissible tight-demand replacement in the held proof"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Section 3.2 obtains degree at least the clique size for each vertex in a nonempty clique before increasing demands. Its new clique bound is strict and the graph order does not change. Section 3.1 provides the separate measurable Hall selection result. Both current proofs should be assessed as written rather than changed in response to an Unknown status."
+      "basis_summary": "Section 3.2 rules out simplicial vertices before replacing the demands by reciprocal degree-plus-one-half. The resulting clique inequality preserves admissibility, and the original lower demands could be met by any coloring meeting the tighter ones. There is no reason to restate the targets or edit the proof before Sound evaluates it."
     },
     "stuck_math_audit": {
-      "notes": "The advisory Lean probe independently checks the clique-sum inequality once each degree bounds clique size, and checks that the raw tight demand at degree zero exceeds one. The proof's no-simplicial-vertex hypothesis supplies the necessary restriction. This is an arithmetic diagnostic, not a Sound verdict or a closure of the held theorem.",
+      "notes": "A local advisory Lean probe proves the graph step from clique membership and non-simpliciality, independently of any open tablet theorem. Strict inclusion in the closed neighborhood gives the required degree bound by counting. This is diagnostic only; no open node is declared closed.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-6-request-28/probe.lean",
-        "diagnostic": "The finite rational sum comparison and the isolated-vertex boundary case passed local advisory scratch checking."
+        "probe_path": ".trellis/stuck-math-audit/cycle-7-request-30/probe.lean",
+        "diagnostic": "The finite-graph degree check passes in advisory scratch mode."
       }
-    },
-    "dismissed_tasks": [
-      {
-        "id": "lost-color-average",
-        "reason": "The planned Hall deficit, switchable mass, two exchange steps, and strict average at the actual degrees are present as paired nodes in the target cone. The recent repair also supplies the dominator degree step separately. The construction task is complete; ordinary proof verification still applies."
-      }
-    ]
+    }
   },
   "response": {
     "allow_new_obligations": true,
@@ -55,19 +43,14 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Request Sound on the held normalization proof and retain the request for MeasurableHall, whose revised proof has not yet been assessed. Do not assign any blocker to a worker or reset evidence. In TightBrooksCounterexample the no-simplicial-vertex step makes the tight demands admissible: a vertex of a nonempty clique has an extra neighbor if its closed neighborhood is not that clique, and otherwise it would be simplicial. The smaller-order clause is independent of the demand on the current graph. Keep public demands arbitrary and the tight normalization internal. Request 25 cleared the prior substantiveness failure; request 27 cleared the incidence proof. The remaining Unknown obligations stay live until assessed.",
+    "comments": "Keep the approved MeasurableHall verdict and let the held TightBrooksCounterexample be assessed next. The proof applies non-simpliciality before normalizing demands: each clique through v is a proper subset of its closed neighborhood, so its size is at most the degree of v. The smaller-order quantification is preserved on the same graph. This is an internal proof step, not a restriction on either public target. Leave other Unknown obligations to ordinary verification.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 6,
+    "cycle": 7,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
-    "dismissed_tasks": [
-      {
-        "id": "lost-color-average",
-        "reason": "The planned Hall deficit, switchable mass, two exchange steps, and strict average at the actual degrees are present as paired nodes in the target cone. The recent repair also supplies the dominator degree step separately. The construction task is complete; ordinary proof verification still applies."
-      }
-    ],
+    "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
@@ -77,25 +60,19 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 228,
-        "reason": "Fractional Hall supplies the list selection used by both branches",
-        "start_line": 221
-      },
-      {
         "end_line": 259,
-        "reason": "The held proof replaces demands only after excluding simplicial vertices",
+        "reason": "The non-simpliciality argument and admissible tight-demand replacement in the held proof",
         "start_line": 246
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Section 3.2 obtains degree at least the clique size for each vertex in a nonempty clique before increasing demands. Its new clique bound is strict and the graph order does not change. Section 3.1 provides the separate measurable Hall selection result. Both current proofs should be assessed as written rather than changed in response to an Unknown status.",
+      "basis_summary": "Section 3.2 rules out simplicial vertices before replacing the demands by reciprocal degree-plus-one-half. The resulting clique inequality preserves admissibility, and the original lower demands could be met by any coloring meeting the tighter ones. There is no reason to restate the targets or edit the proof before Sound evaluates it.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The statement lanes are clear and BaseCliqueIncidences passed Sound. The held TightBrooksCounterexample proof is still Unknown, not failed, and the contract permits Sound dispatch without a worker. Continue with verification only.",
-    "request_id": 28,
+    "reason": "MeasurableHall passed Sound in request 29. The held TightBrooksCounterexample is still unverified but dispatchable, with no failed verdict or independently identified proof gap. Request its Sound verification alone, without worker work or a reset.",
+    "request_id": 30,
     "request_sound_verifier_nodes": [
-      "MeasurableHall",
       "TightBrooksCounterexample"
     ],
     "reset": "None",
@@ -103,14 +80,14 @@
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The advisory Lean probe independently checks the clique-sum inequality once each degree bounds clique size, and checks that the raw tight demand at degree zero exceeds one. The proof's no-simplicial-vertex hypothesis supplies the necessary restriction. This is an arithmetic diagnostic, not a Sound verdict or a closure of the held theorem.",
+      "notes": "A local advisory Lean probe proves the graph step from clique membership and non-simpliciality, independently of any open tablet theorem. Strict inclusion in the closed neighborhood gives the required degree bound by counting. This is diagnostic only; no open node is declared closed.",
       "reviewer_lean_product": {
-        "diagnostic": "The finite rational sum comparison and the isolated-vertex boundary case passed local advisory scratch checking.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-6-request-28/probe.lean"
+        "diagnostic": "The finite-graph degree check passes in advisory scratch mode.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-7-request-30/probe.lean"
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_28_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_30_decision.context.json"
 }
