@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ExistsOptimizedReduction is closed, and RealizeReductionMasses proves the distinct realization of arbitrary feasible arrays without asserting optimality. BaseCliqueOvercoloring is ready and supplies the exact input coloring for the lost-color argument.",
-    "comments": "Close the Lean proof body of BaseCliqueOvercoloring. For the finite supremum defining the clique-size term, use the singleton clique for the lower bound one, and any clique containing u for the pointwise lower bound by its cardinality. This gives the demand range and, together with the degree term, admissibility on the induced complement H. Exclude a vertex of the nonempty K to prove strict decrease of Fintype.card; apply h.smaller and then TrimFractionalColoring. For the two reciprocal lower bounds, any clique through u in H lies in its closed neighborhood, giving size <= degree_H(u)+1. Map each such clique along Subtype.val to G, preserving size. Its containment in the corresponding closed neighborhood of G is strict by NoSimplicialVertex, giving size <= degree_G(u); combine this with the induced degree comparison. Use the original pair's admissibility on G for the final comparison with f, without assuming f is tight. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "reason": "BaseCliqueOvercoloring closed directly without new obligations. Advance the coarse anchor to BaseCliqueIncidences, the last open prerequisite of LostColorAverage.",
+    "comments": "Close BaseCliqueIncidences against its existing definitions. For each v in K, partition its neighbor finset into K.erase v, A, and the adjacent vertices of U. Take cardinalities and use the base-clique degree equation to get delta + 1 = |K| + |A| + |N(v) intersect U| before handling Nat subtraction. For each u in U, use its neighbor and nonneighbor witnesses in K to bound the count. Then double-count incidences by rewriting filtered cardinalities as adjacency-indicator sums, commuting the two finite sums, and using adjacency symmetry. This also handles ell = 0; no positivity assumption or new open helper is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueOvercoloring",
-    "next_active_coarse": "BaseCliqueOvercoloring",
+    "next_active": "BaseCliqueIncidences",
+    "next_active_coarse": "BaseCliqueIncidences",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 819,
-        "end_line": 831,
-        "reason": "The paper defines the overcoloring demands, obtains an overcoloring by minimality, and compares them with the original demands."
+        "start_line": 137,
+        "end_line": 142,
+        "reason": "Definitions of the outside vertex classes and the uniform neighbor count ell."
+      },
+      {
+        "start_line": 178,
+        "end_line": 178,
+        "reason": "The pointwise incidence bounds and double count used in the average."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The overcoloring demand is the reciprocal of a maximum of a local clique-size term and an induced-degree term. Show admissibility before coloring the smaller graph, and keep the induced and ambient degree comparisons separate. The exact overcoloring is then available for the already formalized optimization step."
+      "basis_summary": "The paper defines ell from the degree partition and counts K-U incidences as ell times the clique size. The node isolates these facts without the later lower bound on ell."
     }
   },
   "response": {
@@ -35,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of BaseCliqueOvercoloring. For the finite supremum defining the clique-size term, use the singleton clique for the lower bound one, and any clique containing u for the pointwise lower bound by its cardinality. This gives the demand range and, together with the degree term, admissibility on the induced complement H. Exclude a vertex of the nonempty K to prove strict decrease of Fintype.card; apply h.smaller and then TrimFractionalColoring. For the two reciprocal lower bounds, any clique through u in H lies in its closed neighborhood, giving size <= degree_H(u)+1. Map each such clique along Subtype.val to G, preserving size. Its containment in the corresponding closed neighborhood of G is strict by NoSimplicialVertex, giving size <= degree_G(u); combine this with the induced degree comparison. Use the original pair's admissibility on G for the final comparison with f, without assuming f is tight. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "comments": "Close BaseCliqueIncidences against its existing definitions. For each v in K, partition its neighbor finset into K.erase v, A, and the adjacent vertices of U. Take cardinalities and use the base-clique degree equation to get delta + 1 = |K| + |A| + |N(v) intersect U| before handling Nat subtraction. For each u in U, use its neighbor and nonneighbor witnesses in K to bound the count. Then double-count incidences by rewriting filtered cardinalities as adjacency-indicator sums, commuting the two finite sums, and using adjacency symmetry. This also handles ell = 0; no positivity assumption or new open helper is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 75,
+    "cycle": 76,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueOvercoloring",
-    "next_active_coarse": "BaseCliqueOvercoloring",
+    "next_active": "BaseCliqueIncidences",
+    "next_active_coarse": "BaseCliqueIncidences",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 831,
-        "reason": "The paper defines the overcoloring demands, obtains an overcoloring by minimality, and compares them with the original demands.",
-        "start_line": 819
+        "end_line": 142,
+        "reason": "Definitions of the outside vertex classes and the uniform neighbor count ell.",
+        "start_line": 137
+      },
+      {
+        "end_line": 178,
+        "reason": "The pointwise incidence bounds and double count used in the average.",
+        "start_line": 178
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The overcoloring demand is the reciprocal of a maximum of a local clique-size term and an induced-degree term. Show admissibility before coloring the smaller graph, and keep the induced and ambient degree comparisons separate. The exact overcoloring is then available for the already formalized optimization step.",
+      "basis_summary": "The paper defines ell from the degree partition and counts K-U incidences as ell times the clique size. The node isolates these facts without the later lower bound on ell.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ExistsOptimizedReduction is closed, and RealizeReductionMasses proves the distinct realization of arbitrary feasible arrays without asserting optimality. BaseCliqueOvercoloring is ready and supplies the exact input coloring for the lost-color argument.",
-    "request_id": 182,
+    "reason": "BaseCliqueOvercoloring closed directly without new obligations. Advance the coarse anchor to BaseCliqueIncidences, the last open prerequisite of LostColorAverage.",
+    "request_id": 184,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_182_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_184_decision.context.json"
 }

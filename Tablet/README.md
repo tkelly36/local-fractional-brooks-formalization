@@ -12,7 +12,7 @@
 | BaseCliqueListDeficit | proof | Large individual lists and a deficient union | closed |
 | BaseCliqueNeighbors | definition | Two kinds of outside neighbors, Section 2 | closed |
 | BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | open |
-| BaseCliqueOvercoloring | proof | An exact overcoloring of the complement | open |
+| BaseCliqueOvercoloring | proof | An exact overcoloring of the complement | closed |
 | BaseCliqueSize | proof | Lower bound on the base-clique size | open |
 | BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | open |
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | closed |
@@ -66,4 +66,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 40/61 closed
+**Summary:** 41/61 closed
