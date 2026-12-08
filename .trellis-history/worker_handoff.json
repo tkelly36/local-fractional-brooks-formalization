@@ -1,14 +1,11 @@
 {
   "raw": {
     "outcome": "valid",
-    "summary": "Revised only the MinimumDegreeThree proof block: choose both turtle witnesses, derive and exhaust the relevant neighborhoods, identify the second turtle in either orientation, and verify the three restored edges using the original demands. Ready for Sound review.",
-    "comments": "Soundness audit (statement clauses and their uses):\nNoSimplicialVertex: '$G$ is nonempty, its minimum degree is at least two' gives a degree-two vertex if the conclusion fails.\nDegreeTwoInTurtle: 'Each degree-two vertex lies in $V_0\\cup V_1$ for some turtle' applies to the chosen minimum-degree vertex and to $u_1$, with the tight formula in the node hypothesis unchanged.\nTurtle: 'with an essential restriction ... such that $|X|=2$, $d_G(u)=d_G(w)=4$, and each of $u,w$ has a degree-two neighbor outside $V_0\\cup V_1$' supplies the data on the chosen witnesses, not on arbitrary restrictions.\nEssentialCycleRestriction: '$V_1=\\{v\\}$, $V_4=\\{u\\}$, $w\\in V_2$, $uw\\notin E(G)$' and '$X=\\{x\\in V_2\\cup V_3\\cup V_4:d_G(x)=|V_2\\cup V_3\\cup V_4|-1\\}$' anchor the endpoints and the degree-defined subset for each turtle separately.\nDangerousCycleBlowup: 'pairwise disjoint subsets', 'each $V_i\\cup V_{i+1}$ is a clique, with indices taken modulo five', 'all vertices of $V_0\\cup V_1$ have degree $\\delta$', and '$|V_2|\\le|V_0|$' give exactly the part, degree, and edge facts used; no absence of edges between nonconsecutive parts is assumed.\nEssentialCycleBounds: '$n\\le2m$' and '$|V_0|+|V_2|\\le\\delta$' hold for each of the two chosen dangerous blowups with its own essential restriction in the same minimum counterexample.\nBaseCliqueThroughVertex: 'the set consisting of $v$ and all of its minimum-degree neighbors' is 'indeed a base clique'; choose this set for $u_1$.\nBaseCliqueSize: '$2|K|\\ge\\delta+1$' ensures at least one other member of the base clique through $u_1$.\nMinimumBrooksCounterexample: '$f$ is admissible for $G$'; 'Every finite simple graph $H$ of strictly smaller vertex count than $G$, with any demand $g$ admissible for $H$, has a fractional coloring' meeting $g$; and 'No fractional coloring ... satisfies $\\mu(\\phi(v))\\ge f(v)$ at every vertex' in $G$ itself.\nInducedAdmissibleBrooksDemand: 'If $S$ is any subset of vertices, $f|_S$ is admissible for $G[S]$' for the original admissible $f$.\nFractionalColoring: 'Lebesgue-measurable subsets of the real interval $[0,1]$' and '$\\phi(u)\\cap\\phi(v)=\\varnothing$ for every edge $uv$ of $G$' supply the edge and measurability checks for the copied palettes. No assumption on the total order of $G$ is used. The statement, Lean, imports, other nodes, and target coverage are unchanged.",
-    "target_claim_updates": {},
+    "summary": "Revised only the BaseCliqueListDeficit TeX proof to justify list containment and measurability before applying measurable Hall.",
+    "comments": "The proper-subset Hall checks and strict full-union deficit are unchanged. The proof is ready for Sound review; no work was done on the held LostPalettesDisjoint proof.\n\n| Cited node | Statement clause used |\n|---|---|\n| BaseClique | A base clique is a \"nonempty inclusion-maximal clique consisting of vertices of minimum degree.\" Hence its vertices have degree delta and each has k-1 neighbors in K. |\n| BaseCliqueThroughVertex | \"The only base clique through a minimum-degree vertex\" is the set of that vertex and \"all of its minimum-degree neighbors.\" Hence outside neighbors have degree at least delta+1. |\n| AvailablePaletteMeasure | Each list \"is Lebesgue-measurable,\" with measure at least one minus the sum of the colored-neighbor palette measures. |\n| AvailablePalette | \"The available palette at v\" is the unit interval minus the union of the palettes of its neighbors in the colored domain. Thus all the lists for K are contained in [0,1]. |\n| MeasurableHall | For measurable subsets of [0,1] with all subset inequalities satisfied, \"there are pairwise disjoint measurable sets\" inside the lists, of the requested measures. Here K is finite and the common request is positive since delta is nonnegative. |\n| FractionalColoring | Palettes are \"Lebesgue-measurable subsets\" of [0,1], disjoint on every edge. The Hall output has these properties. |\n| GlueFractionalColoring | When the new palettes are contained in the available lists, \"G has a fractional coloring equal to\" the original coloring on the colored domain and to the new coloring on its complement. Both restrictions meet the demands. |\n| MinimumBrooksCounterexample | \"No fractional coloring\" of G satisfies all the demands. This contradicts the glued coloring. |",
+    "deleted_nodes": [],
     "difficulty_updates": {},
-    "deviation_requests": {},
-    "node_deviation_claims": {},
-    "deviation_deletions": [],
-    "deleted_nodes": []
+    "target_claim_updates": {}
   },
   "response": {
     "acceptance_check_passed": true,
@@ -18,8 +15,8 @@
     "authored_citation_locator": "",
     "authored_claim_class": "",
     "authored_rust_justification": "",
-    "comments": "Soundness audit (statement clauses and their uses):\nNoSimplicialVertex: '$G$ is nonempty, its minimum degree is at least two' gives a degree-two vertex if the conclusion fails.\nDegreeTwoInTurtle: 'Each degree-two vertex lies in $V_0\\cup V_1$ for some turtle' applies to the chosen minimum-degree vertex and to $u_1$, with the tight formula in the node hypothesis unchanged.\nTurtle: 'with an essential restriction ... such that $|X|=2$, $d_G(u)=d_G(w)=4$, and each of $u,w$ has a degree-two neighbor outside $V_0\\cup V_1$' supplies the data on the chosen witnesses, not on arbitrary restrictions.\nEssentialCycleRestriction: '$V_1=\\{v\\}$, $V_4=\\{u\\}$, $w\\in V_2$, $uw\\notin E(G)$' and '$X=\\{x\\in V_2\\cup V_3\\cup V_4:d_G(x)=|V_2\\cup V_3\\cup V_4|-1\\}$' anchor the endpoints and the degree-defined subset for each turtle separately.\nDangerousCycleBlowup: 'pairwise disjoint subsets', 'each $V_i\\cup V_{i+1}$ is a clique, with indices taken modulo five', 'all vertices of $V_0\\cup V_1$ have degree $\\delta$', and '$|V_2|\\le|V_0|$' give exactly the part, degree, and edge facts used; no absence of edges between nonconsecutive parts is assumed.\nEssentialCycleBounds: '$n\\le2m$' and '$|V_0|+|V_2|\\le\\delta$' hold for each of the two chosen dangerous blowups with its own essential restriction in the same minimum counterexample.\nBaseCliqueThroughVertex: 'the set consisting of $v$ and all of its minimum-degree neighbors' is 'indeed a base clique'; choose this set for $u_1$.\nBaseCliqueSize: '$2|K|\\ge\\delta+1$' ensures at least one other member of the base clique through $u_1$.\nMinimumBrooksCounterexample: '$f$ is admissible for $G$'; 'Every finite simple graph $H$ of strictly smaller vertex count than $G$, with any demand $g$ admissible for $H$, has a fractional coloring' meeting $g$; and 'No fractional coloring ... satisfies $\\mu(\\phi(v))\\ge f(v)$ at every vertex' in $G$ itself.\nInducedAdmissibleBrooksDemand: 'If $S$ is any subset of vertices, $f|_S$ is admissible for $G[S]$' for the original admissible $f$.\nFractionalColoring: 'Lebesgue-measurable subsets of the real interval $[0,1]$' and '$\\phi(u)\\cap\\phi(v)=\\varnothing$ for every edge $uv$ of $G$' supply the edge and measurability checks for the copied palettes. No assumption on the total order of $G$ is used. The statement, Lean, imports, other nodes, and target coverage are unchanged.",
-    "cycle": 46,
+    "comments": "The proper-subset Hall checks and strict full-union deficit are unchanged. The proof is ready for Sound review; no work was done on the held LostPalettesDisjoint proof.\n\n| Cited node | Statement clause used |\n|---|---|\n| BaseClique | A base clique is a \"nonempty inclusion-maximal clique consisting of vertices of minimum degree.\" Hence its vertices have degree delta and each has k-1 neighbors in K. |\n| BaseCliqueThroughVertex | \"The only base clique through a minimum-degree vertex\" is the set of that vertex and \"all of its minimum-degree neighbors.\" Hence outside neighbors have degree at least delta+1. |\n| AvailablePaletteMeasure | Each list \"is Lebesgue-measurable,\" with measure at least one minus the sum of the colored-neighbor palette measures. |\n| AvailablePalette | \"The available palette at v\" is the unit interval minus the union of the palettes of its neighbors in the colored domain. Thus all the lists for K are contained in [0,1]. |\n| MeasurableHall | For measurable subsets of [0,1] with all subset inequalities satisfied, \"there are pairwise disjoint measurable sets\" inside the lists, of the requested measures. Here K is finite and the common request is positive since delta is nonnegative. |\n| FractionalColoring | Palettes are \"Lebesgue-measurable subsets\" of [0,1], disjoint on every edge. The Hall output has these properties. |\n| GlueFractionalColoring | When the new palettes are contained in the available lists, \"G has a fractional coloring equal to\" the original coloring on the colored domain and to the new coloring on its complement. Both restrictions meet the demands. |\n| MinimumBrooksCounterexample | \"No fractional coloring\" of G satisfies all the demands. This contradicts the glued coloring. |",
+    "cycle": 48,
     "deleted_nodes": [],
     "dep_updates": {},
     "deterministic_rejection_reasons": [],
@@ -31,756 +28,11 @@
     "local_closure_revalidation": {
       "refreshed": [
         [
-          "LocalFractionalBrooks",
+          "BaseCliqueListDeficit",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-46",
-            "active_decl_hash": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
-            "active_statement_hash": "32aa3b5a8a99a7c4677ba1da237c92b06fc37dea95b6a601517c8b1c38c0d07f",
-            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
-            "axcheck_status": "Agreed",
-            "boundary_theorems": {},
-            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
-            "closure_version": "patch_c_v1",
-            "kernel_axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ],
-            "kernel_semantic_hashes": {
-              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
-              "BaseCliqueIncidences": "{\"own_tex\":\"96f1b7bbef3ddedddeb47b9a780d2525703142459d495cb85399c28f2bf534f1\",\"lean_semantic_closure\":\"efb49bf60743301bf15add7ccc3cb98739e4d9c794f1c81a7003f2209da5e0f8\",\"lean_relevant_definition_descendants\":{\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\"},\"lean_relevant_dependencies\":[\"BaseClique\",\"BaseCliqueNeighbors\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueNeighbors": "{\"own_tex\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"lean_semantic_closure\":\"a2fb138491e25fd58484f2cbd91e522620a77acf0be262bd46a3a94a8d657333\",\"preamble_tex\":\"\"}",
-              "BaseCliqueOutsidePositive": "{\"own_tex\":\"7506fd3535a7bd999ca71bb1d4b24195e724a3da5b8a28141289d5c63d38d5ca\",\"lean_semantic_closure\":\"b7114fefe9a575b7030ed822a8b8d16947e0082510ef36f43e35b7b292006b2f\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueSize": "{\"own_tex\":\"6991e0865f91de7e7f2100000b0adeb6a40beaee507cafcfe002671d77c65a6d\",\"lean_semantic_closure\":\"a6d93d0ea8a1048dcaa2a69aff30b116555b54f65f7452d6d4223f35aaef6b49\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueStructuralBounds": "{\"own_tex\":\"5e31f39a59ad6de8de28c844f3b35ed148cd7b1997aff5b1f57c101b0319b0ae\",\"lean_semantic_closure\":\"8a0d9e5e822ef32341dd02a3c5301dc9ad207d22b6db2c7cac1788ce03d68e6d\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueThroughVertex": "{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"lean_semantic_closure\":\"c28fc29fe388a72273c592ec81877b9c98b9737315dbff85fb61cdf7458ec3e4\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "FinishingInequality": "{\"own_tex\":\"322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328\",\"lean_semantic_closure\":\"70b5fd128c22c86cecb0fb0289db385b69a3305f81959d83a0acdd477bf2c6c2\",\"preamble_tex\":\"\"}",
-              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
-              "LostColorAverage": "{\"own_tex\":\"c3d2a1f4ea0676e45540039f2518d4696239d499690f905d5b482584e4b57f5f\",\"lean_semantic_closure\":\"08c5eea5bdfc5cb646943e5206e25a5b68fb88eddcbc1725251ec39cd9d93126\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "MinimumDegreeThree": "{\"own_tex\":\"818f72e51f113a64f28b504a5786b2c99fe1cb5327192379e748202e70c58eb4\",\"lean_semantic_closure\":\"cdf6536a3cf4a18008538e34741e56a404cd370b2f1e9b758c06b3823834be53\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "NoSimplicialVertex": "{\"own_tex\":\"50c6a7c78e1913ed0b05a537500df16c53503d210d6a393187cc8fa0b8a22e14\",\"lean_semantic_closure\":\"3d07e8f5881759cb6b897a20a786fea39eb981ec8d355d8f5e4e99ac6f8850a3\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "SelectMinimumBrooksCounterexample": "{\"own_tex\":\"bc089184fac4e123a601e0c41e874118f8555db0dbc7f48aff3168554b6cf25f\",\"lean_semantic_closure\":\"e3f6d84744b851a0e0ec956f342c5db4bde6cad07312eed93b1b70c9dd2c1be8\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "TightBrooksCounterexample": "{\"own_tex\":\"dfce5b912ea863f254c865854cfa0391e1b13c4327d61654a1909899d664863e\",\"lean_semantic_closure\":\"07be522d28d283b1b3e255a13a5dd978f6fa21ecfa2d14b28fdb25392c2468e9\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}"
-            },
-            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
-            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
-            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "LocalFractionalBrooks",
-            "node_certificate": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "29208dd5aa96602cc4112f654a6a34f4f1300015fdd758371754b21b80b32363",
-                  "size_bytes": 320896
-                }
-              ],
-              "artifact_bundle_root": "1fae0b00aa0a5d6e0228d8fa4dc4a6bb918e4d4fd079ea7bac78886e2dbac6ca",
-              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "3a252da6bf7869ec261c35b4d12e447af90554523ff43037098fd9e7414b6382",
-              "certified_node_root": "21eaef9b809aa1bc74c34aceaf10fa9f1cee5a60953fc680977699d514ff95f4",
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "BaseCliqueNeighbors.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_4"
-                }
-              ],
-              "declaration_manifest_root": "7a976d1c730a130ff592a2a6d50d902d3b3cac117fae97c96bb59b6091c3b533",
-              "dependency_certificate_roots": {
-                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueIncidences": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
-                "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "BaseCliqueOutsidePositive": "15c69fadc3c3e952636cc3f09023f33e25865619e265943b59c6f9f8f8a39918",
-                "BaseCliqueSize": "2f83cb2261b98500a435e0ffcd6b28f5333e7a3bf7dc3f4c5296f751571d843c",
-                "BaseCliqueStructuralBounds": "06584a356916f617e2048013cd84b7538f5a507055b49f924eccfd8ae8bdf312",
-                "BaseCliqueThroughVertex": "0bb6f4cc99bf4c72be238459c0b977422cf742df10e11084f66bc70c98805c69",
-                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "FinishingInequality": "759b8b5f619dcbecb8edc07493a3ce45bb4983b0e3c2dd6c8412d594079bdfe1",
-                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LostColorAverage": "d34cc870c0cda96dcbf024036e4541d12845b6ce126a1b654e7382da882a26d6",
-                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumDegreeThree": "29ad7594f9cbe8fdc41f52c599fd736aaa04b6d139f0edaf1010dc2fda1d361b",
-                "NoSimplicialVertex": "0c0aa24ccd96bc9c69f4146773f25b0254985cc1d410cdef1d7cdd1d663c2a68",
-                "SelectMinimumBrooksCounterexample": "c8dfcaf1f0415b02ae7d4f96c63fa3c411be92a6756c1cf2a959d2a8df8e4c5d",
-                "TightBrooksCounterexample": "53c043b2641035aa6c348aa4386039f425d4251f13a807caa86229848efa7e81"
-              },
-              "exact_use_witnesses": [
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "84fab68af8b93c1ed7f2e02f4555be319b3ab1db2a222aa55ed113d7d0599a20",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "a4bac8f9e5bc702c12c53dc8bc29b2c852fbb1c8af0b515145c1df5d6a377782",
-                  "owner": "BaseCliqueIncidences",
-                  "owner_root": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "definition",
-                  "membership_witness": "d53eff757aa04c0ecd6c591270a9afd5d265c1414abb48389e915b5eb0175dde",
-                  "owner": "BaseCliqueIncidences",
-                  "owner_root": "f92d264c69b3b26fe6c59df734fe54a2c7508dc8b8c0b852ebdc9300e7b39e78",
-                  "reached_declaration": "BaseCliqueIncidences.match_1",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "definition",
-                  "membership_witness": "a95324ac16aa4d12979d8b1458d3930504e81ecf9782c9fa5ae8e91d5adffa72",
-                  "owner": "BaseCliqueNeighbors",
-                  "owner_root": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "a544f78100fc65d393380bc33c03a8b6849eed32fd9c5397d5cf52ce6793d619",
-                  "owner": "BaseCliqueOutsidePositive",
-                  "owner_root": "15c69fadc3c3e952636cc3f09023f33e25865619e265943b59c6f9f8f8a39918",
-                  "reached_declaration": "BaseCliqueOutsidePositive",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "531af7374a5db3fc7bf32baa04de8e649c0f1d460bda0045b43dcbc8fddaab9b",
-                  "owner": "BaseCliqueSize",
-                  "owner_root": "2f83cb2261b98500a435e0ffcd6b28f5333e7a3bf7dc3f4c5296f751571d843c",
-                  "reached_declaration": "BaseCliqueSize",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "26a0fd3acd4633dad39a5a98ce3e5f6f26ef8ef2dd7326bbb4baa1f13702ca74",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "06584a356916f617e2048013cd84b7538f5a507055b49f924eccfd8ae8bdf312",
-                  "reached_declaration": "BaseCliqueStructuralBounds",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "definition",
-                  "membership_witness": "49166d01b322a7ff7d1e02e99082121fa5d9cdd5cc22dfc8d4e629790153b02a",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "06584a356916f617e2048013cd84b7538f5a507055b49f924eccfd8ae8bdf312",
-                  "reached_declaration": "BaseCliqueStructuralBounds.match_1",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "9aa9ee5ce66e4f20f669f908e7c95c7dc627eb523aa1a92913176b79ab09e30f",
-                  "owner": "BaseCliqueThroughVertex",
-                  "owner_root": "0bb6f4cc99bf4c72be238459c0b977422cf742df10e11084f66bc70c98805c69",
-                  "reached_declaration": "BaseCliqueThroughVertex",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "definition",
-                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
-                  "owner": "Demand",
-                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                  "reached_declaration": "Demand",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "91700f692b0350e0bf5d5e8043ba1dd9769a4248f2aea381f3629e8052572a23",
-                  "owner": "FinishingInequality",
-                  "owner_root": "759b8b5f619dcbecb8edc07493a3ce45bb4983b0e3c2dd6c8412d594079bdfe1",
-                  "reached_declaration": "FinishingInequality",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "definition",
-                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "f2e5c9ff0d6092e28f36e9dfe1deb6d498a64f00a23a706f900d45f85619693d",
-                  "owner": "LostColorAverage",
-                  "owner_root": "d34cc870c0cda96dcbf024036e4541d12845b6ce126a1b654e7382da882a26d6",
-                  "reached_declaration": "LostColorAverage",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "dda7b46627adcd2ab6fa28df289ceb0ae6948150073c198564bd73e279380c43",
-                  "owner": "MinimumDegreeThree",
-                  "owner_root": "29ad7594f9cbe8fdc41f52c599fd736aaa04b6d139f0edaf1010dc2fda1d361b",
-                  "reached_declaration": "MinimumDegreeThree",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "702546ceb8d2f2e572b349bb66da8b40f554e390718b54b582f1ac092664b8d6",
-                  "owner": "NoSimplicialVertex",
-                  "owner_root": "0c0aa24ccd96bc9c69f4146773f25b0254985cc1d410cdef1d7cdd1d663c2a68",
-                  "reached_declaration": "NoSimplicialVertex",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "c74afc9eb5c87f7c9eb763b6282f715e534a00747475865bfdeaf4bff60dc27a",
-                  "owner": "SelectMinimumBrooksCounterexample",
-                  "owner_root": "c8dfcaf1f0415b02ae7d4f96c63fa3c411be92a6756c1cf2a959d2a8df8e4c5d",
-                  "reached_declaration": "SelectMinimumBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LocalFractionalBrooks",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "4a7b080d1802db45421448e2b4ddbfa7eb296f0c4fe215b4c3c36f339da36362",
-                  "owner": "TightBrooksCounterexample",
-                  "owner_root": "53c043b2641035aa6c348aa4386039f425d4251f13a807caa86229848efa7e81",
-                  "reached_declaration": "TightBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                }
-              ],
-              "local_module_root": "bae3a6c86129dca819e587f711a0913ad1167be4219ff6c57b551eb49d6b0184",
-              "logic_root": "290f2399024cda127cf468fcaa4d76183c000a7d19c44b91f6608ff68363ef03",
-              "module_name": "Tablet.LocalFractionalBrooks",
-              "module_owner": false,
-              "node": "LocalFractionalBrooks",
-              "observed_declaration_uses": [
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences.match_1",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueOutsidePositive",
-                  "reached_declaration": "BaseCliqueOutsidePositive",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueSize",
-                  "reached_declaration": "BaseCliqueSize",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "reached_declaration": "BaseCliqueStructuralBounds.match_1",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "reached_declaration": "BaseCliqueStructuralBounds",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueThroughVertex",
-                  "reached_declaration": "BaseCliqueThroughVertex",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FinishingInequality",
-                  "reached_declaration": "FinishingInequality",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "LostColorAverage",
-                  "reached_declaration": "LostColorAverage",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumDegreeThree",
-                  "reached_declaration": "MinimumDegreeThree",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "NoSimplicialVertex",
-                  "reached_declaration": "NoSimplicialVertex",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "SelectMinimumBrooksCounterexample",
-                  "reached_declaration": "SelectMinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "TightBrooksCounterexample",
-                  "reached_declaration": "TightBrooksCounterexample",
-                  "visibility": "exported"
-                }
-              ],
-              "principal_declaration": "LocalFractionalBrooks",
-              "semantic_root": "4052c1f69c8f360b1d1abb3207d05d293e8d3d0d16c2d687a651b6760009837e",
-              "source_sha256": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
-              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
-              "version": "node-certificate-v2",
-              "visibility_manifest_roots": {
-                "exported": "31e694cd1b2c7a7ea0d684c3a2117a8880616aee22d06e51976c14a3ba9ea857"
-              },
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "BaseCliqueNeighbors.eq_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_5"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_6"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._simp_1_3"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._simp_1_4"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "node_certificate_evidence": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "29208dd5aa96602cc4112f654a6a34f4f1300015fdd758371754b21b80b32363",
-                  "size_bytes": 320896
-                }
-              ],
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "BaseCliqueNeighbors.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_4"
-                }
-              ],
-              "direct_imports": [
-                "Init",
-                "Tablet.BaseCliqueIncidences",
-                "Tablet.BaseCliqueOutsidePositive",
-                "Tablet.BaseCliqueStructuralBounds",
-                "Tablet.BaseCliqueThroughVertex",
-                "Tablet.Demand",
-                "Tablet.FinishingInequality",
-                "Tablet.FractionalColoring",
-                "Tablet.LostColorAverage",
-                "Tablet.MinimumDegreeThree",
-                "Tablet.SelectMinimumBrooksCounterexample",
-                "Tablet.TightBrooksCounterexample"
-              ],
-              "exact_declaration_uses": [
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences.match_1",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueOutsidePositive",
-                  "reached_declaration": "BaseCliqueOutsidePositive",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueSize",
-                  "reached_declaration": "BaseCliqueSize",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "reached_declaration": "BaseCliqueStructuralBounds.match_1",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueStructuralBounds",
-                  "reached_declaration": "BaseCliqueStructuralBounds",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueThroughVertex",
-                  "reached_declaration": "BaseCliqueThroughVertex",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FinishingInequality",
-                  "reached_declaration": "FinishingInequality",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "LostColorAverage",
-                  "reached_declaration": "LostColorAverage",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumDegreeThree",
-                  "reached_declaration": "MinimumDegreeThree",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "NoSimplicialVertex",
-                  "reached_declaration": "NoSimplicialVertex",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "SelectMinimumBrooksCounterexample",
-                  "reached_declaration": "SelectMinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "TightBrooksCounterexample",
-                  "reached_declaration": "TightBrooksCounterexample",
-                  "visibility": "exported"
-                }
-              ],
-              "premise_owners": [],
-              "principal_declaration": "LocalFractionalBrooks",
-              "replay_declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "BaseCliqueNeighbors.eq_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._proof_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "LocalFractionalBrooks._simp_1_4"
-                }
-              ],
-              "source_sha256": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "BaseCliqueNeighbors.eq_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_5"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._proof_1_6"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._simp_1_3"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "LocalFractionalBrooks._simp_1_4"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
-            "seed_support_definition_deps": {},
-            "seed_support_evidence_root": null,
-            "seed_support_file_hashes": {},
-            "strict_definition_deps": {
-              "BaseClique": "d841fc2f2178d2b7",
-              "BaseCliqueIncidences": "e908bb3a57eaad26",
-              "BaseCliqueNeighbors": "414ad08ca67206e1",
-              "BaseCliqueStructuralBounds": "e908bb3a57eaad26",
-              "Demand": "851cbaa9a414efe0",
-              "FractionalColoring": "fdba1f4b760bebc2",
-              "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
-            },
-            "strict_theorem_deps": {
-              "BaseClique": "e6195c58709d29fe",
-              "BaseCliqueIncidences": "9e44f3a88e58ea01",
-              "BaseCliqueOutsidePositive": "a958d26df0417e0c",
-              "BaseCliqueSize": "c9a9fd022dc5837e",
-              "BaseCliqueStructuralBounds": "6f9cf1c71f09ddd5",
-              "BaseCliqueThroughVertex": "5ed35ffee47a2937",
-              "FinishingInequality": "171c8b5ec9b5635b",
-              "LostColorAverage": "4e4d97420771bf11",
-              "MinimumDegreeThree": "67b28043295f3b74",
-              "NoSimplicialVertex": "8aeec880425f41a0",
-              "SelectMinimumBrooksCounterexample": "c6517837679224a5",
-              "TightBrooksCounterexample": "13e1247b8e064efa"
-            },
-            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
-          }
-        ],
-        [
-          "MinimumDegreeThree",
-          {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-46",
-            "active_decl_hash": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
-            "active_statement_hash": "47532e6312afa73bed3db3a8fa3721659489f3e6c6eab9197a355634fe7a5d89",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-48",
+            "active_decl_hash": "f8c41336bd401a5bf0d87bcfc06df5b40f5798d3a564c0e62d4ab406eda615e2",
+            "active_statement_hash": "a855f31b8069d5e3725a7b2beaeddbd854af1e09482be378e50edb83fb7f2492",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
             "axcheck_status": "Agreed",
             "boundary_theorems": {},
@@ -793,40 +45,67 @@
               "sorryAx"
             ],
             "kernel_semantic_hashes": {
+              "AvailablePalette": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"lean_semantic_closure\":\"07afdc71583f7431b18014c8379dcf645373353a0e4881ace63fff32c3b3eace\",\"lean_relevant_definition_descendants\":{\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
               "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
+              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
               "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
             },
             "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
             "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
             "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "MinimumDegreeThree",
+            "node": "BaseCliqueListDeficit",
             "node_certificate": {
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "2524976f2fb78d235103b5c70746e706d50c3aa84f7ea870dd63204243ccfebb",
-                  "size_bytes": 18712
+                  "sha256": "dd71c1494b1d1eea89e410cb825aee3d0b6b74f9ca151db40ce41f6058172745",
+                  "size_bytes": 35920
                 }
               ],
-              "artifact_bundle_root": "fa21b5461321a5ccb98faaaac31b84abc4db8f8aa2354690a99c253b7504466b",
+              "artifact_bundle_root": "04465175df8041902b833879cf8fdbfb266d847994f4e619cfe3b5b7062ae093",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "c517c801f3746d79a6cb20d0d9acbcf1b99507ca25a76d1583a6b97f39d4192f",
-              "certified_node_root": "29ad7594f9cbe8fdc41f52c599fd736aaa04b6d139f0edaf1010dc2fda1d361b",
+              "build_root": "25a21bdbf535ccb32efff24de0a72e49c6d6f242053b0ce4a7df8f9c9ccc7da3",
+              "certified_node_root": "180e43437439001000a07e3bb3d064c026235aef6bb49476b5bc4950bbded133",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "MinimumDegreeThree"
+                  "name": "BaseCliqueListDeficit"
                 }
               ],
-              "declaration_manifest_root": "263e7c9fdae135c783e1cbc0aa78a6841310f1a4835d3071f1da96c4ecc4ef94",
+              "declaration_manifest_root": "c3c33b9e6035983cc960a9f4de8648590f0e874fdb1d5213fffb79e3f5d0b609",
               "dependency_certificate_roots": {
-                "DegreeTwoInTurtle": "e8b3a1dad2e82dd63627605fe16741b30d742200211f48df10a30d262f6bab40",
+                "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
+                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
+                "BaseCliqueThroughVertex": "0bb6f4cc99bf4c72be238459c0b977422cf742df10e11084f66bc70c98805c69",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                "MeasurableHall": "88e2634184d726f124b367b90258b83aa49a2cc72107faad59016c28f4a1e36d",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
               "exact_use_witnesses": [
                 {
-                  "consumer": "MinimumDegreeThree",
+                  "consumer": "BaseCliqueListDeficit",
+                  "declaration_kind": "definition",
+                  "membership_witness": "aa58438f8d8a4138ed33eff28e21f21fba39731e73b2d51e3270b5cc5ee531f8",
+                  "owner": "AvailablePalette",
+                  "owner_root": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
+                  "reached_declaration": "AvailablePalette",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "BaseCliqueListDeficit",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
+                  "owner": "BaseClique",
+                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
+                  "reached_declaration": "BaseClique",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "BaseCliqueListDeficit",
                   "declaration_kind": "definition",
                   "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
                   "owner": "Demand",
@@ -836,7 +115,27 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "MinimumDegreeThree",
+                  "consumer": "BaseCliqueListDeficit",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "BaseCliqueListDeficit",
+                  "declaration_kind": "definition",
+                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "semantics": "semantic_definition_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "BaseCliqueListDeficit",
                   "declaration_kind": "inductive",
                   "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
                   "owner": "MinimumBrooksCounterexample",
@@ -846,16 +145,40 @@
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "805072df19ebc55c57fb619edb98154e4303e53c8309a4da4ba5675cf9a23016",
-              "logic_root": "b929489df7b0e89e6862cbe5ede92bb1094ce98477d16a14fb9f90b7063d65a8",
-              "module_name": "Tablet.MinimumDegreeThree",
+              "local_module_root": "19eb35688edeb9b831a81e2a576a3291c96a8884bdd058e8307ed974c7440146",
+              "logic_root": "c7a8f01ab0745ea3c1ecd9d013b45856d2f13223c0e130843ef9229a26ad6d59",
+              "module_name": "Tablet.BaseCliqueListDeficit",
               "module_owner": false,
-              "node": "MinimumDegreeThree",
+              "node": "BaseCliqueListDeficit",
               "observed_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AvailablePalette",
+                  "reached_declaration": "AvailablePalette",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "BaseClique",
+                  "reached_declaration": "BaseClique",
+                  "visibility": "exported"
+                },
                 {
                   "declaration_kind": "definition",
                   "owner": "Demand",
                   "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
                   "visibility": "exported"
                 },
                 {
@@ -865,20 +188,20 @@
                   "visibility": "exported"
                 }
               ],
-              "principal_declaration": "MinimumDegreeThree",
-              "semantic_root": "f73d545800bf21fb9023eacc033064ed63655a9a14282edf63496fde55e502b3",
-              "source_sha256": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
+              "principal_declaration": "BaseCliqueListDeficit",
+              "semantic_root": "0ce1b95369556ca5be2443e9301d704cf71750958f579604b6ae5cf6f1a92047",
+              "source_sha256": "f8c41336bd401a5bf0d87bcfc06df5b40f5798d3a564c0e62d4ab406eda615e2",
               "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
               "version": "node-certificate-v2",
               "visibility_manifest_roots": {
-                "exported": "3dad885163d9138fba069ecc133316ea1bc82b92f089532c7f49b8954dbe6cfe"
+                "exported": "ab160f69c1f6247e9593ad91694c91ff61af1cd0c0bd51e6ce4d1529d406dd8d"
               },
               "visibility_manifests": [
                 {
                   "declarations": [
                     {
                       "kind": "theorem",
-                      "name": "MinimumDegreeThree"
+                      "name": "BaseCliqueListDeficit"
                     }
                   ],
                   "level": "exported"
@@ -889,25 +212,50 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "2524976f2fb78d235103b5c70746e706d50c3aa84f7ea870dd63204243ccfebb",
-                  "size_bytes": 18712
+                  "sha256": "dd71c1494b1d1eea89e410cb825aee3d0b6b74f9ca151db40ce41f6058172745",
+                  "size_bytes": 35920
                 }
               ],
               "declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "MinimumDegreeThree"
+                  "name": "BaseCliqueListDeficit"
                 }
               ],
               "direct_imports": [
                 "Init",
-                "Tablet.DegreeTwoInTurtle"
+                "Tablet.BaseCliqueThroughVertex",
+                "Tablet.MeasurableHall"
               ],
               "exact_declaration_uses": [
                 {
                   "declaration_kind": "definition",
+                  "owner": "AvailablePalette",
+                  "reached_declaration": "AvailablePalette",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "BaseClique",
+                  "reached_declaration": "BaseClique",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
                   "owner": "Demand",
                   "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
                   "visibility": "exported"
                 },
                 {
@@ -918,20 +266,20 @@
                 }
               ],
               "premise_owners": [],
-              "principal_declaration": "MinimumDegreeThree",
+              "principal_declaration": "BaseCliqueListDeficit",
               "replay_declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "MinimumDegreeThree"
+                  "name": "BaseCliqueListDeficit"
                 }
               ],
-              "source_sha256": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
+              "source_sha256": "f8c41336bd401a5bf0d87bcfc06df5b40f5798d3a564c0e62d4ab406eda615e2",
               "visibility_manifests": [
                 {
                   "declarations": [
                     {
                       "kind": "theorem",
-                      "name": "MinimumDegreeThree"
+                      "name": "BaseCliqueListDeficit"
                     }
                   ],
                   "level": "exported"
@@ -943,8 +291,288 @@
             "seed_support_evidence_root": null,
             "seed_support_file_hashes": {},
             "strict_definition_deps": {
+              "AvailablePalette": "7bd3608194f5e003",
+              "BaseClique": "d841fc2f2178d2b7",
               "Demand": "851cbaa9a414efe0",
+              "FractionalColoring": "fdba1f4b760bebc2",
               "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
+            },
+            "strict_theorem_deps": {},
+            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
+          }
+        ],
+        [
+          "SwitchablePalettePositive",
+          {
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-48",
+            "active_decl_hash": "b67f88dfe1ecd57293329b089d675332a77f8ab34628fcb375077f20b166b9dc",
+            "active_statement_hash": "4aa129b3d3696087b074b5e23c3a5e997cc3fe8beb5a7939fe6e18a4ddfd3fd0",
+            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
+            "axcheck_status": "Agreed",
+            "boundary_theorems": {},
+            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
+            "closure_version": "patch_c_v1",
+            "kernel_axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext",
+              "sorryAx"
+            ],
+            "kernel_semantic_hashes": {
+              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
+              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
+              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
+              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+              "SwitchablePalette": "{\"own_tex\":\"0dc69a2c2045de38461bafbaebb826f2dbe952b4b4991b1d4e9ec9748b336525\",\"lean_semantic_closure\":\"fe0db7aba59793d69e953b6e1be6a1985e71c09b67e45d6f4492660f8491f01b\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
+            },
+            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
+            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "node": "SwitchablePalettePositive",
+            "node_certificate": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "5f32f0cceda98d9bc2bae8b70e095c14f7b9292e6ad9c3ee56f27813f786961b",
+                  "size_bytes": 28624
+                }
+              ],
+              "artifact_bundle_root": "cee837b05a6cdfc7138a9768f7bcb4920cbced9ffbbe51fd4341d53950030985",
+              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
+              "build_root": "57441447155cdddd47fee2d34ce942a31a57afaa1018ede68f89ba0145dadbb0",
+              "certified_node_root": "bfb1972a9891a24e977315e8d331c1d052a5ebe87c21d706b146cbdad274d1a4",
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "SwitchablePalettePositive"
+                }
+              ],
+              "declaration_manifest_root": "bd7c03b5e14874412e391d47dcb0de0c9d3dabe0de5c2bd855e7921cc3dbaa74",
+              "dependency_certificate_roots": {
+                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
+                "BaseCliqueListDeficit": "180e43437439001000a07e3bb3d064c026235aef6bb49476b5bc4950bbded133",
+                "BaseCliqueThroughVertex": "0bb6f4cc99bf4c72be238459c0b977422cf742df10e11084f66bc70c98805c69",
+                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
+                "MinimumNeighborDegree": "dac973c87406714f4d77a6260d0a4fa768a2e90dd24b94fd6d9536b1099462ec",
+                "SwitchablePalette": "f8dd183cfad6cf8899d28e63b01e4d8e66d661194f5f739d286b65099e0425ba"
+              },
+              "exact_use_witnesses": [
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
+                  "owner": "BaseClique",
+                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
+                  "reached_declaration": "BaseClique",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "definition",
+                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
+                  "owner": "Demand",
+                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                  "reached_declaration": "Demand",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "definition",
+                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "semantics": "semantic_definition_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
+                  "owner": "MinimumBrooksCounterexample",
+                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
+                  "reached_declaration": "MinimumBrooksCounterexample",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "SwitchablePalettePositive",
+                  "declaration_kind": "definition",
+                  "membership_witness": "b47dbf0442fd1f82fc445eda861f39623102c8493bb647b465062affde2a1731",
+                  "owner": "SwitchablePalette",
+                  "owner_root": "f8dd183cfad6cf8899d28e63b01e4d8e66d661194f5f739d286b65099e0425ba",
+                  "reached_declaration": "SwitchablePalette",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                }
+              ],
+              "local_module_root": "1d9b6f66e12ae2cf6cc52264c3f460e54756a3179512fe6b9c77f2a2835ff3bf",
+              "logic_root": "0f4755a4fe903c6a1ca8cb811ce1d4776ba03dfe51b1adf9920319dbd2480d9a",
+              "module_name": "Tablet.SwitchablePalettePositive",
+              "module_owner": false,
+              "node": "SwitchablePalettePositive",
+              "observed_declaration_uses": [
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "BaseClique",
+                  "reached_declaration": "BaseClique",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "MinimumBrooksCounterexample",
+                  "reached_declaration": "MinimumBrooksCounterexample",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "SwitchablePalette",
+                  "reached_declaration": "SwitchablePalette",
+                  "visibility": "exported"
+                }
+              ],
+              "principal_declaration": "SwitchablePalettePositive",
+              "semantic_root": "5fb338afaca792543df63d8d9555391d7f4bdabb714969439a4cbdc9afb65dea",
+              "source_sha256": "b67f88dfe1ecd57293329b089d675332a77f8ab34628fcb375077f20b166b9dc",
+              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
+              "version": "node-certificate-v2",
+              "visibility_manifest_roots": {
+                "exported": "f759088c4d474b44a28c217bfd70eb7b790d96dfb64361e59de4ca464ca4f929"
+              },
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "SwitchablePalettePositive"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "node_certificate_evidence": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "5f32f0cceda98d9bc2bae8b70e095c14f7b9292e6ad9c3ee56f27813f786961b",
+                  "size_bytes": 28624
+                }
+              ],
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "SwitchablePalettePositive"
+                }
+              ],
+              "direct_imports": [
+                "Init",
+                "Tablet.BaseCliqueListDeficit",
+                "Tablet.BaseCliqueThroughVertex",
+                "Tablet.MinimumNeighborDegree",
+                "Tablet.SwitchablePalette"
+              ],
+              "exact_declaration_uses": [
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "BaseClique",
+                  "reached_declaration": "BaseClique",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "MinimumBrooksCounterexample",
+                  "reached_declaration": "MinimumBrooksCounterexample",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "SwitchablePalette",
+                  "reached_declaration": "SwitchablePalette",
+                  "visibility": "exported"
+                }
+              ],
+              "premise_owners": [],
+              "principal_declaration": "SwitchablePalettePositive",
+              "replay_declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "SwitchablePalettePositive"
+                }
+              ],
+              "source_sha256": "b67f88dfe1ecd57293329b089d675332a77f8ab34628fcb375077f20b166b9dc",
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "SwitchablePalettePositive"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
+            "seed_support_definition_deps": {},
+            "seed_support_evidence_root": null,
+            "seed_support_file_hashes": {},
+            "strict_definition_deps": {
+              "BaseClique": "d841fc2f2178d2b7",
+              "Demand": "851cbaa9a414efe0",
+              "FractionalColoring": "30a7a7c230303220",
+              "MinimumBrooksCounterexample": "ea0d4d07299a2c4a",
+              "SwitchablePalette": "9caf55ade9f0be87"
             },
             "strict_theorem_deps": {},
             "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
@@ -959,7 +587,7 @@
     "outcome": "Valid",
     "proof_node_updates": {},
     "protected_semantic_change_nodes": [],
-    "request_id": 115,
+    "request_id": 120,
     "snapshot": {
       "corr_current_fingerprints": {
         "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
@@ -1182,8 +810,9 @@
           "own_tex_hash": "044473ede468e5ed7465ee928be24a86c6b081162b18756a7853fdaba518a942"
         },
         "BaseCliqueListDeficit": {
-          "combined_sound_fp": "sound-v2:bd004fd766ce790689324400dad0431543706abe1532c16cac46a11ad38f32fa",
+          "combined_sound_fp": "sound-v2:d588a870b288add2deb67e71f4254dd9cd7d5ade58e0619beb809872f28dcb86",
           "dep_statement_hashes": {
+            "AvailablePalette": "7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b",
             "AvailablePaletteMeasure": "a42781d98acdc6ac62574edbab66633871b9e4fe13c84d913069d27353f888c5",
             "BaseClique": "64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132",
             "BaseCliqueThroughVertex": "8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3",
@@ -1192,7 +821,7 @@
             "MeasurableHall": "f44ebfd02aae4c4a1d138e57176c980b8ba35eda882ed2264d986039409e063e",
             "MinimumBrooksCounterexample": "6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98"
           },
-          "own_tex_hash": "a32cd7df946d0fbd525626f92bd7d1a586fbef4c1a71d30e14cd1fab913b4ccd"
+          "own_tex_hash": "be34d09139dafaa930ff57eb9d3f910546626c3ce4e6aab9914b3c01d930792f"
         },
         "BaseCliqueNeighbors": {
           "combined_sound_fp": "sound-v2:834dedd0d4f18c032982758263d5c12196542f4a777b396e38c4b4d8a208fc75",
@@ -1747,7 +1376,7 @@
         "AvailablePaletteMeasure": "sound-v2:67977936b121c2d36a0f68eb384804bcec8a74ed8bc1f1820d3dcbc7a167c660",
         "BaseClique": "sound-v2:0c3835e9fdf66077165c41c3e7df7e311583211e51fedeb976135a5ad65baca9",
         "BaseCliqueIncidences": "sound-v2:dc02d1babc190eb227d6d81f72706105c5c1cdb92f72201a1bc177f2452730ff",
-        "BaseCliqueListDeficit": "sound-v2:bd004fd766ce790689324400dad0431543706abe1532c16cac46a11ad38f32fa",
+        "BaseCliqueListDeficit": "sound-v2:d588a870b288add2deb67e71f4254dd9cd7d5ade58e0619beb809872f28dcb86",
         "BaseCliqueNeighbors": "sound-v2:834dedd0d4f18c032982758263d5c12196542f4a777b396e38c4b4d8a208fc75",
         "BaseCliqueOutsidePositive": "sound-v2:c85d2d64db776188f550a456584445d2532f2b1a26ca0f02eaf20f52592f3b79",
         "BaseCliqueOvercoloring": "sound-v2:2f6f0de9576557f169cdb9df39fc8d2319e4e7f7632075df2f3f162e3c8018d4",
@@ -1933,7 +1562,7 @@
     "staged_assumption_lean_statement": "",
     "staged_assumption_nl_statement": "",
     "status": "Ok",
-    "summary": "Revised only the MinimumDegreeThree proof block: choose both turtle witnesses, derive and exhaust the relevant neighborhoods, identify the second turtle in either orientation, and verify the three restored edges using the original demands. Ready for Sound review.",
+    "summary": "Revised only the BaseCliqueListDeficit TeX proof to justify list containment and measurability before applying measurable Hall.",
     "target_claim_updates": {},
     "transport_failure": false,
     "under_model_disproof": "",
@@ -1952,7 +1581,7 @@
     "BaseCliqueIncidences.lean": "14febdd27a5cb25b273278eb2bcf6830e9d5505bf6d70defbb1ffede7dc64f26",
     "BaseCliqueIncidences.tex": "044473ede468e5ed7465ee928be24a86c6b081162b18756a7853fdaba518a942",
     "BaseCliqueListDeficit.lean": "f8c41336bd401a5bf0d87bcfc06df5b40f5798d3a564c0e62d4ab406eda615e2",
-    "BaseCliqueListDeficit.tex": "a32cd7df946d0fbd525626f92bd7d1a586fbef4c1a71d30e14cd1fab913b4ccd",
+    "BaseCliqueListDeficit.tex": "be34d09139dafaa930ff57eb9d3f910546626c3ce4e6aab9914b3c01d930792f",
     "BaseCliqueNeighbors.lean": "9e33c8aada0b5ecde4563cf1c411fc9f140dbd9c1e5061a39985f6f949e1890d",
     "BaseCliqueNeighbors.tex": "af1819b9d4345a315e30266fd3d0959cbd3e89c9dc4e13be7a7d2427006b447f",
     "BaseCliqueOutsidePositive.lean": "f2df6a5e6d9320847cb0f873ac8c1f681fab97f91d9aeba34dec3a7665c615b3",
@@ -2116,7 +1745,7 @@
       },
       "BaseCliqueListDeficit.tex": {
         "kind": "file",
-        "sha256": "a32cd7df946d0fbd525626f92bd7d1a586fbef4c1a71d30e14cd1fab913b4ccd"
+        "sha256": "be34d09139dafaa930ff57eb9d3f910546626c3ce4e6aab9914b3c01d930792f"
       },
       "BaseCliqueNeighbors.lean": {
         "kind": "file",
@@ -2573,7 +2202,7 @@
     },
     "reference": {}
   },
-  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_115_result.acceptance.json",
+  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_120_result.acceptance.json",
   "authoritative_repo_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/supervisor/repo",
   "errors": [],
   "validation_errors": [],

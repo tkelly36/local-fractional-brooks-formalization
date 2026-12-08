@@ -1,16 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Sound rejected BaseCliqueListDeficit because the Hall application lacks an explicit proof-block citation for containment of each list in [0,1]. The counting and gluing argument needs no change.",
-    "comments": "Edit only the proof block of Tablet/BaseCliqueListDeficit.tex. Before applying MeasurableHall at lines 29-31, cite \\noderef{AvailablePalette} and state that each list is contained in [0,1], since it is the unit interval minus the union of colored-neighbor palettes. Use the existing \\noderef{AvailablePaletteMeasure} citation for measurability and the list lower bound. Keep the proper-subset checks and the strict full-union deficit unchanged. Do not edit the statement, Lean, imports, helpers, or downstream nodes. Return the revised proof for Sound review before moving to the held LostPalettesDisjoint proof.",
-    "task_blocker_ids": [
-      "soundness:node:BaseCliqueListDeficit:sound-v2:bd004fd766ce790689324400dad0431543706abe1532c16cac46a11ad38f32fa"
-    ],
+    "reason": "BaseCliqueListDeficit passed Sound after its Hall citation repair. Verify LostPaletteSpecial next, since it is direct support for the held LostPalettesDisjoint proof.",
+    "comments": "Check the equal-positive-mass exchange in LostPaletteSpecial. Both changes are within the same overcoloring and preserve exact masses. Use the special and switchable palette definitions and the colored-neighbor complement formula to check that the old union of lists is retained and the removed switchable set becomes available at v, disjoint from that old union. This contradicts the first optimization objective alone. The conclusion is containment up to measure zero. Leave the held LostPalettesDisjoint obligation live until this support is checked. No worker assignment or reset is warranted.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "BaseCliqueListDeficit",
-    "next_mode": "targeted",
-    "next_worker_context_mode": "resume",
+    "request_sound_verifier_node_ids": [
+      "LostPaletteSpecial"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -18,14 +17,19 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 835,
-        "end_line": 848,
-        "reason": "Section 6 uses Hall on available lists to put the deficit at the full base clique."
+        "start_line": 852,
+        "end_line": 863,
+        "reason": "Section 6 defines lost, special, and switchable color."
+      },
+      {
+        "start_line": 877,
+        "end_line": 891,
+        "reason": "The exchange ruling out a positive-measure nonspecial part of the lost palette."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper derives the Hall deficit for the full clique from its individual list bounds and the impossibility of extending the coloring. The requested citation establishes the list domain needed by Hall without changing either inequality."
+      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. Nonspeciality prevents loss from the previous total list union, while the switchable color adds positive mass there. Maximality of the union implies that nonspecial lost color has measure zero."
     }
   },
   "response": {
@@ -37,10 +41,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Edit only the proof block of Tablet/BaseCliqueListDeficit.tex. Before applying MeasurableHall at lines 29-31, cite \\noderef{AvailablePalette} and state that each list is contained in [0,1], since it is the unit interval minus the union of colored-neighbor palettes. Use the existing \\noderef{AvailablePaletteMeasure} citation for measurability and the list lower bound. Keep the proper-subset checks and the strict full-union deficit unchanged. Do not edit the statement, Lean, imports, helpers, or downstream nodes. Return the revised proof for Sound review before moving to the held LostPalettesDisjoint proof.",
+    "comments": "Check the equal-positive-mass exchange in LostPaletteSpecial. Both changes are within the same overcoloring and preserve exact masses. Use the special and switchable palette definitions and the colored-neighbor complement formula to check that the old union of lists is retained and the removed switchable set becomes available at v, disjoint from that old union. This contradicts the first optimization objective alone. The conclusion is containment up to measure zero. Leave the held LostPalettesDisjoint obligation live until this support is checked. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 47,
+    "cycle": 48,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -48,42 +52,39 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "BaseCliqueListDeficit",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 848,
-        "reason": "Section 6 uses Hall on available lists to put the deficit at the full base clique.",
-        "start_line": 835
+        "end_line": 863,
+        "reason": "Section 6 defines lost, special, and switchable color.",
+        "start_line": 852
+      },
+      {
+        "end_line": 891,
+        "reason": "The exchange ruling out a positive-measure nonspecial part of the lost palette.",
+        "start_line": 877
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper derives the Hall deficit for the full clique from its individual list bounds and the impossibility of extending the coloring. The requested citation establishes the list domain needed by Hall without changing either inequality.",
+      "basis_summary": "The paper swaps equal masses of nonspecial lost color and switchable color. Nonspeciality prevents loss from the previous total list union, while the switchable color adds positive mass there. Maximality of the union implies that nonspecial lost color has measure zero.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Sound rejected BaseCliqueListDeficit because the Hall application lacks an explicit proof-block citation for containment of each list in [0,1]. The counting and gluing argument needs no change.",
-    "request_id": 119,
-    "request_sound_verifier_nodes": [],
+    "reason": "BaseCliqueListDeficit passed Sound after its Hall citation repair. Verify LostPaletteSpecial next, since it is direct support for the held LostPalettesDisjoint proof.",
+    "request_id": 122,
+    "request_sound_verifier_nodes": [
+      "LostPaletteSpecial"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:bd004fd766ce790689324400dad0431543706abe1532c16cac46a11ad38f32fa",
-        "kind": "Soundness",
-        "object": {
-          "node": "BaseCliqueListDeficit",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_119_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_122_decision.context.json"
 }

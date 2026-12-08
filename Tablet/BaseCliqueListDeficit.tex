@@ -16,7 +16,8 @@ degree $\delta$, it would belong to the base clique through $v$, which
 is $K$ by \noderef{BaseCliqueThroughVertex}. Thus each of the
 $\delta+1-k$ outside neighbors has degree at least $\delta+1$ and, by
 exactness and the demand formula, has palette measure at most
-$1/(\delta+3/2)$. By \noderef{AvailablePaletteMeasure},
+$1/(\delta+3/2)$. By \noderef{AvailablePaletteMeasure}, $L_\phi(v)$ is
+Lebesgue-measurable and
 $\mu(L_\phi(v))\ge 1-(\delta+1-k)/(\delta+3/2)=(k+1/2)/(\delta+3/2)$.
 Moreover
 \[
@@ -26,7 +27,10 @@ Moreover
 Every nonempty proper subset $T\subsetneq K$ therefore has list union
 of measure at least $(k-1/2)/(\delta+1/2)$ (use any one of its lists),
 which is greater than its demand $|T|/(\delta+1/2)$. The empty subset
-also satisfies the Hall inequality. If $K$ satisfied it as well,
+also satisfies the Hall inequality. By \noderef{AvailablePalette}, each
+$L_\phi(v)$ is contained in $[0,1]$: it is the unit interval minus the union
+of the palettes of the colored neighbors of $v$. If $K$ satisfied the
+Hall inequality as well,
 \noderef{MeasurableHall} with requests $1/(\delta+1/2)$ would give
 disjoint palettes inside the lists, yielding a fractional coloring
 of $G[K]$ by \noderef{FractionalColoring}, meeting those demands.
