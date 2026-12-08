@@ -1,0 +1,39 @@
+\begin{lemma}[Realization of joint palette-cell masses]
+Let $G$ be a finite simple graph with vertex set $V$, let $f$ be a
+demand as in \noderef{Demand}, and let $\psi$ be a fractional coloring
+as in \noderef{FractionalColoring}. Write $C_T$ for the cell of $\psi$
+with membership pattern $T$ as in \noderef{PaletteCell}. Suppose
+$b_{T,R}\ge 0$ are prescribed for $T,R\subseteq V$, with $b_{T,R}=0$
+if $R\not\subseteq T$, and
+\[
+ \sum_R b_{T,R}=\mu(C_T),\qquad
+ \sum_{(T,R):v\in R} b_{T,R}=f(v).
+\]
+Then there is a fractional coloring $\phi$ with $\phi(v)\subseteq\psi(v)$
+and $\mu(\phi(v))=f(v)$ for all $v$, such that for every $T,R$ the
+intersection of $C_T$ with the $R$-cell of $\phi$ has measure $b_{T,R}$.
+\end{lemma}
+\begin{proof}
+By \noderef{PaletteCellPartition}, the cells $C_T$ are measurable,
+pairwise disjoint, and partition $[0,1]$. In a fixed row $T$ use
+\noderef{MeasurableHall} with a copy of the list $C_T$ for every $R$ and
+request $b_{T,R}$. The empty subfamily requests zero; a nonempty
+subfamily has list union $C_T$ and requests at most the full row sum
+$\mu(C_T)$ by nonnegativity. Thus there are disjoint measurable pieces
+of the prescribed masses in $C_T$. Replace each piece with
+$R\not\subseteq T$ by the empty set, preserving its zero mass. Write
+$B_{T,R}$ for the resulting pieces. They are disjoint also across rows.
+
+Give $v$ the union of all $B_{T,R}$ for which $v\in R$. This is a finite
+measurable union; every contributing nonempty piece has $v\in R\subseteq T$
+and hence lies in $\psi(v)$ by \noderef{PaletteCell}. Thus the new
+palettes inherit interval containment and literal edge disjointness
+from \noderef{FractionalColoring}. Their measures are exactly the stated
+marginal sums by finite additivity. Every point of $B_{T,R}$ has retained
+pattern $R$, since no other piece contains it. Every point of $C_T$
+outside the selected pieces belongs to no new palette and so is assigned
+to the empty retained pattern in that row. This remainder has measure zero:
+the pieces lie disjointly in $C_T$ and their measures sum to $\mu(C_T)$.
+Consequently every joint cell has the required mass, including the
+empty retained cell in a zero-mass row.
+\end{proof}

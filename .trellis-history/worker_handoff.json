@@ -1,10 +1,14 @@
 {
   "raw": {
     "outcome": "valid",
-    "summary": "Closed LostPalettesDisjoint by finding a common-neighbor list with positive lost overlap and constructing the simultaneous equal-mass exchange. The new full list union gains at least one positive cut mass, contradicting primary optimality.",
-    "comments": "Only the active Lean proof body changed. The statement, imports, and TeX are unchanged; there are no new nodes or obligations.",
-    "target_claim_updates": {},
-    "difficulty_updates": {},
+    "summary": "Closed ExistsOptimizedReduction and added the closed helper RealizeReductionMasses for arbitrary prescribed joint pattern masses.",
+    "comments": "The realization splits the fixed original cells, removes ineligible zero-mass selections, and leaves every unselected point with empty retained pattern. The active proof extracts the feasible array of every competitor, computes both objectives by summing joint masses, maximizes successively on the compact feasible set and its primary maximizing face, and realizes the winning array. The active signature and TeX are unchanged.",
+    "target_claim_updates": {
+      "RealizeReductionMasses": []
+    },
+    "difficulty_updates": {
+      "RealizeReductionMasses": "hard"
+    },
     "deleted_nodes": []
   },
   "response": {
@@ -15,22 +19,524 @@
     "authored_citation_locator": "",
     "authored_claim_class": "",
     "authored_rust_justification": "",
-    "comments": "Only the active Lean proof body changed. The statement, imports, and TeX are unchanged; there are no new nodes or obligations.",
-    "cycle": 74,
+    "comments": "The realization splits the fixed original cells, removes ineligible zero-mass selections, and leaves every unselected point with empty retained pattern. The active proof extracts the feasible array of every competitor, computes both objectives by summing joint masses, maximizes successively on the compact feasible set and its primary maximizing face, and realizes the winning array. The active signature and TeX are unchanged.",
+    "cycle": 75,
     "deleted_nodes": [],
-    "dep_updates": {},
+    "dep_updates": {
+      "ExistsOptimizedReduction": {
+        "Set": [
+          "AvailablePaletteMeasure",
+          "MeasurableHall",
+          "OptimizedReduction",
+          "PaletteCellPartition",
+          "RealizeReductionMasses",
+          "TrimFractionalColoring"
+        ]
+      },
+      "RealizeReductionMasses": {
+        "Set": [
+          "Demand",
+          "FractionalColoring",
+          "MeasurableHall"
+        ]
+      }
+    },
     "deterministic_rejection_reasons": [],
     "deviation_deletions": [],
     "deviation_requests": {},
-    "difficulty_updates": {},
+    "difficulty_updates": {
+      "RealizeReductionMasses": {
+        "Set": "Hard"
+      }
+    },
     "kind": "worker",
     "local_closure_results": {},
     "local_closure_revalidation": {
       "refreshed": [
         [
+          "ExistsOptimizedReduction",
+          {
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-75",
+            "active_decl_hash": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086",
+            "active_statement_hash": "1f0a0fca3cc08b4f610fb8e0bf09b31d1368e7ade52b207eab7737f3c8bc1d05",
+            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
+            "axcheck_status": "Agreed",
+            "boundary_theorems": {},
+            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
+            "closure_version": "patch_c_v1",
+            "kernel_axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "kernel_semantic_hashes": {
+              "AvailablePalette": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"lean_semantic_closure\":\"07afdc71583f7431b18014c8379dcf645373353a0e4881ace63fff32c3b3eace\",\"lean_relevant_definition_descendants\":{\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
+              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
+              "OptimizedReduction": "{\"own_tex\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\",\"lean_semantic_closure\":\"92e8a049e8cda43939e1ea95b0d28a67263777aa6d3df366eb55a0a52d3544da\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+              "PaletteCell": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"lean_semantic_closure\":\"3040ef4a2ff007d66ac3438b3c04143022384848b402d53cd8c0cc31e55ae688\",\"preamble_tex\":\"\"}",
+              "PaletteCellPartition": "{\"own_tex\":\"63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64\",\"lean_semantic_closure\":\"3513ae3a5e518026539f033039a87e12fa69df57795d937169db41575d96f039\",\"lean_relevant_definition_descendants\":{\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"PaletteCell\"],\"preamble_tex\":\"\"}",
+              "RealizeReductionMasses": "{\"own_tex\":\"ab4839e3aec4b14b62ad09d3080a8facba8635bae7011671eaf20b7db615d6cf\",\"lean_semantic_closure\":\"dd9d203c7cea9252b02eb3845a1366ed4b7c02e37d195faafeab3d1b91f0b294\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\",\"PaletteCell\"],\"preamble_tex\":\"\"}",
+              "TrimFractionalColoring": "{\"own_tex\":\"9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c\",\"lean_semantic_closure\":\"3c29c52b19c491d68e27f7dda813350f741ac6d3d603723f1294e58d0576535a\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
+            },
+            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
+            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+            "node": "ExistsOptimizedReduction",
+            "node_certificate": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "9099ff6ea692e86b5ae90023b0bc1b93db76a98d244f8d3d3f3a731b4a8aedb1",
+                  "size_bytes": 309344
+                }
+              ],
+              "artifact_bundle_root": "264bfd6fb5f8c06a18872e4106db229b0048122fd28def1f091b117eefdf3cee",
+              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
+              "build_root": "4867e85579ac2e33765893608d38dca307fb38c36b4dcac38527d029b7148faa",
+              "certified_node_root": "8a875ac9c2785dec777cc0693e5a53262226413089b27ac75b684d985bbbcb2a",
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._proof_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._simp_1_2"
+                },
+                {
+                  "kind": "definition",
+                  "name": "ExistsOptimizedReduction.match_1_3"
+                }
+              ],
+              "declaration_manifest_root": "bf7555b2dd59204c55a30b5a59ecd45b016e08369f437a8400fc7d7109647fb9",
+              "dependency_certificate_roots": {
+                "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
+                "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
+                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                "MeasurableHall": "887996eda1b91c09c58b48d2485fcdd767b116531d3a3a5116a05284f381c55d",
+                "OptimizedReduction": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
+                "PaletteCell": "38474d0fe77f9628bb85494918252180fa28c9915679011e70866c82ec340651",
+                "PaletteCellPartition": "015ebceb85283188f62ce1cce184f3b2ca1918a3593d7001f934836c19057f7b",
+                "RealizeReductionMasses": "1b0d8a450a6543b77baa76e9fd8b5f38ce60b7e058a4ebd2f0cde8d8093d9895",
+                "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
+              },
+              "exact_use_witnesses": [
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "definition",
+                  "membership_witness": "aa58438f8d8a4138ed33eff28e21f21fba39731e73b2d51e3270b5cc5ee531f8",
+                  "owner": "AvailablePalette",
+                  "owner_root": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
+                  "reached_declaration": "AvailablePalette",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "definition",
+                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
+                  "owner": "Demand",
+                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
+                  "reached_declaration": "Demand",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "definition",
+                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "semantics": "semantic_definition_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.in_unit",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "9961f0101482777bd17a9d59306133574a5af9ba29dbe671c52eee9266f932a9",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.measurable",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "632dcb7e2ecc1eb3e4f4d647b8b75d388c1e902bd290ee70b6f944a7b8c4fa82",
+                  "owner": "OptimizedReduction",
+                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
+                  "reached_declaration": "OptimizedReduction",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "constructor",
+                  "membership_witness": "182d67e15a808414a4800f920a98aef58badc7f67a985b94cf6c6e48c1210172",
+                  "owner": "OptimizedReduction",
+                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
+                  "reached_declaration": "OptimizedReduction.mk",
+                  "semantics": "semantic_definition_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "definition",
+                  "membership_witness": "438c6a3daa84b516527ea5d851189e61ccdee17d029dfb5d4949679c5b635c8b",
+                  "owner": "PaletteCell",
+                  "owner_root": "38474d0fe77f9628bb85494918252180fa28c9915679011e70866c82ec340651",
+                  "reached_declaration": "PaletteCell",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "e3c1abecb715f4ab131f8b273d4ade573f5963a387c5cd7fa2cc52609bd4468b",
+                  "owner": "PaletteCellPartition",
+                  "owner_root": "015ebceb85283188f62ce1cce184f3b2ca1918a3593d7001f934836c19057f7b",
+                  "reached_declaration": "PaletteCellPartition",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "2e147193d632f46af647af9ba31877be8529d19718d009486f562ba998af0bd3",
+                  "owner": "RealizeReductionMasses",
+                  "owner_root": "1b0d8a450a6543b77baa76e9fd8b5f38ce60b7e058a4ebd2f0cde8d8093d9895",
+                  "reached_declaration": "RealizeReductionMasses",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExistsOptimizedReduction",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "1fe93f9cf9328ef0ec4376fdea666223390814fb368ee6941f12578c62e3dfbc",
+                  "owner": "TrimFractionalColoring",
+                  "owner_root": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196",
+                  "reached_declaration": "TrimFractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                }
+              ],
+              "local_module_root": "265e2d3af18416ef31d48f3eab70ec01667c6283f3f16480de6d310f3aa1f1be",
+              "logic_root": "50a22047ccd4e7c7aed76a6ef5f22acab886de4e249983113228411c523425d0",
+              "module_name": "Tablet.ExistsOptimizedReduction",
+              "module_owner": false,
+              "node": "ExistsOptimizedReduction",
+              "observed_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AvailablePalette",
+                  "reached_declaration": "AvailablePalette",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.in_unit",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.measurable",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "constructor",
+                  "owner": "OptimizedReduction",
+                  "reached_declaration": "OptimizedReduction.mk",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "OptimizedReduction",
+                  "reached_declaration": "OptimizedReduction",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "PaletteCell",
+                  "reached_declaration": "PaletteCell",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "PaletteCellPartition",
+                  "reached_declaration": "PaletteCellPartition",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "RealizeReductionMasses",
+                  "reached_declaration": "RealizeReductionMasses",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "TrimFractionalColoring",
+                  "reached_declaration": "TrimFractionalColoring",
+                  "visibility": "exported"
+                }
+              ],
+              "principal_declaration": "ExistsOptimizedReduction",
+              "semantic_root": "30e8bc99b6a32fe9f657fe861c600313413ac3cd9736b1328cf027624c520e8f",
+              "source_sha256": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086",
+              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
+              "version": "node-certificate-v2",
+              "visibility_manifest_roots": {
+                "exported": "f56babc15d41b626721460baccd31d48df3fd302c9dfecee20d73195cf65953b"
+              },
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction._proof_1_1"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction._simp_1_2"
+                    },
+                    {
+                      "kind": "definition",
+                      "name": "ExistsOptimizedReduction.match_1_3"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "node_certificate_evidence": {
+              "artifact_bundle": [
+                {
+                  "level": "exported",
+                  "sha256": "9099ff6ea692e86b5ae90023b0bc1b93db76a98d244f8d3d3f3a731b4a8aedb1",
+                  "size_bytes": 309344
+                }
+              ],
+              "declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._proof_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._simp_1_2"
+                },
+                {
+                  "kind": "definition",
+                  "name": "ExistsOptimizedReduction.match_1_3"
+                }
+              ],
+              "direct_imports": [
+                "Init",
+                "Tablet.AvailablePaletteMeasure",
+                "Tablet.MeasurableHall",
+                "Tablet.OptimizedReduction",
+                "Tablet.PaletteCellPartition",
+                "Tablet.RealizeReductionMasses",
+                "Tablet.TrimFractionalColoring"
+              ],
+              "exact_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AvailablePalette",
+                  "reached_declaration": "AvailablePalette",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "Demand",
+                  "reached_declaration": "Demand",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.in_unit",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.measurable",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "constructor",
+                  "owner": "OptimizedReduction",
+                  "reached_declaration": "OptimizedReduction.mk",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "OptimizedReduction",
+                  "reached_declaration": "OptimizedReduction",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "PaletteCell",
+                  "reached_declaration": "PaletteCell",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "PaletteCellPartition",
+                  "reached_declaration": "PaletteCellPartition",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "RealizeReductionMasses",
+                  "reached_declaration": "RealizeReductionMasses",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "TrimFractionalColoring",
+                  "reached_declaration": "TrimFractionalColoring",
+                  "visibility": "exported"
+                }
+              ],
+              "premise_owners": [],
+              "principal_declaration": "ExistsOptimizedReduction",
+              "replay_declaration_manifest": [
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._proof_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExistsOptimizedReduction._simp_1_2"
+                },
+                {
+                  "kind": "definition",
+                  "name": "ExistsOptimizedReduction.match_1_3"
+                }
+              ],
+              "source_sha256": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086",
+              "visibility_manifests": [
+                {
+                  "declarations": [
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction._proof_1_1"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExistsOptimizedReduction._simp_1_2"
+                    },
+                    {
+                      "kind": "definition",
+                      "name": "ExistsOptimizedReduction.match_1_3"
+                    }
+                  ],
+                  "level": "exported"
+                }
+              ]
+            },
+            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
+            "seed_support_definition_deps": {},
+            "seed_support_evidence_root": null,
+            "seed_support_file_hashes": {},
+            "strict_definition_deps": {
+              "AvailablePalette": "7bd3608194f5e003",
+              "Demand": "851cbaa9a414efe0",
+              "FractionalColoring": "30a7a7c230303220",
+              "OptimizedReduction": "ac593c3044bb240e",
+              "PaletteCell": "322a2bfe08b63189"
+            },
+            "strict_theorem_deps": {
+              "FractionalColoring": "8766b1989c35ffa2",
+              "PaletteCellPartition": "d64c6df4a405875b",
+              "RealizeReductionMasses": "85df8d27f86d325f",
+              "TrimFractionalColoring": "086bfe67e7f6cee9"
+            },
+            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
+          }
+        ],
+        [
           "LocalFractionalBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-74",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-75",
             "active_decl_hash": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
             "active_statement_hash": "32aa3b5a8a99a7c4677ba1da237c92b06fc37dea95b6a601517c8b1c38c0d07f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -69,14 +575,14 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "29208dd5aa96602cc4112f654a6a34f4f1300015fdd758371754b21b80b32363",
-                  "size_bytes": 320896
+                  "sha256": "1634aea22ec01c6ff4db660315cc3ffb533a04b40e016b01caf358a1b4a592ac",
+                  "size_bytes": 320832
                 }
               ],
-              "artifact_bundle_root": "1fae0b00aa0a5d6e0228d8fa4dc4a6bb918e4d4fd079ea7bac78886e2dbac6ca",
+              "artifact_bundle_root": "c7bc6ea04e720c3032175843bc21accbfb939de2477ce92591015050ba29526e",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "4ad3f14f6e4f86dce555071a5611367bd2ac3a4880d06c2bf76496ac4587e0f2",
-              "certified_node_root": "4556069cca3f259d52b66595504808bf2ff1e8cd511729663bdfe1ed4c3672f7",
+              "build_root": "7e6793fc75c5df3eb7591436bb2d153af34dd2046f68c43bce79db80051e74e7",
+              "certified_node_root": "7d094d16b7577ac9a89a5abfa7c31ef7815f9b0b2a9c22ad03485ae214ab0814",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -119,7 +625,7 @@
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FinishingInequality": "759b8b5f619dcbecb8edc07493a3ce45bb4983b0e3c2dd6c8412d594079bdfe1",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LostColorAverage": "bcf55787168df33fe1b1b3f2e202b44248386b5b2864b21ef687b754a5fdc0c4",
+                "LostColorAverage": "ebe265ae9c9ed734a6895fdfde172c68b44a61dc8a84ed1af3874d3399298e03",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "MinimumDegreeThree": "3247a204ae33fa700268f78af374590172d1c7b7f3fd7fcc610c5461c2945a26",
                 "NoSimplicialVertex": "06985eb445fae5f35c45d24fe022b33928bdf71fdb6edcb5ba0c79ccbe80c139",
@@ -272,7 +778,7 @@
                   "declaration_kind": "theorem",
                   "membership_witness": "f2e5c9ff0d6092e28f36e9dfe1deb6d498a64f00a23a706f900d45f85619693d",
                   "owner": "LostColorAverage",
-                  "owner_root": "bcf55787168df33fe1b1b3f2e202b44248386b5b2864b21ef687b754a5fdc0c4",
+                  "owner_root": "ebe265ae9c9ed734a6895fdfde172c68b44a61dc8a84ed1af3874d3399298e03",
                   "reached_declaration": "LostColorAverage",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -328,8 +834,8 @@
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "bae3a6c86129dca819e587f711a0913ad1167be4219ff6c57b551eb49d6b0184",
-              "logic_root": "883125549bf550717b01f30206a761304ab5fe98945f0176da74d1570b717f68",
+              "local_module_root": "183e6e5db4b24ef321cf0cc03cb2d9879e113577ca63257d5956a8084c4a356b",
+              "logic_root": "d10e700612ea19aa71892244d8d6f75e02f6726512fde856055c0140efcf526c",
               "module_name": "Tablet.LocalFractionalBrooks",
               "module_owner": false,
               "node": "LocalFractionalBrooks",
@@ -503,8 +1009,8 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "29208dd5aa96602cc4112f654a6a34f4f1300015fdd758371754b21b80b32363",
-                  "size_bytes": 320896
+                  "sha256": "1634aea22ec01c6ff4db660315cc3ffb533a04b40e016b01caf358a1b4a592ac",
+                  "size_bytes": 320832
                 }
               ],
               "declaration_manifest": [
@@ -775,7 +1281,7 @@
         [
           "LocalIndependenceBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-74",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-75",
             "active_decl_hash": "ccdebb12331bc9b9df8c2e34b38532a2716cf2cb5caed5ba22ea08be80135618",
             "active_statement_hash": "6271132c69eb0a3542fcae6053b6be633e5c0451a11b39091c5c9f51c7b5d646",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -808,8 +1314,8 @@
               ],
               "artifact_bundle_root": "26362a467dd3548d83711ec78dddec2660154f5958b7b958c1f3030606e74b79",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "38f077afd2d35d7c6f93d3a76251d277ec96bc079c1fcda7e2319feef7a16a70",
-              "certified_node_root": "3b50adb5e2461709c65b2d3120fb6a4505152dcdbd477f58cf6ddf9515921331",
+              "build_root": "1d7ee5c36d133744454431c5f19ecd0dfb356c0ef27051dea052c38a77c25e91",
+              "certified_node_root": "43eee768df6df8fc75988b9c5ba9fcc22b1ba56c2b097c2447d0ca5e928393f5",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -821,7 +1327,7 @@
                 "ColoringIndependentBound": "9fda959afc1d97c334b13d904eabb1dde0a5c47a4dbe151b42a9d0e8e1298d57",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LocalFractionalBrooks": "4556069cca3f259d52b66595504808bf2ff1e8cd511729663bdfe1ed4c3672f7"
+                "LocalFractionalBrooks": "7d094d16b7577ac9a89a5abfa7c31ef7815f9b0b2a9c22ad03485ae214ab0814"
               },
               "exact_use_witnesses": [
                 {
@@ -867,16 +1373,16 @@
                 {
                   "consumer": "LocalIndependenceBrooks",
                   "declaration_kind": "theorem",
-                  "membership_witness": "4995e093e3ab07a235aaab80580f31e8f0ac6ad88bebe4da7b3d90db04121130",
+                  "membership_witness": "467f9c58ab2c336b986ae28730ab0643e1ae547a17f71064e66333c2e3d0b47a",
                   "owner": "LocalFractionalBrooks",
-                  "owner_root": "4556069cca3f259d52b66595504808bf2ff1e8cd511729663bdfe1ed4c3672f7",
+                  "owner_root": "7d094d16b7577ac9a89a5abfa7c31ef7815f9b0b2a9c22ad03485ae214ab0814",
                   "reached_declaration": "LocalFractionalBrooks",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 }
               ],
               "local_module_root": "487b5cf8640726591001c57df0814d25b53aa8eb5f1fc39292546ac303b27e91",
-              "logic_root": "27fb8ec8c5321809410adc562db04bb7b3833872485bfe35b8d775d51cf9609f",
+              "logic_root": "27fa88c7ae1bbd39a7567dfc87bfbbc096faf0cfb30042b63533f7c68c244cd2",
               "module_name": "Tablet.LocalIndependenceBrooks",
               "module_owner": false,
               "node": "LocalIndependenceBrooks",
@@ -1023,7 +1529,7 @@
         [
           "LostColorAverage",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-74",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-75",
             "active_decl_hash": "39a2138ae8c6de977f84a832afeaa675961436c532d3cd3949fec5739ddcbe72",
             "active_statement_hash": "52f4db17787d98203f459cfaa74e734d0cc74ef702a6bf79242ff5bc6ad326a7",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -1057,8 +1563,8 @@
               ],
               "artifact_bundle_root": "c730245690608b5f224c36bc9d56ba1feea5981eee12c153af365a2435d097e1",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "c0e92587f53f807efe9fd2f5c249ee9635e2af59a9daf8742da485177d702078",
-              "certified_node_root": "bcf55787168df33fe1b1b3f2e202b44248386b5b2864b21ef687b754a5fdc0c4",
+              "build_root": "85c08838cbeaba81604bb4291ef448d35b807ba17220a6dcfd83ca3466a3404c",
+              "certified_node_root": "ebe265ae9c9ed734a6895fdfde172c68b44a61dc8a84ed1af3874d3399298e03",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -1077,7 +1583,7 @@
                 "BaseCliqueOvercoloring": "62ea0d77241cfbcd2f007811795ec63891b2870541ec0958b06800467cbf60fd",
                 "BaseCliqueThroughVertex": "8052c696c320d64938b0af40d868717830499b5f40a01f827a3c48fa87dc9c52",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExistsOptimizedReduction": "141e70341a71182fbaf70189988c0f528dfba521e39287bf57479bb5603d6199",
+                "ExistsOptimizedReduction": "8a875ac9c2785dec777cc0693e5a53262226413089b27ac75b684d985bbbcb2a",
                 "LostPalettesDisjoint": "42cc10ba1bf0964b4c49e7e1fb1dc456e4e96d033a56ef498014eee03007011a",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
@@ -1124,7 +1630,7 @@
                 }
               ],
               "local_module_root": "2dbfd9ec607702c8b21003ef5bb760cd21b045c3113847c4326b5f9202f26f9a",
-              "logic_root": "9f8ee7516d026e6a684f3d8aff1483869d237941269dd5513672244f182a621b",
+              "logic_root": "02efcc5f95cb6c731d2051ba9d4015c61a3c63c6dbeecea2f29242344bcf1af5",
               "module_name": "Tablet.LostColorAverage",
               "module_owner": false,
               "node": "LostColorAverage",
@@ -1274,11 +1780,11 @@
           }
         ],
         [
-          "LostPalettesDisjoint",
+          "RealizeReductionMasses",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-74",
-            "active_decl_hash": "1b52639d47c5c2893a4536c6187859f901b7954475f39edd7c53336cd79a07aa",
-            "active_statement_hash": "9dfca5c7ecf5883326a1b169e51cf061f63fa5a73770b66872bcff94479d6bc5",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-75",
+            "active_decl_hash": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
+            "active_statement_hash": "1f023030fd1118d19e8026a6f8b017f07df6cb38a3295a8e0802544a3163d4a5",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
             "axcheck_status": "Agreed",
             "boundary_theorems": {},
@@ -1290,89 +1796,53 @@
               "propext"
             ],
             "kernel_semantic_hashes": {
-              "AvailablePalette": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"lean_semantic_closure\":\"07afdc71583f7431b18014c8379dcf645373353a0e4881ace63fff32c3b3eace\",\"lean_relevant_definition_descendants\":{\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "AvailablePaletteMeasure": "{\"own_tex\":\"a42781d98acdc6ac62574edbab66633871b9e4fe13c84d913069d27353f888c5\",\"lean_semantic_closure\":\"2121c8213af387c8c3bbabd7b783b033a6e7026adfd1f09c171bc8fc07d54d59\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
               "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "ExactPaletteSubset": "{\"own_tex\":\"397ce847cbf6e89ba9847895dd846639a754f4fbdf5d9bd490ea5c104b8a870b\",\"lean_semantic_closure\":\"562007c1de2928c743637c28c9ecc2d7005e9a0dd86d4f956c2fcaad01097b86\",\"preamble_tex\":\"\"}",
               "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
-              "LostPaletteSpecial": "{\"own_tex\":\"4bde5559a888bd1bfcd83a0f2433bd821caf8880e8fdbe04d4a51273f38fd88d\",\"lean_semantic_closure\":\"f0e736ae0787246b907ef6f4a37d38ede208eab4d6ae363248aecda38f314d98\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"OptimizedReduction\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\",\"SpecialPalette\":\"65dd30cf33f3e16bd4775f3844e7f902777b46fad5e52d29b13878099f4628ec\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"OptimizedReduction\",\"SpecialPalette\"],\"preamble_tex\":\"\"}",
-              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "OptimizedReduction": "{\"own_tex\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\",\"lean_semantic_closure\":\"92e8a049e8cda43939e1ea95b0d28a67263777aa6d3df366eb55a0a52d3544da\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "SpecialPalette": "{\"own_tex\":\"65dd30cf33f3e16bd4775f3844e7f902777b46fad5e52d29b13878099f4628ec\",\"lean_semantic_closure\":\"ef4528ac441b2abf11df5e690c66e63a2d9352b20e4c9b6bdcef53d61557b489\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "SwitchablePalette": "{\"own_tex\":\"0dc69a2c2045de38461bafbaebb826f2dbe952b4b4991b1d4e9ec9748b336525\",\"lean_semantic_closure\":\"fe0db7aba59793d69e953b6e1be6a1985e71c09b67e45d6f4492660f8491f01b\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "SwitchablePalettePositive": "{\"own_tex\":\"3e093ef3149394535f654f34a2dd713cb191ffd9aceb94d31dc69b906cc06ccb\",\"lean_semantic_closure\":\"c5ca99536b50187d0ed50e9131bf6b2551b4e8320fbcd2105a76cad9a314184d\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"SwitchablePalette\":\"0dc69a2c2045de38461bafbaebb826f2dbe952b4b4991b1d4e9ec9748b336525\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"SwitchablePalette\"],\"preamble_tex\":\"\"}"
+              "MeasurableHall": "{\"own_tex\":\"f44ebfd02aae4c4a1d138e57176c980b8ba35eda882ed2264d986039409e063e\",\"lean_semantic_closure\":\"53f38d45ca89ef05114e4cc2bee22645ff222c35a1fd5fb0b70f3c272bb57414\",\"preamble_tex\":\"\"}",
+              "PaletteCell": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"lean_semantic_closure\":\"3040ef4a2ff007d66ac3438b3c04143022384848b402d53cd8c0cc31e55ae688\",\"preamble_tex\":\"\"}",
+              "PaletteCellPartition": "{\"own_tex\":\"63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64\",\"lean_semantic_closure\":\"3513ae3a5e518026539f033039a87e12fa69df57795d937169db41575d96f039\",\"lean_relevant_definition_descendants\":{\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"PaletteCell\"],\"preamble_tex\":\"\"}"
             },
             "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
             "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
             "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "LostPalettesDisjoint",
+            "node": "RealizeReductionMasses",
             "node_certificate": {
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "59275d4cc38ad44647342c6330c37934a1fd95e49501020efdf90904eaab9884",
-                  "size_bytes": 348368
+                  "sha256": "c945b56a81b3b62051340214e3cdca855ef59c12a0cd80eae1d5cce2edceb28c",
+                  "size_bytes": 187624
                 }
               ],
-              "artifact_bundle_root": "a423088f01ddbe6cda2a3dedf240de58d250699840159e6319b9fc34fc003c01",
+              "artifact_bundle_root": "26b15e33f88f1b4fa7227cc0a722fdd1ec27b7fef9d297d592da65b5964b4842",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "3e1c30e7bc21d5c69cf2436720e8c6eeb6c3d7597b3c262452c774dfb8c5c467",
-              "certified_node_root": "42cc10ba1bf0964b4c49e7e1fb1dc456e4e96d033a56ef498014eee03007011a",
+              "build_root": "053bde5256dcc804d0f46ccb14a90b2513421e00e1f0194d18a608865dc329ac",
+              "certified_node_root": "1b0d8a450a6543b77baa76e9fd8b5f38ce60b7e058a4ebd2f0cde8d8093d9895",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "LostPalettesDisjoint"
+                  "name": "RealizeReductionMasses"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_2"
                 }
               ],
-              "declaration_manifest_root": "0bd9e34bbd596b98b10fa22fb5cad7dcd81a46fbb840032457d776b0aa6c55cb",
+              "declaration_manifest_root": "21e2e42405774da6d61175e368d8080744cd31b33ddc39271f34b3ca12f48ef8",
               "dependency_certificate_roots": {
-                "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExactPaletteSubset": "bf41deea00ad56a0939be47514aefc1f9116a4399af273609778f19d0818373d",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LostPaletteSpecial": "0f91b6413b9bafa581653bae130cfaa7bc83f2186fa7d5277488d04d68c174d4",
-                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "OptimizedReduction": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                "SpecialPalette": "e8724e14055f885fec6783c242bf4177e7177d4ad675f403bdfa9226cf27ccb2",
-                "SwitchablePalette": "f8dd183cfad6cf8899d28e63b01e4d8e66d661194f5f739d286b65099e0425ba",
-                "SwitchablePalettePositive": "0fc7097bfe6c3f9dac65c74abdd9fbebd45a3ac9f92940f351b1925cae7fa3f4"
+                "MeasurableHall": "887996eda1b91c09c58b48d2485fcdd767b116531d3a3a5116a05284f381c55d",
+                "PaletteCell": "38474d0fe77f9628bb85494918252180fa28c9915679011e70866c82ec340651",
+                "PaletteCellPartition": "015ebceb85283188f62ce1cce184f3b2ca1918a3593d7001f934836c19057f7b"
               },
               "exact_use_witnesses": [
                 {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "definition",
-                  "membership_witness": "aa58438f8d8a4138ed33eff28e21f21fba39731e73b2d51e3270b5cc5ee531f8",
-                  "owner": "AvailablePalette",
-                  "owner_root": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                  "reached_declaration": "AvailablePalette",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "b620b14340ef644682b2f5647feb8b2ee1990a7e5d39ff2fc70e0be9a039cb3d",
-                  "owner": "AvailablePaletteMeasure",
-                  "owner_root": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "definition",
                   "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
                   "owner": "Demand",
@@ -1382,17 +1852,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "2f1d4be0dc4f486adc06b2f6ebd9ea1b42b0c095942a51530c260d0f86950458",
-                  "owner": "ExactPaletteSubset",
-                  "owner_root": "bf41deea00ad56a0939be47514aefc1f9116a4399af273609778f19d0818373d",
-                  "reached_declaration": "ExactPaletteSubset",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "inductive",
                   "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
                   "owner": "FractionalColoring",
@@ -1402,7 +1862,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "theorem",
                   "membership_witness": "46cae0b4914d90100e40069beb3761768021d8612a240a3e886f1bb10a2e710c",
                   "owner": "FractionalColoring",
@@ -1412,7 +1872,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "definition",
                   "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
                   "owner": "FractionalColoring",
@@ -1422,7 +1882,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "theorem",
                   "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
                   "owner": "FractionalColoring",
@@ -1432,7 +1892,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "theorem",
                   "membership_witness": "9961f0101482777bd17a9d59306133574a5af9ba29dbe671c52eee9266f932a9",
                   "owner": "FractionalColoring",
@@ -1442,7 +1902,7 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "constructor",
                   "membership_witness": "18b5c3130c07a5d5f1f686ecdb38d66367cd2834195aa837bc9a0ee2da6b224a",
                   "owner": "FractionalColoring",
@@ -1452,130 +1912,46 @@
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "theorem",
-                  "membership_witness": "780e2a1e891ef4841a9cd3fa27b4d65af9b271598d59cbdd69ecbb5ca5cd9e6b",
-                  "owner": "LostPaletteSpecial",
-                  "owner_root": "0f91b6413b9bafa581653bae130cfaa7bc83f2186fa7d5277488d04d68c174d4",
-                  "reached_declaration": "LostPaletteSpecial",
+                  "membership_witness": "54cebc871f02a0676c194344c95d277e1d859cfe64b8636d2e1a52f2f177be16",
+                  "owner": "MeasurableHall",
+                  "owner_root": "887996eda1b91c09c58b48d2485fcdd767b116531d3a3a5116a05284f381c55d",
+                  "reached_declaration": "MeasurableHall",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "632dcb7e2ecc1eb3e4f4d647b8b75d388c1e902bd290ee70b6f944a7b8c4fa82",
-                  "owner": "OptimizedReduction",
-                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                  "reached_declaration": "OptimizedReduction",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "d4f2e55b456107404006cce3e3125f983bca9263f057dc687580b4251a8d7d2a",
-                  "owner": "OptimizedReduction",
-                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                  "reached_declaration": "OptimizedReduction.exact_mass",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "e0bb5626bce8e376c3af47fdc1f3599d90c91ea63a95058fcac93707f84d3f8c",
-                  "owner": "OptimizedReduction",
-                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                  "reached_declaration": "OptimizedReduction.optimal",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "bd14cbc92fc096bca51f4c1241881297e5d789d69ac67df7923be93b48a9014c",
-                  "owner": "OptimizedReduction",
-                  "owner_root": "d95d0b0645e22768cbfb34ba8f9d5d648ba2bb6165e69da79836ba0973a64833",
-                  "reached_declaration": "OptimizedReduction.subcolors",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "definition",
-                  "membership_witness": "e876f7c3558726d8f4e31a33a3bd3ba6d00cc07dd50bb3bf7abffa2eb25d8bc6",
-                  "owner": "SpecialPalette",
-                  "owner_root": "e8724e14055f885fec6783c242bf4177e7177d4ad675f403bdfa9226cf27ccb2",
-                  "reached_declaration": "SpecialPalette",
+                  "membership_witness": "438c6a3daa84b516527ea5d851189e61ccdee17d029dfb5d4949679c5b635c8b",
+                  "owner": "PaletteCell",
+                  "owner_root": "38474d0fe77f9628bb85494918252180fa28c9915679011e70866c82ec340651",
+                  "reached_declaration": "PaletteCell",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 },
                 {
-                  "consumer": "LostPalettesDisjoint",
-                  "declaration_kind": "definition",
-                  "membership_witness": "b47dbf0442fd1f82fc445eda861f39623102c8493bb647b465062affde2a1731",
-                  "owner": "SwitchablePalette",
-                  "owner_root": "f8dd183cfad6cf8899d28e63b01e4d8e66d661194f5f739d286b65099e0425ba",
-                  "reached_declaration": "SwitchablePalette",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "LostPalettesDisjoint",
+                  "consumer": "RealizeReductionMasses",
                   "declaration_kind": "theorem",
-                  "membership_witness": "3c81e51fb0181991df638e13b864ac7bc747165605cf539792027161b2426030",
-                  "owner": "SwitchablePalettePositive",
-                  "owner_root": "0fc7097bfe6c3f9dac65c74abdd9fbebd45a3ac9f92940f351b1925cae7fa3f4",
-                  "reached_declaration": "SwitchablePalettePositive",
+                  "membership_witness": "e3c1abecb715f4ab131f8b273d4ade573f5963a387c5cd7fa2cc52609bd4468b",
+                  "owner": "PaletteCellPartition",
+                  "owner_root": "015ebceb85283188f62ce1cce184f3b2ca1918a3593d7001f934836c19057f7b",
+                  "reached_declaration": "PaletteCellPartition",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "32ce24fa2f97450cb16ff996ed1643180ca8b75cecd042512b3486fb4f41a96b",
-              "logic_root": "f6f7a0f245efa9b4bbfebb91eaf7efe13a539f9585243a8c72b85000a1f29cd6",
-              "module_name": "Tablet.LostPalettesDisjoint",
+              "local_module_root": "31988693bec64d9beb44cd82005d0956a56db8baa07d1e1d234366e9fa12b382",
+              "logic_root": "aa0aef37d799db84182448b81098aa68bdda6110cb40dee2fabc4786ae6fb100",
+              "module_name": "Tablet.RealizeReductionMasses",
               "module_owner": false,
-              "node": "LostPalettesDisjoint",
+              "node": "RealizeReductionMasses",
               "observed_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "AvailablePaletteMeasure",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
                 {
                   "declaration_kind": "definition",
                   "owner": "Demand",
                   "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "ExactPaletteSubset",
-                  "reached_declaration": "ExactPaletteSubset",
                   "visibility": "exported"
                 },
                 {
@@ -1616,73 +1992,45 @@
                 },
                 {
                   "declaration_kind": "theorem",
-                  "owner": "LostPaletteSpecial",
-                  "reached_declaration": "LostPaletteSpecial",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.exact_mass",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.optimal",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.subcolors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction",
+                  "owner": "MeasurableHall",
+                  "reached_declaration": "MeasurableHall",
                   "visibility": "exported"
                 },
                 {
                   "declaration_kind": "definition",
-                  "owner": "SpecialPalette",
-                  "reached_declaration": "SpecialPalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "SwitchablePalette",
-                  "reached_declaration": "SwitchablePalette",
+                  "owner": "PaletteCell",
+                  "reached_declaration": "PaletteCell",
                   "visibility": "exported"
                 },
                 {
                   "declaration_kind": "theorem",
-                  "owner": "SwitchablePalettePositive",
-                  "reached_declaration": "SwitchablePalettePositive",
+                  "owner": "PaletteCellPartition",
+                  "reached_declaration": "PaletteCellPartition",
                   "visibility": "exported"
                 }
               ],
-              "principal_declaration": "LostPalettesDisjoint",
-              "semantic_root": "534c5425a3a4d5d3a4c4c738bfce5d9700120c0f347c784465b65038d5fdabc2",
-              "source_sha256": "1b52639d47c5c2893a4536c6187859f901b7954475f39edd7c53336cd79a07aa",
+              "principal_declaration": "RealizeReductionMasses",
+              "semantic_root": "ccdec45923da5acf46c2debabafe375fde0172aa716052c58f2214ac6ed26312",
+              "source_sha256": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
               "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
               "version": "node-certificate-v2",
               "visibility_manifest_roots": {
-                "exported": "9b0df9d88170d480dde091e99578edc0854d94c9e1828e7e706d0521525d9bfa"
+                "exported": "9d34fa3d89a920b362509593edd83d611f3bf5362a452b6588ccd2b3fa6cd861"
               },
               "visibility_manifests": [
                 {
                   "declarations": [
                     {
                       "kind": "theorem",
-                      "name": "LostPalettesDisjoint"
+                      "name": "RealizeReductionMasses"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "RealizeReductionMasses._simp_1_1"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "RealizeReductionMasses._simp_1_2"
                     }
                   ],
                   "level": "exported"
@@ -1693,49 +2041,35 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "59275d4cc38ad44647342c6330c37934a1fd95e49501020efdf90904eaab9884",
-                  "size_bytes": 348368
+                  "sha256": "c945b56a81b3b62051340214e3cdca855ef59c12a0cd80eae1d5cce2edceb28c",
+                  "size_bytes": 187624
                 }
               ],
               "declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "LostPalettesDisjoint"
+                  "name": "RealizeReductionMasses"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_2"
                 }
               ],
               "direct_imports": [
                 "Init",
-                "Tablet.LostPaletteSpecial"
+                "Tablet.Demand",
+                "Tablet.FractionalColoring",
+                "Tablet.MeasurableHall"
               ],
               "exact_declaration_uses": [
                 {
                   "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "AvailablePaletteMeasure",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
                   "owner": "Demand",
                   "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "ExactPaletteSubset",
-                  "reached_declaration": "ExactPaletteSubset",
                   "visibility": "exported"
                 },
                 {
@@ -1776,74 +2110,54 @@
                 },
                 {
                   "declaration_kind": "theorem",
-                  "owner": "LostPaletteSpecial",
-                  "reached_declaration": "LostPaletteSpecial",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.exact_mass",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.optimal",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction.subcolors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "OptimizedReduction",
-                  "reached_declaration": "OptimizedReduction",
+                  "owner": "MeasurableHall",
+                  "reached_declaration": "MeasurableHall",
                   "visibility": "exported"
                 },
                 {
                   "declaration_kind": "definition",
-                  "owner": "SpecialPalette",
-                  "reached_declaration": "SpecialPalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "SwitchablePalette",
-                  "reached_declaration": "SwitchablePalette",
+                  "owner": "PaletteCell",
+                  "reached_declaration": "PaletteCell",
                   "visibility": "exported"
                 },
                 {
                   "declaration_kind": "theorem",
-                  "owner": "SwitchablePalettePositive",
-                  "reached_declaration": "SwitchablePalettePositive",
+                  "owner": "PaletteCellPartition",
+                  "reached_declaration": "PaletteCellPartition",
                   "visibility": "exported"
                 }
               ],
               "premise_owners": [],
-              "principal_declaration": "LostPalettesDisjoint",
+              "principal_declaration": "RealizeReductionMasses",
               "replay_declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "LostPalettesDisjoint"
+                  "name": "RealizeReductionMasses"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "RealizeReductionMasses._simp_1_2"
                 }
               ],
-              "source_sha256": "1b52639d47c5c2893a4536c6187859f901b7954475f39edd7c53336cd79a07aa",
+              "source_sha256": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
               "visibility_manifests": [
                 {
                   "declarations": [
                     {
                       "kind": "theorem",
-                      "name": "LostPalettesDisjoint"
+                      "name": "RealizeReductionMasses"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "RealizeReductionMasses._simp_1_1"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "RealizeReductionMasses._simp_1_2"
                     }
                   ],
                   "level": "exported"
@@ -1855,22 +2169,14 @@
             "seed_support_evidence_root": null,
             "seed_support_file_hashes": {},
             "strict_definition_deps": {
-              "AvailablePalette": "7bd3608194f5e003",
-              "BaseClique": "d841fc2f2178d2b7",
               "Demand": "851cbaa9a414efe0",
-              "FractionalColoring": "30a7a7c230303220",
-              "MinimumBrooksCounterexample": "ea0d4d07299a2c4a",
-              "OptimizedReduction": "ac593c3044bb240e",
-              "SpecialPalette": "6c3f0830b18ba79d",
-              "SwitchablePalette": "9caf55ade9f0be87"
+              "FractionalColoring": "72061550c7a47918",
+              "PaletteCell": "322a2bfe08b63189"
             },
             "strict_theorem_deps": {
-              "AvailablePaletteMeasure": "10fcd2b8f8c2019e",
-              "ExactPaletteSubset": "785ad93c8851f858",
-              "FractionalColoring": "8766b1989c35ffa2",
-              "LostPaletteSpecial": "50329d1bbe48cf62",
-              "OptimizedReduction": "644f4083dbd08ead",
-              "SwitchablePalettePositive": "85603cc464bbb54f"
+              "FractionalColoring": "e48aef0d8a3a73c9",
+              "MeasurableHall": "5670879fbae3b99e",
+              "PaletteCellPartition": "d64c6df4a405875b"
             },
             "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
           }
@@ -1880,11 +2186,19 @@
     },
     "needs_restructure_suggested_nodes": [],
     "node_deviation_claims": {},
-    "node_kind_updates": {},
+    "node_kind_updates": {
+      "RealizeReductionMasses": {
+        "Set": "Proof"
+      }
+    },
     "outcome": "Valid",
-    "proof_node_updates": {},
+    "proof_node_updates": {
+      "RealizeReductionMasses": {
+        "Set": true
+      }
+    },
     "protected_semantic_change_nodes": [],
-    "request_id": 177,
+    "request_id": 179,
     "snapshot": {
       "corr_current_fingerprints": {
         "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
@@ -1935,6 +2249,7 @@
         "PaletteCell": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"lean_semantic_closure\":\"3040ef4a2ff007d66ac3438b3c04143022384848b402d53cd8c0cc31e55ae688\",\"preamble_tex\":\"\"}",
         "PaletteCellPartition": "{\"own_tex\":\"63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64\",\"lean_semantic_closure\":\"3513ae3a5e518026539f033039a87e12fa69df57795d937169db41575d96f039\",\"lean_relevant_definition_descendants\":{\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"PaletteCell\"],\"preamble_tex\":\"\"}",
         "Preamble": "",
+        "RealizeReductionMasses": "{\"own_tex\":\"ab4839e3aec4b14b62ad09d3080a8facba8635bae7011671eaf20b7db615d6cf\",\"lean_semantic_closure\":\"dd9d203c7cea9252b02eb3845a1366ed4b7c02e37d195faafeab3d1b91f0b294\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\",\"PaletteCell\"],\"preamble_tex\":\"\"}",
         "SecondCycleEndpointList": "{\"own_tex\":\"67f5ebc5fbec0bef71f95194f47664cb44b1558416217e22f2dfd43d201ea06f\",\"lean_semantic_closure\":\"c245b908c35dd28e171164608c646fa58b8820774e1309c2f7f05580cb596d14\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"Turtle\":\"8dd6969a3df2ca23cc9b5ee7c0fac8e939f6db54d60819eda55bded741f32926\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"Turtle\"],\"preamble_tex\":\"\"}",
         "SelectMinimumBrooksCounterexample": "{\"own_tex\":\"bc089184fac4e123a601e0c41e874118f8555db0dbc7f48aff3168554b6cf25f\",\"lean_semantic_closure\":\"e3f6d84744b851a0e0ec956f342c5db4bde6cad07312eed93b1b70c9dd2c1be8\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "SinkCliqueArithmetic": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"lean_semantic_closure\":\"adb8944973cdbbabe5e5bfa0271b97ba79e8f6bbf012a9b7e61acc4020b4b24a\",\"preamble_tex\":\"\"}",
@@ -1969,7 +2284,6 @@
         "DangerousCycleClassification",
         "DegreeTwoInTurtle",
         "EssentialCycleBounds",
-        "ExistsOptimizedReduction",
         "ExtractDangerousCycleBlowup",
         "FinishingInequality",
         "FirstCycleEndpointList",
@@ -2036,6 +2350,7 @@
         "PaletteCell",
         "PaletteCellPartition",
         "Preamble",
+        "RealizeReductionMasses",
         "SecondCycleEndpointList",
         "SelectMinimumBrooksCounterexample",
         "SinkCliqueArithmetic",
@@ -2552,6 +2867,16 @@
           },
           "own_tex_hash": "f70673f60c6105cc433e3f66e1d64aa5151548e4a1d6398ddf9634b44e7c4b75"
         },
+        "RealizeReductionMasses": {
+          "combined_sound_fp": "sound-v2:d7c7b3bbf2632f1fb82d98e962ca8fa15ec456e5ec257d9883daac981860bb4f",
+          "dep_statement_hashes": {
+            "FractionalColoring": "0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849",
+            "MeasurableHall": "f44ebfd02aae4c4a1d138e57176c980b8ba35eda882ed2264d986039409e063e",
+            "PaletteCell": "2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f",
+            "PaletteCellPartition": "63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64"
+          },
+          "own_tex_hash": "e202cdec03f4fe8ba3375a36a327dc399c3693addaab4b7bd51687fcafb2bb31"
+        },
         "SecondCycleEndpointList": {
           "combined_sound_fp": "sound-v2:b56cbce90554a857eb7b7d590bc252eeafae10850f2ec0bef41a9d47ce14867e",
           "dep_statement_hashes": {
@@ -2707,6 +3032,7 @@
         "OverweightSetDegreeBound": "sound-v2:b3f74ef0f37ce71ee0a6616ae57d6095e7c72f7ae18a3de50e522c4addc9051c",
         "PaletteCell": "sound-v2:e719b70ab5b5cd0862c27eba75cb8afc974419f33435b2ddcc81cc0cf49ba32f",
         "PaletteCellPartition": "sound-v2:2fc05773b168d4df08b9a07c0080e70e3b4cbcabd3065e811b2c668040257da5",
+        "RealizeReductionMasses": "sound-v2:d7c7b3bbf2632f1fb82d98e962ca8fa15ec456e5ec257d9883daac981860bb4f",
         "SecondCycleEndpointList": "sound-v2:b56cbce90554a857eb7b7d590bc252eeafae10850f2ec0bef41a9d47ce14867e",
         "SelectMinimumBrooksCounterexample": "sound-v2:8404485b97afab52d7f45444ccb611bf23e93e03467f02fbd439bdc2d261eb2e",
         "SinkCliqueArithmetic": "sound-v2:cbdcebe4d3b544f98ce19ac87a34e679a9809cd41ed0352b8b75ba2b3ee7b6a6",
@@ -2770,6 +3096,7 @@
         "PaletteCell": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"definition\",\"claimed_deviation_fingerprints\":{}}",
         "PaletteCellPartition": "{\"own_tex\":\"63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "Preamble": "",
+        "RealizeReductionMasses": "{\"own_tex\":\"ab4839e3aec4b14b62ad09d3080a8facba8635bae7011671eaf20b7db615d6cf\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "SecondCycleEndpointList": "{\"own_tex\":\"67f5ebc5fbec0bef71f95194f47664cb44b1558416217e22f2dfd43d201ea06f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "SelectMinimumBrooksCounterexample": "{\"own_tex\":\"bc089184fac4e123a601e0c41e874118f8555db0dbc7f48aff3168554b6cf25f\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "SinkCliqueArithmetic": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -2833,6 +3160,7 @@
         "PaletteCell": "{\"own_tex\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\",\"lean_semantic_closure\":\"3040ef4a2ff007d66ac3438b3c04143022384848b402d53cd8c0cc31e55ae688\",\"preamble_tex\":\"\"}",
         "PaletteCellPartition": "{\"own_tex\":\"63b1f2b42ebf9fa65ef9784ee8d0aa0983a464c52c080dea3758064f74992d64\",\"lean_semantic_closure\":\"3513ae3a5e518026539f033039a87e12fa69df57795d937169db41575d96f039\",\"lean_relevant_definition_descendants\":{\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"PaletteCell\"],\"preamble_tex\":\"\"}",
         "Preamble": "",
+        "RealizeReductionMasses": "{\"own_tex\":\"ab4839e3aec4b14b62ad09d3080a8facba8635bae7011671eaf20b7db615d6cf\",\"lean_semantic_closure\":\"dd9d203c7cea9252b02eb3845a1366ed4b7c02e37d195faafeab3d1b91f0b294\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"PaletteCell\":\"2d59511d1925f475f391ebf1c1c4b0a6416bf4dcf58909a0485a16123f59ad6f\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\",\"PaletteCell\"],\"preamble_tex\":\"\"}",
         "SecondCycleEndpointList": "{\"own_tex\":\"67f5ebc5fbec0bef71f95194f47664cb44b1558416217e22f2dfd43d201ea06f\",\"lean_semantic_closure\":\"c245b908c35dd28e171164608c646fa58b8820774e1309c2f7f05580cb596d14\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"Turtle\":\"8dd6969a3df2ca23cc9b5ee7c0fac8e939f6db54d60819eda55bded741f32926\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\",\"Turtle\"],\"preamble_tex\":\"\"}",
         "SelectMinimumBrooksCounterexample": "{\"own_tex\":\"bc089184fac4e123a601e0c41e874118f8555db0dbc7f48aff3168554b6cf25f\",\"lean_semantic_closure\":\"e3f6d84744b851a0e0ec956f342c5db4bde6cad07312eed93b1b70c9dd2c1be8\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "SinkCliqueArithmetic": "{\"own_tex\":\"651145194e2148a2bc486965c1b8575cd06368681ebb4644bb15673acbad91ff\",\"lean_semantic_closure\":\"adb8944973cdbbabe5e5bfa0271b97ba79e8f6bbf012a9b7e61acc4020b4b24a\",\"preamble_tex\":\"\"}",
@@ -2851,8 +3179,12 @@
     "staged_assumption_lean_statement": "",
     "staged_assumption_nl_statement": "",
     "status": "Ok",
-    "summary": "Closed LostPalettesDisjoint by finding a common-neighbor list with positive lost overlap and constructing the simultaneous equal-mass exchange. The new full list union gains at least one positive cut mass, contradicting primary optimality.",
-    "target_claim_updates": {},
+    "summary": "Closed ExistsOptimizedReduction and added the closed helper RealizeReductionMasses for arbitrary prescribed joint pattern masses.",
+    "target_claim_updates": {
+      "RealizeReductionMasses": {
+        "Set": []
+      }
+    },
     "transport_failure": false,
     "under_model_disproof": "",
     "under_model_reasoning": "",
@@ -2905,7 +3237,7 @@
     "EssentialCycleRestriction.tex": "d251b95be00e3ab57deaed8e1539840436500e7a9d2441866cc3a631bcb1d1f5",
     "ExactPaletteSubset.lean": "7958d6a171c5a7307135baa72bab4b17a82a3746bcb512e8481264ed82b51f41",
     "ExactPaletteSubset.tex": "ba0b335b4b714ca84080f18b6add3974621a136ee326846c5a7dc54835f49717",
-    "ExistsOptimizedReduction.lean": "68030b203c1e74df2ef800347caeba534c8a66ad3afd77670418b50dff800521",
+    "ExistsOptimizedReduction.lean": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086",
     "ExistsOptimizedReduction.tex": "74530708e1afc59c3bc5d8534e8bd12a27b096ae9d1606ae2b2ad9016e9b1c32",
     "ExtractDangerousCycleBlowup.lean": "7961864bfbdd49572bcd50e2f750a475bb7575d14d0201e3f34d807a62b97910",
     "ExtractDangerousCycleBlowup.tex": "525e21d639565e7d1f9cd9d3a0ccee310be51191e9a4fd42cad7702d9de08121",
@@ -2919,7 +3251,7 @@
     "GlueColoringsOnClique.tex": "49b65ab31de264b612df22e4fd619932b14b2e419432a7069c3d1163a4ac653e",
     "GlueFractionalColoring.lean": "5f058d2d440b8fb35afe057b412f82fb16e9b421071413bec888cd811f5879bb",
     "GlueFractionalColoring.tex": "2f5792918c789724dba3f015c133a85c6546564239893f7a052abc3f4b0fcfe1",
-    "INDEX.md": "440d6f496312670452a52c258255fda6bbd2e59b096c23d4a5733c8e6488f16b",
+    "INDEX.md": "cdbcd0c7ef901243fd39245d5902c428c72046f49fbb984dfd0231f3c466a542",
     "InducedAdmissibleBrooksDemand.lean": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
     "InducedAdmissibleBrooksDemand.tex": "33817af62fa09f777eeb91ccd1dd462ab9290423dfdb75cd788d19426d3450ca",
     "LocalFractionalBrooks.lean": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
@@ -2956,7 +3288,9 @@
     "PaletteCellPartition.tex": "f70673f60c6105cc433e3f66e1d64aa5151548e4a1d6398ddf9634b44e7c4b75",
     "Preamble.lean": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
     "Preamble.tex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "README.md": "7014215597bb5f84f558685284ad929e9bd4a356df3a98278198cba2c8870390",
+    "README.md": "a9734625a4a264a05c8bf4ae7a79cde9ef7bdb3faf6aa2db8a6a0054b7e339dd",
+    "RealizeReductionMasses.lean": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
+    "RealizeReductionMasses.tex": "e202cdec03f4fe8ba3375a36a327dc399c3693addaab4b7bd51687fcafb2bb31",
     "SecondCycleEndpointList.lean": "b534ff3f67f575b2c4fd54b2c52fce420f462d015855fc006aa8abc4b0bf5d21",
     "SecondCycleEndpointList.tex": "1ada499584f6308b5d4c83e24abfc58155b4736a571f3ad8ace84d2b70909dec",
     "SelectMinimumBrooksCounterexample.lean": "fbb9755b0ff29a2f16b6ac1ee21fd61ee553f55b4ff609bc1f2133e7c73ed30c",
@@ -3174,7 +3508,7 @@
       },
       "ExistsOptimizedReduction.lean": {
         "kind": "file",
-        "sha256": "68030b203c1e74df2ef800347caeba534c8a66ad3afd77670418b50dff800521"
+        "sha256": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086"
       },
       "ExistsOptimizedReduction.tex": {
         "kind": "file",
@@ -3230,7 +3564,7 @@
       },
       "INDEX.md": {
         "kind": "file",
-        "sha256": "440d6f496312670452a52c258255fda6bbd2e59b096c23d4a5733c8e6488f16b"
+        "sha256": "cdbcd0c7ef901243fd39245d5902c428c72046f49fbb984dfd0231f3c466a542"
       },
       "InducedAdmissibleBrooksDemand.lean": {
         "kind": "file",
@@ -3378,7 +3712,15 @@
       },
       "README.md": {
         "kind": "file",
-        "sha256": "7014215597bb5f84f558685284ad929e9bd4a356df3a98278198cba2c8870390"
+        "sha256": "a9734625a4a264a05c8bf4ae7a79cde9ef7bdb3faf6aa2db8a6a0054b7e339dd"
+      },
+      "RealizeReductionMasses.lean": {
+        "kind": "file",
+        "sha256": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f"
+      },
+      "RealizeReductionMasses.tex": {
+        "kind": "file",
+        "sha256": "e202cdec03f4fe8ba3375a36a327dc399c3693addaab4b7bd51687fcafb2bb31"
       },
       "SecondCycleEndpointList.lean": {
         "kind": "file",
@@ -3491,7 +3833,7 @@
     },
     "reference": {}
   },
-  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_177_result.acceptance.json",
+  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_179_result.acceptance.json",
   "authoritative_repo_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/supervisor/repo",
   "errors": [],
   "validation_errors": [],

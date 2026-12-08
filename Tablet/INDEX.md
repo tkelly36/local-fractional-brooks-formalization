@@ -25,7 +25,7 @@
 | EssentialCycleBounds | lemma | proof | open | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree, NoSimplicialVertex |
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
-| ExistsOptimizedReduction | lemma | proof | open | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, TrimFractionalColoring |
+| ExistsOptimizedReduction | lemma | proof | closed | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, RealizeReductionMasses, TrimFractionalColoring |
 | ExtractDangerousCycleBlowup | lemma | proof | open | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, MeasurableHall |
 | FinishingInequality | lemma | proof | open | - | Corrected finishing inequality | Preamble |
 | FirstCycleEndpointList | lemma | proof | open | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette |
@@ -50,6 +50,7 @@
 | PaletteCell | definition | definition | closed | - | Palette membership cell | Preamble |
 | PaletteCellPartition | lemma | proof | closed | - | Finite palette partition | PaletteCell |
 | Preamble | preamble | preamble | closed | - | - | - |
+| RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
 | SecondCycleEndpointList | lemma | proof | open | - | List bound at the second endpoint outside the third-part low-degree case | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette, Turtle |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
 | SinkCliqueArithmetic | lemma | proof | open | - | Sink-clique arithmetic, Appendix A | Preamble |
@@ -64,4 +65,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 38 | **Open:** 22
+**Total:** 61 nodes | **Closed:** 40 | **Open:** 21

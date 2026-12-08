@@ -1,29 +1,29 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "LostPalettesDisjoint closed directly. ExistsOptimizedReduction is the remaining attainment argument needed to apply the completed exchanges in LostColorAverage. Its pattern realization can be closed separately from the compactness and maximization argument.",
-    "comments": "Work on ExistsOptimizedReduction, preserving its statement and TeX. Prioritize a mechanically closed realization lemma: for any prescribed nonnegative joint masses b[T,R] with R subset T, the original-cell row totals and exact vertex marginals, construct an exact reduction of the same psi whose joint cells (original pattern T, retained pattern R) have those masses. Use PaletteCellPartition for the original cells and MeasurableHall with constant lists inside each original cell. Assign the null remainder of each row to its empty retained pattern, so pointwise reconstruction and literal edge disjointness follow, even on null cells. Wire this result into the active proof. If registering a helper, state the realization of arbitrary prescribed joint masses, not the constant-list splitting corollary of Hall or another optimized-existence wrapper. For the remaining proof, extract joint masses from every competing exact reduction, compute both objectives by their retained-pattern coefficients, and maximize the second on the compact face of primary maximizers. The active proof may remain open at those steps; do not introduce new open nodes or settle for a feasible thinning or a supremum.",
+    "reason": "ExistsOptimizedReduction is closed, and RealizeReductionMasses proves the distinct realization of arbitrary feasible arrays without asserting optimality. BaseCliqueOvercoloring is ready and supplies the exact input coloring for the lost-color argument.",
+    "comments": "Close the Lean proof body of BaseCliqueOvercoloring. For the finite supremum defining the clique-size term, use the singleton clique for the lower bound one, and any clique containing u for the pointwise lower bound by its cardinality. This gives the demand range and, together with the degree term, admissibility on the induced complement H. Exclude a vertex of the nonempty K to prove strict decrease of Fintype.card; apply h.smaller and then TrimFractionalColoring. For the two reciprocal lower bounds, any clique through u in H lies in its closed neighborhood, giving size <= degree_H(u)+1. Map each such clique along Subtype.val to G, preserving size. Its containment in the corresponding closed neighborhood of G is strict by NoSimplicialVertex, giving size <= degree_G(u); combine this with the induced degree comparison. Use the original pair's admissibility on G for the final comparison with f, without assuming f is tight. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "ExistsOptimizedReduction",
-    "next_active_coarse": "ExistsOptimizedReduction",
+    "next_active": "BaseCliqueOvercoloring",
+    "next_active_coarse": "BaseCliqueOvercoloring",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": false,
+    "must_close_active": true,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 824,
+        "start_line": 819,
         "end_line": 831,
-        "reason": "The ordered objectives and compact polytope of joint original and retained pattern masses."
+        "reason": "The paper defines the overcoloring demands, obtains an overcoloring by minimality, and compares them with the original demands."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper attains both maxima using a compact polytope of retained-pattern masses inside the original palette cells. Realizing arbitrary feasible rows inside those same cells is a distinct subargument and ensures that a maximizing array yields an actual exact reduction."
+      "basis_summary": "The overcoloring demand is the reciprocal of a maximum of a local clique-size term and an induced-degree term. Show admissibility before coloring the smaller graph, and keep the induced and ambient degree comparisons separate. The exact overcoloring is then available for the already formalized optimization step."
     }
   },
   "response": {
@@ -35,35 +35,35 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Work on ExistsOptimizedReduction, preserving its statement and TeX. Prioritize a mechanically closed realization lemma: for any prescribed nonnegative joint masses b[T,R] with R subset T, the original-cell row totals and exact vertex marginals, construct an exact reduction of the same psi whose joint cells (original pattern T, retained pattern R) have those masses. Use PaletteCellPartition for the original cells and MeasurableHall with constant lists inside each original cell. Assign the null remainder of each row to its empty retained pattern, so pointwise reconstruction and literal edge disjointness follow, even on null cells. Wire this result into the active proof. If registering a helper, state the realization of arbitrary prescribed joint masses, not the constant-list splitting corollary of Hall or another optimized-existence wrapper. For the remaining proof, extract joint masses from every competing exact reduction, compute both objectives by their retained-pattern coefficients, and maximize the second on the compact face of primary maximizers. The active proof may remain open at those steps; do not introduce new open nodes or settle for a feasible thinning or a supremum.",
+    "comments": "Close the Lean proof body of BaseCliqueOvercoloring. For the finite supremum defining the clique-size term, use the singleton clique for the lower bound one, and any clique containing u for the pointwise lower bound by its cardinality. This gives the demand range and, together with the degree term, admissibility on the induced complement H. Exclude a vertex of the nonempty K to prove strict decrease of Fintype.card; apply h.smaller and then TrimFractionalColoring. For the two reciprocal lower bounds, any clique through u in H lies in its closed neighborhood, giving size <= degree_H(u)+1. Map each such clique along Subtype.val to G, preserving size. Its containment in the corresponding closed neighborhood of G is strict by NoSimplicialVertex, giving size <= degree_G(u); combine this with the induced degree comparison. Use the original pair's admissibility on G for the final comparison with f, without assuming f is tight. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 74,
+    "cycle": 75,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
-    "next_active": "ExistsOptimizedReduction",
-    "next_active_coarse": "ExistsOptimizedReduction",
+    "must_close_active": true,
+    "next_active": "BaseCliqueOvercoloring",
+    "next_active_coarse": "BaseCliqueOvercoloring",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
         "end_line": 831,
-        "reason": "The ordered objectives and compact polytope of joint original and retained pattern masses.",
-        "start_line": 824
+        "reason": "The paper defines the overcoloring demands, obtains an overcoloring by minimality, and compares them with the original demands.",
+        "start_line": 819
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper attains both maxima using a compact polytope of retained-pattern masses inside the original palette cells. Realizing arbitrary feasible rows inside those same cells is a distinct subargument and ensures that a maximizing array yields an actual exact reduction.",
+      "basis_summary": "The overcoloring demand is the reciprocal of a maximum of a local clique-size term and an induced-degree term. Show admissibility before coloring the smaller graph, and keep the induced and ambient degree comparisons separate. The exact overcoloring is then available for the already formalized optimization step.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "LostPalettesDisjoint closed directly. ExistsOptimizedReduction is the remaining attainment argument needed to apply the completed exchanges in LostColorAverage. Its pattern realization can be closed separately from the compactness and maximization argument.",
-    "request_id": 178,
+    "reason": "ExistsOptimizedReduction is closed, and RealizeReductionMasses proves the distinct realization of arbitrary feasible arrays without asserting optimality. BaseCliqueOvercoloring is ready and supplies the exact input coloring for the lost-color argument.",
+    "request_id": 182,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_178_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_182_decision.context.json"
 }

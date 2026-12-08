@@ -27,7 +27,7 @@
 | EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | open |
 | EssentialCycleRestriction | definition | Essential restriction of a five-cycle blowup | closed |
 | ExactPaletteSubset | proof | Exact measurable selection | closed |
-| ExistsOptimizedReduction | proof | Attainment of palette optimization | open |
+| ExistsOptimizedReduction | proof | Attainment of palette optimization | closed |
 | ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | open |
 | FinishingInequality | proof | Corrected finishing inequality | open |
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | open |
@@ -51,6 +51,7 @@
 | OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | closed |
 | PaletteCell | definition | Palette membership cell | closed |
 | PaletteCellPartition | proof | Finite palette partition | closed |
+| RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | open |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
 | SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | open |
@@ -65,4 +66,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 38/60 closed
+**Summary:** 40/61 closed
