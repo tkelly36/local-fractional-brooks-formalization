@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on SwitchablePalettePositive and dispatch Sound for the held, eligible SmallLowDegreePalette. There is no current failure to repair.",
-    "comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
+    "reason": "Preserve the Sound pass on SmallLowDegreePalette and request Sound for the held, dispatch-eligible SinkCliqueOverlap. Its current obligation is unverified, not a recorded failure.",
+    "comments": "Check the shared-palette construction and the grouped neighbor-union estimate in SinkCliqueOverlap, especially proof lines 38-47. Counting the palettes of u and w as a single union is what subtracts c. The displayed bound in AvailablePaletteMeasure counts individual neighbors, so check that the use of the AvailablePalette definition for the grouped estimate is explicit in the proof. The arithmetic bound itself is supplied by SinkCliqueArithmetic. Keep the separate classification proof-support task live; no statements need to be edited in this transition.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "SmallLowDegreePalette"
+      "SinkCliqueOverlap"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,30 +17,30 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 495,
-        "end_line": 501,
-        "reason": "The shared small-set palette inequality and its parameter bounds."
+        "start_line": 322,
+        "end_line": 352,
+        "reason": "The sink-clique overlap obstruction, shared palette construction, list bound, and Hall step."
       },
       {
-        "start_line": 512,
-        "end_line": 520,
-        "reason": "Application to the first endpoint when |X| <= delta-1."
+        "start_line": 984,
+        "end_line": 994,
+        "reason": "The corrected proof of the reciprocal inequality used in the list bound."
       },
       {
-        "start_line": 996,
-        "end_line": 1040,
-        "reason": "Appendix proof of the same inequality, for comparison with the tablet's exact polynomial endpoint argument."
+        "start_line": 1148,
+        "end_line": 1149,
+        "reason": "The tight-demand and exact-coloring conventions needed to charge palette measures."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The source claim asks for q_delta(k,d_x) >= 0 with k between hat k/2 and delta-1 and with the displayed upper degree bound. Section 4 uses it to pay the first endpoint's demand in the small-|X| case. The appendix proves this same bound by calculus; the tablet gives an exact arithmetic argument for the integer parameters."
+      "basis_summary": "The source allocates a common piece to two nonadjacent endpoints, then subtracts its mass once from the union of their palettes. The corrected Appendix A inequality lets each sink-clique list cover the whole clique demand, so Hall applies. Tight demands and exact palette sizes are proof conventions, not restrictions to impose on the paper targets."
     },
     "stuck_math_audit": {
-      "notes": "The revised path lemma and SwitchablePalettePositive already have Sound passes. The shared arithmetic statement is in place and the diagnostic found no structural obstruction. The classification proof-support task is still open.",
+      "notes": "The scratch check confirms that the proposed common mass fits both endpoint demands and that the numerical list bound minus total clique demand is exactly the SinkCliqueArithmetic expression. It does not check the measure argument or establish Sound. The classification support task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-13-request-44/probe.lean",
-        "result": "Local scratch check passed for the three endpoint polynomial expansions and the interpolation identities in n and m. This checks the algebra only, not the full tablet theorem."
+        "path": ".trellis/stuck-math-audit/cycle-14-request-46/probe.lean",
+        "result": "Local scratch check passed for both reciprocal comparisons and the algebraic reduction of the list bound."
       }
     }
   },
@@ -53,10 +53,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
+    "comments": "Check the shared-palette construction and the grouped neighbor-union estimate in SinkCliqueOverlap, especially proof lines 38-47. Counting the palettes of u and w as a single union is what subtracts c. The displayed bound in AvailablePaletteMeasure counts individual neighbors, so check that the use of the AvailablePalette definition for the grouped estimate is explicit in the proof. The arithmetic bound itself is supplied by SinkCliqueArithmetic. Keep the separate classification proof-support task live; no statements need to be edited in this transition.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 13,
+    "cycle": 14,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -70,44 +70,44 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 501,
-        "reason": "The shared small-set palette inequality and its parameter bounds.",
-        "start_line": 495
+        "end_line": 352,
+        "reason": "The sink-clique overlap obstruction, shared palette construction, list bound, and Hall step.",
+        "start_line": 322
       },
       {
-        "end_line": 520,
-        "reason": "Application to the first endpoint when |X| <= delta-1.",
-        "start_line": 512
+        "end_line": 994,
+        "reason": "The corrected proof of the reciprocal inequality used in the list bound.",
+        "start_line": 984
       },
       {
-        "end_line": 1040,
-        "reason": "Appendix proof of the same inequality, for comparison with the tablet's exact polynomial endpoint argument.",
-        "start_line": 996
+        "end_line": 1149,
+        "reason": "The tight-demand and exact-coloring conventions needed to charge palette measures.",
+        "start_line": 1148
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The source claim asks for q_delta(k,d_x) >= 0 with k between hat k/2 and delta-1 and with the displayed upper degree bound. Section 4 uses it to pay the first endpoint's demand in the small-|X| case. The appendix proves this same bound by calculus; the tablet gives an exact arithmetic argument for the integer parameters.",
+      "basis_summary": "The source allocates a common piece to two nonadjacent endpoints, then subtracts its mass once from the union of their palettes. The corrected Appendix A inequality lets each sink-clique list cover the whole clique demand, so Hall applies. Tight demands and exact palette sizes are proof conventions, not restrictions to impose on the paper targets.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on SwitchablePalettePositive and dispatch Sound for the held, eligible SmallLowDegreePalette. There is no current failure to repair.",
-    "request_id": 44,
+    "reason": "Preserve the Sound pass on SmallLowDegreePalette and request Sound for the held, dispatch-eligible SinkCliqueOverlap. Its current obligation is unverified, not a recorded failure.",
+    "request_id": 46,
     "request_sound_verifier_nodes": [
-      "SmallLowDegreePalette"
+      "SinkCliqueOverlap"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The revised path lemma and SwitchablePalettePositive already have Sound passes. The shared arithmetic statement is in place and the diagnostic found no structural obstruction. The classification proof-support task is still open.",
+      "notes": "The scratch check confirms that the proposed common mass fits both endpoint demands and that the numerical list bound minus total clique demand is exactly the SinkCliqueArithmetic expression. It does not check the measure argument or establish Sound. The classification support task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-13-request-44/probe.lean",
-        "result": "Local scratch check passed for the three endpoint polynomial expansions and the interpolation identities in n and m. This checks the algebra only, not the full tablet theorem."
+        "path": ".trellis/stuck-math-audit/cycle-14-request-46/probe.lean",
+        "result": "Local scratch check passed for both reciprocal comparisons and the algebraic reduction of the list bound."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_44_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_46_decision.context.json"
 }

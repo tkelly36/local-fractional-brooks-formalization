@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 56,
+"event_count": 59,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20678,7 +20678,7 @@
 "committed": {
 "$r": "e4d39eb5deecd4c8"
 },
-"cycle": 13,
+"cycle": 14,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -20839,9 +20839,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 13,
+"cycle": 14,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 13,
+"cycles_since_clean": 14,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -20926,7 +20926,7 @@
 "gate_kind": "None",
 "global_repair_mode_enabled": true,
 "has_ever_been_clean": false,
-"held_target": "SmallLowDegreePalette",
+"held_target": "SinkCliqueOverlap",
 "human_input_outstanding": false,
 "in_flight_request": null,
 "invalid_attempt": false,
@@ -20970,7 +20970,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 13,
+"last_sound_response_cycle": 14,
 "last_stuck_math_audit_dispatched_cycle": 11,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21136,6 +21136,18 @@
 "summary": "The proof is rigorous from the cited statements and exceeds the detail provided for the Hall lemma in the paper."
 }
 },
+"SmallLowDegreePalette": {
+"v1": {
+"comments": "The exact endpoint argument replaces the paper's calculus argument for the stated integer parameters. No cross-node dependency is needed.",
+"node": "SmallLowDegreePalette",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "Clearing positive denominators reduces the strict comparison to positivity of the displayed polynomial. Concavity on the stated intervals and the three exact positive endpoint evaluations establish it. Integrality then gives d <= delta + m - 1, and the two final reciprocal bounds imply the desired inequality."
+},
+"summary": "The self-contained arithmetic proof establishes the stated inequality."
+}
+},
 "SwitchablePalettePositive": {
 "v1": {
 "comments": "",
@@ -21181,7 +21193,7 @@
 "process_memory_seq": 4,
 "progress_history": {
 "last_dispatched_index": 9,
-"next_index": 13,
+"next_index": 14,
 "snapshots": [
 {
 "present": [
@@ -21499,6 +21511,57 @@
 "Turtle"
 ],
 "snapshot_index": 12
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"DangerousCycleBlowup",
+"Demand",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"OptimizedReduction",
+"OvercoloringDemand",
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+{
+"$s": "3b39cc520ef03555"
+},
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+"ThreeVertexListExtension",
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 13
 }
 ]
 },
@@ -21507,11 +21570,11 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 44,
+"request_seq": 46,
 "retry_outcome_kind": "None",
-"reviewer_comments": "SmallLowDegreePalette supports the small-|X| endpoint list bounds. Its proof clears a positive denominator, bounds the degree strictly below delta+m by concave endpoint comparisons, and uses integrality to obtain d <= delta+m-1. The scratch probe confirmed the three endpoint expansions and both interpolation identities. Keep the classification proof-support task live; this verification does not discharge it. No statement edits or worker assignment are needed now.",
+"reviewer_comments": "Check the shared-palette construction and the grouped neighbor-union estimate in SinkCliqueOverlap, especially proof lines 38-47. Counting the palettes of u and w as a single union is what subtracts c. The displayed bound in AvailablePaletteMeasure counts individual neighbors, so check that the use of the AvailablePalette definition for the grouped estimate is explicit in the proof. The arithmetic bound itself is supplied by SinkCliqueArithmetic. Keep the separate classification proof-support task live; no statements need to be edited in this transition.",
 "reviewer_requested_sound_verifier_nodes": [
-"SmallLowDegreePalette"
+"SinkCliqueOverlap"
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -21521,6 +21584,9 @@
 },
 "MeasurableHall": {
 "$s": "6cb8f3564cc0bac2"
+},
+"SmallLowDegreePalette": {
+"$s": "4ede3868e28dff79"
 },
 "SwitchablePalettePositive": {
 "$s": "cab6d3e4e2fafdaa"
@@ -21548,6 +21614,17 @@
 "MeasurableHall": {
 "fingerprints": {
 "$r": "d76af8077dba7b62"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"SmallLowDegreePalette": {
+"fingerprints": {
+"$r": "832ceec366986349"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -21955,6 +22032,7 @@
 "sound_status": {
 "BaseCliqueIncidences": "Pass",
 "MeasurableHall": "Pass",
+"SmallLowDegreePalette": "Pass",
 "SwitchablePalettePositive": "Pass",
 "ThreeVertexListExtension": "Pass",
 "TightBrooksCounterexample": "Pass"
