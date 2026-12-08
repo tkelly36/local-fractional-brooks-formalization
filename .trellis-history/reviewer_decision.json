@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on FirstCycleEndpointList and request the first Sound review of CyclePartTwoList, the remaining unverified direct proof support for DangerousCycleClassification.",
-    "comments": "Check CyclePartTwoList on its stated arbitrary partial domain, with x and B=X intersect V3 still uncolored; the count is an upper bound on the sum over colored neighbors, not an assumption that every other vertex is colored. In particular keep the corrected case |B|=1 and u in X, which is needed both at the second endpoint and in later extensions on X intersect V2. Do not narrow that domain or add u outside X. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
+    "reason": "CyclePartTwoList passed Sound on its stated partial domain. DangerousCycleClassification can now receive its first Sound review with its palette and list-bound support in place.",
+    "comments": "Review the classification proof against the paper's extension sequence. Check the empty-B skew-turtle identification and the non-turtle premise at the second endpoint against the corresponding definitions. Check each extension on its enlarged induced domain, including the use of AvailablePalette and FractionalColoring with GlueFractionalColoring, and follow the same measurable set C through the Hall step, the later extensions, and the restriction for SinkCliqueOverlap. In particular, keep w second when both endpoints miss X and |V2| is at least two. Leave the held MinimumDegreeThree obligation and both outstanding audit tasks live. No worker assignment or reset is warranted this turn.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "CyclePartTwoList"
+      "DangerousCycleClassification"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,35 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 606,
-        "end_line": 621,
-        "reason": "The singleton B bound, including the corrected u-in-X case."
-      },
-      {
-        "start_line": 639,
-        "end_line": 664,
-        "reason": "The low-degree exception and the case of at least two uncolored vertices in B."
-      },
-      {
-        "start_line": 1128,
-        "end_line": 1129,
-        "reason": "Why u in X cannot be excluded."
-      },
-      {
-        "start_line": 1176,
-        "end_line": 1176,
-        "reason": "The source explicitly permits smaller partial coloring domains."
+        "start_line": 670,
+        "end_line": 695,
+        "reason": "Section 4 classification: the empty-B exception, endpoint order, Hall extension avoiding C, and the final contradiction using the same C."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The source proves separate singleton and larger B cases by bounding the demand of the vertex together with the demands of eligible colored neighbors. The correction requires the singleton case even when u belongs to X. Since omitting additional vertices can only reduce the sum over colored neighbors, the same estimate applies to the partial domains needed for successive extensions."
+      "basis_summary": "The paper colors the first endpoint with C, avoids C on V0 union V1, and retains C at the second endpoint before finishing the extension and restricting for the sink lemma. This is the parent argument supported by the now-verified partial-domain list bound."
     },
     "stuck_math_audit": {
-      "notes": "The shared palette bound and both endpoint estimates have passed. CyclePartTwoList is next before the classification proof. The remaining audit tasks have not yet been completed.",
+      "notes": "The neighborhood-count task remains dismissed. The classification and skew-turtle gluing tasks remain live; the classification supports have advanced, but its own proof still needs a verifier verdict. The arithmetic probe checks the exceptional cardinalities and both Hall thresholds, not the classification proof or its citations.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-30-request-82/probe.lean",
-        "result": "Local scratch check passed for the two numerical comparisons in the case |X intersect V3|=1 and u in X, split by n <= 2*delta or n=2*delta+1. The neighbor counts and other cases were not formalized in the probe."
+        "path": ".trellis/stuck-math-audit/cycle-31-request-84/probe.lean",
+        "result": "Scratch check passed. The empty-B counts and endpoint degree conditions force m=2, n=4, and both degrees equal to three. The two colored-neighbor bounds yield the required Hall thresholds after excluding C."
       }
     }
   },
@@ -58,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check CyclePartTwoList on its stated arbitrary partial domain, with x and B=X intersect V3 still uncolored; the count is an upper bound on the sum over colored neighbors, not an assumption that every other vertex is colored. In particular keep the corrected case |B|=1 and u in X, which is needed both at the second endpoint and in later extensions on X intersect V2. Do not narrow that domain or add u outside X. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
+    "comments": "Review the classification proof against the paper's extension sequence. Check the empty-B skew-turtle identification and the non-turtle premise at the second endpoint against the corresponding definitions. Check each extension on its enlarged induced domain, including the use of AvailablePalette and FractionalColoring with GlueFractionalColoring, and follow the same measurable set C through the Hall step, the later extensions, and the restriction for SinkCliqueOverlap. In particular, keep w second when both endpoints miss X and |V2| is at least two. Leave the held MinimumDegreeThree obligation and both outstanding audit tasks live. No worker assignment or reset is warranted this turn.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 30,
+    "cycle": 31,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -75,49 +60,34 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 621,
-        "reason": "The singleton B bound, including the corrected u-in-X case.",
-        "start_line": 606
-      },
-      {
-        "end_line": 664,
-        "reason": "The low-degree exception and the case of at least two uncolored vertices in B.",
-        "start_line": 639
-      },
-      {
-        "end_line": 1129,
-        "reason": "Why u in X cannot be excluded.",
-        "start_line": 1128
-      },
-      {
-        "end_line": 1176,
-        "reason": "The source explicitly permits smaller partial coloring domains.",
-        "start_line": 1176
+        "end_line": 695,
+        "reason": "Section 4 classification: the empty-B exception, endpoint order, Hall extension avoiding C, and the final contradiction using the same C.",
+        "start_line": 670
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The source proves separate singleton and larger B cases by bounding the demand of the vertex together with the demands of eligible colored neighbors. The correction requires the singleton case even when u belongs to X. Since omitting additional vertices can only reduce the sum over colored neighbors, the same estimate applies to the partial domains needed for successive extensions.",
+      "basis_summary": "The paper colors the first endpoint with C, avoids C on V0 union V1, and retains C at the second endpoint before finishing the extension and restricting for the sink lemma. This is the parent argument supported by the now-verified partial-domain list bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on FirstCycleEndpointList and request the first Sound review of CyclePartTwoList, the remaining unverified direct proof support for DangerousCycleClassification.",
-    "request_id": 82,
+    "reason": "CyclePartTwoList passed Sound on its stated partial domain. DangerousCycleClassification can now receive its first Sound review with its palette and list-bound support in place.",
+    "request_id": 84,
     "request_sound_verifier_nodes": [
-      "CyclePartTwoList"
+      "DangerousCycleClassification"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The shared palette bound and both endpoint estimates have passed. CyclePartTwoList is next before the classification proof. The remaining audit tasks have not yet been completed.",
+      "notes": "The neighborhood-count task remains dismissed. The classification and skew-turtle gluing tasks remain live; the classification supports have advanced, but its own proof still needs a verifier verdict. The arithmetic probe checks the exceptional cardinalities and both Hall thresholds, not the classification proof or its citations.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-30-request-82/probe.lean",
-        "result": "Local scratch check passed for the two numerical comparisons in the case |X intersect V3|=1 and u in X, split by n <= 2*delta or n=2*delta+1. The neighbor counts and other cases were not formalized in the probe."
+        "path": ".trellis/stuck-math-audit/cycle-31-request-84/probe.lean",
+        "result": "Scratch check passed. The empty-B counts and endpoint degree conditions force m=2, n=4, and both degrees equal to three. The two colored-neighbor bounds yield the required Hall thresholds after excluding C."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_82_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_84_decision.context.json"
 }

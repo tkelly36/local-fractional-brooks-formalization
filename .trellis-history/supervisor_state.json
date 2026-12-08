@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 111,
+"event_count": 114,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -20966,7 +20966,7 @@
 "committed": {
 "$r": "3069b2d355ac02ee"
 },
-"cycle": 30,
+"cycle": 31,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21135,9 +21135,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 30,
+"cycle": 31,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 30,
+"cycles_since_clean": 31,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21266,7 +21266,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 30,
+"last_sound_response_cycle": 31,
 "last_stuck_math_audit_dispatched_cycle": 23,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21442,6 +21442,18 @@
 "explanation": "The revised proof explicitly cites the definitions needed for the deletion counts, demand construction, admissibility, and edge disjointness. The two endpoint cases bound the merged vertex degree, and the resulting half-sized demand gives the clique bound. Minimality and exact trimming yield a palette contained in both available lists, with the required measure."
 },
 "summary": "The natural-language proof establishes the common-palette bound at the paper's level of detail and resolves all four prior citation gaps."
+}
+},
+"CyclePartTwoList": {
+"v1": {
+"comments": "",
+"node": "CyclePartTwoList",
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "The blowup cliques and the exact degree of x identify all its neighbors, so the palette-measure bound counts only potentially colored neighbors and correctly excludes u and the omitted vertices of X in V_3. The cited size and minimum-degree bounds justify all three cases, including the residual n = 4, delta = 2 case with slack 29/315."
+},
+"summary": "The natural-language proof establishes the list bound from the cited statements and meets the paper's detail floor."
 }
 },
 "EssentialCycleBounds": {
@@ -21625,7 +21637,7 @@
 "process_memory_seq": 5,
 "progress_history": {
 "last_dispatched_index": 21,
-"next_index": 30,
+"next_index": 31,
 "snapshots": [
 {
 "present": [
@@ -22511,6 +22523,73 @@
 "Turtle"
 ],
 "snapshot_index": 29
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueFractionalColoring",
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 30
 }
 ]
 },
@@ -22519,11 +22598,13 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 82,
+"request_seq": 84,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check CyclePartTwoList on its stated arbitrary partial domain, with x and B=X intersect V3 still uncolored; the count is an upper bound on the sum over colored neighbors, not an assumption that every other vertex is colored. In particular keep the corrected case |B|=1 and u in X, which is needed both at the second endpoint and in later extensions on X intersect V2. Do not narrow that domain or add u outside X. Leave the held MinimumDegreeThree obligation and the classification and skew-turtle tasks live. No worker assignment or reset is warranted.",
+"reviewer_comments": "Review the classification proof against the paper's extension sequence. Check the empty-B skew-turtle identification and the non-turtle premise at the second endpoint against the corresponding definitions. Check each extension on its enlarged induced domain, including the use of AvailablePalette and FractionalColoring with GlueFractionalColoring, and follow the same measurable set C through the Hall step, the later extensions, and the restriction for SinkCliqueOverlap. In particular, keep w second when both endpoints miss X and |V2| is at least two. Leave the held MinimumDegreeThree obligation and both outstanding audit tasks live. No worker assignment or reset is warranted this turn.",
 "reviewer_requested_sound_verifier_nodes": [
-"CyclePartTwoList"
+{
+"$s": "420ddbe3eb016637"
+}
 ],
 "revision_context": null,
 "shallow_coarse_closed_count": 0,
@@ -22536,6 +22617,9 @@
 },
 "CycleCommonPalette": {
 "$s": "51c76a7b095fe504"
+},
+"CyclePartTwoList": {
+"$s": "2cdb7261e2af989c"
 },
 "EssentialCycleBounds": {
 "$s": "fee57195976de2fb"
@@ -22607,6 +22691,17 @@
 "CycleCommonPalette": {
 "fingerprints": {
 "$r": "93dad354c49fbb08"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"CyclePartTwoList": {
+"fingerprints": {
+"$r": "b40543ff44c0e59f"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -23136,6 +23231,7 @@
 "AvailablePaletteMeasure": "Pass",
 "BaseCliqueIncidences": "Pass",
 "CycleCommonPalette": "Pass",
+"CyclePartTwoList": "Pass",
 "EssentialCycleBounds": "Pass",
 "FirstCycleEndpointList": "Pass",
 "MeasurableHall": "Pass",
