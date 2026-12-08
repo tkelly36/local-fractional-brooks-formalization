@@ -48,7 +48,7 @@
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
-| OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | open |
+| OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | closed |
 | PaletteCell | definition | Palette membership cell | closed |
 | PaletteCellPartition | proof | Finite palette partition | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | open |
@@ -65,4 +65,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 33/60 closed
+**Summary:** 34/60 closed

@@ -46,7 +46,7 @@
 | NoSimplicialVertex | lemma | proof | closed | - | No simplicial vertex | ClosedNeighborhoodDemand |
 | OptimizedReduction | definition | definition | closed | - | Optimized reduction, Section 6 | AvailablePalette, Demand |
 | OvercoloringDemand | definition | definition | closed | - | Demand for overcoloring, Section 6 | Preamble |
-| OverweightSetDegreeBound | lemma | proof | open | - | Degree bound from an overweight vertex set | AdmissibleBrooksDemand |
+| OverweightSetDegreeBound | lemma | proof | closed | - | Degree bound from an overweight vertex set | AdmissibleBrooksDemand |
 | PaletteCell | definition | definition | closed | - | Palette membership cell | Preamble |
 | PaletteCellPartition | lemma | proof | closed | - | Finite palette partition | PaletteCell |
 | Preamble | preamble | preamble | closed | - | - | - |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 33 | **Open:** 27
+**Total:** 60 nodes | **Closed:** 34 | **Open:** 26

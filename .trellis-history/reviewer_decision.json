@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueListDeficit closed without new nodes. OverweightSetDegreeBound has closed prerequisites and is the remaining open dependency of MinimumNeighborDegree, whose degree cap is needed for SwitchablePalettePositive.",
-    "comments": "Close the Lean proof body of OverweightSetDegreeBound using only admissibility, not tightness. Partition X into Y, {u}, and the remainder; record the cardinality identity additively before casting, to avoid rational casts of truncated Nat subtraction. Bound the Y and remainder sums by the two constant reciprocal caps and retain the separate term for u. Set n = X.card and m = Y.card over the rationals. Since u belongs to X but not Y, m+1 <= n, so n-1/2 is positive and q = 3/2-m/(n-1/2) is positive (first show m/(n-1/2) < 1). Rewrite the leftover demand as q/(n+1/2). Clear positive denominators in q/(n+1/2) < 1/(degree(u)+1/2), then divide by q. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "reason": "OverweightSetDegreeBound closed directly without new nodes. MinimumNeighborDegree now has both prerequisites closed and supplies the degree cap used in SwitchablePalettePositive and EssentialCycleBounds.",
+    "comments": "Close the Lean proof body of MinimumNeighborDegree. Separate equal-degree neighbors, for which the integer bound is immediate, from the strictly higher-degree case. In the latter case take X = insert v (G.neighborFinset v) and Y its filter of degree-delta vertices. Looplessness gives X.card = delta+1; u belongs to X but not Y, so Y.card <= delta. Rewrite the X-sum using Finset.sum_insert and ClosedNeighborhoodDemand, then apply OverweightSetDegreeBound using h.admissible from the specific minimum counterexample. On X outside Y, minimum degree and integrality give degree >= delta+1. For the numerical cap, over the rationals bound q = 3/2 - Y.card/(delta+1/2) below by (delta+3/2)/(2*(delta+1/2)) > 0. Clear positive denominators to show (delta+3/2)/q <= 2*(delta+1/2), so degree(u) < 2*delta+1/2; use integrality to conclude. Preserve the signature, TeX, and imports, with no new nodes.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "OverweightSetDegreeBound",
-    "next_active_coarse": "OverweightSetDegreeBound",
+    "next_active": "MinimumNeighborDegree",
+    "next_active_coarse": "MinimumNeighborDegree",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,19 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 277,
-        "end_line": 290,
-        "reason": "The overweight-set degree calculation before specializing to a closed neighborhood."
+        "start_line": 267,
+        "end_line": 275,
+        "reason": "The overweight-set inequality and the specialized degree bound for neighbors of minimum-degree vertices."
+      },
+      {
+        "start_line": 292,
+        "end_line": 293,
+        "reason": "The proof specializes to a closed neighborhood and rounds the strict rational estimate using integer degrees."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper bounds the total demand by the contributions from the low-degree part, the higher-degree remainder, and the singled-out vertex. At epsilon = 1/2 this gives the stated rational expression; the chosen vertex outside Y guarantees the denominator is positive."
+      "basis_summary": "The paper takes X to be the closed neighborhood and applies the overweight-set estimate to a vertex outside the minimum-degree part. This also supplies the cardinal bound on that part. At epsilon = 1/2 the strict bound by 2*delta+1/2 rounds to 2*delta; equal-degree neighbors already satisfy that conclusion."
     }
   },
   "response": {
@@ -35,10 +40,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of OverweightSetDegreeBound using only admissibility, not tightness. Partition X into Y, {u}, and the remainder; record the cardinality identity additively before casting, to avoid rational casts of truncated Nat subtraction. Bound the Y and remainder sums by the two constant reciprocal caps and retain the separate term for u. Set n = X.card and m = Y.card over the rationals. Since u belongs to X but not Y, m+1 <= n, so n-1/2 is positive and q = 3/2-m/(n-1/2) is positive (first show m/(n-1/2) < 1). Rewrite the leftover demand as q/(n+1/2). Clear positive denominators in q/(n+1/2) < 1/(degree(u)+1/2), then divide by q. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
+    "comments": "Close the Lean proof body of MinimumNeighborDegree. Separate equal-degree neighbors, for which the integer bound is immediate, from the strictly higher-degree case. In the latter case take X = insert v (G.neighborFinset v) and Y its filter of degree-delta vertices. Looplessness gives X.card = delta+1; u belongs to X but not Y, so Y.card <= delta. Rewrite the X-sum using Finset.sum_insert and ClosedNeighborhoodDemand, then apply OverweightSetDegreeBound using h.admissible from the specific minimum counterexample. On X outside Y, minimum degree and integrality give degree >= delta+1. For the numerical cap, over the rationals bound q = 3/2 - Y.card/(delta+1/2) below by (delta+3/2)/(2*(delta+1/2)) > 0. Clear positive denominators to show (delta+3/2)/q <= 2*(delta+1/2), so degree(u) < 2*delta+1/2; use integrality to conclude. Preserve the signature, TeX, and imports, with no new nodes.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 69,
+    "cycle": 70,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +51,29 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "OverweightSetDegreeBound",
-    "next_active_coarse": "OverweightSetDegreeBound",
+    "next_active": "MinimumNeighborDegree",
+    "next_active_coarse": "MinimumNeighborDegree",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 290,
-        "reason": "The overweight-set degree calculation before specializing to a closed neighborhood.",
-        "start_line": 277
+        "end_line": 275,
+        "reason": "The overweight-set inequality and the specialized degree bound for neighbors of minimum-degree vertices.",
+        "start_line": 267
+      },
+      {
+        "end_line": 293,
+        "reason": "The proof specializes to a closed neighborhood and rounds the strict rational estimate using integer degrees.",
+        "start_line": 292
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper bounds the total demand by the contributions from the low-degree part, the higher-degree remainder, and the singled-out vertex. At epsilon = 1/2 this gives the stated rational expression; the chosen vertex outside Y guarantees the denominator is positive.",
+      "basis_summary": "The paper takes X to be the closed neighborhood and applies the overweight-set estimate to a vertex outside the minimum-degree part. This also supplies the cardinal bound on that part. At epsilon = 1/2 the strict bound by 2*delta+1/2 rounds to 2*delta; equal-degree neighbors already satisfy that conclusion.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueListDeficit closed without new nodes. OverweightSetDegreeBound has closed prerequisites and is the remaining open dependency of MinimumNeighborDegree, whose degree cap is needed for SwitchablePalettePositive.",
-    "request_id": 168,
+    "reason": "OverweightSetDegreeBound closed directly without new nodes. MinimumNeighborDegree now has both prerequisites closed and supplies the degree cap used in SwitchablePalettePositive and EssentialCycleBounds.",
+    "request_id": 170,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +83,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_168_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_170_decision.context.json"
 }
