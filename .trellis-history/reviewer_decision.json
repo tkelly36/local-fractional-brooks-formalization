@@ -1,21 +1,33 @@
 {
   "raw": {
-    "decision": "advance_phase",
-    "reason": "BaseCliqueOvercoloring passed Sound after a proof-only citation repair. Both configured targets have approved coverage and the current review has no live blockers. The vetted tablet is ready for proof formalization.",
-    "comments": "Preserve the vetted statements and formalize from the dependencies upward. If selected, AvailablePaletteMeasure is a useful first closure: prove measurability of the finite union of colored-neighbor palettes, then apply the unit-interval complement identity and finite subadditivity. No new helper node is needed for the last NL repair.",
+    "decision": "continue",
+    "reason": "AvailablePaletteMeasure has no open proof prerequisites and is the most widely used open node in the import DAG. Its finite-union measure argument is tractable in one local burst.",
+    "comments": "Close only the Lean proof body of AvailablePaletteMeasure, preserving its signature, imports, and TeX. Unfold AvailablePalette and identify its excluded union with the union over the finset of adjacent vertices of S. Use the coloring fields to show that this union is null-measurable and contained in [0,1]. Apply measureReal_inter_add_sdiff\u2080 to the unit interval and the excluded union, using finite volume and the containment, then apply measureReal_biUnion_finset_le to obtain the bound. These steps can be local facts; no new node is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "",
-    "next_mode": "targeted",
+    "next_active": "AvailablePaletteMeasure",
+    "next_active_coarse": "AvailablePaletteMeasure",
+    "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
-    "allow_new_obligations": true,
-    "must_close_active": false
+    "allow_new_obligations": false,
+    "must_close_active": true,
+    "authorized_node_ids": [],
+    "paper_focus_ranges": [
+      {
+        "start_line": 206,
+        "end_line": 213,
+        "reason": "Available lists are complements of the colors seen from colored neighbors; the sum of their masses bounds the excluded mass."
+      }
+    ],
+    "paper_grounding": {
+      "consulted_cited_ranges": true,
+      "basis_summary": "Section 3.1 defines the available list as [0,1] minus the union of colored-neighbor palettes and uses the sum of the neighbor demands to bound the seen mass for an exact coloring. This node formalizes the same measure step using actual palette masses, without needing exact demands."
+    }
   },
   "response": {
-    "allow_new_obligations": true,
+    "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
     "authorized_nodes": [],
@@ -23,29 +35,35 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Preserve the vetted statements and formalize from the dependencies upward. If selected, AvailablePaletteMeasure is a useful first closure: prove measurability of the finite union of colored-neighbor palettes, then apply the unit-interval complement identity and finite subadditivity. No new helper node is needed for the last NL repair.",
+    "comments": "Close only the Lean proof body of AvailablePaletteMeasure, preserving its signature, imports, and TeX. Unfold AvailablePalette and identify its excluded union with the union over the finset of adjacent vertices of S. Use the coloring fields to show that this union is null-measurable and contained in [0,1]. Apply measureReal_inter_add_sdiff\u2080 to the unit interval and the excluded union, using finite volume and the containment, then apply measureReal_biUnion_finset_le to obtain the bound. These steps can be local facts; no new node is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 58,
-    "decision": "AdvancePhase",
+    "cycle": 59,
+    "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
-    "next_active": null,
-    "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "must_close_active": true,
+    "next_active": "AvailablePaletteMeasure",
+    "next_active_coarse": "AvailablePaletteMeasure",
+    "next_mode": "Local",
     "next_worker_context_mode": "resume",
-    "paper_focus_ranges": [],
+    "paper_focus_ranges": [
+      {
+        "end_line": 213,
+        "reason": "Available lists are complements of the colors seen from colored neighbors; the sum of their masses bounds the excluded mass.",
+        "start_line": 206
+      }
+    ],
     "paper_grounding": {
-      "basis_summary": "",
-      "consulted_cited_ranges": false
+      "basis_summary": "Section 3.1 defines the available list as [0,1] minus the union of colored-neighbor palettes and uses the sum of the neighbor demands to bound the seen mass for an exact coloring. This node formalizes the same measure step using actual palette masses, without needing exact demands.",
+      "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueOvercoloring passed Sound after a proof-only citation repair. Both configured targets have approved coverage and the current review has no live blockers. The vetted tablet is ready for proof formalization.",
-    "request_id": 145,
+    "reason": "AvailablePaletteMeasure has no open proof prerequisites and is the most widely used open node in the import DAG. Its finite-union measure argument is tractable in one local burst.",
+    "request_id": 147,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -55,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_145_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_147_decision.context.json"
 }

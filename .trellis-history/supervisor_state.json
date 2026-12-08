@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 203,
+"event_count": 205,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -8,6 +8,7 @@
 "corr",
 "human_gate",
 "paper",
+"review:proof_formalization",
 "review:theorem_stating",
 "sound",
 "stuck_math_audit",
@@ -23714,17 +23715,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "AvailablePaletteMeasure",
 "committed": {
 "$r": "d7c0281dd23c7338"
 },
-"cycle": 58,
+"cycle": 59,
 "gate_kind": "None",
 "phase": "ProofFormalization"
 },
 "state": {
-"active_coarse_node": null,
-"active_node": null,
+"active_coarse_node": "AvailablePaletteMeasure",
+"active_node": "AvailablePaletteMeasure",
 "approved_targets": {
 "configured_targets": [
 "local fractional brooks",
@@ -23739,7 +23740,7 @@
 ]
 },
 "assumption_authoring": null,
-"attempt": 1,
+"attempt": 0,
 "audit_burst_retry_count": 0,
 "audit_lifecycle_retention_enabled": true,
 "audit_plan": null,
@@ -23798,7 +23799,7 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 58,
+"cycle": 59,
 "cycles_in_coarse_repair_mode": 0,
 "cycles_since_clean": 0,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
@@ -23875,7 +23876,9 @@
 "Turtle": 0
 },
 "easy_max_retries": 2,
-"ever_shallow_coarse_closed": [],
+"ever_shallow_coarse_closed": {
+"$r": "d0f087ffa7953874"
+},
 "force_review_after_cone_clean": false,
 "force_stuck_math_audit_after_rewind": false,
 "gap_human_escalation": null,
@@ -23890,7 +23893,7 @@
 "in_flight_request": null,
 "invalid_attempt": false,
 "last_audit_request_cycle": null,
-"last_clean_commit": "c7beb8fb33c6b86d515a23863fc606578785e470",
+"last_clean_commit": "cbfea6697a46577e36ad72d2a8ba4b7e6604731d",
 "last_clean_corr_approved_fingerprints": {
 "$r": "01718cdc8bab22d5"
 },
@@ -24064,11 +24067,30 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
+"pending_task": {
+"allow_new_obligations": false,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Local",
+"must_close_active": true,
+"next_worker_context_mode": "resume",
+"node": "AvailablePaletteMeasure",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 213,
+"reason": "Available lists are complements of the colors seen from colored neighbors; the sum of their masses bounds the excluded mass.",
+"start_line": 206
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "ProofFormalization",
 "plan_review_cadence_enabled": true,
-"post_advance_routing_pending": true,
+"post_advance_routing_pending": false,
 "previous_corr_lane_findings": {
 "BaseCliqueThroughVertex": {
 "v1": {
@@ -24544,7 +24566,7 @@
 "process_memory_seq": 7,
 "progress_history": {
 "last_dispatched_index": 41,
-"next_index": 58,
+"next_index": 59,
 "snapshots": [
 {
 "present": [
@@ -26490,6 +26512,15 @@
 "$r": "4e82a2db97bea865"
 },
 "snapshot_index": 57
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": {
+"$r": "4e82a2db97bea865"
+},
+"snapshot_index": 58
 }
 ]
 },
@@ -26498,12 +26529,12 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 146,
+"request_seq": 147,
 "retry_outcome_kind": "None",
-"reviewer_comments": "",
+"reviewer_comments": "Close only the Lean proof body of AvailablePaletteMeasure, preserving its signature, imports, and TeX. Unfold AvailablePalette and identify its excluded union with the union over the finset of adjacent vertices of S. Use the coloring fields to show that this union is null-measurable and contained in [0,1]. Apply measureReal_inter_add_sdiff\u2080 to the unit interval and the excluded union, using finite volume and the containment, then apply measureReal_biUnion_finset_le to obtain the bound. These steps can be local facts; no new node is needed.",
 "reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
-"shallow_coarse_closed_count": 0,
+"shallow_coarse_closed_count": 25,
 "sound_approved_fingerprints": {
 "$r": "9cca30a32b2e18e0"
 },
