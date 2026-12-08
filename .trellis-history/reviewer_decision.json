@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "ClosedNeighborhoodDemand passed Sound. Verify BaseCliqueThroughVertex next; its path argument supplies the base clique used by the size and blowup-extraction lemmas.",
-    "comments": "Check BaseCliqueThroughVertex without assuming that the original demand attains its cap. Deleting the induced path leaves at most delta-1 colored neighbors at each endpoint and delta-2 at the middle, so the list bounds are 3a/2 and 5a/2 respectively for a=1/(delta+1/2). These meet the already verified ThreeVertexListExtension hypotheses, with request a dominating each actual demand. Check that gluing contradicts uncolorability and that maximality, not maximum cardinality, gives uniqueness once the minimum-degree neighbors form a clique. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live; no worker assignment or reset is warranted.",
+    "reason": "BaseCliqueThroughVertex passed Sound. Verify BaseCliqueSize next: it combines the now-verified clique description with the bound on higher-degree neighbors.",
+    "comments": "Check BaseCliqueSize at a vertex v of K. The other members of K are exactly v's minimum-degree neighbors, so k+r=delta+1 where r counts its strictly higher-degree neighbors. Apply the strict bound from MinimumNeighborCount before rounding to the integer bound 2k>=delta+1. Neither estimate needs a tight-demand hypothesis. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "BaseCliqueThroughVertex"
+      "BaseCliqueSize"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,25 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 700,
-        "end_line": 712,
-        "reason": "The minimum-degree induced path is ruled out by list extension, giving the unique base clique through each minimum-degree vertex."
-      },
-      {
-        "start_line": 1151,
-        "end_line": 1151,
-        "reason": "The paper explicitly requires maximality rather than maximum cardinality in the base clique definition."
+        "start_line": 714,
+        "end_line": 729,
+        "reason": "The Section 5 base-clique size estimate, its integer consequence, and its use before proving positivity of the outside-neighbor count."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper deletes three minimum-degree vertices inducing a path and uses the stronger middle list bound to extend over it. The resulting adjacency among a minimum-degree vertex's minimum-degree neighbors implies uniqueness of the containing maximal clique."
+      "basis_summary": "The paper subtracts the higher-degree-neighbor bound from delta+1, using the description of the base clique through a minimum-degree vertex. Specializing to epsilon=1/2 gives the strict size estimate, and integrality gives the second bound."
     },
     "stuck_math_audit": {
-      "notes": "Continue the audit's dependency order: the deletion checks have passed, and the path argument supports both the size bound and extraction. The skew-turtle separator still has open support and is not being assigned now.",
+      "notes": "Continue verifying the dependencies of the degree-two argument in the audit's order. The path-clique proof now passes, while the separator task remains live.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-36-request-95/probe.lean",
-        "result": "Scratch check passed: the stated bounds on used mass, together with (delta+1/2)*a=1, give exactly the two list thresholds required by ThreeVertexListExtension."
+        "path": ".trellis/stuck-math-audit/cycle-37-request-97/probe.lean",
+        "result": "Scratch check passed: k+r=delta+1 and 4r<2delta+3 imply both 2delta+1<4k and delta+1<=2k. This checks the exact arithmetic after clearing denominators."
       }
     }
   },
@@ -48,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check BaseCliqueThroughVertex without assuming that the original demand attains its cap. Deleting the induced path leaves at most delta-1 colored neighbors at each endpoint and delta-2 at the middle, so the list bounds are 3a/2 and 5a/2 respectively for a=1/(delta+1/2). These meet the already verified ThreeVertexListExtension hypotheses, with request a dominating each actual demand. Check that gluing contradicts uncolorability and that maximality, not maximum cardinality, gives uniqueness once the minimum-degree neighbors form a clique. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live; no worker assignment or reset is warranted.",
+    "comments": "Check BaseCliqueSize at a vertex v of K. The other members of K are exactly v's minimum-degree neighbors, so k+r=delta+1 where r counts its strictly higher-degree neighbors. Apply the strict bound from MinimumNeighborCount before rounding to the integer bound 2k>=delta+1. Neither estimate needs a tight-demand hypothesis. Leave the skew-turtle separator task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 36,
+    "cycle": 37,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -65,39 +60,34 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 712,
-        "reason": "The minimum-degree induced path is ruled out by list extension, giving the unique base clique through each minimum-degree vertex.",
-        "start_line": 700
-      },
-      {
-        "end_line": 1151,
-        "reason": "The paper explicitly requires maximality rather than maximum cardinality in the base clique definition.",
-        "start_line": 1151
+        "end_line": 729,
+        "reason": "The Section 5 base-clique size estimate, its integer consequence, and its use before proving positivity of the outside-neighbor count.",
+        "start_line": 714
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper deletes three minimum-degree vertices inducing a path and uses the stronger middle list bound to extend over it. The resulting adjacency among a minimum-degree vertex's minimum-degree neighbors implies uniqueness of the containing maximal clique.",
+      "basis_summary": "The paper subtracts the higher-degree-neighbor bound from delta+1, using the description of the base clique through a minimum-degree vertex. Specializing to epsilon=1/2 gives the strict size estimate, and integrality gives the second bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "ClosedNeighborhoodDemand passed Sound. Verify BaseCliqueThroughVertex next; its path argument supplies the base clique used by the size and blowup-extraction lemmas.",
-    "request_id": 95,
+    "reason": "BaseCliqueThroughVertex passed Sound. Verify BaseCliqueSize next: it combines the now-verified clique description with the bound on higher-degree neighbors.",
+    "request_id": 97,
     "request_sound_verifier_nodes": [
-      "BaseCliqueThroughVertex"
+      "BaseCliqueSize"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "Continue the audit's dependency order: the deletion checks have passed, and the path argument supports both the size bound and extraction. The skew-turtle separator still has open support and is not being assigned now.",
+      "notes": "Continue verifying the dependencies of the degree-two argument in the audit's order. The path-clique proof now passes, while the separator task remains live.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-36-request-95/probe.lean",
-        "result": "Scratch check passed: the stated bounds on used mass, together with (delta+1/2)*a=1, give exactly the two list thresholds required by ThreeVertexListExtension."
+        "path": ".trellis/stuck-math-audit/cycle-37-request-97/probe.lean",
+        "result": "Scratch check passed: k+r=delta+1 and 4r<2delta+3 imply both 2delta+1<4k and delta+1<=2k. This checks the exact arithmetic after clearing denominators."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_95_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_97_decision.context.json"
 }
