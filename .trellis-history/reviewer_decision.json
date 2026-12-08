@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Preserve the Sound pass on OverweightSetDegreeBound and request the first Sound review of the held and dispatch-eligible NoSimplicialVertex.",
-    "comments": "NoSimplicialVertex uses the strict closed-neighborhood demand sum against the admissible clique bound, with an empty-coloring argument to establish nonemptiness. The degree-zero and degree-one cases would give a clique closed neighborhood. This argument precedes normalization and must not assume tight demands. No worker repair or reset is warranted. Keep the classification proof-support task open.",
+    "reason": "Preserve the Sound pass on NoSimplicialVertex and request the first Sound review of the held, dispatch-eligible MinimumNeighborDegree.",
+    "comments": "MinimumNeighborDegree applies OverweightSetDegreeBound with X the closed neighborhood of the minimum-degree vertex and Y its degree-delta vertices. The sharpened bound is used only when u is outside Y; in that case m <= delta and degree integrality gives the uniform cap. The equal-degree case needs no sharpened bound. The sharp estimate is used by SecondCycleEndpointList when the corrected endpoint choice is forced. No worker assignment or reset is warranted; keep the separate classification proof-support task open.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "NoSimplicialVertex"
+      "MinimumNeighborDegree"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,25 +17,30 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 236,
-        "end_line": 253,
-        "reason": "The strict closed-neighborhood demand and the no-simplicial-vertex argument it supports."
+        "start_line": 261,
+        "end_line": 275,
+        "reason": "Overweight-set degree estimate and its minimum-degree neighbor corollary."
       },
       {
-        "start_line": 255,
-        "end_line": 258,
-        "reason": "Normalization comes after the no-simplicial-vertex lemma."
+        "start_line": 290,
+        "end_line": 292,
+        "reason": "Closed-neighborhood specialization and rounding the strict bound to an integer cap."
+      },
+      {
+        "start_line": 569,
+        "end_line": 573,
+        "reason": "Use of the sharpened degree bound for the corrected second endpoint choice."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper excludes a simplicial vertex because its clique closed neighborhood would have total demand at most one, contradicting the strict bound. The resulting minimum degree bound is at least two. The paper uses this lemma to justify normalization only afterward."
+      "basis_summary": "The paper uses the overweight closed neighborhood and counts the degree-delta vertices in it to bound the degree of a neighbor. At epsilon=1/2 the strict upper bound implies d(u) <= 2*delta by integrality, and a smaller count gives a sharper bound for the endpoint calculation."
     },
     "stuck_math_audit": {
-      "notes": "No structural issue is indicated by the held proof. The scratch check confirms the graph-only implication once nonemptiness and the absence of clique closed neighborhoods are established; it does not check the demand contradiction. The separate classification task is still open.",
+      "notes": "The no-simplicial-vertex result and the standalone overweight bound both have current Sound passes. The scratch diagnostic covers the degree cap arithmetic from the strict estimate; it does not independently verify the closed-neighborhood instantiation. The separate classification task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-19-request-57/probe.lean",
-        "result": "Local scratch check passed: a vertex with degree at most one has a subsingleton neighbor set, and adjoining the vertex makes a clique. Excluding that establishes minimum degree at least two on a nonempty graph."
+        "path": ".trellis/stuck-math-audit/cycle-20-request-59/probe.lean",
+        "result": "Local scratch check passed for denominator positivity, the uniform reciprocal bound when m <= delta, and the integer conclusion d <= 2*delta."
       }
     }
   },
@@ -48,10 +53,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "NoSimplicialVertex uses the strict closed-neighborhood demand sum against the admissible clique bound, with an empty-coloring argument to establish nonemptiness. The degree-zero and degree-one cases would give a clique closed neighborhood. This argument precedes normalization and must not assume tight demands. No worker repair or reset is warranted. Keep the classification proof-support task open.",
+    "comments": "MinimumNeighborDegree applies OverweightSetDegreeBound with X the closed neighborhood of the minimum-degree vertex and Y its degree-delta vertices. The sharpened bound is used only when u is outside Y; in that case m <= delta and degree integrality gives the uniform cap. The equal-degree case needs no sharpened bound. The sharp estimate is used by SecondCycleEndpointList when the corrected endpoint choice is forced. No worker assignment or reset is warranted; keep the separate classification proof-support task open.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 19,
+    "cycle": 20,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -65,39 +70,44 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 253,
-        "reason": "The strict closed-neighborhood demand and the no-simplicial-vertex argument it supports.",
-        "start_line": 236
+        "end_line": 275,
+        "reason": "Overweight-set degree estimate and its minimum-degree neighbor corollary.",
+        "start_line": 261
       },
       {
-        "end_line": 258,
-        "reason": "Normalization comes after the no-simplicial-vertex lemma.",
-        "start_line": 255
+        "end_line": 292,
+        "reason": "Closed-neighborhood specialization and rounding the strict bound to an integer cap.",
+        "start_line": 290
+      },
+      {
+        "end_line": 573,
+        "reason": "Use of the sharpened degree bound for the corrected second endpoint choice.",
+        "start_line": 569
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper excludes a simplicial vertex because its clique closed neighborhood would have total demand at most one, contradicting the strict bound. The resulting minimum degree bound is at least two. The paper uses this lemma to justify normalization only afterward.",
+      "basis_summary": "The paper uses the overweight closed neighborhood and counts the degree-delta vertices in it to bound the degree of a neighbor. At epsilon=1/2 the strict upper bound implies d(u) <= 2*delta by integrality, and a smaller count gives a sharper bound for the endpoint calculation.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Preserve the Sound pass on OverweightSetDegreeBound and request the first Sound review of the held and dispatch-eligible NoSimplicialVertex.",
-    "request_id": 57,
+    "reason": "Preserve the Sound pass on NoSimplicialVertex and request the first Sound review of the held, dispatch-eligible MinimumNeighborDegree.",
+    "request_id": 59,
     "request_sound_verifier_nodes": [
-      "NoSimplicialVertex"
+      "MinimumNeighborDegree"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "No structural issue is indicated by the held proof. The scratch check confirms the graph-only implication once nonemptiness and the absence of clique closed neighborhoods are established; it does not check the demand contradiction. The separate classification task is still open.",
+      "notes": "The no-simplicial-vertex result and the standalone overweight bound both have current Sound passes. The scratch diagnostic covers the degree cap arithmetic from the strict estimate; it does not independently verify the closed-neighborhood instantiation. The separate classification task remains open.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-19-request-57/probe.lean",
-        "result": "Local scratch check passed: a vertex with degree at most one has a subsingleton neighbor set, and adjoining the vertex makes a clique. Excluding that establishes minimum degree at least two on a nonempty graph."
+        "path": ".trellis/stuck-math-audit/cycle-20-request-59/probe.lean",
+        "result": "Local scratch check passed for denominator positivity, the uniform reciprocal bound when m <= delta, and the integer conclusion d <= 2*delta."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_57_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_59_decision.context.json"
 }
