@@ -1,14 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The Sound verifier found a concrete proof-block citation omission in TightBrooksCounterexample. The node is sound-repair-ready, and a targeted proof-only edit addresses the finding without changing its mathematical statement or structure.",
-    "comments": "In the first paragraph of the proof of TightBrooksCounterexample, explicitly cite \\noderef{Demand} when concluding that g is a demand function from its rational values in [0,1]. The citation in the theorem statement alone does not count. Demand is already in the Lean import closure through AdmissibleBrooksDemand. Retain the NoSimplicialVertex citation and the existing clique bound, monotonicity, and smaller-order argument. Preserve the statement block, Lean signature, and target claims. No other proof or support node was found defective in this review; do not broaden the repair or request reverification of the old proof.",
-    "task_blocker_ids": [
-      "soundness:node:TightBrooksCounterexample:sound-v2:3b65907e3d5f43931ba2768af7214a3fcca4b7299dbd37afd7ac31e2703c8ad8"
-    ],
+    "reason": "The targeted citation repair passed Sound at request 34. The held ThreeVertexListExtension proof has not yet been assessed and is eligible for Sound; continue with its verification and no worker task or reset.",
+    "comments": "Preserve the valid TightBrooksCounterexample pass. Request a Sound check for ThreeVertexListExtension, the three-vertex case supporting BaseCliqueThroughVertex. Its proof uses ExactPaletteSubset in the large-intersection case and MeasurableHall on the residual lists in the other case. In the latter case the bound for a pair containing the middle is 5a/2-r >= 2a-r, using the full middle-list lower bound, while the bound for the triple comes from the disjoint residual endpoint lists. The other Unknown obligations stay live; there is no failed proof to assign here.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "TightBrooksCounterexample",
-    "next_mode": "targeted",
+    "request_sound_verifier_node_ids": [
+      "ThreeVertexListExtension"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -16,25 +17,30 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 43,
-        "end_line": 51,
-        "reason": "Definition 1.1 includes rationality and the unit-interval range"
+        "start_line": 221,
+        "end_line": 228,
+        "reason": "Measurable Hall gives the residual disjoint selection"
       },
       {
-        "start_line": 248,
-        "end_line": 259,
-        "reason": "The paper proves admissibility before replacing the original demands"
+        "start_line": 700,
+        "end_line": 712,
+        "reason": "The extension is used on the induced path of three minimum-degree vertices"
+      },
+      {
+        "start_line": 1178,
+        "end_line": 1178,
+        "reason": "Appendix B identifies the three-vertex path as the only needed case of the cited lemma"
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "Definition 1.1 supplies the demand type. Section 3.2 constructs the reciprocal-degree demand after excluding simplicial vertices and retains minimality of the counterexample. The current proof uses the definition correctly but needs the citation at that use."
+      "basis_summary": "The path extension is the distinct local coloring step in the proof of minimum-degree clique structure. The manuscript invokes a three-vertex case, and the tablet implements it using exact selection and the verified measurable Hall lemma."
     },
     "stuck_math_audit": {
-      "notes": "A local advisory Lean probe checks that the rational reciprocal values at degrees at least two construct an actual Demand witness. No open counterexample lemma is imported by the probe. The diagnosis is citation hygiene, not a missing hypothesis or a need for a new audit.",
+      "notes": "The local advisory Lean probe validates the residual request and lower-bound arithmetic, including the middle-plus-endpoint and the three-list cases. It does not assume or prove the open palette extension theorem. No candidate mathematical defect warranted a repair assignment.",
       "reviewer_lean_product": {
-        "probe_path": ".trellis/stuck-math-audit/cycle-8-request-32/probe.lean",
-        "diagnostic": "The proof of the demand-range substep passed advisory scratch checking."
+        "probe_path": ".trellis/stuck-math-audit/cycle-9-request-35/probe.lean",
+        "diagnostic": "The residual Hall arithmetic passed local advisory scratch checking."
       }
     }
   },
@@ -47,10 +53,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "In the first paragraph of the proof of TightBrooksCounterexample, explicitly cite \\noderef{Demand} when concluding that g is a demand function from its rational values in [0,1]. The citation in the theorem statement alone does not count. Demand is already in the Lean import closure through AdmissibleBrooksDemand. Retain the NoSimplicialVertex citation and the existing clique bound, monotonicity, and smaller-order argument. Preserve the statement block, Lean signature, and target claims. No other proof or support node was found defective in this review; do not broaden the repair or request reverification of the old proof.",
+    "comments": "Preserve the valid TightBrooksCounterexample pass. Request a Sound check for ThreeVertexListExtension, the three-vertex case supporting BaseCliqueThroughVertex. Its proof uses ExactPaletteSubset in the large-intersection case and MeasurableHall on the residual lists in the other case. In the latter case the bound for a pair containing the middle is 5a/2-r >= 2a-r, using the full middle-list lower bound, while the bound for the triple comes from the disjoint residual endpoint lists. The other Unknown obligations stay live; there is no failed proof to assign here.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 8,
+    "cycle": 9,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -58,53 +64,50 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "TightBrooksCounterexample",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 51,
-        "reason": "Definition 1.1 includes rationality and the unit-interval range",
-        "start_line": 43
+        "end_line": 228,
+        "reason": "Measurable Hall gives the residual disjoint selection",
+        "start_line": 221
       },
       {
-        "end_line": 259,
-        "reason": "The paper proves admissibility before replacing the original demands",
-        "start_line": 248
+        "end_line": 712,
+        "reason": "The extension is used on the induced path of three minimum-degree vertices",
+        "start_line": 700
+      },
+      {
+        "end_line": 1178,
+        "reason": "Appendix B identifies the three-vertex path as the only needed case of the cited lemma",
+        "start_line": 1178
       }
     ],
     "paper_grounding": {
-      "basis_summary": "Definition 1.1 supplies the demand type. Section 3.2 constructs the reciprocal-degree demand after excluding simplicial vertices and retains minimality of the counterexample. The current proof uses the definition correctly but needs the citation at that use.",
+      "basis_summary": "The path extension is the distinct local coloring step in the proof of minimum-degree clique structure. The manuscript invokes a three-vertex case, and the tablet implements it using exact selection and the verified measurable Hall lemma.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The Sound verifier found a concrete proof-block citation omission in TightBrooksCounterexample. The node is sound-repair-ready, and a targeted proof-only edit addresses the finding without changing its mathematical statement or structure.",
-    "request_id": 32,
-    "request_sound_verifier_nodes": [],
+    "reason": "The targeted citation repair passed Sound at request 34. The held ThreeVertexListExtension proof has not yet been assessed and is eligible for Sound; continue with its verification and no worker task or reset.",
+    "request_id": 35,
+    "request_sound_verifier_nodes": [
+      "ThreeVertexListExtension"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "A local advisory Lean probe checks that the rational reciprocal values at degrees at least two construct an actual Demand witness. No open counterexample lemma is imported by the probe. The diagnosis is citation hygiene, not a missing hypothesis or a need for a new audit.",
+      "notes": "The local advisory Lean probe validates the residual request and lower-bound arithmetic, including the middle-plus-endpoint and the three-list cases. It does not assume or prove the open palette extension theorem. No candidate mathematical defect warranted a repair assignment.",
       "reviewer_lean_product": {
-        "diagnostic": "The proof of the demand-range substep passed advisory scratch checking.",
-        "probe_path": ".trellis/stuck-math-audit/cycle-8-request-32/probe.lean"
+        "diagnostic": "The residual Hall arithmetic passed local advisory scratch checking.",
+        "probe_path": ".trellis/stuck-math-audit/cycle-9-request-35/probe.lean"
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:3b65907e3d5f43931ba2768af7214a3fcca4b7299dbd37afd7ac31e2703c8ad8",
-        "kind": "Soundness",
-        "object": {
-          "node": "TightBrooksCounterexample",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_32_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_35_decision.context.json"
 }
