@@ -7,7 +7,7 @@
 | AvailablePaletteMeasure | lemma | proof | closed | - | Measure of an available palette | AvailablePalette |
 | BaseClique | definition | definition | closed | - | Base clique, Section 2 | Preamble |
 | BaseCliqueIncidences | lemma | proof | open | - | Incidences at a base clique | BaseClique, BaseCliqueNeighbors |
-| BaseCliqueListDeficit | lemma | proof | open | - | Large individual lists and a deficient union | BaseCliqueThroughVertex, MeasurableHall |
+| BaseCliqueListDeficit | lemma | proof | closed | - | Large individual lists and a deficient union | BaseCliqueThroughVertex, MeasurableHall |
 | BaseCliqueNeighbors | definition | definition | closed | - | Two kinds of outside neighbors, Section 2 | Preamble |
 | BaseCliqueOutsidePositive | lemma | proof | open | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, BaseCliqueThroughVertex, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
 | BaseCliqueOvercoloring | lemma | proof | open | - | An exact overcoloring of the complement | BaseClique, NoSimplicialVertex, OvercoloringDemand, TrimFractionalColoring |
@@ -64,4 +64,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 60 nodes | **Closed:** 32 | **Open:** 28
+**Total:** 60 nodes | **Closed:** 33 | **Open:** 27

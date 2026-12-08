@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueThroughVertex closed directly without new nodes. BaseCliqueListDeficit now has all prerequisites closed and supplies the strict full-clique bound used in the lost-color argument.",
-    "comments": "Close the Lean proof body of BaseCliqueListDeficit. Use the canonical base clique through v in K to rule out outside neighbors of degree minDegree. For the palette estimate, map the filtered subtype neighbors back into G.neighborFinset v; the inside neighbors are K.erase v, so reindex and count the outside neighbors before casting to the reals. Exactness and the tight-demand formula bound each outside palette by 1/(delta+3/2). For Hall, work on the subtype of uncolored vertices and separate empty, nonempty proper, and full subsets. In each nonempty proper subset one list suffices: its bound is at least (k-1/2)/(delta+1/2), whereas the subset has at most k-1 vertices. Use subset-of-[0,1] for finite volume in measure comparisons. If the full union also meets demand, apply MeasurableHall and GlueFractionalColoring to contradict uncolorability. Keep the signature, TeX, and imports unchanged, and keep bookkeeping local.",
+    "reason": "BaseCliqueListDeficit closed without new nodes. OverweightSetDegreeBound has closed prerequisites and is the remaining open dependency of MinimumNeighborDegree, whose degree cap is needed for SwitchablePalettePositive.",
+    "comments": "Close the Lean proof body of OverweightSetDegreeBound using only admissibility, not tightness. Partition X into Y, {u}, and the remainder; record the cardinality identity additively before casting, to avoid rational casts of truncated Nat subtraction. Bound the Y and remainder sums by the two constant reciprocal caps and retain the separate term for u. Set n = X.card and m = Y.card over the rationals. Since u belongs to X but not Y, m+1 <= n, so n-1/2 is positive and q = 3/2-m/(n-1/2) is positive (first show m/(n-1/2) < 1). Rewrite the leftover demand as q/(n+1/2). Clear positive denominators in q/(n+1/2) < 1/(degree(u)+1/2), then divide by q. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueListDeficit",
-    "next_active_coarse": "BaseCliqueListDeficit",
+    "next_active": "OverweightSetDegreeBound",
+    "next_active_coarse": "OverweightSetDegreeBound",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -16,14 +16,14 @@
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 835,
-        "end_line": 848,
-        "reason": "The paper bounds each available list and identifies the full base clique as the only possible Hall obstruction."
+        "start_line": 277,
+        "end_line": 290,
+        "reason": "The overweight-set degree calculation before specializing to a closed neighborhood."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper's estimate on the color seen from outside K gives the individual list bound at epsilon = 1/2. Those individual bounds certify the proper subsets, so nonextendibility forces a strict deficit for the full clique."
+      "basis_summary": "The paper bounds the total demand by the contributions from the low-degree part, the higher-degree remainder, and the singled-out vertex. At epsilon = 1/2 this gives the stated rational expression; the chosen vertex outside Y guarantees the denominator is positive."
     }
   },
   "response": {
@@ -35,10 +35,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close the Lean proof body of BaseCliqueListDeficit. Use the canonical base clique through v in K to rule out outside neighbors of degree minDegree. For the palette estimate, map the filtered subtype neighbors back into G.neighborFinset v; the inside neighbors are K.erase v, so reindex and count the outside neighbors before casting to the reals. Exactness and the tight-demand formula bound each outside palette by 1/(delta+3/2). For Hall, work on the subtype of uncolored vertices and separate empty, nonempty proper, and full subsets. In each nonempty proper subset one list suffices: its bound is at least (k-1/2)/(delta+1/2), whereas the subset has at most k-1 vertices. Use subset-of-[0,1] for finite volume in measure comparisons. If the full union also meets demand, apply MeasurableHall and GlueFractionalColoring to contradict uncolorability. Keep the signature, TeX, and imports unchanged, and keep bookkeeping local.",
+    "comments": "Close the Lean proof body of OverweightSetDegreeBound using only admissibility, not tightness. Partition X into Y, {u}, and the remainder; record the cardinality identity additively before casting, to avoid rational casts of truncated Nat subtraction. Bound the Y and remainder sums by the two constant reciprocal caps and retain the separate term for u. Set n = X.card and m = Y.card over the rationals. Since u belongs to X but not Y, m+1 <= n, so n-1/2 is positive and q = 3/2-m/(n-1/2) is positive (first show m/(n-1/2) < 1). Rewrite the leftover demand as q/(n+1/2). Clear positive denominators in q/(n+1/2) < 1/(degree(u)+1/2), then divide by q. Keep the statement, TeX, and imports unchanged; no new nodes are needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 68,
+    "cycle": 69,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -46,24 +46,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueListDeficit",
-    "next_active_coarse": "BaseCliqueListDeficit",
+    "next_active": "OverweightSetDegreeBound",
+    "next_active_coarse": "OverweightSetDegreeBound",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 848,
-        "reason": "The paper bounds each available list and identifies the full base clique as the only possible Hall obstruction.",
-        "start_line": 835
+        "end_line": 290,
+        "reason": "The overweight-set degree calculation before specializing to a closed neighborhood.",
+        "start_line": 277
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper's estimate on the color seen from outside K gives the individual list bound at epsilon = 1/2. Those individual bounds certify the proper subsets, so nonextendibility forces a strict deficit for the full clique.",
+      "basis_summary": "The paper bounds the total demand by the contributions from the low-degree part, the higher-degree remainder, and the singled-out vertex. At epsilon = 1/2 this gives the stated rational expression; the chosen vertex outside Y guarantees the denominator is positive.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueThroughVertex closed directly without new nodes. BaseCliqueListDeficit now has all prerequisites closed and supplies the strict full-clique bound used in the lost-color argument.",
-    "request_id": 166,
+    "reason": "BaseCliqueListDeficit closed without new nodes. OverweightSetDegreeBound has closed prerequisites and is the remaining open dependency of MinimumNeighborDegree, whose degree cap is needed for SwitchablePalettePositive.",
+    "request_id": 168,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -73,5 +73,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_166_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_168_decision.context.json"
 }
