@@ -14,28 +14,72 @@ If $u\in X$, then $|V_0|=|V_2|$ and $u$ has no neighbor in $V_2$.
 If $X\cap V_3=\varnothing$, then $2|V_0|=2|V_2|=\delta$.
 \end{lemma}
 \begin{proof}
-Admissibility in \noderef{MinimumBrooksCounterexample} and the
-vertex bound of \noderef{AdmissibleBrooksDemand} imply
-$f(x)\le1/(\delta+1/2)$, so the overweight sum on $T$ forces
-$n\ge\delta+1$. Write $a=|V_0|$, $b=|V_2|$, $c=|V_3|$.
-The vertex $v$ sees all of $V_0\cup V_2$, so $a+b\le\delta$.
-As $b\ge1$ and $a\ge b$, both $u$ and $w$ have a minimum-degree
-neighbor, in $V_0$ and $V_1$, respectively. Thus
-\noderef{MinimumNeighborDegree} bounds both their degrees by $2\delta$.
-Each vertex of $V_2$ has at least $b-1+c+1=n-1$ neighbors
-in $V_1\cup V_2\cup V_3$; each vertex of $V_3$ has at least
-$b+c-1+1=n-1$ in $T$. The vertex $u$ has at least $a+c\ge n-1$
-in $V_0\cup V_3$. In particular $n-1\le d_G(w)\le2\delta$.
-Thus $X$ consists of exactly the degree-$(n-1)$ vertices in $T$,
-and all others there have degree at least $n$. The overweight sum is
-at most $m/(n-1/2)+(n-m)/(n+1/2)$. Since it exceeds one,
-$m>(n-1/2)/2$, giving $2m\ge n$ by integrality.
-Apply \noderef{OverweightSetDegreeBound} to $T,X$ for the asserted
-strict bound. If $u\in X$, its $n-1$ neighbors are used up by
-$V_0\cup V_3$, and $a=b$. Likewise a vertex of $V_2\cap X$ has
-exactly $(V_2\cup V_3\cup\{v\})\setminus\{x\}$ as its neighbors.
-If $X\cap V_3$ is empty, then $m\ge1$ implies that some member of
-$V_2\cup V_4$ lies in $X$, so $n-1\ge\delta+1$.
-Consequently $m\ge\delta/2+1$, and $b\ge m-1\ge\delta/2$.
-Together with $b\le a$ and $a+b\le\delta$ this gives the final equality.
+By \noderef{MinimumBrooksCounterexample}, $f$ is admissible for $G$.
+The vertex bound in \noderef{AdmissibleBrooksDemand} gives
+$f(x)\le 1/(d_G(x)+1/2)\le 1/(\delta+1/2)$ for every vertex $x$.
+The overweight condition in \noderef{DangerousCycleBlowup} therefore gives
+\[
+1<\sum_{x\in T}f(x)\le \frac{n}{\delta+1/2}.
+\]
+Thus $n>\delta+1/2$, so $n\ge\delta+1$ by integrality.
+
+Write $a=|V_0|$, $b=|V_2|$, and $c=|V_3|$. By
+\noderef{EssentialCycleRestriction}, $V_1=\{v\}$, $V_4=\{u\}$,
+and $w\in V_2$, so $b\ge 1$. By the disjointness of the parts in
+\noderef{DangerousCycleBlowup}, $n=b+c+1$. The same definition gives
+$b\le a$, degree $\delta$ on $V_0\cup V_1$, and the consecutive-part
+cliques. In particular, the cliques $V_0\cup V_1$ and $V_1\cup V_2$
+make $v$ adjacent to every vertex of the disjoint union $V_0\cup V_2$,
+so $a+b\le d_G(v)=\delta$. Since $a\ge b\ge 1$, choose a vertex of
+$V_0$. It is a minimum-degree neighbor of $u$ by the clique
+$V_4\cup V_0$. Likewise $v$ is a minimum-degree neighbor of $w$ by
+the clique $V_1\cup V_2$. Applying \noderef{MinimumNeighborDegree}
+to these two neighbor pairs gives $d_G(u),d_G(w)\le 2\delta$.
+
+The consecutive-part cliques and disjointness in
+\noderef{DangerousCycleBlowup} give the following counts. A vertex
+$x\in V_2$ is adjacent to every vertex of
+$(V_1\cup V_2\cup V_3)\setminus\{x\}$ by the cliques $V_1\cup V_2$
+and $V_2\cup V_3$. This gives $1+b-1+c=n-1$ neighbors. A vertex
+$x\in V_3$ is adjacent to every vertex of $T\setminus\{x\}$ by the
+cliques $V_2\cup V_3$ and $V_3\cup V_4$, again giving $n-1$ neighbors.
+The cliques $V_3\cup V_4$ and $V_4\cup V_0$ give $u$ all $a+c$
+vertices of $V_0\cup V_3$ as neighbors, with $a+c\ge b+c=n-1$.
+In particular, $n-1\le d_G(w)\le 2\delta$, giving $n\le 2\delta+1$.
+
+By \noderef{EssentialCycleRestriction}, $X$ is exactly the set of
+vertices of $T$ having degree $n-1$. The preceding counts show that
+every vertex of $T$ has degree at least $n-1$, so the integer degrees
+on $T\setminus X$ are at least $n$. Using the vertex bound from
+\noderef{AdmissibleBrooksDemand} on the two sets and the overweight
+condition from \noderef{DangerousCycleBlowup} gives
+\[
+1<\sum_{x\in T}f(x)
+\le \frac{m}{n-1/2}+\frac{n-m}{n+1/2}
+=\frac{n+m/(n-1/2)}{n+1/2}.
+\]
+Since $n\ge 1$, multiplying by the positive denominators gives
+$m>(n-1/2)/2$. Thus the integer $2m$ exceeds $n-1/2$ and is at least
+$n$. For the strict degree bound apply \noderef{OverweightSetDegreeBound}
+with its larger set taken to be $T$ and its subset taken to be $X$:
+admissibility, the overweight sum, and the two degree bounds have all
+been established. Its conclusion is the claimed inequality for each
+$x\in T\setminus X$.
+
+If $u\in X$, then $d_G(u)=n-1=b+c$ by
+\noderef{EssentialCycleRestriction}. The count $d_G(u)\ge a+c\ge b+c$
+above must be exact, so $a=b$ and $V_0\cup V_3$ exhausts the neighbors
+of $u$. This union is disjoint from $V_2$, so $u$ has no neighbor in
+$V_2$. Likewise, for $x\in V_2\cap X$, the $n-1$ counted neighbors
+in $(V_2\cup V_3\cup\{v\})\setminus\{x\}$ are all its neighbors.
+
+Finally, suppose $X\cap V_3=\varnothing$. Since $2m\ge n\ge 1$,
+$X$ is nonempty, and $X\subseteq V_2\cup V_4$. Every vertex of
+$V_2\cup V_4$ has degree at least $\delta+1$ by
+\noderef{DangerousCycleBlowup} and each vertex of $X$ has degree $n-1$
+by \noderef{EssentialCycleRestriction}, so $n-1\ge\delta+1$.
+It follows that $2m\ge n\ge\delta+2$. Since $V_4=\{u\}$,
+we have $b\ge m-1\ge\delta/2$. Together with $b\le a$ and
+$a+b\le\delta$ this gives $\delta\le 2b\le a+b\le\delta$,
+so $a=b$ and $2a=2b=\delta$.
 \end{proof}

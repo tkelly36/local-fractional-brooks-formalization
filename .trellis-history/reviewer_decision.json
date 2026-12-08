@@ -1,15 +1,15 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The current Sound verifier found two uncited definitions in EssentialCycleBounds and no separate mathematical gap. Assign the eligible blocker for a targeted proof-only repair.",
-    "comments": "Carry out the EssentialCycleBounds part of classify-blowups. Edit only the proof block in Tablet/EssentialCycleBounds.tex. Cite \\noderef{DangerousCycleBlowup} for the overweight sum on T, disjointness and consecutive-part cliques used in neighbor counts, the minimum- and higher-degree part conditions, and |V2| <= |V0|. Cite \\noderef{EssentialCycleRestriction} where V1={v}, V4={u}, and w in V2 identify the vertices and where X is identified with the degree-(n-1) vertices in T. Cite these facts in the proof even though both definitions are named in the statement. Keep the existing estimates, Lean file, statement, and imports; add no nodes. Return the changed proof to Sound before moving to CycleCommonPalette and the classification. Leave the later audit tasks open.",
-    "task_blocker_ids": [
-      "soundness:node:EssentialCycleBounds:sound-v2:28675a69a7c2c588c2285e8d030124f3777e3cc9775027aa9376705dab2bcbe1"
-    ],
+    "reason": "Preserve the Sound pass on the repaired EssentialCycleBounds and request the first Sound review of CycleCommonPalette, the next eligible support in the classification plan.",
+    "comments": "Review CycleCommonPalette before DangerousCycleClassification. Keep the corrected merged demand (1/2)/max(d(u)+d(w)-2m+1/2,delta+1/2), with signed subtraction. If both endpoints are in X the surviving neighbors give d_H(z) <= n-m <= delta. Otherwise the deleted-neighbor counts give the bound from the first entry of the maximum. The audit identifies citation concerns at the deleted-neighbor counts, merged-demand admissibility, and the use of edge disjointness to put the new vertex's palette in both lists; these are not a current Sound failure. Leave the held MinimumDegreeThree obligation and both remaining audit tasks live. No worker assignment or reset.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "request_sound_verifier_node_ids": [],
-    "next_active": "EssentialCycleBounds",
-    "next_mode": "targeted",
+    "request_sound_verifier_node_ids": [
+      "CycleCommonPalette"
+    ],
+    "next_active": "",
+    "next_mode": "global",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
@@ -17,30 +17,30 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 361,
-        "end_line": 369,
-        "reason": "Disjoint parts, prescribed cliques and degrees, size comparison, and the overweight hypothesis."
+        "start_line": 439,
+        "end_line": 457,
+        "reason": "Identifying the endpoints and bounding the merged vertex degree by deleting neighbors."
       },
       {
-        "start_line": 373,
-        "end_line": 380,
-        "reason": "Endpoint placement and the degree criterion defining X."
+        "start_line": 459,
+        "end_line": 473,
+        "reason": "Admissibility, smaller-order colorability, and the common palette conclusion."
       },
       {
-        "start_line": 415,
-        "end_line": 434,
-        "reason": "The proof of the degree and size bounds uses these defining facts at several distinct steps."
+        "start_line": 1134,
+        "end_line": 1135,
+        "reason": "Correction ensuring the merged demand stays nonnegative and the counts apply to the right endpoints."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The source invokes the blowup definition to get overweight and count neighbors in disjoint prescribed parts. The essential restriction identifies the endpoint parts and the vertices counted in X. The tablet already implements those counts and the final equality; the proof-only repair makes the dependencies explicit without changing the mathematical argument."
+      "basis_summary": "The paper deletes the essential restriction and identifies the two surviving nonadjacent endpoints before invoking minimality. The corrected demand divides by a maximum so a negative signed degree expression does not make the demand negative. The new vertex is adjacent to every surviving old neighbor of either endpoint, so its palette fits both lists."
     },
     "stuck_math_audit": {
-      "notes": "The current Sound finding confirms the first citation repair identified in classify-blowups. Both sources are already in the dependency cone. The full classification and skew-turtle tasks are not complete, and the count repair remains dismissed.",
+      "notes": "The first citation repair in classify-blowups has passed, but CycleCommonPalette and the classification are not yet verified. Check the upstream proof before the degree-three argument.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-25-request-70/probe.lean",
-        "result": "Local scratch check passed for the existing overweight field, nonemptiness of V2 from w in V2, and the exact membership criterion for X. This is a check of the cited facts, not the full theorem."
+        "path": ".trellis/stuck-math-audit/cycle-26-request-73/probe.lean",
+        "result": "Local scratch check passed for the numeric merged-demand bound in both degree cases and the final comparison of the two reciprocal lower bounds. The probe does not establish the graph degree counts, admissibility, or palette containment."
       }
     }
   },
@@ -53,10 +53,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Carry out the EssentialCycleBounds part of classify-blowups. Edit only the proof block in Tablet/EssentialCycleBounds.tex. Cite \\noderef{DangerousCycleBlowup} for the overweight sum on T, disjointness and consecutive-part cliques used in neighbor counts, the minimum- and higher-degree part conditions, and |V2| <= |V0|. Cite \\noderef{EssentialCycleRestriction} where V1={v}, V4={u}, and w in V2 identify the vertices and where X is identified with the degree-(n-1) vertices in T. Cite these facts in the proof even though both definitions are named in the statement. Keep the existing estimates, Lean file, statement, and imports; add no nodes. Return the changed proof to Sound before moving to CycleCommonPalette and the classification. Leave the later audit tasks open.",
+    "comments": "Review CycleCommonPalette before DangerousCycleClassification. Keep the corrected merged demand (1/2)/max(d(u)+d(w)-2m+1/2,delta+1/2), with signed subtraction. If both endpoints are in X the surviving neighbors give d_H(z) <= n-m <= delta. Otherwise the deleted-neighbor counts give the bound from the first entry of the maximum. The audit identifies citation concerns at the deleted-neighbor counts, merged-demand admissibility, and the use of edge disjointness to put the new vertex's palette in both lists; these are not a current Sound failure. Leave the held MinimumDegreeThree obligation and both remaining audit tasks live. No worker assignment or reset.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 25,
+    "cycle": 26,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -64,58 +64,50 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": false,
-    "next_active": "EssentialCycleBounds",
+    "next_active": null,
     "next_active_coarse": null,
-    "next_mode": "Targeted",
+    "next_mode": "Global",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 369,
-        "reason": "Disjoint parts, prescribed cliques and degrees, size comparison, and the overweight hypothesis.",
-        "start_line": 361
+        "end_line": 457,
+        "reason": "Identifying the endpoints and bounding the merged vertex degree by deleting neighbors.",
+        "start_line": 439
       },
       {
-        "end_line": 380,
-        "reason": "Endpoint placement and the degree criterion defining X.",
-        "start_line": 373
+        "end_line": 473,
+        "reason": "Admissibility, smaller-order colorability, and the common palette conclusion.",
+        "start_line": 459
       },
       {
-        "end_line": 434,
-        "reason": "The proof of the degree and size bounds uses these defining facts at several distinct steps.",
-        "start_line": 415
+        "end_line": 1135,
+        "reason": "Correction ensuring the merged demand stays nonnegative and the counts apply to the right endpoints.",
+        "start_line": 1134
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The source invokes the blowup definition to get overweight and count neighbors in disjoint prescribed parts. The essential restriction identifies the endpoint parts and the vertices counted in X. The tablet already implements those counts and the final equality; the proof-only repair makes the dependencies explicit without changing the mathematical argument.",
+      "basis_summary": "The paper deletes the essential restriction and identifies the two surviving nonadjacent endpoints before invoking minimality. The corrected demand divides by a maximum so a negative signed degree expression does not make the demand negative. The new vertex is adjacent to every surviving old neighbor of either endpoint, so its palette fits both lists.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The current Sound verifier found two uncited definitions in EssentialCycleBounds and no separate mathematical gap. Assign the eligible blocker for a targeted proof-only repair.",
-    "request_id": 70,
-    "request_sound_verifier_nodes": [],
+    "reason": "Preserve the Sound pass on the repaired EssentialCycleBounds and request the first Sound review of CycleCommonPalette, the next eligible support in the classification plan.",
+    "request_id": 73,
+    "request_sound_verifier_nodes": [
+      "CycleCommonPalette"
+    ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The current Sound finding confirms the first citation repair identified in classify-blowups. Both sources are already in the dependency cone. The full classification and skew-turtle tasks are not complete, and the count repair remains dismissed.",
+      "notes": "The first citation repair in classify-blowups has passed, but CycleCommonPalette and the classification are not yet verified. Check the upstream proof before the degree-three argument.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-25-request-70/probe.lean",
-        "result": "Local scratch check passed for the existing overweight field, nonemptiness of V2 from w in V2, and the exact membership criterion for X. This is a check of the cited facts, not the full theorem."
+        "path": ".trellis/stuck-math-audit/cycle-26-request-73/probe.lean",
+        "result": "Local scratch check passed for the numeric merged-demand bound in both degree cases and the final comparison of the two reciprocal lower bounds. The probe does not establish the graph degree counts, admissibility, or palette containment."
       }
     },
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "sound-v2:28675a69a7c2c588c2285e8d030124f3777e3cc9775027aa9376705dab2bcbe1",
-        "kind": "Soundness",
-        "object": {
-          "node": "EssentialCycleBounds",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_70_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_73_decision.context.json"
 }
