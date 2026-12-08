@@ -1,6 +1,6 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 136,
+"event_count": 139,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
@@ -21038,7 +21038,7 @@
 "committed": {
 "$r": "27b3fde758a2d6c2"
 },
-"cycle": 38,
+"cycle": 39,
 "gate_kind": "None",
 "phase": "TheoremStating"
 },
@@ -21199,9 +21199,9 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 38,
+"cycle": 39,
 "cycles_in_coarse_repair_mode": 0,
-"cycles_since_clean": 38,
+"cycles_since_clean": 39,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
 "deps": {
 "$r": "8f246e59e425afee"
@@ -21330,7 +21330,7 @@
 "last_clean_target_claims": {},
 "last_clean_verifier_mirror_ready": false,
 "last_reviewer_global_repair_request_cycle": null,
-"last_sound_response_cycle": 38,
+"last_sound_response_cycle": 39,
 "last_stuck_math_audit_dispatched_cycle": 33,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
@@ -21494,6 +21494,20 @@
 "explanation": "The cited definitions give the disjoint partition of each clique vertex's neighbors and both bounds on x_u. The degree identity gives the cardinality bound and the common U-neighbor count; double-counting the K-to-U adjacent pairs then gives the claimed sum."
 },
 "summary": "The NL proof establishes all conclusions from the cited definitions and meets the paper's detail floor."
+}
+},
+"BaseCliqueOutsidePositive": {
+"v1": {
+"comments": "With n = delta + 1 and m = |K|, the size bounds and MinimumNeighborDegree verify the hypotheses of SmallLowDegreePalette for each endpoint. The strict sink threshold is at most the mass of the common z-palette because 2|K| >= delta + 1.",
+"node": {
+"$s": "0fec0b9239a8ea37"
+},
+"overall": "APPROVE",
+"soundness": {
+"decision": "SOUND",
+"explanation": "If ell is zero, nonsimpliciality gives two nonadjacent dominators. The merged graph has fewer vertices and its demand is admissible: surviving degrees do not increase, old cliques retain their admissible sums, and the half-weight at z bounds the sum on every clique containing z. Trimming yields an exact coloring whose z-palette is contained in both endpoint lists."
+},
+"summary": "The zero-count case contradicts SinkCliqueOverlap, so the nonnegative outside-neighbor count is positive."
 }
 },
 "BaseCliqueSize": {
@@ -21767,7 +21781,7 @@
 "process_memory_seq": 6,
 "progress_history": {
 "last_dispatched_index": 31,
-"next_index": 38,
+"next_index": 39,
 "snapshots": [
 {
 "present": [
@@ -23054,6 +23068,87 @@
 "Turtle"
 ],
 "snapshot_index": 37
+},
+{
+"present": {
+"$r": "4e82a2db97bea865"
+},
+"progressed": [
+"AdmissibleBrooksDemand",
+"AvailablePalette",
+"AvailablePaletteMeasure",
+"BaseClique",
+"BaseCliqueIncidences",
+"BaseCliqueNeighbors",
+{
+"$s": "0fec0b9239a8ea37"
+},
+"BaseCliqueSize",
+"BaseCliqueThroughVertex",
+{
+"$s": "be4a27bb68a9503d"
+},
+{
+"$s": "f73fdf2b26d03cb9"
+},
+"CycleCommonPalette",
+"CyclePartTwoList",
+"DangerousCycleBlowup",
+{
+"$s": "420ddbe3eb016637"
+},
+"Demand",
+"EssentialCycleBounds",
+{
+"$s": "a2661639ef0ae40a"
+},
+"ExactPaletteSubset",
+"FirstCycleEndpointList",
+"FractionalColoring",
+"GlueFractionalColoring",
+{
+"$s": "3998f71e14de4860"
+},
+"LocalFractionalBrooks",
+"LocalIndependenceBrooks",
+"MeasurableHall",
+{
+"$s": "1575d810d373b85c"
+},
+"MinimumNeighborCount",
+"MinimumNeighborDegree",
+"NoSimplicialVertex",
+"OptimizedReduction",
+"OvercoloringDemand",
+{
+"$s": "d369e715b6caeb47"
+},
+"PaletteCell",
+"PaletteCellPartition",
+"Preamble",
+"SecondCycleEndpointList",
+{
+"$s": "3b39cc520ef03555"
+},
+"SinkCliqueArithmetic",
+"SinkCliqueOverlap",
+"SkewTurtle",
+"SmallLowDegreePalette",
+"SpecialPalette",
+"SwitchablePalette",
+{
+"$s": "db8a74837e1356dd"
+},
+{
+"$s": "87a7d15bc4586995"
+},
+{
+"$s": "98afb9eda73c5d54"
+},
+"TrimFractionalColoring",
+"Turtle"
+],
+"snapshot_index": 38
 }
 ]
 },
@@ -23062,12 +23157,12 @@
 "proof_nodes": {
 "$r": "83524fdfcaf8e02c"
 },
-"request_seq": 99,
+"request_seq": 101,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Check the ell=0 contradiction. The closed neighborhood of each base-clique vertex is then K union A, so nonsimpliciality yields two distinct nonadjacent dominators. Check that the merged rational demand is admissible, including the original admissibility used for unchanged vertices and cliques, and that the new vertex's palette really lies in both endpoint lists. Check the individual list estimates via SmallLowDegreePalette with n=delta+1 and m=|K|, and then the strict SinkCliqueOverlap bound at d=delta, whose threshold is at most the merged palette mass by 2|K|>=delta+1. No worker assignment or reset. Leave the downstream skew-turtle separator task and held MinimumDegreeThree obligation live.",
+"reviewer_comments": "Check the extraction proof from the proper-subset Hall bounds through the strict overlap bound for C and C'. Then verify that adding the edges from u does not increase any surviving degree, and that a coloring would leave at most ell-1 contributing palettes in the overlap. The resulting overweight clique Q must contain an added edge: check that V2 is the nonempty intersection Q intersect N(v) intersect U, not all of N(v) intersect U. Check the consecutive clique and degree clauses in the original graph. Leave the separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
 "reviewer_requested_sound_verifier_nodes": [
 {
-"$s": "0fec0b9239a8ea37"
+"$s": "3c20cd26380b9c30"
 }
 ],
 "revision_context": null,
@@ -23078,6 +23173,9 @@
 },
 "BaseCliqueIncidences": {
 "$s": "8911b5aabe0fa84a"
+},
+"BaseCliqueOutsidePositive": {
+"$s": "1a816ab44ad87b36"
 },
 "BaseCliqueSize": {
 "$s": "2a84d838b27ab00e"
@@ -23159,6 +23257,17 @@
 "BaseCliqueIncidences": {
 "fingerprints": {
 "$r": "73984ea313cbd5bd"
+},
+"lane_votes": {
+"v1": "Pass"
+},
+"origin": "VerifierPanel",
+"reviewer_action_id": null,
+"status": "VerifierPass"
+},
+"BaseCliqueOutsidePositive": {
+"fingerprints": {
+"$r": "ebac7a1ae80f3d5d"
 },
 "lane_votes": {
 "v1": "Pass"
@@ -23764,6 +23873,7 @@
 "sound_status": {
 "AvailablePaletteMeasure": "Pass",
 "BaseCliqueIncidences": "Pass",
+"BaseCliqueOutsidePositive": "Pass",
 "BaseCliqueSize": "Pass",
 "BaseCliqueThroughVertex": "Pass",
 "ClosedNeighborhoodDemand": "Pass",

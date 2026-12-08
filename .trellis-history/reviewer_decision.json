@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueSize passed Sound. Verify BaseCliqueOutsidePositive next; its positive outside-neighbor count is needed for the degree-two argument and the later base-clique bounds.",
-    "comments": "Check the ell=0 contradiction. The closed neighborhood of each base-clique vertex is then K union A, so nonsimpliciality yields two distinct nonadjacent dominators. Check that the merged rational demand is admissible, including the original admissibility used for unchanged vertices and cliques, and that the new vertex's palette really lies in both endpoint lists. Check the individual list estimates via SmallLowDegreePalette with n=delta+1 and m=|K|, and then the strict SinkCliqueOverlap bound at d=delta, whose threshold is at most the merged palette mass by 2|K|>=delta+1. No worker assignment or reset. Leave the downstream skew-turtle separator task and held MinimumDegreeThree obligation live.",
+    "reason": "BaseCliqueOutsidePositive passed Sound. Verify ExtractDangerousCycleBlowup next, so the configuration used by the degree-two argument is supported on both extraction and classification.",
+    "comments": "Check the extraction proof from the proper-subset Hall bounds through the strict overlap bound for C and C'. Then verify that adding the edges from u does not increase any surviving degree, and that a coloring would leave at most ell-1 contributing palettes in the overlap. The resulting overweight clique Q must contain an added edge: check that V2 is the nonempty intersection Q intersect N(v) intersect U, not all of N(v) intersect U. Check the consecutive clique and degree clauses in the original graph. Leave the separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
     "request_sound_verifier_node_ids": [
-      "BaseCliqueOutsidePositive"
+      "ExtractDangerousCycleBlowup"
     ],
     "next_active": "",
     "next_mode": "global",
@@ -17,20 +17,20 @@
     "must_close_active": false,
     "paper_focus_ranges": [
       {
-        "start_line": 731,
-        "end_line": 761,
-        "reason": "Section 5's proof of positive ell: identification of nonadjacent dominators, admissibility on the modified graph, and the sink-clique contradiction."
+        "start_line": 764,
+        "end_line": 790,
+        "reason": "Section 5 derives the overlap obstruction, modifies the graph, and extracts the blowup from a new overweight clique."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "When ell=0 the paper merges two nonadjacent dominators after deleting the base clique. Smaller-order colorability produces shared available color, and the degree estimates give enough color in each individual list to apply the strict sink bound."
+      "basis_summary": "The paper uses the Hall deficit on the full deleted clique to force overlap. Added edges contradict that overlap without weakening the degree bounds, so a new overweight clique exists. Its intersection with the outside neighbors of v determines V2."
     },
     "stuck_math_audit": {
-      "notes": "The size bound is verified. Continue with positivity before extraction and the degree-two argument; the separator audit task is not yet complete.",
+      "notes": "The positivity and classification supports are verified. Continue with extraction; the skew-turtle separator task remains live and is not a worker assignment this turn.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-38-request-99/probe.lean",
-        "result": "Scratch check passed. The strict sink threshold is bounded above by the merged demand when 2k>=delta+1. The normalized clique bound at the merged vertex sums to one for every clique size at least one, including a singleton."
+        "path": ".trellis/stuck-math-audit/cycle-39-request-101/probe.lean",
+        "result": "Scratch check passed: distributing the common forbidden union isolates C intersect C', and the strict Hall deficit is incompatible with overlap bounded by (ell-1)*a for a=1/(delta+1/2)."
       }
     }
   },
@@ -43,10 +43,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Check the ell=0 contradiction. The closed neighborhood of each base-clique vertex is then K union A, so nonsimpliciality yields two distinct nonadjacent dominators. Check that the merged rational demand is admissible, including the original admissibility used for unchanged vertices and cliques, and that the new vertex's palette really lies in both endpoint lists. Check the individual list estimates via SmallLowDegreePalette with n=delta+1 and m=|K|, and then the strict SinkCliqueOverlap bound at d=delta, whose threshold is at most the merged palette mass by 2|K|>=delta+1. No worker assignment or reset. Leave the downstream skew-turtle separator task and held MinimumDegreeThree obligation live.",
+    "comments": "Check the extraction proof from the proper-subset Hall bounds through the strict overlap bound for C and C'. Then verify that adding the edges from u does not increase any surviving degree, and that a coloring would leave at most ell-1 contributing palettes in the overlap. The resulting overweight clique Q must contain an added edge: check that V2 is the nonempty intersection Q intersect N(v) intersect U, not all of N(v) intersect U. Check the consecutive clique and degree clauses in the original graph. Leave the separator audit task and the held MinimumDegreeThree obligation live. No worker assignment or reset is warranted.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 38,
+    "cycle": 39,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -60,34 +60,34 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 761,
-        "reason": "Section 5's proof of positive ell: identification of nonadjacent dominators, admissibility on the modified graph, and the sink-clique contradiction.",
-        "start_line": 731
+        "end_line": 790,
+        "reason": "Section 5 derives the overlap obstruction, modifies the graph, and extracts the blowup from a new overweight clique.",
+        "start_line": 764
       }
     ],
     "paper_grounding": {
-      "basis_summary": "When ell=0 the paper merges two nonadjacent dominators after deleting the base clique. Smaller-order colorability produces shared available color, and the degree estimates give enough color in each individual list to apply the strict sink bound.",
+      "basis_summary": "The paper uses the Hall deficit on the full deleted clique to force overlap. Added edges contradict that overlap without weakening the degree bounds, so a new overweight clique exists. Its intersection with the outside neighbors of v determines V2.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueSize passed Sound. Verify BaseCliqueOutsidePositive next; its positive outside-neighbor count is needed for the degree-two argument and the later base-clique bounds.",
-    "request_id": 99,
+    "reason": "BaseCliqueOutsidePositive passed Sound. Verify ExtractDangerousCycleBlowup next, so the configuration used by the degree-two argument is supported on both extraction and classification.",
+    "request_id": 101,
     "request_sound_verifier_nodes": [
-      "BaseCliqueOutsidePositive"
+      "ExtractDangerousCycleBlowup"
     ],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": {
-      "notes": "The size bound is verified. Continue with positivity before extraction and the degree-two argument; the separator audit task is not yet complete.",
+      "notes": "The positivity and classification supports are verified. Continue with extraction; the skew-turtle separator task remains live and is not a worker assignment this turn.",
       "reviewer_lean_product": {
-        "path": ".trellis/stuck-math-audit/cycle-38-request-99/probe.lean",
-        "result": "Scratch check passed. The strict sink threshold is bounded above by the merged demand when 2k>=delta+1. The normalized clique bound at the merged vertex sums to one for every clique size at least one, including a singleton."
+        "path": ".trellis/stuck-math-audit/cycle-39-request-101/probe.lean",
+        "result": "Scratch check passed: distributing the common forbidden union isolates C intersect C', and the strict Hall deficit is incompatible with overlap bounded by (ell-1)*a for a=1/(delta+1/2)."
       }
     },
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_99_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_101_decision.context.json"
 }
