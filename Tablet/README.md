@@ -14,7 +14,7 @@
 | BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | closed |
 | BaseCliqueOvercoloring | proof | An exact overcoloring of the complement | closed |
 | BaseCliqueSize | proof | Lower bound on the base-clique size | closed |
-| BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | open |
+| BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | closed |
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | closed |
 | ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
@@ -78,4 +78,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 69/73 closed
+**Summary:** 70/73 closed

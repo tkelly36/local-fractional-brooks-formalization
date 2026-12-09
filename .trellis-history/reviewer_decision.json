@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The extraction repair removed a redundant node without reopening the proof. BaseCliqueStructuralBounds can now close from its existing dependencies.",
-    "comments": "Close BaseCliqueStructuralBounds in place. Use BaseCliqueIncidences and BaseCliqueSize to bound 2*ell by delta+1 in Nat. For each u in U with at least ell neighbors in K, choose its nonneighbor v in K from BaseCliqueNeighbors. Apply ExtractDangerousCycleBlowup and DangerousCycleClassification to get 2*|V0| = delta = 2*|V2|. The inclusion of V2 in the ell partial neighbors of v yields ell <= |V0| = |V2| <= ell. Keep the resulting equality 2*ell = delta in this branch as well as the pointwise bound. To rule out ell=1, use nonemptiness of K and the uniform incidence count to produce a vertex of U, then use its positive K-neighbor count to enter the equality branch, contradicting delta >= 3. No new node is needed.",
+    "reason": "BaseCliqueStructuralBounds closed using its existing support. GlueColoringsOnClique is the remaining open prerequisite of DegreeTwoInTurtle.",
+    "comments": "Close GlueColoringsOnClique in place using the cell-mass proof in its TeX. For each side use PaletteCellPartition; compare traces by mapping the two subtype patterns to the same vertex type on J = S intersect T. The total for each singleton trace is its vertex demand on both sides, the empty trace gets the complement, and any larger trace has only empty cells because J is a clique. Couple compatible pairs of cells using the product of their masses divided by the common trace total, with explicit zero weights for zero totals and incompatible pairs. Prove row and column marginals before constructing palettes. Apply MeasurableHall to the finite pair type with all lists [0,1], then replace zero-weight pieces by the empty set so that disjointness is literal. For a shared vertex, trace agreement means either pattern gives the same membership test on positive pieces; for an edge, use independence within a side and hsep across the exclusive sides. Keep the signature and TeX unchanged.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "BaseCliqueStructuralBounds",
-    "next_active_coarse": "BaseCliqueStructuralBounds",
+    "next_active": "GlueColoringsOnClique",
+    "next_active_coarse": "GlueColoringsOnClique",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -17,14 +17,14 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 810,
-        "end_line": 814,
-        "reason": "Combine the extraction and classification bounds and use the equality case to exclude ell=1."
+        "start_line": 798,
+        "end_line": 800,
+        "reason": "Section 5 uses clique gluing to align the two exact colorings in the skew-turtle case."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The final Section 5 proof chains the three cardinalities to equality and reuses the equality at ell=1. The tablet assumes delta >= 3 here, so this proof need not wait for the separately staged MinimumDegreeThree."
+      "basis_summary": "The paper aligns palettes at the two adjacent shared vertices before combining the induced colorings. Coupling the two membership-cell mass tables by their shared clique trace formalizes that alignment while preserving exact demands and literal disjointness."
     }
   },
   "response": {
@@ -36,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close BaseCliqueStructuralBounds in place. Use BaseCliqueIncidences and BaseCliqueSize to bound 2*ell by delta+1 in Nat. For each u in U with at least ell neighbors in K, choose its nonneighbor v in K from BaseCliqueNeighbors. Apply ExtractDangerousCycleBlowup and DangerousCycleClassification to get 2*|V0| = delta = 2*|V2|. The inclusion of V2 in the ell partial neighbors of v yields ell <= |V0| = |V2| <= ell. Keep the resulting equality 2*ell = delta in this branch as well as the pointwise bound. To rule out ell=1, use nonemptiness of K and the uniform incidence count to produce a vertex of U, then use its positive K-neighbor count to enter the equality branch, contradicting delta >= 3. No new node is needed.",
+    "comments": "Close GlueColoringsOnClique in place using the cell-mass proof in its TeX. For each side use PaletteCellPartition; compare traces by mapping the two subtype patterns to the same vertex type on J = S intersect T. The total for each singleton trace is its vertex demand on both sides, the empty trace gets the complement, and any larger trace has only empty cells because J is a clique. Couple compatible pairs of cells using the product of their masses divided by the common trace total, with explicit zero weights for zero totals and incompatible pairs. Prove row and column marginals before constructing palettes. Apply MeasurableHall to the finite pair type with all lists [0,1], then replace zero-weight pieces by the empty set so that disjointness is literal. For a shared vertex, trace agreement means either pattern gives the same membership test on positive pieces; for an edge, use independence within a side and hsep across the exclusive sides. Keep the signature and TeX unchanged.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 96,
+    "cycle": 97,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -47,24 +47,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "BaseCliqueStructuralBounds",
-    "next_active_coarse": "BaseCliqueStructuralBounds",
+    "next_active": "GlueColoringsOnClique",
+    "next_active_coarse": "GlueColoringsOnClique",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 814,
-        "reason": "Combine the extraction and classification bounds and use the equality case to exclude ell=1.",
-        "start_line": 810
+        "end_line": 800,
+        "reason": "Section 5 uses clique gluing to align the two exact colorings in the skew-turtle case.",
+        "start_line": 798
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The final Section 5 proof chains the three cardinalities to equality and reuses the equality at ell=1. The tablet assumes delta >= 3 here, so this proof need not wait for the separately staged MinimumDegreeThree.",
+      "basis_summary": "The paper aligns palettes at the two adjacent shared vertices before combining the induced colorings. Coupling the two membership-cell mass tables by their shared clique trace formalizes that alignment while preserving exact demands and literal disjointness.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The extraction repair removed a redundant node without reopening the proof. BaseCliqueStructuralBounds can now close from its existing dependencies.",
-    "request_id": 241,
+    "reason": "BaseCliqueStructuralBounds closed using its existing support. GlueColoringsOnClique is the remaining open prerequisite of DegreeTwoInTurtle.",
+    "request_id": 243,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -74,5 +74,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_241_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_243_decision.context.json"
 }
