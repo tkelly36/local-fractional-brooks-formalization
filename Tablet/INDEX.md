@@ -25,7 +25,7 @@
 | CycleSinkNeighborhood | lemma | proof | closed | - | Neighborhoods of the cycle sink | CycleBlowupInternalNeighbors, EssentialCycleRestriction |
 | DangerousCycleBlowup | definition | definition | closed | - | Dangerous minimum-degree-based five-cycle blowup | Demand |
 | DangerousCycleClassification | lemma | proof | closed | - | Classification of dangerous five-cycle blowups | CycleCommonPalette, CycleLowPartCompletion, CyclePartTwoList, CycleSinkNeighborhood, FirstCycleEndpointList, ReservedIndependentExtension, ReservedMinimumCliqueExtension, SecondCycleEndpointList, SinkCliqueOverlap, SkewTurtle |
-| DegreeTwoInTurtle | lemma | proof | open | - | Every degree-two vertex lies in the low-degree pair of a turtle | BaseCliqueOutsidePositive, DangerousCycleClassification, ExtractDangerousCycleBlowup, GlueColoringsOnClique |
+| DegreeTwoInTurtle | lemma | proof | closed | - | Every degree-two vertex lies in the low-degree pair of a turtle | BaseCliqueOutsidePositive, DangerousCycleClassification, ExtractDangerousCycleBlowup, GlueColoringsOnClique, SkewTurtleBoundary |
 | Demand | definition | definition | closed | - | Demand function, Definition 1.1 | Preamble |
 | EssentialCycleBounds | lemma | proof | closed | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree |
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
@@ -70,6 +70,7 @@
 | SinkCliqueListEstimate | lemma | proof | closed | - | List measure at a sink-clique vertex | AvailablePalette |
 | SinkCliqueOverlap | lemma | proof | closed | - | Sink-clique overlap obstruction | MeasurableHall, NoSimplicialVertex, ReservedIndependentExtension, SinkCliqueArithmetic, SinkCliqueListEstimate |
 | SkewTurtle | definition | definition | closed | - | Skew-turtle | EssentialCycleRestriction |
+| SkewTurtleBoundary | lemma | proof | closed | - | Outside neighbors of a skew-turtle | CycleBlowupInternalNeighbors, EssentialCycleBounds, SkewTurtle |
 | SmallLowDegreePalette | lemma | proof | closed | - | Available color with a small low-degree set | Preamble |
 | SpecialPalette | definition | definition | closed | - | Special palette, Section 6 | AvailablePalette |
 | SwitchablePalette | definition | definition | closed | - | Switchable palette, Section 6 | AvailablePalette |
@@ -79,4 +80,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 75 nodes | **Closed:** 73 | **Open:** 2
+**Total:** 76 nodes | **Closed:** 75 | **Open:** 1

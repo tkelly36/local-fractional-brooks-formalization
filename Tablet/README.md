@@ -27,7 +27,7 @@
 | CycleSinkNeighborhood | proof | Neighborhoods of the cycle sink | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
 | DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | closed |
-| DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | open |
+| DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | closed |
 | Demand | definition | Demand function, Definition 1.1 | closed |
 | EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | closed |
 | EssentialCycleRestriction | definition | Essential restriction of a five-cycle blowup | closed |
@@ -71,6 +71,7 @@
 | SinkCliqueListEstimate | proof | List measure at a sink-clique vertex | closed |
 | SinkCliqueOverlap | proof | Sink-clique overlap obstruction | closed |
 | SkewTurtle | definition | Skew-turtle | closed |
+| SkewTurtleBoundary | proof | Outside neighbors of a skew-turtle | closed |
 | SmallLowDegreePalette | proof | Available color with a small low-degree set | closed |
 | SpecialPalette | definition | Special palette, Section 6 | closed |
 | SwitchablePalette | definition | Switchable palette, Section 6 | closed |
@@ -80,4 +81,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 73/75 closed
+**Summary:** 75/76 closed

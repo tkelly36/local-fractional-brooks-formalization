@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "GlueColoringsOnClique is closed. Its trace-mass and coupling lemmas support distinct steps and add no open obligations, so DegreeTwoInTurtle can now be closed from the existing proof structure.",
-    "comments": "Close DegreeTwoInTurtle on its existing signature. At delta=2, use BaseCliqueSize, BaseCliqueOutsidePositive and BaseCliqueIncidences together to obtain |K|=2, A empty, and ell=1. Choose the unique partial neighbor of each member of K and apply extraction with the original degree-two vertex in part 1. In the skew branch take the essential restriction provided by SkewTurtle and identify its endpoints using the singleton parts. For T=P2 union P3 union P4 and n=|T|, use EssentialCycleBounds and |X|=2 for n<=4. If n<=3, the degree-three endpoints lie outside X, so X cannot fit in P3 of size at most one. Hence n=4 and the endpoints exhaust X. Each of the two P3 vertices then has degree at least four: it has the other P3 vertex and the two endpoints as neighbors, but does not have degree three. Use inclusion plus equal cardinality to identify the full neighbor finsets of the four vertices outside P3 in the blowup, proving separation and that P3 has an outside neighbor. Apply the smaller-order clause on the blowup and the complement of its four exclusive vertices, with InducedAdmissibleBrooksDemand and exact trimming. GlueColoringsOnClique supplies alignment on their intersection P3; no prior equality of the palettes is needed.",
+    "reason": "DegreeTwoInTurtle is Lean-closed. Its new closed boundary lemma supplies the separator for the skew case without subsuming the classification. MinimumDegreeThree is the remaining open coarse proof.",
+    "comments": "Close MinimumDegreeThree on its existing statement. Use each turtle's own essential restriction: with T=P2 union P3 union P4, EssentialCycleBounds gives |T|<=4 and |P0|+|P2|<=2, hence P0 and P2 are singletons. The degree-four endpoints miss X, so X=P3 and |T|=4, with two degree-three vertices p,q. This repeated structural calculation and the saturated low/core neighborhoods can be a Lean-closed helper if useful. In the first turtle label the low pair a,v, the endpoints u,w, and their external degree-two neighbors b,c respectively. The second turtle through b has an endpoint adjacent to b; it must be u because b has a degree-two neighbor and therefore at most one higher-degree neighbor. Its two degree-three core vertices must be p,q by N(u), and N(p) forces its other endpoint to be w. The other low vertex of the second turtle is c, not v, because v cannot be adjacent to b. Deduce b and c are distinct and their full neighborhoods are {u,c} and {w,b}. Delete b,c, use induced admissibility and minimality, and copy the surviving palettes of a,v onto b,c respectively. Verify the only edges incident to the deleted vertices using the surviving edges au, av, vw and the equal original degree-two demands. No global vertex enumeration or change to the coarse statement is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "DegreeTwoInTurtle",
-    "next_active_coarse": "DegreeTwoInTurtle",
+    "next_active": "MinimumDegreeThree",
+    "next_active_coarse": "MinimumDegreeThree",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -17,14 +17,14 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 794,
-        "end_line": 801,
-        "reason": "Extract the blowup through the degree-two vertex and exclude the skew-turtle by gluing across its third-indexed part."
+        "start_line": 803,
+        "end_line": 808,
+        "reason": "Use the second turtle to identify the external degree-two pair and extend by copying two palettes."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper gets a turtle or skew-turtle from a base clique of size two. It excludes the skew case by coloring two proper induced graphs that meet only in the adjacent pair in V3, and gluing the colorings on that pair."
+      "basis_summary": "The paper matches the two turtles around one endpoint and reuses the palettes on the first low pair after deleting the second pair. The decisive facts for the extension are the two deleted vertices' full neighborhoods and the equality of their demands to those of the original low pair."
     }
   },
   "response": {
@@ -36,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close DegreeTwoInTurtle on its existing signature. At delta=2, use BaseCliqueSize, BaseCliqueOutsidePositive and BaseCliqueIncidences together to obtain |K|=2, A empty, and ell=1. Choose the unique partial neighbor of each member of K and apply extraction with the original degree-two vertex in part 1. In the skew branch take the essential restriction provided by SkewTurtle and identify its endpoints using the singleton parts. For T=P2 union P3 union P4 and n=|T|, use EssentialCycleBounds and |X|=2 for n<=4. If n<=3, the degree-three endpoints lie outside X, so X cannot fit in P3 of size at most one. Hence n=4 and the endpoints exhaust X. Each of the two P3 vertices then has degree at least four: it has the other P3 vertex and the two endpoints as neighbors, but does not have degree three. Use inclusion plus equal cardinality to identify the full neighbor finsets of the four vertices outside P3 in the blowup, proving separation and that P3 has an outside neighbor. Apply the smaller-order clause on the blowup and the complement of its four exclusive vertices, with InducedAdmissibleBrooksDemand and exact trimming. GlueColoringsOnClique supplies alignment on their intersection P3; no prior equality of the palettes is needed.",
+    "comments": "Close MinimumDegreeThree on its existing statement. Use each turtle's own essential restriction: with T=P2 union P3 union P4, EssentialCycleBounds gives |T|<=4 and |P0|+|P2|<=2, hence P0 and P2 are singletons. The degree-four endpoints miss X, so X=P3 and |T|=4, with two degree-three vertices p,q. This repeated structural calculation and the saturated low/core neighborhoods can be a Lean-closed helper if useful. In the first turtle label the low pair a,v, the endpoints u,w, and their external degree-two neighbors b,c respectively. The second turtle through b has an endpoint adjacent to b; it must be u because b has a degree-two neighbor and therefore at most one higher-degree neighbor. Its two degree-three core vertices must be p,q by N(u), and N(p) forces its other endpoint to be w. The other low vertex of the second turtle is c, not v, because v cannot be adjacent to b. Deduce b and c are distinct and their full neighborhoods are {u,c} and {w,b}. Delete b,c, use induced admissibility and minimality, and copy the surviving palettes of a,v onto b,c respectively. Verify the only edges incident to the deleted vertices using the surviving edges au, av, vw and the equal original degree-two demands. No global vertex enumeration or change to the coarse statement is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 98,
+    "cycle": 99,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -47,24 +47,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "DegreeTwoInTurtle",
-    "next_active_coarse": "DegreeTwoInTurtle",
+    "next_active": "MinimumDegreeThree",
+    "next_active_coarse": "MinimumDegreeThree",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 801,
-        "reason": "Extract the blowup through the degree-two vertex and exclude the skew-turtle by gluing across its third-indexed part.",
-        "start_line": 794
+        "end_line": 808,
+        "reason": "Use the second turtle to identify the external degree-two pair and extend by copying two palettes.",
+        "start_line": 803
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper gets a turtle or skew-turtle from a base clique of size two. It excludes the skew case by coloring two proper induced graphs that meet only in the adjacent pair in V3, and gluing the colorings on that pair.",
+      "basis_summary": "The paper matches the two turtles around one endpoint and reuses the palettes on the first low pair after deleting the second pair. The decisive facts for the extension are the two deleted vertices' full neighborhoods and the equality of their demands to those of the original low pair.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "GlueColoringsOnClique is closed. Its trace-mass and coupling lemmas support distinct steps and add no open obligations, so DegreeTwoInTurtle can now be closed from the existing proof structure.",
-    "request_id": 247,
+    "reason": "DegreeTwoInTurtle is Lean-closed. Its new closed boundary lemma supplies the separator for the skew case without subsuming the classification. MinimumDegreeThree is the remaining open coarse proof.",
+    "request_id": 251,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -74,5 +74,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_247_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_251_decision.context.json"
 }
