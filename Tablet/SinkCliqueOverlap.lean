@@ -1,7 +1,7 @@
 import Tablet.SinkCliqueArithmetic
 import Tablet.NoSimplicialVertex
 import Tablet.MeasurableHall
-import Tablet.SinkEndpointExtension
+import Tablet.ReservedIndependentExtension
 import Tablet.SinkCliqueListEstimate
 
 open MeasureTheory
@@ -68,8 +68,30 @@ theorem SinkCliqueOverlap {V : Type*} [Fintype V] {G : SimpleGraph V} {f : Deman
           fun hk' ↦ (hk hk').elim⟩ <;> simp only [measureReal_empty] <;>
           exact_mod_cast (f.property _).1
   obtain ⟨C, hmC, hsub, hcu, hcw, hmass⟩ := common
-  obtain ⟨θ, hθ, _, hC⟩ :=
-    SinkEndpointExtension f K u w huK hwK hne hnad φ hφ hLu hLw C hmC hsub hcu hcw
+  let S := (↑(insert u (insert w K)) : Set V)ᶜ
+  let A : Set V := {u, w}
+  have apart : Disjoint A S := Set.disjoint_left.mpr (by
+    rintro a (rfl | rfl) <;> simp [S])
+  have indep : G.IsIndepSet A :=
+    (G.isIndepSet_iff).mpr (Set.pairwise_pair.mpr fun _ ↦ ⟨hnad, fun e ↦ hnad e.symm⟩)
+  obtain ⟨θ₀, exact₀, _, reserve⟩ := ReservedIndependentExtension φ hφ A apart indep hmC (by
+    rintro a (rfl | rfl)
+    · exact ⟨hsub.trans Set.inter_subset_left, hcu, hLu⟩
+    · exact ⟨hsub.trans Set.inter_subset_right, hcw, hLw⟩)
+  let incl (a : ((K : Set V)ᶜ : Set V)) : (A ∪ S : Set V) := ⟨a.val, by
+    by_cases ha : a.val ∈ A
+    · exact Or.inl ha
+    · have ne : a.val ≠ u ∧ a.val ≠ w := by simpa [A] using ha
+      exact Or.inr (fun h ↦ a.property ((Finset.mem_insert.mp
+        ((Finset.mem_insert.mp h).resolve_left ne.1)).resolve_left ne.2))⟩
+  let θ : FractionalColoring (G.induce (K : Set V)ᶜ) :=
+    { colors := fun a ↦ θ₀.colors (incl a)
+      in_unit := fun a ↦ θ₀.in_unit (incl a)
+      measurable := fun a ↦ θ₀.measurable (incl a)
+      adj_disjoint := fun {a b} ab ↦ θ₀.adj_disjoint (u := incl a) (v := incl b) ab }
+  have hθ (a) : volume.real (θ.colors a) = (f.val a.val : ℝ) := exact₀ (incl a)
+  have hC : C ⊆ θ.colors ⟨u, huK⟩ ∩ θ.colors ⟨w, hwK⟩ :=
+    Set.subset_inter (reserve ⟨u, Or.inl rfl⟩) (reserve ⟨w, Or.inr rfl⟩)
   have hD : 0 < (d : ℝ) + 1 / 2 := by positivity
   have hlist (v : V) (hv : v ∈ K) :
       (K.card : ℝ) / ((d : ℝ) + 1 / 2) ≤ volume.real (AvailablePalette θ v) := by

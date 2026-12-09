@@ -1,5 +1,5 @@
 import Tablet.CyclePartTwoList
-import Tablet.ReservedVertexExtension
+import Tablet.ReservedIndependentExtension
 
 open MeasureTheory
 open scoped Classical
@@ -33,9 +33,12 @@ theorem CycleLowPartCompletion {V : Type*} [Fintype V] {G : SimpleGraph V} {f : 
       Set.disjoint_left.mpr fun b hb hin ↦ (Finset.mem_insert.mp hin).elim
         (fun eq ↦ haS (eq ▸ hb)) (hS hb)
     have list := CyclePartTwoList h ht hP he h3 (hmiss a haS ha) dis φ hφ
-    obtain ⟨θ, hθ, old, _⟩ := ReservedVertexExtension φ hφ haS
-      (C := ∅) nullMeasurableSet_empty (Set.empty_subset _)
-      (by simp only [measureReal_empty]; exact_mod_cast (f.property a).1) list
+    obtain ⟨θ, hθ, old, _⟩ := ReservedIndependentExtension φ hφ {a}
+      (Set.disjoint_singleton_left.mpr haS) (Set.pairwise_singleton _ _)
+      (C := ∅) nullMeasurableSet_empty (by
+        rintro b (rfl : b = a)
+        exact ⟨Set.empty_subset _, by simp only [measureReal_empty]; exact_mod_cast (f.property b).1,
+          list⟩)
     have hsub : insert a S ⊆ D := Set.insert_subset ha hS
     have r : R (insert a S) = (R S).erase a := by
       ext b

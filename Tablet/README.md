@@ -22,7 +22,7 @@
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
 | CycleLowPartCompletion | proof | - | closed |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | closed |
-| CycleSinkReserveBound | proof | - | closed |
+| CycleSinkNeighborhood | proof | Neighborhoods of the cycle sink | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
 | DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | closed |
 | DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | open |
@@ -60,14 +60,13 @@
 | PaletteCellPartition | proof | Finite palette partition | closed |
 | PartTwoStrictDegreeCap | proof | - | closed |
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
+| ReservedIndependentExtension | proof | Extending an independent set with a common reserve | closed |
 | ReservedMinimumCliqueExtension | proof | - | closed |
-| ReservedVertexExtension | proof | - | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | closed |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
 | SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | closed |
 | SinkCliqueListEstimate | proof | List measure at a sink-clique vertex | closed |
 | SinkCliqueOverlap | proof | Sink-clique overlap obstruction | closed |
-| SinkEndpointExtension | proof | Extending the two sink-clique endpoints | closed |
 | SkewTurtle | definition | Skew-turtle | closed |
 | SmallLowDegreePalette | proof | Available color with a small low-degree set | closed |
 | SpecialPalette | definition | Special palette, Section 6 | closed |
@@ -78,4 +77,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 68/73 closed
+**Summary:** 67/72 closed

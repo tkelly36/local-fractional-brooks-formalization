@@ -6,7 +6,8 @@ import Tablet.SinkCliqueOverlap
 import Tablet.SkewTurtle
 import Tablet.ReservedMinimumCliqueExtension
 import Tablet.CycleLowPartCompletion
-import Tablet.CycleSinkReserveBound
+import Tablet.CycleSinkNeighborhood
+import Tablet.ReservedIndependentExtension
 
 open scoped Classical
 
@@ -152,8 +153,10 @@ theorem DangerousCycleClassification {V : Type*} [Fintype V] {G : SimpleGraph V}
     apply (div_le_div_iff₀ dp (by positivity)).mpr
     dsimp only [d]; linarith only [capR]
   have yout : y ∉ S₀ := fun hy ↦ ((s₀ y).mp hy).2.2.2 rfl
-  obtain ⟨φ₁, exact₁, old₁, Cy⟩ := ReservedVertexExtension φ hφ yout Cm (forEnd yu) (fits yu)
-    (FirstCycleEndpointList h ht hP he φ hφ yu)
+  obtain ⟨φ₁, exact₁, old₁, reserve₁⟩ := ReservedIndependentExtension φ hφ {y}
+    (Set.disjoint_singleton_left.mpr yout) (Set.pairwise_singleton _ _) Cm
+    (fun a (ha : a = y) ↦ ha ▸ ⟨forEnd yu, fits yu, FirstCycleEndpointList h ht hP he φ hφ yu⟩)
+  have Cy := reserve₁ ⟨y, rfl⟩
   let S₁ := insert y S₀
   have s₁ (a : V) : a ∈ S₁ ↔ a = y ∨ a ∈ S₀ := Set.mem_insert_iff
   have Jout (a : V) (ha : a ∈ J) : a ∉ S₁ := by
@@ -229,7 +232,10 @@ theorem DangerousCycleClassification {V : Type*} [Fintype V] {G : SimpleGraph V}
           subst D
           exact SecondCycleEndpointList h ht hP he turtle order rest θ ex
         exact applyOn dom φ₂ exact₂
-  obtain ⟨φ₃, exact₃, old₃, Cx₃⟩ := ReservedVertexExtension φ₂ exact₂ x₂ Cm Cx (fits xu) list₂
+  obtain ⟨φ₃, exact₃, old₃, reserve₃⟩ := ReservedIndependentExtension φ₂ exact₂ {x}
+    (Set.disjoint_singleton_left.mpr x₂) (Set.pairwise_singleton _ _) Cm
+    (fun a (ha : a = x) ↦ ha ▸ ⟨Cx, fits xu, list₂⟩)
+  have Cx₃ := reserve₃ ⟨x, rfl⟩
   let S₃ := insert x S₂
   have sub₃ : S₃ ⊆ (↑(X ∩ P 3) : Set V)ᶜ := by
     rintro a (rfl | ha)
@@ -255,5 +261,48 @@ theorem DangerousCycleClassification {V : Type*} [Fintype V] {G : SimpleGraph V}
       rw [oldψ ⟨y, y₃⟩]; exact Cy₃
   obtain ⟨uB, Cu⟩ := endC u (Or.inl rfl)
   obtain ⟨wB, Cw⟩ := endC w (Or.inr rfl)
-  have strict := CycleSinkReserveBound h ht hP he uB wB ψ exactψ Cm (Set.subset_inter Cu Cw)
-  exact (not_lt_of_ge Cmass.ge strict).elim
+  let K := X ∩ P 3
+  have sink := CycleSinkNeighborhood hP he
+  have edge {a b : V} (ha : a ∈ K) (hb : b ∈ T) (ne : a ≠ b) : G.Adj a b := by
+    apply (G.mem_neighborFinset _ _).mp
+    rw [(sink a ha).1]
+    exact Finset.mem_erase.mpr ⟨ne.symm, hb⟩
+  have ck : G.IsClique (K : Set V) := fun _ ha _ hb ne ↦
+    edge ha (low (Finset.mem_inter.mp hb).1).1 ne
+  have adjU (a : V) (ha : a ∈ K) : G.Adj u a :=
+    (edge ha (inT (Or.inl rfl)) (fun e ↦ uB (e ▸ ha))).symm
+  have adjW (a : V) (ha : a ∈ K) : G.Adj w a :=
+    (edge ha (inT (Or.inr rfl)) (fun e ↦ wB (e ▸ ha))).symm
+  let D := (K : Set V)ᶜ
+  let S := (↑(insert u (insert w K)) : Set V)ᶜ
+  let old (a : S) : D :=
+    ⟨a.val, fun ha ↦ a.property (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ha))⟩
+  let φ₄ : FractionalColoring (G.induce S) :=
+    { colors := fun a ↦ ψ.colors (old a)
+      in_unit := fun a ↦ ψ.in_unit (old a)
+      measurable := fun a ↦ ψ.measurable (old a)
+      adj_disjoint := fun {a b} ab ↦ ψ.adj_disjoint (u := old a) (v := old b) ab }
+  have inheritList (e : D) : ψ.colors e ⊆ AvailablePalette φ₄ e.val := by
+    intro p hp
+    refine ⟨ψ.in_unit e hp, ?_⟩
+    intro hin
+    obtain ⟨b, hb⟩ := Set.mem_iUnion.mp hin
+    obtain ⟨adj, hb⟩ := Set.mem_iUnion.mp hb
+    exact Set.disjoint_left.mp (ψ.adj_disjoint (u := e) (v := old b) adj) hp hb
+  have finiteMass {A : Set ℝ} (ha : A ⊆ Set.Icc 0 1) : MeasureTheory.volume A ≠ ⊤ :=
+    MeasureTheory.measure_ne_top_of_subset ha (by rw [Real.volume_Icc]; exact ENNReal.ofReal_ne_top)
+  have listMass (e : D) : (f.val e.val : ℝ) ≤ MeasureTheory.volume.real (AvailablePalette φ₄ e.val) := by
+    rw [← exactψ e]
+    exact MeasureTheory.measureReal_mono (inheritList e) (finiteMass Set.sdiff_subset)
+  have bound := SinkCliqueOverlap h ht K ck (T.card - 1)
+    (fun _ ha ↦ (low (Finset.mem_inter.mp ha).1).2)
+    (fun a ha b ab _ ↦ (sink a ha).2 b ab) u w uw nadj adjU adjW φ₄
+    (fun a ↦ exactψ (old a)) (listMass ⟨u, uB⟩) (listMass ⟨w, wB⟩)
+  have hT : 1 ≤ T.card := Finset.card_pos.mpr ⟨u, inT (Or.inl rfl)⟩
+  rw [Nat.cast_sub hT, Nat.cast_one] at bound
+  have eq : (G.degree u : ℝ) + G.degree w - (T.card - 1 : ℝ) - 1/2 =
+      G.degree u + G.degree w - (T.card : ℝ) + 1/2 := by ring
+  rw [eq] at bound
+  have common := Set.subset_inter (Cu.trans (inheritList ⟨u, uB⟩)) (Cw.trans (inheritList ⟨w, wB⟩))
+  have le := MeasureTheory.measureReal_mono common (finiteMass (Set.inter_subset_left.trans Set.sdiff_subset))
+  exact (not_lt_of_ge Cmass.ge (le.trans_lt bound)).elim

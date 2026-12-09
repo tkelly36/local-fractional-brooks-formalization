@@ -12,8 +12,9 @@ $S=V(G)\setminus K$ and the given coloring suffices. Otherwise
 choose $a\notin S\cup K$, so $a\in V_2\cap X$. The current
 domain is disjoint from $K\cup\{a\}$ and its coloring is exact.
 Since $K$ is nonempty, \noderef{CyclePartTwoList} gives
-$\mu(L_\phi(a))\ge f(a)$. Apply \noderef{ReservedVertexExtension}
-using the empty reserve, which is measurable, is contained in the list,
+$\mu(L_\phi(a))\ge f(a)$. Apply \noderef{ReservedIndependentExtension}
+to the independent singleton $\{a\}$ disjoint from $S$, using the
+empty reserve, which is measurable, is contained in the list,
 and has measure zero at most the demand by \noderef{Demand}. This extends the coloring
 exactly to $S\cup\{a\}$ without changing an old palette. The enlarged
 domain still avoids $K$; all vertices outside its union with $K$ are

@@ -1,0 +1,18 @@
+\begin{lemma}[Neighborhoods of the cycle sink]
+Let $G$ be a finite simple graph with demand $f$ as in \noderef{Demand}.
+Let $(V_i)_{i=0}^4$ be a \noderef{DangerousCycleBlowup} for $(G,f)$
+and $(v,u,w,X)$ an \noderef{EssentialCycleRestriction} of these parts.
+Put $T=V_2\cup V_3\cup V_4$ and $K=X\cap V_3$.
+For each $a\in K$ we have $N_G(a)=T\setminus\{a\}$, and every
+neighbor of $a$ has degree at least $|T|-1$ in $G$.
+\end{lemma}
+\begin{proof}
+Fix $a\in K$. Since $a\in V_3$, the two consecutive cliques
+$V_2\cup V_3$ and $V_3\cup V_4$ of \noderef{DangerousCycleBlowup}
+join $a$ to every other vertex of $T$. Since $a\in X$,
+\noderef{EssentialCycleRestriction} gives $d_G(a)=|T|-1$.
+The prescribed neighbors already number $|T|-1$, leaving none outside
+$T$. For any neighbor $b$ of $a$ we now have $b\in T$, so
+\noderef{CycleBlowupInternalNeighbors} counts at least $|T|-1$
+neighbors of $b$ in the five parts. All of these count toward $d_G(b)$.
+\end{proof}
