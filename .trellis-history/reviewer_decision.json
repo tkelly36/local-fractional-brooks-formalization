@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Task 2 is the remaining shared extraction. All three cycle-list proofs use the same mapped-neighbor rational budget to obtain list sufficiency, a common step explicitly identified in the paper.",
-    "comments": "Aim to convert all three parents: the shared block is short, so converting only two is unlikely to pay for the helper. State the budget using the same mapped finset M = N.map (Function.Embedding.subtype ...) as the callers, so each can apply the helper directly. Inside the helper, use Finset.sum_map, cast the budget once, and use exact palette masses in AvailablePaletteMeasure. Keep the count estimates and case-specific arithmetic in the parents.",
+    "reason": "Batch tasks 3 and 4: the part-two scalar estimate and the second-endpoint exceptional case are substantial, independent blocks on distinct unprotected nodes. The completed shared extraction did not remove either block.",
+    "comments": "For CyclePartTwoList, use the hypotheses at the current generalize/clear block as the scalar helper interface. Replace the membership test u in X by a Boolean flag; keep both r = 1 and r >= 2, with graph counting left in the parent. For SecondCycleEndpointList, start from the forced size and degree equalities and the singleton-part endpoint order. Extract the argument from overweight to minimum degree two, then use NonTurtleTiedNeighborCount to bound the demand sum on the outside colored neighbors by 24/35. The parent can derive A = empty from its existing cardinality bound and finish via split. Leave the separate qb calculation untouched for task 5.",
     "next_active": "",
     "next_mode": "cleanup",
     "reset": "none",
@@ -13,24 +13,32 @@
     "allow_new_obligations": true,
     "must_close_active": false,
     "authorized_nodes": [],
-    "cleanup_next_task": 2,
+    "cleanup_batch_tasks": [
+      3,
+      4
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_request_reaudit": false,
     "paper_focus_ranges": [
       {
-        "start_line": 212,
-        "end_line": 213,
-        "reason": "Exact palette masses bound the color seen from the old domain."
+        "start_line": 573,
+        "end_line": 583,
+        "reason": "The exceptional endpoint calculation: overweight, degree two, and the outside palette budget."
       },
       {
-        "start_line": 1176,
-        "end_line": 1176,
-        "reason": "The demand-budget argument is common to the blowup list lemmas."
+        "start_line": 606,
+        "end_line": 643,
+        "reason": "The part-two estimate when the third part has one vertex of X, split by endpoint membership."
+      },
+      {
+        "start_line": 647,
+        "end_line": 667,
+        "reason": "The complementary part-two estimate for at least two third-part vertices in X."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "With exact color masses, the seen-color union is bounded by the sum of demands over neighbors in the colored domain. The appendix identifies the common proof step: if that sum plus the vertex demand is at most one, its available list meets its demand. The case-specific proofs establish the budget, not this implication."
+      "basis_summary": "The paper separates the part-two estimates by the number of third-part vertices in X and, in the singleton case, by endpoint membership. Lean collects their common scalar inequalities after the graph counts are established. For the second endpoint, the exceptional sizes and endpoint degrees force minimum degree two by overweight; the non-turtle tied-neighbor estimate then allows at most one of the two outside neighbors to have degree two. These are separate arguments."
     }
   },
   "response": {
@@ -38,14 +46,18 @@
     "assumption_authoring_request": false,
     "audit_request": null,
     "authorized_nodes": [],
+    "cleanup_batch_tasks": [
+      3,
+      4
+    ],
     "cleanup_dismiss_tasks": [],
-    "cleanup_next_task": 2,
+    "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Aim to convert all three parents: the shared block is short, so converting only two is unlikely to pay for the helper. State the budget using the same mapped finset M = N.map (Function.Embedding.subtype ...) as the callers, so each can apply the helper directly. Inside the helper, use Finset.sum_map, cast the budget once, and use exact palette masses in AvailablePaletteMeasure. Keep the count estimates and case-specific arithmetic in the parents.",
+    "comments": "For CyclePartTwoList, use the hypotheses at the current generalize/clear block as the scalar helper interface. Replace the membership test u in X by a Boolean flag; keep both r = 1 and r >= 2, with graph counting left in the parent. For SecondCycleEndpointList, start from the forced size and degree equalities and the singleton-part endpoint order. Extract the argument from overweight to minimum degree two, then use NonTurtleTiedNeighborCount to bound the demand sum on the outside colored neighbors by 24/35. The parent can derive A = empty from its existing cardinality bound and finish via split. Leave the separate qb calculation untouched for task 5.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 103,
+    "cycle": 104,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -59,23 +71,28 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 213,
-        "reason": "Exact palette masses bound the color seen from the old domain.",
-        "start_line": 212
+        "end_line": 583,
+        "reason": "The exceptional endpoint calculation: overweight, degree two, and the outside palette budget.",
+        "start_line": 573
       },
       {
-        "end_line": 1176,
-        "reason": "The demand-budget argument is common to the blowup list lemmas.",
-        "start_line": 1176
+        "end_line": 643,
+        "reason": "The part-two estimate when the third part has one vertex of X, split by endpoint membership.",
+        "start_line": 606
+      },
+      {
+        "end_line": 667,
+        "reason": "The complementary part-two estimate for at least two third-part vertices in X.",
+        "start_line": 647
       }
     ],
     "paper_grounding": {
-      "basis_summary": "With exact color masses, the seen-color union is bounded by the sum of demands over neighbors in the colored domain. The appendix identifies the common proof step: if that sum plus the vertex demand is at most one, its available list meets its demand. The case-specific proofs establish the budget, not this implication.",
+      "basis_summary": "The paper separates the part-two estimates by the number of third-part vertices in X and, in the singleton case, by endpoint membership. Lean collects their common scalar inequalities after the graph counts are established. For the second endpoint, the exceptional sizes and endpoint degrees force minimum degree two by overweight; the non-turtle tied-neighbor estimate then allows at most one of the two outside neighbors to have degree two. These are separate arguments.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Task 2 is the remaining shared extraction. All three cycle-list proofs use the same mapped-neighbor rational budget to obtain list sufficiency, a common step explicitly identified in the paper.",
-    "request_id": 262,
+    "reason": "Batch tasks 3 and 4: the part-two scalar estimate and the second-endpoint exceptional case are substantial, independent blocks on distinct unprotected nodes. The completed shared extraction did not remove either block.",
+    "request_id": 265,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -85,5 +102,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_262_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_265_decision.context.json"
 }

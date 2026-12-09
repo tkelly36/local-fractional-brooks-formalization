@@ -1,6 +1,6 @@
 import Tablet.EssentialCycleBounds
 import Tablet.SmallLowDegreePalette
-import Tablet.AvailablePaletteMeasure
+import Tablet.NeighborDemandPaletteBound
 import Tablet.LargeLowDegreePalette
 import Tablet.CycleBlowupInternalNeighbors
 import Tablet.NoSimplicialVertex
@@ -22,9 +22,8 @@ theorem FirstCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f : 
   let T := P 2 ∪ P 3 ∪ P 4
   let B := P 0 ∪ P 1 ∪ T
   let S : Set V := (↑(P 0 ∪ X ∪ {v, u, w}) : Set V)ᶜ
-  let N := Finset.univ.filter (fun y : S ↦ G.Adj x y.val)
-  let emb := Function.Embedding.subtype (· ∈ S)
-  let M := N.map emb
+  let M := (Finset.univ.filter (fun y : S ↦ G.Adj x y.val)).map
+    (Function.Embedding.subtype (· ∈ S))
   let A := M ∩ T
   let O := M \ T
   let δ := G.minDegree
@@ -75,22 +74,13 @@ theorem FirstCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f : 
   have inMass := cap A T.card (fun y hy ↦
     high y (Finset.mem_sdiff.mp (subA hy)).1 (Finset.mem_sdiff.mp (subA hy)).2)
   have outMass := cap O δ (fun y _ ↦ G.minDegree_le_degree y)
-  have split : O.sum f.val + A.sum f.val = M.sum f.val := by
-    rw [add_comm]
-    exact Finset.sum_inter_add_sum_sdiff M T f.val
+  have split : A.sum f.val + O.sum f.val = M.sum f.val := Finset.sum_inter_add_sum_sdiff M T f.val
   suffices budget : (A.card : ℚ) / (T.card + 1/2 : ℚ) +
       O.card / ((δ : ℚ) + 1/2) + 1 / ((d : ℚ) + 1/2) ≤ 1 by
-    have rat : f.val x + M.sum f.val ≤ 1 := by
-      rw [ht x]
-      change 1 / ((d : ℚ) + 1/2) + M.sum f.val ≤ 1
-      linarith only [inMass, outMass, split, budget]
-    change f.val x + (N.map emb).sum f.val ≤ 1 at rat
-    rw [Finset.sum_map] at rat
-    have real : (f.val x : ℝ) + N.sum (fun z ↦ (f.val z.val : ℝ)) ≤ 1 := by
-      exact_mod_cast rat
-    have list := (AvailablePaletteMeasure φ x).2
-    simp_rw [hφ] at list
-    exact (le_sub_iff_add_le.mpr real).trans list
+    apply NeighborDemandPaletteBound f φ x hφ
+    rw [ht x]
+    change 1 / ((d : ℚ) + 1/2) + M.sum f.val ≤ 1
+    linarith only [inMass, outMass, split, budget]
   obtain ⟨lower, _, half, _, du, dw, degreeBound, _⟩ := EssentialCycleBounds h hP he
   change δ + 1 ≤ T.card at lower
   change T.card ≤ 2 * X.card at half

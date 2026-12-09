@@ -18,15 +18,16 @@ in $T$. The degree of $x$ is exactly $n-1$ by
 neighbors is exhaustive. The demand of $v$ is $1/a$; other
 colored neighbors demand $1/(n-1/2)$ in $X$ and at most
 $1/(n+1/2)$ outside $X$, since there they cannot have degree $n-1$.
-By \noderef{AvailablePaletteMeasure},
-counting $x$ itself with the low-degree requests shows
+Let $S$ be the colored domain. Counting $x$ itself with the
+low-degree requests gives
 \[
- 1-\mu(L_\phi(x))+f(x)\le
+ f(x)+\sum_{y\in S\cap N_G(x)} f(y)\le
  \frac{n-m-\mathbf 1_{u\notin X}}{n+1/2}
  +\frac{m-r-\mathbf 1_{u\in X}}{n-1/2}+\frac1a .
 \]
 Here $\mathbf 1_E$ is one when $E$ holds and zero otherwise.
-We show the right side is at most one.
+By \noderef{NeighborDemandPaletteBound}, it suffices to show that
+the right side is at most one.
 
 If $r\ge2$, the right side is bounded by
 $(n-m-1)/(n+1/2)+(m-2)/(n-1/2)+1/a$: when $u\in X$ this

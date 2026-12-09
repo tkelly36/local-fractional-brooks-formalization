@@ -1,0 +1,15 @@
+\begin{lemma}[Available palette from a neighbor demand budget]
+Let $G$ be a finite simple graph with demand $f$ as in \noderef{Demand},
+and let $\phi$ be a fractional coloring of $G[S]$ with
+$\mu(\phi(y))=f(y)$ for all $y\in S$. If a vertex $x\in V(G)$ satisfies
+\[
+ f(x)+\sum_{y\in S\cap N_G(x)} f(y)\le 1,
+\]
+then $f(x)\le\mu(L_\phi(x))$.
+\end{lemma}
+\begin{proof}
+By \noderef{AvailablePaletteMeasure}, the available mass at $x$ is at
+least $1-\sum_{y\in S\cap N_G(x)}\mu(\phi(y))$. Exactness identifies
+each summand with $f(y)$, and the budget inequality gives
+$1-\sum_{y\in S\cap N_G(x)}f(y)\ge f(x)$.
+\end{proof}

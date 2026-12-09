@@ -1,6 +1,6 @@
 import Tablet.EssentialCycleBounds
 import Tablet.SmallLowDegreePalette
-import Tablet.AvailablePaletteMeasure
+import Tablet.NeighborDemandPaletteBound
 import Tablet.Turtle
 import Tablet.NoSimplicialVertex
 import Tablet.CycleBlowupInternalNeighbors
@@ -31,9 +31,8 @@ theorem SecondCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f :
   let δ := G.minDegree
   let d := G.degree x
   let S : Set V := (↑(insert x X) : Set V)ᶜ
-  let N := Finset.univ.filter (fun z : S ↦ G.Adj x z.val)
-  let emb := Function.Embedding.subtype (· ∈ S)
-  let M := N.map emb
+  let M := (Finset.univ.filter (fun z : S ↦ G.Adj x z.val)).map
+    (Function.Embedding.subtype (· ∈ S))
   let A := M ∩ T
   let O := M \ T
   have hu4 : u ∈ P 4 := by simp [he.part_four]
@@ -89,14 +88,7 @@ theorem SecondCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f :
     high z (Finset.mem_sdiff.mp (subA hz)).1 (Finset.mem_sdiff.mp (subA hz)).2)
   have outMass := cap O δ (fun z _ ↦ G.minDegree_le_degree z)
   have split : A.sum f.val + O.sum f.val = M.sum f.val := Finset.sum_inter_add_sum_sdiff M T f.val
-  have finish (rat : f.val x + M.sum f.val ≤ 1) : (f.val x : ℝ) ≤ volume.real (AvailablePalette φ x) := by
-    change f.val x + (N.map emb).sum f.val ≤ 1 at rat
-    rw [Finset.sum_map] at rat
-    have real : (f.val x : ℝ) + N.sum (fun z ↦ (f.val z.val : ℝ)) ≤ 1 := by exact_mod_cast rat
-    have list := (AvailablePaletteMeasure φ x).2
-    simp_rw [hφ] at list
-    exact (le_sub_iff_add_le.mpr real).trans list
-  apply finish
+  apply NeighborDemandPaletteBound f φ x hφ
   rw [ht x]
   change 1 / ((d : ℚ)+1/2) + M.sum f.val ≤ 1
   have budget (b : (A.card : ℚ)/(T.card+1/2 : ℚ) + O.card/((δ : ℚ)+1/2) +

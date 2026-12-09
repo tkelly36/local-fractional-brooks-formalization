@@ -1,5 +1,5 @@
 import Tablet.EssentialCycleBounds
-import Tablet.AvailablePaletteMeasure
+import Tablet.NeighborDemandPaletteBound
 import Tablet.NoSimplicialVertex
 
 open MeasureTheory
@@ -95,9 +95,8 @@ theorem CyclePartTwoList {V : Type*} [Fintype V] {G : SimpleGraph V} {f : Demand
     rw [cardT, Nat.add_sub_cancel] at de
     rw [ht, de, cardT, Nat.cast_add, Nat.cast_one]
     exact le_of_eq (by ring_nf))
-  let N := Finset.univ.filter (fun y : S ↦ G.Adj x y.val)
-  let e := Function.Embedding.subtype (· ∈ S)
-  let M := N.map e
+  let M := (Finset.univ.filter (fun y : S ↦ G.Adj x y.val)).map
+    (Function.Embedding.subtype (· ∈ S))
   have avoids {y : V} (hy : y ∈ S) : y ∉ insert x R := Set.disjoint_left.mp hS hy
   have xin : x ∉ M := by
     intro hxM
@@ -127,14 +126,8 @@ theorem CyclePartTwoList {V : Type*} [Fintype V] {G : SimpleGraph V} {f : Demand
     Finset.sum_union disHL, ht v, hP.min_vertices v (Finset.mem_union_right _ hv)] at mass
   suffices budget : (H.card : ℚ) / (T.card + 1 / 2 : ℚ) +
       (L.card : ℚ) / (T.card - 1 / 2 : ℚ) + 1 / (G.minDegree + 1 / 2 : ℚ) ≤ 1 by
-    have rat : f.val x + M.sum f.val ≤ 1 := by linarith only [mass, hH, hL, budget]
-    change f.val x + (N.map e).sum f.val ≤ 1 at rat
-    rw [Finset.sum_map] at rat
-    have real : (f.val x : ℝ) + N.sum (fun z ↦ (f.val z.val : ℝ)) ≤ 1 := by
-      exact_mod_cast rat
-    have list := (AvailablePaletteMeasure φ x).2
-    simp_rw [hφ] at list
-    exact (le_sub_iff_add_le.mpr real).trans list
+    exact NeighborDemandPaletteBound f φ x hφ (show f.val x + M.sum f.val ≤ 1 by
+      linarith only [mass, hH, hL, budget])
   have jcard : J.card = L.card + R.card := by
     change (X ∩ (P 2 ∪ P 3)).card = _
     rw [Finset.inter_union_distrib_left, Finset.card_union_of_disjoint]

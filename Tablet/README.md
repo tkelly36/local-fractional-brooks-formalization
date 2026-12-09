@@ -56,6 +56,7 @@
 | MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | closed |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | closed |
 | MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | closed |
+| NeighborDemandPaletteBound | proof | Available palette from a neighbor demand budget | closed |
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
 | NonTurtleTiedNeighborCount | proof | - | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
@@ -84,4 +85,4 @@
 | Turtle | definition | Turtle | closed |
 | TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 79/79 closed
+**Summary:** 80/80 closed
