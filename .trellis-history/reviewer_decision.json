@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Batch tasks 3 and 4: the part-two scalar estimate and the second-endpoint exceptional case are substantial, independent blocks on distinct unprotected nodes. The completed shared extraction did not remove either block.",
-    "comments": "For CyclePartTwoList, use the hypotheses at the current generalize/clear block as the scalar helper interface. Replace the membership test u in X by a Boolean flag; keep both r = 1 and r >= 2, with graph counting left in the parent. For SecondCycleEndpointList, start from the forced size and degree equalities and the singleton-part endpoint order. Extract the argument from overweight to minimum degree two, then use NonTurtleTiedNeighborCount to bound the demand sum on the outside colored neighbors by 24/35. The parent can derive A = empty from its existing cardinality bound and finish via split. Leave the separate qb calculation untouched for task 5.",
+    "reason": "Task 5 remains worthwhile after the batch: the regular large-low-set branch still contains the separate 27-line qb calculation, corresponding to two arithmetic claims stated in the paper.",
+    "comments": "Extract qb from the good branch of SecondCycleEndpointList as an inequality over natural counts delta, n, m, d, with the fractions in Q. Use the existing ac to supply m + 2 <= n. Keep the current two applications of LargeLowDegreePalette: shift n to n - 1 when n >= delta + 3, or d to d + 1 when d < 2 * delta. Leave the graph-specific ab and ob comparisons and the exceptional branch in the parent.",
     "next_active": "",
     "next_mode": "cleanup",
     "reset": "none",
@@ -12,52 +12,39 @@
     "difficulty_updates": {},
     "allow_new_obligations": true,
     "must_close_active": false,
-    "authorized_nodes": [],
-    "cleanup_batch_tasks": [
-      3,
-      4
+    "authorized_nodes": [
+      "SecondCycleEndpointList"
     ],
+    "cleanup_next_task": 5,
     "cleanup_dismiss_tasks": [],
     "cleanup_request_reaudit": false,
     "paper_focus_ranges": [
       {
-        "start_line": 573,
-        "end_line": 583,
-        "reason": "The exceptional endpoint calculation: overweight, degree two, and the outside palette budget."
-      },
-      {
-        "start_line": 606,
-        "end_line": 643,
-        "reason": "The part-two estimate when the third part has one vertex of X, split by endpoint membership."
-      },
-      {
-        "start_line": 647,
-        "end_line": 667,
-        "reason": "The complementary part-two estimate for at least two third-part vertices in X."
+        "start_line": 552,
+        "end_line": 569,
+        "reason": "The two regular large-low-set arithmetic bounds used by the second-endpoint proof."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper separates the part-two estimates by the number of third-part vertices in X and, in the singleton case, by endpoint membership. Lean collects their common scalar inequalities after the graph counts are established. For the second endpoint, the exceptional sizes and endpoint degrees force minimum degree two by overweight; the non-turtle tied-neighbor estimate then allows at most one of the two outside neighbors to have degree two. These are separate arguments."
+      "basis_summary": "The paper uses the same rational inequality with numerators n - m - 2 and d + 2 - n in both regular cases, distinguished by n >= delta + 3 or d <= 2 * delta - 1. Their union is the parent's good branch; it does not cover the exceptional case already extracted."
     }
   },
   "response": {
     "allow_new_obligations": true,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
-    "cleanup_batch_tasks": [
-      3,
-      4
+    "authorized_nodes": [
+      "SecondCycleEndpointList"
     ],
     "cleanup_dismiss_tasks": [],
-    "cleanup_next_task": null,
+    "cleanup_next_task": 5,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "For CyclePartTwoList, use the hypotheses at the current generalize/clear block as the scalar helper interface. Replace the membership test u in X by a Boolean flag; keep both r = 1 and r >= 2, with graph counting left in the parent. For SecondCycleEndpointList, start from the forced size and degree equalities and the singleton-part endpoint order. Extract the argument from overweight to minimum degree two, then use NonTurtleTiedNeighborCount to bound the demand sum on the outside colored neighbors by 24/35. The parent can derive A = empty from its existing cardinality bound and finish via split. Leave the separate qb calculation untouched for task 5.",
+    "comments": "Extract qb from the good branch of SecondCycleEndpointList as an inequality over natural counts delta, n, m, d, with the fractions in Q. Use the existing ac to supply m + 2 <= n. Keep the current two applications of LargeLowDegreePalette: shift n to n - 1 when n >= delta + 3, or d to d + 1 when d < 2 * delta. Leave the graph-specific ab and ob comparisons and the exceptional branch in the parent.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 104,
+    "cycle": 105,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -71,28 +58,18 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 583,
-        "reason": "The exceptional endpoint calculation: overweight, degree two, and the outside palette budget.",
-        "start_line": 573
-      },
-      {
-        "end_line": 643,
-        "reason": "The part-two estimate when the third part has one vertex of X, split by endpoint membership.",
-        "start_line": 606
-      },
-      {
-        "end_line": 667,
-        "reason": "The complementary part-two estimate for at least two third-part vertices in X.",
-        "start_line": 647
+        "end_line": 569,
+        "reason": "The two regular large-low-set arithmetic bounds used by the second-endpoint proof.",
+        "start_line": 552
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper separates the part-two estimates by the number of third-part vertices in X and, in the singleton case, by endpoint membership. Lean collects their common scalar inequalities after the graph counts are established. For the second endpoint, the exceptional sizes and endpoint degrees force minimum degree two by overweight; the non-turtle tied-neighbor estimate then allows at most one of the two outside neighbors to have degree two. These are separate arguments.",
+      "basis_summary": "The paper uses the same rational inequality with numerators n - m - 2 and d + 2 - n in both regular cases, distinguished by n >= delta + 3 or d <= 2 * delta - 1. Their union is the parent's good branch; it does not cover the exceptional case already extracted.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Batch tasks 3 and 4: the part-two scalar estimate and the second-endpoint exceptional case are substantial, independent blocks on distinct unprotected nodes. The completed shared extraction did not remove either block.",
-    "request_id": 265,
+    "reason": "Task 5 remains worthwhile after the batch: the regular large-low-set branch still contains the separate 27-line qb calculation, corresponding to two arithmetic claims stated in the paper.",
+    "request_id": 268,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -102,5 +79,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_265_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_268_decision.context.json"
 }

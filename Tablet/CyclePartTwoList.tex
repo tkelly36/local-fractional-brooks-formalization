@@ -26,37 +26,14 @@ low-degree requests gives
  +\frac{m-r-\mathbf 1_{u\in X}}{n-1/2}+\frac1a .
 \]
 Here $\mathbf 1_E$ is one when $E$ holds and zero otherwise.
-By \noderef{NeighborDemandPaletteBound}, it suffices to show that
-the right side is at most one.
-
-If $r\ge2$, the right side is bounded by
-$(n-m-1)/(n+1/2)+(m-2)/(n-1/2)+1/a$: when $u\in X$ this
-uses replacing a high-degree term by a larger low-degree term.
-Since $m\le n$, we have
-$(m-2)/(n-1/2)\le(m-1)/(n+1/2)$ by cross multiplication.
-Thus the sum is at most $(n-2)/(n+1/2)+1/a\le1$:
-$n\le2\delta+1$ by \noderef{EssentialCycleBounds} implies
-$n+1/2\le (5/2)a$ because $\delta\ge2$ by \noderef{NoSimplicialVertex}.
-
-If $r=1$ and $u\in X$, subtract the upper bound from one.
-The result is
-\[
- \frac{1}{n+1/2}\left(\frac52-\frac{m-2}{n-1/2}-\frac{n+1/2}{a}\right).
-\]
-Here $m-2\le |V_2|\le\delta/2$. If $n\le2\delta$ the two
-subtracted fractions are at most $1/2$ and $2$, respectively.
-If $n=2\delta+1$, their sum is at most
-$2+(1/2)/a+(\delta/2)/(2\delta+1/2)\le 2+1/5+1/4<5/2$.
-
-If $r=1$ and $u\notin X$, then $m\le1+|V_2|\le1+\delta/2$,
-so $n\le2m\le\delta+2$. The inequality
-$(m-1)/(n-1/2)\le m/(n+1/2)$ follows from $m<n$
-(since $u\notin X$). The remaining lower bound on the slack is
-$(3/2)/(n+1/2)-1/a$. For $n=\delta+1$ it is nonnegative
-since $(3/2)a\ge\delta+3/2$ for $\delta\ge2$.
-For $n=\delta+2$ it is nonnegative if $\delta\ge4$.
-Otherwise $\delta=2$ or $3$, so $|V_2|=1$ and $m=2$.
-As $n=\delta+2\le2m$, this means $\delta=2$, $n=4$;
-the original upper bound is then $1/(9/2)+1/(7/2)+1/(5/2)
-=1-29/315$. All cases give the required list bound.
+Put $k=|(V_2\cup V_3)\setminus X|$, $\ell=|V_2\cap X|$, and
+$e=\mathbf 1_{u\in X}$. Partitioning $V_2\cup V_3$ and then adding
+the singleton $V_4=\{u\}$ gives $k+\ell+r+1=n$ and $\ell+r+e=m$.
+Thus the displayed right side is $k/(n+1/2)+\ell/(n-1/2)+1/a$.
+By \noderef{EssentialCycleBounds}, $\delta+1\le n\le2\delta+1$,
+$n\le2m$, and $|V_0|+|V_2|\le\delta$. Since $\ell\le|V_2|\le|V_0|$,
+we have $2\ell\le\delta$. Finally $\delta\ge2$ by
+\noderef{NoSimplicialVertex}, and $r>0$ by hypothesis.
+Therefore \noderef{CyclePartTwoDemandBudget} bounds the displayed sum by
+one, and \noderef{NeighborDemandPaletteBound} gives the list bound.
 \end{proof}

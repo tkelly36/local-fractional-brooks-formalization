@@ -22,7 +22,8 @@
 | CycleBlowupInternalNeighbors | lemma | proof | closed | - | Prescribed internal neighbors in a dangerous blowup | DangerousCycleBlowup |
 | CycleCommonPalette | lemma | proof | closed | - | Common available color after identifying the endpoints | EssentialCycleBounds, IdentifiedEndpointPalette |
 | CycleLowPartCompletion | lemma | proof | closed | - | - | CyclePartTwoList, ReservedIndependentExtension |
-| CyclePartTwoList | lemma | proof | closed | - | List bound on the low-degree vertices of the third part | EssentialCycleBounds, NeighborDemandPaletteBound, NoSimplicialVertex |
+| CyclePartTwoDemandBudget | lemma | proof | closed | - | Demand budget for the second part | Preamble |
+| CyclePartTwoList | lemma | proof | closed | - | List bound on the low-degree vertices of the third part | CyclePartTwoDemandBudget, EssentialCycleBounds, NeighborDemandPaletteBound, NoSimplicialVertex |
 | CycleSinkNeighborhood | lemma | proof | closed | - | Neighborhoods of the cycle sink | CycleBlowupInternalNeighbors, EssentialCycleRestriction |
 | DangerousCycleBlowup | definition | definition | closed | - | Dangerous minimum-degree-based five-cycle blowup | Demand |
 | DangerousCycleClassification | lemma | proof | closed | - | Classification of dangerous five-cycle blowups | CycleCommonPalette, CycleLowPartCompletion, CyclePartTwoList, CycleSinkNeighborhood, FirstCycleEndpointList, ReservedIndependentExtension, ReservedMinimumCliqueExtension, SecondCycleEndpointList, SinkCliqueOverlap, SkewTurtle |
@@ -31,6 +32,7 @@
 | EssentialCycleBounds | lemma | proof | closed | - | Degree and size bounds for an essential restriction | EssentialCycleRestriction, MinimumNeighborDegree |
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
+| ExceptionalEndpointOutsideDemand | lemma | proof | closed | - | Outside demand at the exceptional endpoint | EssentialCycleBounds, NonTurtleTiedNeighborCount |
 | ExistsOptimizedReduction | lemma | proof | closed | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, RealizeReductionMasses, TrimFractionalColoring |
 | ExtractDangerousCycleBlowup | lemma | proof | closed | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, ExtractionPaletteOverlap, TrimFractionalColoring |
 | ExtractionPaletteOverlap | lemma | proof | closed | - | Strict overlap before adding the missing edges | AvailablePaletteMeasure, BaseCliqueIncidences, GlueFractionalColoring, MeasurableHall, MinimumBrooksCounterexample |
@@ -67,7 +69,7 @@
 | RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
 | ReservedIndependentExtension | lemma | proof | closed | - | Extending an independent set with a common reserve | AvailablePaletteMeasure, Demand, ExactPaletteSubset, GlueColoringsOnInducedUnion |
 | ReservedMinimumCliqueExtension | lemma | proof | closed | - | - | AvailablePaletteMeasure, Demand, GlueColoringsOnInducedUnion, MeasurableHall |
-| SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeLowDegreePalette, NeighborDemandPaletteBound, NoSimplicialVertex, NonTurtleTiedNeighborCount, PartTwoStrictDegreeCap, SmallLowDegreePalette, Turtle |
+| SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | CycleBlowupInternalNeighbors, EssentialCycleBounds, ExceptionalEndpointOutsideDemand, LargeLowDegreePalette, NeighborDemandPaletteBound, NoSimplicialVertex, PartTwoStrictDegreeCap, SmallLowDegreePalette, Turtle |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
 | SinkCliqueArithmetic | lemma | proof | closed | - | Sink-clique arithmetic, Appendix A | Preamble |
 | SinkCliqueListEstimate | lemma | proof | closed | - | List measure at a sink-clique vertex | AvailablePalette |
@@ -84,4 +86,4 @@
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 | TurtleNeighborhoods | lemma | proof | closed | - | Neighborhoods in a turtle | EssentialCycleBounds, Turtle |
 
-**Total:** 80 nodes | **Closed:** 80 | **Open:** 0
+**Total:** 82 nodes | **Closed:** 82 | **Open:** 0

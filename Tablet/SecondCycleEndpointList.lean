@@ -6,7 +6,7 @@ import Tablet.NoSimplicialVertex
 import Tablet.CycleBlowupInternalNeighbors
 import Tablet.LargeLowDegreePalette
 import Tablet.PartTwoStrictDegreeCap
-import Tablet.NonTurtleTiedNeighborCount
+import Tablet.ExceptionalEndpointOutsideDemand
 
 open MeasureTheory
 open scoped Classical
@@ -102,7 +102,7 @@ theorem SecondCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f :
   have dlo : δ + 1 ≤ d := (ends (p := fun z ↦ δ+1 ≤ G.degree z)
     (hP.higher_vertices u (Finset.mem_union_right _ hu4))
     (hP.higher_vertices w (Finset.mem_union_left _ hw2))).1
-  obtain ⟨dhi,yhi⟩ := ends (p := fun z ↦ G.degree z ≤ 2*δ) du dw
+  have dhi := (ends (p := fun z ↦ G.degree z ≤ 2*δ) du dw).1
   change d ≤ 2*δ at dhi
   have ha : 0 < (δ : ℚ)+1/2 := by positivity
   have hb : 0 < (T.card : ℚ)+1/2 := by positivity
@@ -267,67 +267,12 @@ theorem SecondCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f :
         change d < 2*δ at strict
         omega
       · exact hh
-    change d ≤ G.degree y at order
-    have dy : G.degree y = 2*δ := by omega
-    have whole : insert x (insert y X) = T := by
-      apply Finset.eq_of_subset_of_card_le sub
-      rw [Finset.card_insert_of_notMem fresh, Finset.card_insert_of_notMem hyX]
-      omega
-    have mass : 1 < T.sum f.val := hP.overweight
-    rw [← whole, Finset.sum_insert fresh, Finset.sum_insert hyX, ht x, ht y] at mass
-    change 1 < 1/((d : ℚ)+1/2) + (1/((G.degree y : ℚ)+1/2) + X.sum f.val) at mass
-    rw [dx,dy,Nat.cast_mul,Nat.cast_ofNat] at mass
-    have lowMass := cap X (δ+1) (fun z hz ↦ by
-      have eq := ((low z).mp hz).2
-      omega)
-    rw [mEq,Nat.cast_add,Nat.cast_one] at lowMass
-    have two : δ = 2 := by
-      by_contra neq
-      have hi : (3 : ℚ) ≤ δ := by exact_mod_cast (show 3 ≤ δ by omega)
-      set p : ℚ := 2*(δ : ℚ)+1/2
-      set q : ℚ := (δ : ℚ)+1+1/2
-      have hp : 0 < p := by dsimp [p]; positivity
-      have hq : 0 < q := by dsimp [q]; positivity
-      have b : 1 < 2/p + δ/q := by
-        rw [show (2 : ℚ)/p = 1/p + 1/p by ring]
-        linarith only [mass,lowMass]
-      field_simp [hp,hq] at b
-      dsimp only [p,q] at b
-      nlinarith only [b,hi]
-    have degx : G.degree x = 4 := by change d = 4; omega
-    have degy : G.degree y = 4 := by omega
-    have both : G.degree u = 4 ∧ G.degree w = 4 := by
-      rcases hxy with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-      · exact ⟨degx,degy⟩
-      · exact ⟨degy,degx⟩
-    have zeroOne : (P 0).card = 1 := by have := hP.size_two; omega
-    have ties := tie (degx.trans degy.symm)
-    change G.minDegree = 2 at two
-    rw [two] at ties
-    have lowCount := NonTurtleTiedNeighborCount hP he hnot two (mEq.trans two)
-      zeroOne both.1 both.2 hxy ties
-    let L := O.filter (fun z ↦ G.degree z = 2)
-    let R := O \ L
-    have lsub : L ⊆ (G.neighborFinset x).filter (fun z ↦ G.degree z = 2) := by
-      intro z hz
-      obtain ⟨ho,hd⟩ := Finset.mem_filter.mp hz
-      exact Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp (subO ho)).1, hd⟩
-    have lsz := (Finset.card_le_card lsub).trans lowCount
-    have rs := cap R 3 (fun z hz ↦ by
-      obtain ⟨ho,hl⟩ := Finset.mem_sdiff.mp hz
-      have ne : G.degree z ≠ 2 := fun eq ↦ hl (Finset.mem_filter.mpr ⟨ho,eq⟩)
-      have lo := G.minDegree_le_degree z
-      omega)
-    have ls := cap L 2 (fun z hz ↦ (Finset.mem_filter.mp hz).2.ge)
-    have i : L ⊆ O := Finset.filter_subset _ _
-    have sum : R.sum f.val + L.sum f.val = O.sum f.val := Finset.sum_sdiff i
-    have cs : R.card + L.card = O.card := Finset.card_sdiff_add_card_eq_card i
-    have δeq : δ = 2 := two
-    have c1 : (L.card : ℚ) ≤ 1 := by exact_mod_cast lsz
-    have c2 : (R.card : ℚ) + L.card ≤ 2 := by exact_mod_cast (show R.card + L.card ≤ 2 by omega)
+    have osz : O.card ≤ δ := by omega
+    obtain ⟨two, outside⟩ := ExceptionalEndpointOutsideDemand h ht hP he hnot hxy
+      one order tie nEq mEq dx subO osz
+    change δ = 2 at two
     have ae : A = ∅ := Finset.card_eq_zero.mp (by omega)
     rw [ae, Finset.sum_empty, zero_add] at split
-    change d = 4 at degx
-    rw [degx]
-    norm_num at rs ls ⊢
-    linarith only [c1,c2,rs,ls,sum,split]
+    rw [show d = 4 by omega, ← split]
+    norm_num
+    linarith only [outside]

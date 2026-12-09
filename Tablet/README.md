@@ -24,6 +24,7 @@
 | CycleBlowupInternalNeighbors | proof | Prescribed internal neighbors in a dangerous blowup | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
 | CycleLowPartCompletion | proof | - | closed |
+| CyclePartTwoDemandBudget | proof | Demand budget for the second part | closed |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | closed |
 | CycleSinkNeighborhood | proof | Neighborhoods of the cycle sink | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
@@ -33,6 +34,7 @@
 | EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | closed |
 | EssentialCycleRestriction | definition | Essential restriction of a five-cycle blowup | closed |
 | ExactPaletteSubset | proof | Exact measurable selection | closed |
+| ExceptionalEndpointOutsideDemand | proof | Outside demand at the exceptional endpoint | closed |
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | closed |
 | ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | closed |
 | ExtractionPaletteOverlap | proof | Strict overlap before adding the missing edges | closed |
@@ -85,4 +87,4 @@
 | Turtle | definition | Turtle | closed |
 | TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 80/80 closed
+**Summary:** 82/82 closed

@@ -75,19 +75,11 @@ it contains $V_2$. By \noderef{MinimumNeighborDegree},
 \]
 where the second inequality is equivalent to $5\delta/4\ge13/8$.
 This leaves only $|V_2|=1$, $n=\delta+2$, $m=\delta$ and $d=2\delta$.
-Then the other endpoint also has degree $2\delta$ by the ordering
-and the degree cap. The overweight sum is at most
-$2/(2\delta+1/2)+\delta/(\delta+3/2)$, since the other $\delta$
-vertices of $T$ have degree at least $n-1$.
-Subtracting one from this bound gives
-$(9/8-\delta/2)/((\delta+1/4)(\delta+3/2))$, so strict overweight
-forces $\delta=2$. Now $m=2$ and both endpoints have degree four.
-If both had another degree-two neighbor outside $V_0\cup V_1$,
-this would be a turtle by \noderef{Turtle}. Since $|V_0|=|V_2|=1$,
-each has the one prescribed neighbor of degree two there and cannot
-be adjacent to the other (its two neighbors are already specified).
-By the tie rule, $x$ has just one degree-two neighbor. Its two
-neighbors in $T$ belong to $X$ and are uncolored. Its remaining
-colored neighbors therefore demand at most $1/(5/2)+1/(7/2)$
-in total. Adding $f(x)=1/(9/2)$ gives $1-29/315<1$.
+Let $O$ be the colored neighbors of $x$ outside $T$. The count
+above gives $|O|\le d+2-n=\delta$. By
+\noderef{ExceptionalEndpointOutsideDemand}, $\delta=2$ and
+$\sum_{z\in O} f(z)\le24/35$. There are at most $n-m-2=0$
+colored neighbors in $T$, and $d=2\delta=4$. Thus adding $f(x)$
+to the colored neighbors' demands gives at most $2/9+24/35
+=1-29/315<1$, as required.
 \end{proof}

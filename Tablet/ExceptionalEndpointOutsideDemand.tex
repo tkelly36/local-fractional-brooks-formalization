@@ -1,0 +1,43 @@
+\begin{lemma}[Outside demand at the exceptional endpoint]
+Let $(G,f)$ be a minimum counterexample with $f(z)=1/(d_G(z)+1/2)$
+at every vertex, and write $\delta$ for the minimum degree. Let
+$(V_i)_{i=0}^4$ be a dangerous blowup that is not a turtle, with
+essential restriction $v,u,w,X$, and put $T=V_2\cup V_3\cup V_4$.
+Let $x,y$ be $u,w$ in either order, with $d_G(x)\le d_G(y)$ and,
+in case of equality, with $x$ having at most as many minimum-degree
+neighbors as $y$. Suppose
+\[
+ |V_2|=1,\qquad |T|=\delta+2,\qquad |X|=\delta,\qquad d_G(x)=2\delta .
+\]
+If $O\subseteq N_G(x)\setminus T$ and $|O|\le\delta$, then
+$\delta=2$ and $\sum_{z\in O}f(z)\le 24/35$.
+\end{lemma}
+\begin{proof}
+By \noderef{EssentialCycleBounds}, the two endpoint degrees are at
+most $2\delta$ and $|V_0|+|V_2|\le\delta$. Since
+$|V_0|\ge |V_2|=1$ by \noderef{DangerousCycleBlowup}, we have
+$\delta\ge2$. The degree ordering forces $d_G(y)=d_G(x)=2\delta$.
+By \noderef{EssentialCycleRestriction}, $X$ consists of the vertices
+of $T$ of degree $|T|-1=\delta+1$. The distinct endpoints $x,y$
+lie in $V_2$ and $V_4$ in some order, so they belong to $T$, but
+their degree $2\delta$ excludes them from $X$. Since $|T|=|X|+2$,
+this gives the disjoint union $T=X\cup\{x,y\}$.
+The overweight condition and the exact demand formula now give
+\[
+ 0<\sum_{z\in T}f(z)-1
+ =\frac{2}{2\delta+1/2}+\frac{\delta}{\delta+3/2}-1
+ =\frac{9/4-\delta}{(2\delta+1/2)(\delta+3/2)} .
+\]
+The denominator is positive, so the integer $\delta\ge2$ must equal two.
+
+Consequently $|X|=2$, $d_G(x)=d_G(y)=4$, and
+$1\le |V_0|\le\delta-|V_2|=1$. The tie rule and the non-turtle
+hypothesis therefore give at most one degree-two neighbor of $x$
+by \noderef{NonTurtleTiedNeighborCount}. Let $j$ be the number
+of such neighbors in $O$. The others have degree at least three.
+Since $j\le1$ and $|O|\le2$, their combined demands satisfy
+\[
+ \sum_{z\in O}f(z)\le \frac{2j}{5}+\frac{2(|O|-j)}{7}
+ =\frac{2|O|}{7}+\frac{4j}{35}\le\frac{24}{35}.
+\]
+\end{proof}

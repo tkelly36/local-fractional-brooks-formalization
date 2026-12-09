@@ -1,0 +1,36 @@
+\begin{lemma}[Demand budget for the second part]
+Let $k,\ell,r,n,m,d$ be nonnegative integers and let $e\in\{0,1\}$.
+Suppose that
+\[
+ k+\ell+r+1=n,\qquad \ell+r+e=m,\qquad
+ d+1\le n\le 2d+1,\qquad n\le 2m,
+\]
+where $2\ell\le d$, $d\ge2$, and $r\ge1$. Then
+\[
+ \frac{k}{n+1/2}+\frac{\ell}{n-1/2}+\frac{1}{d+1/2}\le1.
+\]
+\end{lemma}
+\begin{proof}
+Put $a=d+1/2$, $b=n+1/2$, and $c=n-1/2$, all positive.
+Since $b=c+1$, multiplication by $b$ reduces the assertion to
+\[
+ \frac{\ell}{c}+\frac{b}{a}\le b-k-\ell=r+\frac32 .
+\]
+We have $\ell/c\le1$, since $\ell\le d/2$ and $c\ge d+1/2$.
+Also $b/a\le(2d+3/2)/(d+1/2)=2+1/(2a)\le5/2$.
+Thus if $r\ge2$, the sum is at most $7/2\le r+3/2$.
+
+It remains to bound the sum by $5/2$ when $r=1$.
+If $e=1$ and $n\le2d$, then $b\le2a$ and $\ell/c\le1/2$
+by $2\ell\le d\le c$. If $e=1$ and $n>2d$, integrality gives
+$n=2d+1$. Now $\ell/c\le(d/2)/(2d+1/2)\le1/4$ and
+$b/a=2+1/(2a)\le 11/5$ since $d\ge2$. Their sum is less than $5/2$.
+
+If $e=0$, then $m=\ell+1$, so $n\le2m\le d+2$. If $n=d+1$,
+then $b/a=1+1/a\le3/2$. If $d\ge4$, then
+$b/a\le1+2/a\le3/2$. In both cases $\ell/c\le1$ suffices.
+Otherwise $n=d+2$ and $d\in\{2,3\}$. Then $\ell\le1$ and
+$d+2=n\le2(\ell+1)\le4$, forcing $d=2$, $n=4$, and $\ell=1$.
+The first count identity gives $k=1$, so the original sum is
+$2/9+2/7+2/5=1-29/315<1$.
+\end{proof}
