@@ -38,7 +38,6 @@
 | IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
 | LargeLowDegreePalette | proof | Large low-degree set, first endpoint | closed |
-| LargeSecondEndpointBudget | proof | - | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
 | LostColorAverage | proof | Corrected strict lost-color average | closed |
@@ -75,4 +74,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 64/70 closed
+**Summary:** 63/69 closed

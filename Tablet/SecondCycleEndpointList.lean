@@ -4,7 +4,7 @@ import Tablet.AvailablePaletteMeasure
 import Tablet.Turtle
 import Tablet.NoSimplicialVertex
 import Tablet.CycleBlowupInternalNeighbors
-import Tablet.LargeSecondEndpointBudget
+import Tablet.LargeLowDegreePalette
 import Tablet.PartTwoStrictDegreeCap
 import Tablet.NonTurtleTiedNeighborCount
 
@@ -229,7 +229,33 @@ theorem SecondCycleEndpointList {V : Type*} [Fintype V] {G : SimpleGraph V} {f :
       linarith only [cheap,total,qb]
     have large : δ ≤ X.card := by omega
     by_cases good : δ+3 ≤ T.card ∨ d < 2*δ
-    · have qb := LargeSecondEndpointBudget δ T.card X.card d δ2 large (by omega) nd dhi good
+    · have qb : (0 : ℚ) ≤ 1 - ((T.card : ℚ) - X.card - 2) / (T.card + 1/2 : ℚ) -
+          ((d : ℚ) + 2 - T.card) / ((δ : ℚ) + 1/2) - 1 / ((d : ℚ) + 1/2) := by
+        rcases good with big | strict
+        · have first := LargeLowDegreePalette δ (T.card - 1) X.card d large
+              (by omega) (by omega) (by omega) dhi
+          have hn : 1 ≤ T.card := by omega
+          rw [Nat.cast_sub hn, Nat.cast_one] at first
+          rw [show (T.card : ℚ) - 1 - X.card - 1 = T.card - (X.card : ℚ) - 2 by ring,
+            show (d : ℚ) + 1 - (T.card - 1 : ℚ) = d + 2 - (T.card : ℚ) by ring] at first
+          have hnq : (1 : ℚ) ≤ T.card := by exact_mod_cast hn
+          have num : (0 : ℚ) ≤ T.card - (X.card : ℚ) - 2 := by
+            linarith only [aq, Nat.cast_nonneg (α := ℚ) A.card]
+          have den : (0 : ℚ) < (T.card : ℚ) - 1 + 1/2 := by linarith only [hnq]
+          have cmp := div_le_div_of_nonneg_left num den
+            (show (T.card : ℚ) - 1 + 1/2 ≤ T.card + 1/2 by linarith only)
+          linarith only [first, cmp]
+        · have first := LargeLowDegreePalette δ T.card X.card (d + 1) large
+              (by omega) (by omega) (by omega) (by omega)
+          simp only [Nat.cast_add, Nat.cast_one] at first
+          rw [show (d : ℚ) + 1 + 1 = d + 2 by ring,
+            show ((T.card : ℚ) - X.card - 1) / (T.card + 1/2 : ℚ) =
+              ((T.card : ℚ) - X.card - 2) / (T.card + 1/2 : ℚ) + 1 / (T.card + 1/2 : ℚ) by
+              rw [← add_div]; congr 1; ring] at first
+          have ndq : (T.card : ℚ) ≤ d := by exact_mod_cast nd
+          have cmp := one_div_le_one_div_of_le hb (add_le_add ndq le_rfl)
+          have extra : (0 : ℚ) ≤ 1 / ((d : ℚ) + 1 + 1/2) := by positivity
+          linarith only [first, cmp, extra]
       have ab := div_le_div_of_nonneg_right (show (A.card : ℚ) ≤ T.card - (X.card : ℚ) - 2
         by linarith only [aq]) hb.le
       have ob := div_le_div_of_nonneg_right (show (O.card : ℚ) ≤ d + 2 - (T.card : ℚ)

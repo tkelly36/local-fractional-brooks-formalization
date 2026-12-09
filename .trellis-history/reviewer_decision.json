@@ -1,114 +1,78 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Uphold the substantiveness finding: both branches of LargeSecondEndpointBudget follow by parameter shifts from LargeLowDegreePalette. Remove only the subsumed helper and keep SecondCycleEndpointList closed.",
-    "comments": "Replace the single LargeSecondEndpointBudget call inside the good branch with a local comparison to LargeLowDegreePalette. For delta+3 <= n, invoke it at (delta,n-1,m,d); use n>0 to cast the natural subtraction, and compare the unchanged nonnegative numerator n-m-2 over n-1/2 and n+1/2. For d < 2*delta, invoke it at (delta,n,m,d+1); the second-endpoint slack minus the first-endpoint slack at these shifted parameters is 1/(n+1/2) - 1/(d+1/2) + 1/(d+3/2), nonnegative by n <= d and positive denominators. Keep the coarse signature and TeX, the exceptional branch, PartTwoStrictDegreeCap, and NonTurtleTiedNeighborCount intact. Remove the rejected import and both files of the rejected helper, and update the indexes. No replacement node is needed.",
-    "task_blocker_ids": [
-      "nodecorr:node:LargeSecondEndpointBudget:{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"lean_semantic_closure\":\"e87d1b63526de5937969984443e6acd6b2d2d723a0e355e586b7fa15c5c4b49e\",\"preamble_tex\":\"\"}",
-      "substantiveness:node:LargeSecondEndpointBudget:{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
-    ],
+    "reason": "The redundant second-endpoint budget helper is gone, and SecondCycleEndpointList remains Lean-closed on its unchanged signature. Advance to DangerousCycleClassification, which can now use the established common-palette and list bounds.",
+    "comments": "Keep the coarse statement and TeX unchanged. Work toward closure using one actual measurable reserve C, not just matching list masses. A useful first milestone is to prove and integrate the exact singleton extension that preserves all old palettes and assigns the new vertex a palette containing a prescribed subset of its list: choose the remaining mass in the list minus C, transport the available-list formula across the induced domain, and glue. Use it at the first endpoint, then color J = P0 union P1 via MeasurableHall with lists minus C. For proper nonempty subsets one list suffices; for all of J use the stronger list at a neighbor of the still-uncolored endpoint. The first endpoint is nonadjacent to the second, so C is still available there. For the finish, extend over the remaining low part-two vertices using CyclePartTwoList on each current domain, then restrict away the two endpoints and inherit their former palettes inside both lists before invoking the strict SinkCliqueOverlap bound. Reuse CycleBlowupInternalNeighbors for the degree lower bound on the sink's neighbors. A genuine closed extension step integrated into the active proof is useful even if the full classification takes another burst.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "SecondCycleEndpointList",
-    "next_mode": "restructure",
+    "next_active": "DangerousCycleClassification",
+    "next_active_coarse": "DangerousCycleClassification",
+    "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": true,
-    "authorized_node_ids": [
-      "SecondCycleEndpointList",
-      "LargeSecondEndpointBudget"
-    ],
+    "must_close_active": false,
+    "authorized_node_ids": [],
+    "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 502,
-        "end_line": 508,
-        "reason": "The existing first-endpoint arithmetic bound to reuse."
-      },
-      {
-        "start_line": 552,
-        "end_line": 569,
-        "reason": "The two second-endpoint budget branches and their use."
+        "start_line": 670,
+        "end_line": 694,
+        "reason": "Section 4 classification: empty sink, ordered extensions preserving the common palette, then the strict sink contradiction."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The manuscript presents different numerators for the first and second endpoint budgets. The shifts n to n-1 and d to d+1 respectively give lower bounds on the two second-endpoint slacks, so the second arithmetic lemma does not need a separate tablet node."
+      "basis_summary": "The paper chooses a common set of the exact threshold mass, colors the first endpoint with it, and uses Hall on the low clique with that set forbidden. After the second endpoint and the remaining low part-two vertices are colored, the restricted coloring keeps the same set in both endpoint lists, contradicting the strict sink bound."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [
-      "LargeSecondEndpointBudget",
-      "SecondCycleEndpointList"
-    ],
+    "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Replace the single LargeSecondEndpointBudget call inside the good branch with a local comparison to LargeLowDegreePalette. For delta+3 <= n, invoke it at (delta,n-1,m,d); use n>0 to cast the natural subtraction, and compare the unchanged nonnegative numerator n-m-2 over n-1/2 and n+1/2. For d < 2*delta, invoke it at (delta,n,m,d+1); the second-endpoint slack minus the first-endpoint slack at these shifted parameters is 1/(n+1/2) - 1/(d+1/2) + 1/(d+3/2), nonnegative by n <= d and positive denominators. Keep the coarse signature and TeX, the exceptional branch, PartTwoStrictDegreeCap, and NonTurtleTiedNeighborCount intact. Remove the rejected import and both files of the rejected helper, and update the indexes. No replacement node is needed.",
+    "comments": "Keep the coarse statement and TeX unchanged. Work toward closure using one actual measurable reserve C, not just matching list masses. A useful first milestone is to prove and integrate the exact singleton extension that preserves all old palettes and assigns the new vertex a palette containing a prescribed subset of its list: choose the remaining mass in the list minus C, transport the available-list formula across the induced domain, and glue. Use it at the first endpoint, then color J = P0 union P1 via MeasurableHall with lists minus C. For proper nonempty subsets one list suffices; for all of J use the stronger list at a neighbor of the still-uncolored endpoint. The first endpoint is nonadjacent to the second, so C is still available there. For the finish, extend over the remaining low part-two vertices using CyclePartTwoList on each current domain, then restrict away the two endpoints and inherit their former palettes inside both lists before invoking the strict SinkCliqueOverlap bound. Reuse CycleBlowupInternalNeighbors for the degree lower bound on the sink's neighbors. A genuine closed extension step integrated into the active proof is useful even if the full classification takes another burst.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 91,
+    "cycle": 92,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "SecondCycleEndpointList",
-    "next_active_coarse": null,
-    "next_mode": "Restructure",
+    "must_close_active": false,
+    "next_active": "DangerousCycleClassification",
+    "next_active_coarse": "DangerousCycleClassification",
+    "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 508,
-        "reason": "The existing first-endpoint arithmetic bound to reuse.",
-        "start_line": 502
-      },
-      {
-        "end_line": 569,
-        "reason": "The two second-endpoint budget branches and their use.",
-        "start_line": 552
+        "end_line": 694,
+        "reason": "Section 4 classification: empty sink, ordered extensions preserving the common palette, then the strict sink contradiction.",
+        "start_line": 670
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The manuscript presents different numerators for the first and second endpoint budgets. The shifts n to n-1 and d to d+1 respectively give lower bounds on the two second-endpoint slacks, so the second arithmetic lemma does not need a separate tablet node.",
+      "basis_summary": "The paper chooses a common set of the exact threshold mass, colors the first endpoint with it, and uses Hall on the low clique with that set forbidden. After the second endpoint and the remaining low part-two vertices are colored, the restricted coloring keeps the same set in both endpoint lists, contradicting the strict sink bound.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Uphold the substantiveness finding: both branches of LargeSecondEndpointBudget follow by parameter shifts from LargeLowDegreePalette. Remove only the subsumed helper and keep SecondCycleEndpointList closed.",
-    "request_id": 225,
+    "reason": "The redundant second-endpoint budget helper is gone, and SecondCycleEndpointList remains Lean-closed on its unchanged signature. Advance to DangerousCycleClassification, which can now use the established common-palette and list bounds.",
+    "request_id": 227,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"lean_semantic_closure\":\"e87d1b63526de5937969984443e6acd6b2d2d723a0e355e586b7fa15c5c4b49e\",\"preamble_tex\":\"\"}",
-        "kind": "NodeCorr",
-        "object": {
-          "node": "LargeSecondEndpointBudget",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "LargeSecondEndpointBudget",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_225_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_227_decision.context.json"
 }
