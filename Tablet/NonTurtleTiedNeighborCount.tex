@@ -1,0 +1,18 @@
+\begin{lemma}
+Let $(P_i)$ be a dangerous five-cycle blowup, not a turtle, with essential
+restriction $v,u,w,X$. Suppose that $\delta=2$, $|X|=2$, $|P_0|=1$,
+and $d(u)=d(w)=4$. Order $\{u,w\}$ as $x,y$ so that $x$ has no more
+degree-two neighbors than $y$. Then $x$ has at most one degree-two neighbor.
+\end{lemma}
+\begin{proof}
+Write $P_0=\{p\}$. By \noderef{DangerousCycleBlowup} and
+\noderef{EssentialCycleRestriction}, $p,v$ have degree two,
+$pu,pv,vw$ are edges, and $p,v,u,w$ are distinct since their parts
+are disjoint. Thus $N(p)=\{u,v\}$ and $N(v)=\{p,w\}$.
+In particular $w$ misses $p$ and $u$ misses $v$, so each endpoint
+has at most one neighbor in $P_0\cup P_1=\{p,v\}$.
+If $x$ had two or more degree-two neighbors then so would $y$ by the
+ordering, and each would have a degree-two neighbor outside
+$P_0\cup P_1$. The given restriction, degrees, and size of $X$ would
+then witness \noderef{Turtle}, a contradiction.
+\end{proof}

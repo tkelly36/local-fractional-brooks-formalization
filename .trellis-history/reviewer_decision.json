@@ -1,97 +1,114 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "FirstCycleEndpointList and both substantive helpers are Lean-closed. Advance to SecondCycleEndpointList, the remaining endpoint list bound needed for DangerousCycleClassification.",
-    "comments": "Keep the signature and TeX of SecondCycleEndpointList unchanged. Reuse CycleBlowupInternalNeighbors for degree >= n-1 on T, hence degree >= n on T minus X. In the u-in-X case use equality of neighbor cardinalities to identify N(u) with P0 union P3, then omit the nonneighbor w from the T count. When both endpoints are outside X, count at least n-2 actual neighbors in T but at most n-m-2 colored ones: y is colored but nonadjacent to x. This produces Q2, not the first-endpoint Q1. After lowering m to delta, reuse the factored rational difference method with the n-comparison coefficient delta+5/2; keep the two endpoint evaluations (delta+3,2*delta) and (delta+2,2*delta-1) separate. In the exceptional delta=2 case, use the actual restriction: both endpoints have degree four and T minus the endpoints is exactly X. Apply the no-turtle and tie hypotheses to show x has only one degree-two neighbor, then bound the remaining demand with exact fractions. Aim to close the node. If assembly needs another burst, prove and integrate a closed lemma for a distinct paper case, such as u in X with w outside X, without introducing an open placeholder.",
-    "task_blocker_ids": [],
+    "reason": "Uphold the substantiveness finding: both branches of LargeSecondEndpointBudget follow by parameter shifts from LargeLowDegreePalette. Remove only the subsumed helper and keep SecondCycleEndpointList closed.",
+    "comments": "Replace the single LargeSecondEndpointBudget call inside the good branch with a local comparison to LargeLowDegreePalette. For delta+3 <= n, invoke it at (delta,n-1,m,d); use n>0 to cast the natural subtraction, and compare the unchanged nonnegative numerator n-m-2 over n-1/2 and n+1/2. For d < 2*delta, invoke it at (delta,n,m,d+1); the second-endpoint slack minus the first-endpoint slack at these shifted parameters is 1/(n+1/2) - 1/(d+1/2) + 1/(d+3/2), nonnegative by n <= d and positive denominators. Keep the coarse signature and TeX, the exceptional branch, PartTwoStrictDegreeCap, and NonTurtleTiedNeighborCount intact. Remove the rejected import and both files of the rejected helper, and update the indexes. No replacement node is needed.",
+    "task_blocker_ids": [
+      "nodecorr:node:LargeSecondEndpointBudget:{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"lean_semantic_closure\":\"e87d1b63526de5937969984443e6acd6b2d2d723a0e355e586b7fa15c5c4b49e\",\"preamble_tex\":\"\"}",
+      "substantiveness:node:LargeSecondEndpointBudget:{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+    ],
     "reset_blocker_ids": [],
     "next_active": "SecondCycleEndpointList",
-    "next_active_coarse": "SecondCycleEndpointList",
-    "next_mode": "local",
+    "next_mode": "restructure",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": false,
-    "authorized_node_ids": [],
+    "must_close_active": true,
+    "authorized_node_ids": [
+      "SecondCycleEndpointList",
+      "LargeSecondEndpointBudget"
+    ],
     "paper_focus_ranges": [
       {
-        "start_line": 528,
-        "end_line": 550,
-        "reason": "Colored-neighbor count and small-set arithmetic when both endpoints are outside X."
+        "start_line": 502,
+        "end_line": 508,
+        "reason": "The existing first-endpoint arithmetic bound to reuse."
       },
       {
         "start_line": 552,
-        "end_line": 585,
-        "reason": "Large-set estimates, sharper degree bound, and the exceptional no-turtle case."
-      },
-      {
-        "start_line": 588,
-        "end_line": 603,
-        "reason": "The distinct case where the second endpoint lies in X."
+        "end_line": 569,
+        "reason": "The two second-endpoint budget branches and their use."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper has two second-endpoint lemmas. The tablet combines them, retaining the two-endpoint exclusion in the neighbor sum and the ordering and no-turtle hypotheses for the exceptional degree-four case."
+      "basis_summary": "The manuscript presents different numerators for the first and second endpoint budgets. The shifts n to n-1 and d to d+1 respectively give lower bounds on the two second-endpoint slacks, so the second arithmetic lemma does not need a separate tablet node."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
+    "authorized_nodes": [
+      "LargeSecondEndpointBudget",
+      "SecondCycleEndpointList"
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Keep the signature and TeX of SecondCycleEndpointList unchanged. Reuse CycleBlowupInternalNeighbors for degree >= n-1 on T, hence degree >= n on T minus X. In the u-in-X case use equality of neighbor cardinalities to identify N(u) with P0 union P3, then omit the nonneighbor w from the T count. When both endpoints are outside X, count at least n-2 actual neighbors in T but at most n-m-2 colored ones: y is colored but nonadjacent to x. This produces Q2, not the first-endpoint Q1. After lowering m to delta, reuse the factored rational difference method with the n-comparison coefficient delta+5/2; keep the two endpoint evaluations (delta+3,2*delta) and (delta+2,2*delta-1) separate. In the exceptional delta=2 case, use the actual restriction: both endpoints have degree four and T minus the endpoints is exactly X. Apply the no-turtle and tie hypotheses to show x has only one degree-two neighbor, then bound the remaining demand with exact fractions. Aim to close the node. If assembly needs another burst, prove and integrate a closed lemma for a distinct paper case, such as u in X with w outside X, without introducing an open placeholder.",
+    "comments": "Replace the single LargeSecondEndpointBudget call inside the good branch with a local comparison to LargeLowDegreePalette. For delta+3 <= n, invoke it at (delta,n-1,m,d); use n>0 to cast the natural subtraction, and compare the unchanged nonnegative numerator n-m-2 over n-1/2 and n+1/2. For d < 2*delta, invoke it at (delta,n,m,d+1); the second-endpoint slack minus the first-endpoint slack at these shifted parameters is 1/(n+1/2) - 1/(d+1/2) + 1/(d+3/2), nonnegative by n <= d and positive denominators. Keep the coarse signature and TeX, the exceptional branch, PartTwoStrictDegreeCap, and NonTurtleTiedNeighborCount intact. Remove the rejected import and both files of the rejected helper, and update the indexes. No replacement node is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 90,
+    "cycle": 91,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
+    "must_close_active": true,
     "next_active": "SecondCycleEndpointList",
-    "next_active_coarse": "SecondCycleEndpointList",
-    "next_mode": "Local",
+    "next_active_coarse": null,
+    "next_mode": "Restructure",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 550,
-        "reason": "Colored-neighbor count and small-set arithmetic when both endpoints are outside X.",
-        "start_line": 528
+        "end_line": 508,
+        "reason": "The existing first-endpoint arithmetic bound to reuse.",
+        "start_line": 502
       },
       {
-        "end_line": 585,
-        "reason": "Large-set estimates, sharper degree bound, and the exceptional no-turtle case.",
+        "end_line": 569,
+        "reason": "The two second-endpoint budget branches and their use.",
         "start_line": 552
-      },
-      {
-        "end_line": 603,
-        "reason": "The distinct case where the second endpoint lies in X.",
-        "start_line": 588
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper has two second-endpoint lemmas. The tablet combines them, retaining the two-endpoint exclusion in the neighbor sum and the ordering and no-turtle hypotheses for the exceptional degree-four case.",
+      "basis_summary": "The manuscript presents different numerators for the first and second endpoint budgets. The shifts n to n-1 and d to d+1 respectively give lower bounds on the two second-endpoint slacks, so the second arithmetic lemma does not need a separate tablet node.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "FirstCycleEndpointList and both substantive helpers are Lean-closed. Advance to SecondCycleEndpointList, the remaining endpoint list bound needed for DangerousCycleClassification.",
-    "request_id": 221,
+    "reason": "Uphold the substantiveness finding: both branches of LargeSecondEndpointBudget follow by parameter shifts from LargeLowDegreePalette. Remove only the subsumed helper and keep SecondCycleEndpointList closed.",
+    "request_id": 225,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"lean_semantic_closure\":\"e87d1b63526de5937969984443e6acd6b2d2d723a0e355e586b7fa15c5c4b49e\",\"preamble_tex\":\"\"}",
+        "kind": "NodeCorr",
+        "object": {
+          "node": "LargeSecondEndpointBudget",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"b919092f50fc6ac6f16ffbf7ad359148b1bbfc427392513a367f7897c1dad7be\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "LargeSecondEndpointBudget",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_221_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_225_decision.context.json"
 }

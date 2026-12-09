@@ -38,6 +38,7 @@
 | IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
 | LargeLowDegreePalette | proof | Large low-degree set, first endpoint | closed |
+| LargeSecondEndpointBudget | proof | - | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
 | LostColorAverage | proof | Corrected strict lost-color average | closed |
@@ -50,13 +51,15 @@
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | closed |
 | MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | closed |
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
+| NonTurtleTiedNeighborCount | proof | - | closed |
 | OptimizedReduction | definition | Optimized reduction, Section 6 | closed |
 | OvercoloringDemand | definition | Demand for overcoloring, Section 6 | closed |
 | OverweightSetDegreeBound | proof | Degree bound from an overweight vertex set | closed |
 | PaletteCell | definition | Palette membership cell | closed |
 | PaletteCellPartition | proof | Finite palette partition | closed |
+| PartTwoStrictDegreeCap | proof | - | closed |
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
-| SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | open |
+| SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | closed |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
 | SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | closed |
 | SinkCliqueListEstimate | proof | List measure at a sink-clique vertex | closed |
@@ -72,4 +75,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 60/67 closed
+**Summary:** 64/70 closed

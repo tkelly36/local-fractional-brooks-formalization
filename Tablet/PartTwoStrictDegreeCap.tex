@@ -1,0 +1,16 @@
+\begin{lemma}
+Let $(G,f)$ be a minimum counterexample and $(P_i)$ a dangerous five-cycle
+blowup. If $|P_2|\ge2$, then every $w\in P_2$ has $d(w)<2\delta$,
+where $\delta$ is the minimum degree.
+\end{lemma}
+\begin{proof}
+By \noderef{DangerousCycleBlowup} the sole vertex $v$ in $P_1$ has
+degree $\delta$ and is adjacent to every vertex of $P_2$, all of degree
+greater than $\delta$. Thus the $\delta+1$ vertices in $N[v]$ include
+at most $\delta-1$ of minimum degree; call their number $l$.
+Set $a=\delta+1/2$ and $q=3/2-l/a$. Then
+$qa=3a/2-l\ge\delta/2+7/4>0$. By \noderef{MinimumNeighborDegree},
+$d(w)<(\delta+3/2)/q-1/2$. Since
+$(2\delta+1/2)(\delta/2+7/4)-(\delta+3/2)a=7\delta/4+1/8\ge0$,
+the right-hand side is at most $2\delta$.
+\end{proof}

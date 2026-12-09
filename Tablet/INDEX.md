@@ -36,6 +36,7 @@
 | IdentifiedEndpointPalette | lemma | proof | closed | - | - | AvailablePalette, MinimumBrooksCounterexample, TrimFractionalColoring |
 | InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
 | LargeLowDegreePalette | lemma | proof | closed | - | Large low-degree set, first endpoint | Preamble |
+| LargeSecondEndpointBudget | lemma | proof | closed | - | - | Preamble |
 | LocalFractionalBrooks | theorem | proof | closed | - | Local fractional Brooks' theorem | BaseCliqueIncidences, BaseCliqueOutsidePositive, BaseCliqueStructuralBounds, BaseCliqueThroughVertex, Demand, FinishingInequality, FractionalColoring, LostColorAverage, MinimumDegreeThree, SelectMinimumBrooksCounterexample, TightBrooksCounterexample |
 | LocalIndependenceBrooks | corollary | proof | closed | - | Local independence Brooks bound | ColoringIndependentBound, Demand, LocalFractionalBrooks |
 | LostColorAverage | lemma | proof | closed | - | Corrected strict lost-color average | BaseCliqueIncidences, BaseCliqueOvercoloring, BaseCliqueThroughVertex, ExistsOptimizedReduction, LostMassListBound, LostPalettesDisjoint |
@@ -48,14 +49,16 @@
 | MinimumNeighborCount | lemma | proof | closed | - | Number of higher-degree neighbors | ClosedNeighborhoodDemand |
 | MinimumNeighborDegree | lemma | proof | closed | - | Degree of a neighbor of a minimum-degree vertex | ClosedNeighborhoodDemand, OverweightSetDegreeBound |
 | NoSimplicialVertex | lemma | proof | closed | - | No simplicial vertex | ClosedNeighborhoodDemand |
+| NonTurtleTiedNeighborCount | lemma | proof | closed | - | - | Turtle |
 | OptimizedReduction | definition | definition | closed | - | Optimized reduction, Section 6 | AvailablePalette, Demand |
 | OvercoloringDemand | definition | definition | closed | - | Demand for overcoloring, Section 6 | Preamble |
 | OverweightSetDegreeBound | lemma | proof | closed | - | Degree bound from an overweight vertex set | AdmissibleBrooksDemand |
 | PaletteCell | definition | definition | closed | - | Palette membership cell | Preamble |
 | PaletteCellPartition | lemma | proof | closed | - | Finite palette partition | PaletteCell |
+| PartTwoStrictDegreeCap | lemma | proof | closed | - | - | DangerousCycleBlowup, MinimumNeighborDegree |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
-| SecondCycleEndpointList | lemma | proof | open | - | List bound at the second endpoint outside the third-part low-degree case | AvailablePaletteMeasure, EssentialCycleBounds, SmallLowDegreePalette, Turtle |
+| SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | AvailablePaletteMeasure, CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeSecondEndpointBudget, NoSimplicialVertex, NonTurtleTiedNeighborCount, PartTwoStrictDegreeCap, SmallLowDegreePalette, Turtle |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
 | SinkCliqueArithmetic | lemma | proof | closed | - | Sink-clique arithmetic, Appendix A | Preamble |
 | SinkCliqueListEstimate | lemma | proof | closed | - | List measure at a sink-clique vertex | AvailablePalette |
@@ -71,4 +74,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 67 nodes | **Closed:** 60 | **Open:** 7
+**Total:** 70 nodes | **Closed:** 64 | **Open:** 6
