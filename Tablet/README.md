@@ -20,9 +20,11 @@
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
 | CycleBlowupInternalNeighbors | proof | Prescribed internal neighbors in a dangerous blowup | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
+| CycleLowPartCompletion | proof | - | closed |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | closed |
+| CycleSinkReserveBound | proof | - | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
-| DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | open |
+| DangerousCycleClassification | proof | Classification of dangerous five-cycle blowups | closed |
 | DegreeTwoInTurtle | proof | Every degree-two vertex lies in the low-degree pair of a turtle | open |
 | Demand | definition | Demand function, Definition 1.1 | closed |
 | EssentialCycleBounds | proof | Degree and size bounds for an essential restriction | closed |
@@ -58,6 +60,8 @@
 | PaletteCellPartition | proof | Finite palette partition | closed |
 | PartTwoStrictDegreeCap | proof | - | closed |
 | RealizeReductionMasses | proof | Realization of joint palette-cell masses | closed |
+| ReservedMinimumCliqueExtension | proof | - | closed |
+| ReservedVertexExtension | proof | - | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | closed |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
 | SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | closed |
@@ -74,4 +78,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 63/69 closed
+**Summary:** 68/73 closed

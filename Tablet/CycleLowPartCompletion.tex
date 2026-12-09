@@ -1,0 +1,22 @@
+\begin{lemma}
+Let $(G,f)$ be a minimum counterexample with $f(a)=1/(d_G(a)+1/2)$
+and a dangerous five-cycle blowup with essential restriction $(v,u,w,X)$.
+Suppose $K=X\cap V_3$ is nonempty. If $S$ avoids $K$, every vertex
+outside $S\cup K$ belongs to $V_2\cap X$, and $\phi$ is an exact
+coloring of $G[S]$, then $\phi$ extends, with every existing palette
+unchanged, to an exact coloring of $G-K$.
+\end{lemma}
+\begin{proof}
+Induct on the number of vertices outside $S\cup K$. If it is zero,
+$S=V(G)\setminus K$ and the given coloring suffices. Otherwise
+choose $a\notin S\cup K$, so $a\in V_2\cap X$. The current
+domain is disjoint from $K\cup\{a\}$ and its coloring is exact.
+Since $K$ is nonempty, \noderef{CyclePartTwoList} gives
+$\mu(L_\phi(a))\ge f(a)$. Apply \noderef{ReservedVertexExtension}
+using the empty reserve, which is measurable, is contained in the list,
+and has measure zero at most the demand by \noderef{Demand}. This extends the coloring
+exactly to $S\cup\{a\}$ without changing an old palette. The enlarged
+domain still avoids $K$; all vertices outside its union with $K$ are
+still in $V_2\cap X$ and there is exactly one fewer. The induction
+hypothesis completes the extension and preserves every palette on $S$.
+\end{proof}

@@ -1,78 +1,143 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The redundant second-endpoint budget helper is gone, and SecondCycleEndpointList remains Lean-closed on its unchanged signature. Advance to DangerousCycleClassification, which can now use the established common-palette and list bounds.",
-    "comments": "Keep the coarse statement and TeX unchanged. Work toward closure using one actual measurable reserve C, not just matching list masses. A useful first milestone is to prove and integrate the exact singleton extension that preserves all old palettes and assigns the new vertex a palette containing a prescribed subset of its list: choose the remaining mass in the list minus C, transport the available-list formula across the induced domain, and glue. Use it at the first endpoint, then color J = P0 union P1 via MeasurableHall with lists minus C. For proper nonempty subsets one list suffices; for all of J use the stronger list at a neighbor of the still-uncolored endpoint. The first endpoint is nonadjacent to the second, so C is still available there. For the finish, extend over the remaining low part-two vertices using CyclePartTwoList on each current domain, then restrict away the two endpoints and inherit their former palettes inside both lists before invoking the strict SinkCliqueOverlap bound. Reuse CycleBlowupInternalNeighbors for the degree lower bound on the sink's neighbors. A genuine closed extension step integrated into the active proof is useful even if the full classification takes another burst.",
-    "task_blocker_ids": [],
+    "reason": "Both substantiveness failures warrant repair. The singleton and two-endpoint extensions repeat the same reserve construction, and the strict cycle reserve bound only specializes SinkCliqueOverlap after restricting the coloring.",
+    "comments": "Keep DangerousCycleClassification and SinkCliqueOverlap Lean-closed, with their existing statements and TeX. Replace ReservedVertexExtension and SinkEndpointExtension with one Lean-closed extension for a vertex set A disjoint from the old colored domain S and independent in G. For each a in A choose the residual mass in L(a) minus the same reserve C, add C, and glue the chosen palettes to S. State exactness, preservation of old palettes, and containment of C at every new vertex. Use singleton instances in DangerousCycleClassification and CycleLowPartCompletion (C empty in the latter), and the independent pair in SinkCliqueOverlap. Update CycleLowPartCompletion's proof citation and remove both superseded pairs. Replace CycleSinkReserveBound with a graph-only helper for the sink K = X intersect P3, centered on N(a) = T.erase a for a in K, where T = P2 union P3 union P4. Use these facts in DangerousCycleClassification, restrict the completed coloring away from both endpoints, and apply SinkCliqueOverlap directly at d = |T|-1. Each former endpoint palette lies in its restricted list by edge disjointness, so the same C lies in their intersection. Keep ReservedMinimumCliqueExtension unchanged and update the tablet indexes.",
+    "task_blocker_ids": [
+      "nodecorr:node:CycleSinkReserveBound:{\"own_tex\":\"787a551a579e9ee80c750962ebb402048ed58cebdb1ada8980a7d62c635425e0\",\"lean_semantic_closure\":\"00300c0c277c7ce35523d8660273b10fe1678573c15f143b43a90dd36ddadc50\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
+      "nodecorr:node:ReservedVertexExtension:{\"own_tex\":\"e36bec2fde788f65aef318499b3a3206f56187a547c3dfa568ccd5d5cd63f490\",\"lean_semantic_closure\":\"aabaf4c1a448d5343610e63c951f0afc923c8b49a6e781de016f59b05e324739\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+      "substantiveness:node:CycleSinkReserveBound:{\"own_tex\":\"787a551a579e9ee80c750962ebb402048ed58cebdb1ada8980a7d62c635425e0\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+      "substantiveness:node:ReservedVertexExtension:{\"own_tex\":\"e36bec2fde788f65aef318499b3a3206f56187a547c3dfa568ccd5d5cd63f490\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
+    ],
     "reset_blocker_ids": [],
     "next_active": "DangerousCycleClassification",
-    "next_active_coarse": "DangerousCycleClassification",
-    "next_mode": "local",
+    "next_mode": "restructure",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": false,
-    "authorized_node_ids": [],
+    "must_close_active": true,
+    "authorized_node_ids": [
+      "DangerousCycleClassification",
+      "CycleSinkReserveBound",
+      "CycleLowPartCompletion",
+      "ReservedVertexExtension",
+      "SinkEndpointExtension",
+      "SinkCliqueOverlap"
+    ],
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 670,
+        "start_line": 322,
+        "end_line": 330,
+        "reason": "Sink structural hypotheses, strict list bound, and simultaneous reserve extension of the nonadjacent endpoints."
+      },
+      {
+        "start_line": 675,
         "end_line": 694,
-        "reason": "Section 4 classification: empty sink, ordered extensions preserving the common palette, then the strict sink contradiction."
+        "reason": "Ordered endpoint extensions with one reserve, followed by restriction and direct use of the sink bound."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper chooses a common set of the exact threshold mass, colors the first endpoint with it, and uses Hall on the low clique with that set forbidden. After the second endpoint and the remaining low part-two vertices are colored, the restricted coloring keeps the same set in both endpoint lists, contradicting the strict sink bound."
+      "basis_summary": "The sink lemma first colors a nonadjacent pair with common mass. The cycle proof instead colors one endpoint at a time with the same reserved set, with the low clique colored in between. Its last step restricts the completed coloring and invokes that same sink lemma with d = |T|-1."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [],
+    "authorized_nodes": [
+      "CycleLowPartCompletion",
+      "CycleSinkReserveBound",
+      "DangerousCycleClassification",
+      "ReservedVertexExtension",
+      "SinkCliqueOverlap",
+      "SinkEndpointExtension"
+    ],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Keep the coarse statement and TeX unchanged. Work toward closure using one actual measurable reserve C, not just matching list masses. A useful first milestone is to prove and integrate the exact singleton extension that preserves all old palettes and assigns the new vertex a palette containing a prescribed subset of its list: choose the remaining mass in the list minus C, transport the available-list formula across the induced domain, and glue. Use it at the first endpoint, then color J = P0 union P1 via MeasurableHall with lists minus C. For proper nonempty subsets one list suffices; for all of J use the stronger list at a neighbor of the still-uncolored endpoint. The first endpoint is nonadjacent to the second, so C is still available there. For the finish, extend over the remaining low part-two vertices using CyclePartTwoList on each current domain, then restrict away the two endpoints and inherit their former palettes inside both lists before invoking the strict SinkCliqueOverlap bound. Reuse CycleBlowupInternalNeighbors for the degree lower bound on the sink's neighbors. A genuine closed extension step integrated into the active proof is useful even if the full classification takes another burst.",
+    "comments": "Keep DangerousCycleClassification and SinkCliqueOverlap Lean-closed, with their existing statements and TeX. Replace ReservedVertexExtension and SinkEndpointExtension with one Lean-closed extension for a vertex set A disjoint from the old colored domain S and independent in G. For each a in A choose the residual mass in L(a) minus the same reserve C, add C, and glue the chosen palettes to S. State exactness, preservation of old palettes, and containment of C at every new vertex. Use singleton instances in DangerousCycleClassification and CycleLowPartCompletion (C empty in the latter), and the independent pair in SinkCliqueOverlap. Update CycleLowPartCompletion's proof citation and remove both superseded pairs. Replace CycleSinkReserveBound with a graph-only helper for the sink K = X intersect P3, centered on N(a) = T.erase a for a in K, where T = P2 union P3 union P4. Use these facts in DangerousCycleClassification, restrict the completed coloring away from both endpoints, and apply SinkCliqueOverlap directly at d = |T|-1. Each former endpoint palette lies in its restricted list by edge disjointness, so the same C lies in their intersection. Keep ReservedMinimumCliqueExtension unchanged and update the tablet indexes.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 92,
+    "cycle": 93,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": false,
+    "must_close_active": true,
     "next_active": "DangerousCycleClassification",
-    "next_active_coarse": "DangerousCycleClassification",
-    "next_mode": "Local",
+    "next_active_coarse": null,
+    "next_mode": "Restructure",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
+        "end_line": 330,
+        "reason": "Sink structural hypotheses, strict list bound, and simultaneous reserve extension of the nonadjacent endpoints.",
+        "start_line": 322
+      },
+      {
         "end_line": 694,
-        "reason": "Section 4 classification: empty sink, ordered extensions preserving the common palette, then the strict sink contradiction.",
-        "start_line": 670
+        "reason": "Ordered endpoint extensions with one reserve, followed by restriction and direct use of the sink bound.",
+        "start_line": 675
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper chooses a common set of the exact threshold mass, colors the first endpoint with it, and uses Hall on the low clique with that set forbidden. After the second endpoint and the remaining low part-two vertices are colored, the restricted coloring keeps the same set in both endpoint lists, contradicting the strict sink bound.",
+      "basis_summary": "The sink lemma first colors a nonadjacent pair with common mass. The cycle proof instead colors one endpoint at a time with the same reserved set, with the low clique colored in between. Its last step restricts the completed coloring and invokes that same sink lemma with d = |T|-1.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The redundant second-endpoint budget helper is gone, and SecondCycleEndpointList remains Lean-closed on its unchanged signature. Advance to DangerousCycleClassification, which can now use the established common-palette and list bounds.",
-    "request_id": 227,
+    "reason": "Both substantiveness failures warrant repair. The singleton and two-endpoint extensions repeat the same reserve construction, and the strict cycle reserve bound only specializes SinkCliqueOverlap after restricting the coloring.",
+    "request_id": 231,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [],
+    "task_blockers": [
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"787a551a579e9ee80c750962ebb402048ed58cebdb1ada8980a7d62c635425e0\",\"lean_semantic_closure\":\"00300c0c277c7ce35523d8660273b10fe1678573c15f143b43a90dd36ddadc50\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
+        "kind": "NodeCorr",
+        "object": {
+          "node": "CycleSinkReserveBound",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"e36bec2fde788f65aef318499b3a3206f56187a547c3dfa568ccd5d5cd63f490\",\"lean_semantic_closure\":\"aabaf4c1a448d5343610e63c951f0afc923c8b49a6e781de016f59b05e324739\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+        "kind": "NodeCorr",
+        "object": {
+          "node": "ReservedVertexExtension",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"787a551a579e9ee80c750962ebb402048ed58cebdb1ada8980a7d62c635425e0\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "CycleSinkReserveBound",
+          "otype": "node"
+        }
+      },
+      {
+        "deferred": false,
+        "fingerprint": "{\"own_tex\":\"e36bec2fde788f65aef318499b3a3206f56187a547c3dfa568ccd5d5cd63f490\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
+        "kind": "Substantiveness",
+        "object": {
+          "node": "ReservedVertexExtension",
+          "otype": "node"
+        }
+      }
+    ],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_227_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_231_decision.context.json"
 }

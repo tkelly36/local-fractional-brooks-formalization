@@ -1,0 +1,34 @@
+\begin{lemma}
+In a finite simple graph of minimum degree $\delta$, let every demand be
+$f(a)=1/(d_G(a)+1/2)$. Let $\phi$ be an exact coloring of $G[S]$ and
+$J$ a clique disjoint from $S$ consisting of minimum-degree vertices.
+Suppose $z\in J$ has a neighbor $x$ outside $S\cup J$. For every
+measurable $C\subseteq[0,1]$ with $\mu(C)\le(1/2)/(\delta+1/2)$,
+there is an exact coloring of $G[S\cup J]$ agreeing with $\phi$ on
+$S$ and assigning each vertex of $J$ a palette disjoint from $C$.
+\end{lemma}
+\begin{proof}
+Write $d=\delta+1/2$, $j=|J|$, and $L(a)=L_\phi(a)\setminus C$ on $J$.
+These are measurable subsets of the unit interval by
+\noderef{AvailablePalette} and \noderef{AvailablePaletteMeasure}.
+Given $\varnothing\ne K\subseteq J$, take any $a\in K$ when $K$ is
+proper, and take $a=z$ when $K=J$. Let $m$ be the number of its
+neighbors in $S$. The $j-1$ other clique vertices are additional
+neighbors, so $m+j-1\le\delta$. When $a=z$ and $K=J$, $x$ is one
+more neighbor, so $m+j\le\delta$. In either case $m+|K|\le\delta$.
+The exact palettes on $S$ have measure at most $1/d$ because all
+degrees are at least $\delta$. By \noderef{AvailablePaletteMeasure},
+$\mu(L_\phi(a))\ge1-m/d$. Removing $C$ loses at most $(1/2)/d$,
+so $\mu(L(a))\ge(\delta-m)/d\ge |K|/d$. This one list lies
+in the union of the lists on $K$. Since every vertex of $J$ requests
+$1/d$, this proves the Hall inequality for $K$; the empty set requests
+zero. By \noderef{MeasurableHall} choose pairwise disjoint measurable
+palettes of measure $1/d$ in the respective lists. They give a
+fractional coloring of $G[J]$ by \noderef{FractionalColoring}.
+In $G[S\cup J]$, the neighbors in $S$ of each vertex of $J$ and
+their palettes are unchanged. By \noderef{AvailablePalette} its list
+against the coloring on $S$ is therefore still $L_\phi(a)$.
+Apply \noderef{GlueFractionalColoring} in $G[S\cup J]$: the new
+palettes lie in these lists, and hence the glued coloring preserves
+both families. Its new palettes avoid $C$ by construction.
+\end{proof}
