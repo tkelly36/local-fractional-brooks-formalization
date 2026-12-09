@@ -69,7 +69,8 @@
 | RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
 | ReservedIndependentExtension | lemma | proof | closed | - | Extending an independent set with a common reserve | AvailablePaletteMeasure, Demand, ExactPaletteSubset, GlueColoringsOnInducedUnion |
 | ReservedMinimumCliqueExtension | lemma | proof | closed | - | - | AvailablePaletteMeasure, Demand, GlueColoringsOnInducedUnion, MeasurableHall |
-| SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | CycleBlowupInternalNeighbors, EssentialCycleBounds, ExceptionalEndpointOutsideDemand, LargeLowDegreePalette, NeighborDemandPaletteBound, NoSimplicialVertex, PartTwoStrictDegreeCap, SmallLowDegreePalette, Turtle |
+| SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | CycleBlowupInternalNeighbors, EssentialCycleBounds, ExceptionalEndpointOutsideDemand, NeighborDemandPaletteBound, NoSimplicialVertex, PartTwoStrictDegreeCap, SecondEndpointLargeLowDegreePalette, SmallLowDegreePalette, Turtle |
+| SecondEndpointLargeLowDegreePalette | lemma | proof | closed | - | Large low-degree set, second endpoint | LargeLowDegreePalette |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
 | SinkCliqueArithmetic | lemma | proof | closed | - | Sink-clique arithmetic, Appendix A | Preamble |
 | SinkCliqueListEstimate | lemma | proof | closed | - | List measure at a sink-clique vertex | AvailablePalette |
@@ -86,4 +87,4 @@
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 | TurtleNeighborhoods | lemma | proof | closed | - | Neighborhoods in a turtle | EssentialCycleBounds, Turtle |
 
-**Total:** 82 nodes | **Closed:** 82 | **Open:** 0
+**Total:** 83 nodes | **Closed:** 83 | **Open:** 0

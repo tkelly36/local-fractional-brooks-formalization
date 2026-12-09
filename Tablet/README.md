@@ -71,6 +71,7 @@
 | ReservedIndependentExtension | proof | Extending an independent set with a common reserve | closed |
 | ReservedMinimumCliqueExtension | proof | - | closed |
 | SecondCycleEndpointList | proof | List bound at the second endpoint outside the third-part low-degree case | closed |
+| SecondEndpointLargeLowDegreePalette | proof | Large low-degree set, second endpoint | closed |
 | SelectMinimumBrooksCounterexample | proof | Minimum-order selection | closed |
 | SinkCliqueArithmetic | proof | Sink-clique arithmetic, Appendix A | closed |
 | SinkCliqueListEstimate | proof | List measure at a sink-clique vertex | closed |
@@ -87,4 +88,4 @@
 | Turtle | definition | Turtle | closed |
 | TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 82/82 closed
+**Summary:** 83/83 closed

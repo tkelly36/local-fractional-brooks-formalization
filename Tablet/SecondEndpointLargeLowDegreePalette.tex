@@ -1,0 +1,26 @@
+\begin{lemma}[Large low-degree set, second endpoint]
+Let $\delta,n,m,d$ be nonnegative integers with $\delta\le m$,
+$m+2\le n$, $\delta+1\le n$, and $n\le d\le 2\delta$.
+If $n\ge\delta+3$ or $d<2\delta$, then
+\[
+ 0\le 1-\frac{n-m-2}{n+1/2}-\frac{d+2-n}{\delta+1/2}-\frac{1}{d+1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose first that $n\ge\delta+3$. Apply \noderef{LargeLowDegreePalette}
+with $n-1$ in place of $n$: we have $n-1\ge m+1$, $n-1\ge\delta+2$,
+and $n-1\le d\le 2\delta$. This gives the stated inequality with
+denominator $n-1/2$ in the first fraction instead of $n+1/2$.
+Since $n-m-2\ge0$ and $n-1/2>0$, increasing this denominator
+does not increase the fraction being subtracted.
+
+Now suppose that $d<2\delta$. Apply \noderef{LargeLowDegreePalette}
+with $d+1$ in place of $d$, since $n\ge m+2\ge\delta+2$ and
+$n\le d+1\le 2\delta$. The resulting lower bound is
+\[
+ 0\le 1-\frac{n-m-1}{n+1/2}-\frac{d+2-n}{\delta+1/2}-\frac{1}{d+3/2}.
+\]
+Subtracting this right-hand side from the desired right-hand side gives
+$1/(n+1/2)-1/(d+1/2)+1/(d+3/2)$, which is nonnegative because
+$n\le d$ and all denominators are positive.
+\end{proof}
