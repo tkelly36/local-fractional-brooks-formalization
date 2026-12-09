@@ -1,13 +1,15 @@
 {
 "$format": "trellis-shared-state/1",
-"event_count": 353,
+"event_count": 356,
 "metadata": {
 "repo_path": "/home/tkelly36/trellis/local-fractional-brooks",
 "config_path": "/home/tkelly36/trellis/local-fractional-brooks/trellis.config.json",
 "native_history_kinds": [
+"audit",
 "corr",
 "human_gate",
 "paper",
+"review:cleanup",
 "review:proof_formalization",
 "review:theorem_stating",
 "sound",
@@ -40,14 +42,6 @@
 "lean_statement_transforms_seeded": true
 },
 "commands": [
-{
-"command": "sync_tablet_root_for_paper_targets",
-"node_names": [
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"Preamble"
-]
-},
 {
 "command": "commit_checkpoint"
 }
@@ -337,7 +331,6 @@
 "2878e0b5ac20a419": "IdentifiedEndpointPalette",
 "28e9c48129d6f3c2": "889addae09e4a49209ea9ce7616cfc5580fbe149f54513eac442eec233d1b112",
 "28fe3495b2273c38": "SecondCycleEndpointList._proof_1_12",
-"2906864e1557d670": "For each x in P_0 union P_1, both statements assert the same five witnesses, part identities, distinctness of u and w, degree conditions, and exact neighborhoods, including the condition for every vertex of C. Neither requires b and c to be distinct.",
 "2928565c4464c06b": "{\"own_tex\":\"0daf5dd40c356212b6f0b28957564be5d08e1cf7f981bd08d72ef5a2b88d3f48\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
 "2937b28d87926ac4": "24891f55a62105a5d0d19ad05ecd21a4c2fe31df91598f2aadedd311d7d0e27e",
 "293e5780365ced19": "LargeLowDegreePalette._proof_1_1",
@@ -1028,7 +1021,6 @@
 "8f344c58c902e013": "c3b1d00b85eea175d019488495e656c66ec156991a1225f76ef30da14f133f6a",
 "8f5c1dbfc4126633": "bd4871d5a33c06547c38d10b886a2c51154e0c9a09734660de4c355bd05683cd",
 "8f7ad6f3f83b7904": "5dbd23da749ef2107aecdb0465e629d4411370164f59b7f6478f160a7671d490",
-"8f7ec69cbbed505b": "TurtleNeighborhoods matches its TeX statement under the same minimum-counterexample and turtle hypotheses.",
 "8f7fd1fb163bc0ea": "d01ad7501f5846827481ebf197f8c871a8e39599fef5abf0351300fdfe2aac77",
 "8fa5238621952640": "1a93189ea0be395bf0d8b46ff52e3566f8250d2189fa906c1a6107567131cf81",
 "8fa5f62b291e0904": "080e33d0d8a122d80223edd8eb737b6725bf6646cd79cb5c53c9c4ae7d866fc9",
@@ -15287,11 +15279,6 @@
 "semantics": "principal_assumption",
 "visibility": "exported"
 },
-"5045f45b533c3b58": {
-"v1": {
-"$r": "e763cad35796c627"
-}
-},
 "50547ba78ff6a3f1": {
 "consumer": "MeasurableHall",
 "declaration_kind": "theorem",
@@ -19343,11 +19330,6 @@
 "reached_declaration": "Demand",
 "semantics": "principal_assumption",
 "visibility": "exported"
-},
-"66b45e57e45388e4": {
-"TurtleNeighborhoods": {
-"$r": "5045f45b533c3b58"
-}
 },
 "66b4e5c9e6a00020": {
 "kind": "theorem",
@@ -41452,20 +41434,6 @@
 "semantics": "certified_module_use",
 "visibility": "exported"
 },
-"e763cad35796c627": {
-"comments": {
-"$s": "2906864e1557d670"
-},
-"correspondence": {
-"decision": "PASS",
-"issues": []
-},
-"node": "TurtleNeighborhoods",
-"overall": "APPROVE",
-"summary": {
-"$s": "8f7ec69cbbed505b"
-}
-},
 "e7661570d064e52f": {
 "consumer": "BaseCliqueIncidences",
 "declaration_kind": "theorem",
@@ -45571,17 +45539,17 @@
 }
 },
 "checkpoint": {
-"active_node": null,
+"active_node": "BaseCliqueListDeficit",
 "committed": {
 "$r": "4d221abdea60f1af"
 },
-"cycle": 100,
+"cycle": 101,
 "gate_kind": "None",
 "phase": "Cleanup"
 },
 "state": {
 "active_coarse_node": null,
-"active_node": null,
+"active_node": "BaseCliqueListDeficit",
 "approved_targets": {
 "configured_targets": [
 "local fractional brooks",
@@ -45602,11 +45570,118 @@
 "audit_plan": null,
 "audit_routing_consistency_enabled": true,
 "audited_polarity_binding_enabled": true,
-"cleanup_active_task": null,
-"cleanup_audit_burst_count": 0,
+"cleanup_active_task": 0,
+"cleanup_audit_burst_count": 1,
 "cleanup_audit_round": 1,
 "cleanup_audit_scratchpad": "",
-"cleanup_audit_tasks": [],
+"cleanup_audit_tasks": [
+{
+"audit_origin_round": 1,
+"confidence": "Medium",
+"kind": {
+"co_parents": [
+{
+"$s": "db8a74837e1356dd"
+}
+],
+"hint": "Manual match: BaseCliqueListDeficit lines 22-76 and SwitchablePalettePositive lines 48-96 (the hcount blocks, then the tight-demand sum bound). For v in K and N the adjacent vertices in the subtype K-complement, return both N.card + K.card = minDegree + 1 and the bound on N's total palette mass by N.card / (minDegree + 3/2). The parents use both facts, but finish with different union-measure arguments. The helper should depend on BaseCliqueThroughVertex, not BaseCliqueListDeficit.",
+"kind": "extract_shared",
+"ordinal": 1
+},
+"rationale": "Both proofs reconstruct the same partition of a base-clique vertex's neighborhood and separately use the canonical base clique to bound the degrees of outside neighbors. The global list-deficit conclusion is not needed for either calculation.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": "BaseCliqueListDeficit"
+},
+{
+"audit_origin_round": 1,
+"confidence": "Medium",
+"kind": {
+"co_parents": [
+{
+"$s": "d9d5ec30741139f9"
+}
+],
+"hint": "Manual match: ReservedIndependentExtension lines 41-68 and ReservedMinimumCliqueExtension lines 107-137, especially the identical phi_0/same blocks. Generalize gluing to disjoint old and new sets inside their union, with a supplied coloring on each and new palettes contained in the old available lists. Return pointwise color equalities on both sets; these replace ho and hn and let both parents finish their own mass and reserve goals. The two union orders can be handled by taking the ambient set with a proof that it is the union, or by transport.",
+"kind": "extract_shared",
+"ordinal": 1
+},
+"rationale": "The exact repeated pullback and available-list calculation occurs just before two almost identical gluing steps. The proofs differ in how they choose the new palettes, not in how they attach them.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": {
+"$s": "d60e17c3c1601f93"
+}
+},
+{
+"audit_origin_round": 1,
+"confidence": "Medium",
+"kind": {
+"co_parents": [
+"FirstCycleEndpointList",
+"SecondCycleEndpointList"
+],
+"hint": "Manual match: CyclePartTwoList lines 131-137, FirstCycleEndpointList lines 87-93, and the finish lemma in SecondCycleEndpointList lines 92-98. For arbitrary S, an exact-demand coloring on G.induce S, and x, take the rational inequality f(x) + sum of f on the mapped adjacent subtype finset <= 1. Return f(x) <= volume.real (AvailablePalette phi x). No blowup hypotheses or intermediate results are needed.",
+"kind": "extract_shared",
+"ordinal": 1
+},
+"rationale": "All three list bounds finish by unfolding the mapped neighbor sum, casting a rational demand budget, and applying AvailablePaletteMeasure. One helper would leave each proof focused on deriving its own budget.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": "CyclePartTwoList"
+},
+{
+"audit_origin_round": 1,
+"confidence": "High",
+"kind": {
+"hint": "Extract the scalar budget argument after the generalize/clear block (lines 167-255). Use the natural counts k, l, r, n, m, d and a Boolean or decidable flag in place of u in X. Pass the count identities total and mx, size bounds lower/upper/half, and lbound, d2, rpos. Return k/(n+1/2) + l/(n-1/2) + 1/(d+1/2) <= 1 over the rationals. Leave the graph proof to establish the input counts and apply the helper.",
+"kind": "extract_helper",
+"ordinal": 1
+},
+"rationale": "This 255-line proof ends with more than 80 lines of arithmetic in a context already cleared of nearly all graph facts. Moving that argument would materially shorten the parent and isolate its arithmetic elaboration.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": "CyclePartTwoList"
+},
+{
+"audit_origin_round": 1,
+"confidence": "High",
+"kind": {
+"hint": "Start at the exceptional case comment at line 265. Pass the forced equalities T.card = delta + 2, X.card = delta, and d = 2 * delta, along with the endpoint order and needed subset/count facts. The helper can return the exceptional outside demand bound together with d = 4 and A = empty, so the parent closes using its split of the colored neighbor sum. Aim to move the argument from overweight through the degree-two tied-neighbor bound and its use, not just the final linarith.",
+"kind": "extract_helper",
+"ordinal": 1
+},
+"rationale": "The longest node ends in a 77-line exceptional case that combines forced parameters, the tied-neighbor bound, and a separate palette budget. Isolating it would substantially shorten the parent and keep the later arithmetic tactics out of its full context.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": "SecondCycleEndpointList"
+},
+{
+"audit_origin_round": 1,
+"confidence": "High",
+"kind": {
+"hint": "Lift qb from original lines 232-258 to an arithmetic lemma with n = T.card, m = X.card, and the existing d and delta. Use delta <= m, m + 2 <= n, delta + 1 <= n, n <= d <= 2 * delta, and delta + 3 <= n or d < 2 * delta. Return the bound with numerators n - m - 2 and d + 2 - n. Keep the comparisons ab and ob in the parent or include them if that materially shortens the caller.",
+"kind": "extract_helper",
+"ordinal": 2
+},
+"rationale": "The large-low-set branch has a second independent calculation: it applies LargeLowDegreePalette at shifted arguments in two cases. Extracting that calculation would further shorten the parent without moving the graph-specific counting.",
+"status": {
+"kind": "pending"
+},
+"swept_parents": [],
+"target_node": "SecondCycleEndpointList"
+}
+],
 "cleanup_consecutive_invalid_workers": 0,
 "cleanup_force_done": false,
 "closure_provenance": {
@@ -45801,7 +45876,7 @@
 "kind": "paper_manuscript",
 "paper_tex_path": "paper/paper.tex"
 },
-"cycle": 100,
+"cycle": 101,
 "cycles_in_coarse_repair_mode": 0,
 "cycles_since_clean": 0,
 "cycles_since_shallow_coarse_closed_count_increase": 0,
@@ -45920,7 +45995,7 @@
 "in_flight_request": null,
 "invalid_attempt": false,
 "last_audit_request_cycle": null,
-"last_clean_commit": "95edaff419912998a5de1d718fe464f34757d34c",
+"last_clean_commit": "109efb416f506c330a03a4de6ed4fe9bb9549788",
 "last_clean_corr_approved_fingerprints": {
 "$r": "ebdc75046a3c5605"
 },
@@ -45978,12 +46053,8 @@
 "last_stuck_math_audit_dispatched_cycle": null,
 "latest_assumptions_lane_evidence": [],
 "latest_audit_rejection_reason": "",
-"latest_corr_review_nodes": [
-"TurtleNeighborhoods"
-],
-"latest_corr_reviewer_evidence": {
-"$r": "66b45e57e45388e4"
-},
+"latest_corr_review_nodes": [],
+"latest_corr_reviewer_evidence": {},
 "latest_deviation_review_ids": [],
 "latest_deviation_reviewer_evidence": {},
 "latest_global_repair_audit_decline_cycle": null,
@@ -45994,9 +46065,7 @@
 "latest_sound_review_nodes": [],
 "latest_sound_reviewer_evidence": {},
 "latest_stuck_math_audit_rejection_reason": "",
-"latest_substantiveness_review_nodes": [
-"TurtleNeighborhoods"
-],
+"latest_substantiveness_review_nodes": [],
 "latest_substantiveness_reviewer_evidence": {},
 "latest_worker_comments": "The closed TurtleNeighborhoods helper derives the oriented neighborhoods from each turtle's own essential restriction. The second turtle supplies the degree-two neighbor used to identify its adjacent degree-four endpoint. The active statement and TeX are unchanged. The helper audit is in .trellis/scratch/TurtleNeighborhoods-252-audit.md.",
 "latest_worker_needs_restructure_suggested_nodes": [],
@@ -46125,13 +46194,48 @@
 "pending_global_repair_request": null,
 "pending_protected_reapproval_nodes": [],
 "pending_protected_semantic_scope_confirmation": null,
-"pending_task": null,
+"pending_task": {
+"allow_new_obligations": true,
+"authorized_nodes": [],
+"consumed_global_repair_grant": false,
+"mode": "Cleanup",
+"must_close_active": false,
+"next_worker_context_mode": "resume",
+"node": "BaseCliqueListDeficit",
+"orphan_cleanup_nodes": [],
+"paper_focus_ranges": [
+{
+"end_line": 848,
+"reason": "The common outside-neighbor palette bound and its use in the clique-list deficit.",
+"start_line": 835
+},
+{
+"end_line": 875,
+"reason": "Reuse of the same estimate with a correction for repeated color.",
+"start_line": 865
+}
+],
+"protected_semantic_change_nodes": [],
+"task_blockers": [],
+"work_style_hint": "none"
+},
 "pending_worker_audit_request": null,
 "phase": "Cleanup",
 "plan_review_cadence_enabled": true,
 "post_advance_routing_pending": false,
 "previous_corr_lane_findings": {
-"$r": "66b45e57e45388e4"
+"TurtleNeighborhoods": {
+"v1": {
+"comments": "For each x in P_0 union P_1, both statements assert the same five witnesses, part identities, distinctness of u and w, degree conditions, and exact neighborhoods, including the condition for every vertex of C. Neither requires b and c to be distinct.",
+"correspondence": {
+"decision": "PASS",
+"issues": []
+},
+"node": "TurtleNeighborhoods",
+"overall": "APPROVE",
+"summary": "TurtleNeighborhoods matches its TeX statement under the same minimum-counterexample and turtle hypotheses."
+}
+}
 },
 "previous_paper_lane_findings": {},
 "previous_sound_lane_findings": {
@@ -46594,85 +46698,8 @@
 "process_memory_seq": 7,
 "progress_history": {
 "last_dispatched_index": 41,
-"next_index": 100,
+"next_index": 101,
 "snapshots": [
-{
-"present": {
-"$r": "4e82a2db97bea865"
-},
-"progressed": [
-"AdmissibleBrooksDemand",
-"AvailablePalette",
-"AvailablePaletteMeasure",
-"BaseClique",
-"BaseCliqueIncidences",
-"BaseCliqueNeighbors",
-"BaseCliqueThroughVertex",
-{
-"$s": "be4a27bb68a9503d"
-},
-{
-"$s": "f73fdf2b26d03cb9"
-},
-"CycleCommonPalette",
-"CyclePartTwoList",
-"DangerousCycleBlowup",
-{
-"$s": "420ddbe3eb016637"
-},
-"Demand",
-"EssentialCycleBounds",
-{
-"$s": "a2661639ef0ae40a"
-},
-"ExactPaletteSubset",
-"FirstCycleEndpointList",
-"FractionalColoring",
-"GlueFractionalColoring",
-{
-"$s": "3998f71e14de4860"
-},
-"LocalFractionalBrooks",
-"LocalIndependenceBrooks",
-"MeasurableHall",
-{
-"$s": "1575d810d373b85c"
-},
-"MinimumNeighborCount",
-"MinimumNeighborDegree",
-"NoSimplicialVertex",
-"OptimizedReduction",
-"OvercoloringDemand",
-{
-"$s": "d369e715b6caeb47"
-},
-"PaletteCell",
-"PaletteCellPartition",
-"Preamble",
-"SecondCycleEndpointList",
-{
-"$s": "3b39cc520ef03555"
-},
-"SinkCliqueArithmetic",
-"SinkCliqueOverlap",
-"SkewTurtle",
-"SmallLowDegreePalette",
-"SpecialPalette",
-"SwitchablePalette",
-{
-"$s": "db8a74837e1356dd"
-},
-{
-"$s": "87a7d15bc4586995"
-},
-{
-"$s": "98afb9eda73c5d54"
-},
-"TrimFractionalColoring",
-"Turtle"
-],
-"snapshot_index": 36
-},
 {
 "present": {
 "$r": "4e82a2db97bea865"
@@ -47787,6 +47814,15 @@
 "$r": "c2540cac9415ce3e"
 },
 "snapshot_index": 99
+},
+{
+"present": {
+"$r": "c2540cac9415ce3e"
+},
+"progressed": {
+"$r": "c2540cac9415ce3e"
+},
+"snapshot_index": 100
 }
 ]
 },
@@ -47795,9 +47831,9 @@
 "proof_nodes": {
 "$r": "f94afd1d855ccc57"
 },
-"request_seq": 254,
+"request_seq": 256,
 "retry_outcome_kind": "None",
-"reviewer_comments": "Close MinimumDegreeThree on its existing statement. Use each turtle's own essential restriction: with T=P2 union P3 union P4, EssentialCycleBounds gives |T|<=4 and |P0|+|P2|<=2, hence P0 and P2 are singletons. The degree-four endpoints miss X, so X=P3 and |T|=4, with two degree-three vertices p,q. This repeated structural calculation and the saturated low/core neighborhoods can be a Lean-closed helper if useful. In the first turtle label the low pair a,v, the endpoints u,w, and their external degree-two neighbors b,c respectively. The second turtle through b has an endpoint adjacent to b; it must be u because b has a degree-two neighbor and therefore at most one higher-degree neighbor. Its two degree-three core vertices must be p,q by N(u), and N(p) forces its other endpoint to be w. The other low vertex of the second turtle is c, not v, because v cannot be adjacent to b. Deduce b and c are distinct and their full neighborhoods are {u,c} and {w,b}. Delete b,c, use induced admissibility and minimality, and copy the surviving palettes of a,v onto b,c respectively. Verify the only edges incident to the deleted vertices using the surviving edges au, av, vw and the equal original degree-two demands. No global vertex enumeration or change to the coarse statement is needed.",
+"reviewer_comments": "Extract the common count and sum estimate for a vertex v in K, using the filtered subtype of vertices outside K for N so it matches both callers. In the helper, partition the neighborhood into K.erase v and the image of N, and use BaseCliqueThroughVertex to rule out minimum-degree vertices in N. Keep the Hall deficit in BaseCliqueListDeficit and the repeated-color intersection estimate in SwitchablePalettePositive. In particular, the latter must use the shared sum bound before subtracting the repeated mass; the ordinary list lower bound alone does not retain that credit.",
 "reviewer_requested_sound_verifier_nodes": [],
 "revision_context": null,
 "shallow_coarse_closed_count": 61,

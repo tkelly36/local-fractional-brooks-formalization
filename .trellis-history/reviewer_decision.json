@@ -1,70 +1,81 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "DegreeTwoInTurtle is Lean-closed. Its new closed boundary lemma supplies the separator for the skew case without subsuming the classification. MinimumDegreeThree is the remaining open coarse proof.",
-    "comments": "Close MinimumDegreeThree on its existing statement. Use each turtle's own essential restriction: with T=P2 union P3 union P4, EssentialCycleBounds gives |T|<=4 and |P0|+|P2|<=2, hence P0 and P2 are singletons. The degree-four endpoints miss X, so X=P3 and |T|=4, with two degree-three vertices p,q. This repeated structural calculation and the saturated low/core neighborhoods can be a Lean-closed helper if useful. In the first turtle label the low pair a,v, the endpoints u,w, and their external degree-two neighbors b,c respectively. The second turtle through b has an endpoint adjacent to b; it must be u because b has a degree-two neighbor and therefore at most one higher-degree neighbor. Its two degree-three core vertices must be p,q by N(u), and N(p) forces its other endpoint to be w. The other low vertex of the second turtle is c, not v, because v cannot be adjacent to b. Deduce b and c are distinct and their full neighborhoods are {u,c} and {w,b}. Delete b,c, use induced admissibility and minimality, and copy the surviving palettes of a,v onto b,c respectively. Verify the only edges incident to the deleted vertices using the surviving edges au, av, vw and the equal original degree-two demands. No global vertex enumeration or change to the coarse statement is needed.",
-    "task_blocker_ids": [],
-    "reset_blocker_ids": [],
-    "next_active": "MinimumDegreeThree",
-    "next_active_coarse": "MinimumDegreeThree",
-    "next_mode": "local",
+    "reason": "Task 0 has the largest confirmed duplicated calculation among the unmeasured shared candidates. The two parents need the same outside-neighbor count and palette-mass bound, then use them for different conclusions.",
+    "comments": "Extract the common count and sum estimate for a vertex v in K, using the filtered subtype of vertices outside K for N so it matches both callers. In the helper, partition the neighborhood into K.erase v and the image of N, and use BaseCliqueThroughVertex to rule out minimum-degree vertices in N. Keep the Hall deficit in BaseCliqueListDeficit and the repeated-color intersection estimate in SwitchablePalettePositive. In particular, the latter must use the shared sum bound before subtracting the repeated mass; the ordinary list lower bound alone does not retain that credit.",
+    "next_active": "",
+    "next_mode": "cleanup",
     "reset": "none",
     "reset_node": "",
+    "task_blocker_ids": [],
+    "reset_blocker_ids": [],
     "difficulty_updates": {},
-    "allow_new_obligations": false,
-    "must_close_active": true,
-    "authorized_node_ids": [],
-    "next_worker_context_mode": "resume",
+    "allow_new_obligations": true,
+    "must_close_active": false,
+    "authorized_nodes": [],
+    "cleanup_next_task": 0,
+    "cleanup_dismiss_tasks": [],
+    "cleanup_request_reaudit": false,
     "paper_focus_ranges": [
       {
-        "start_line": 803,
-        "end_line": 808,
-        "reason": "Use the second turtle to identify the external degree-two pair and extend by copying two palettes."
+        "start_line": 835,
+        "end_line": 848,
+        "reason": "The common outside-neighbor palette bound and its use in the clique-list deficit."
+      },
+      {
+        "start_line": 865,
+        "end_line": 875,
+        "reason": "Reuse of the same estimate with a correction for repeated color."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper matches the two turtles around one endpoint and reuses the palettes on the first low pair after deleting the second pair. The decisive facts for the extension are the two deleted vertices' full neighborhoods and the equality of their demands to those of the original low pair."
+      "basis_summary": "The paper first bounds the color seen outside a base clique using the outside-neighbor count and minimum outside-neighbor degree. The switchable-color proof explicitly reuses this estimate while subtracting the mass counted twice. The shared helper belongs before those distinct union-measure arguments."
     }
   },
   "response": {
-    "allow_new_obligations": false,
+    "allow_new_obligations": true,
     "assumption_authoring_request": false,
     "audit_request": null,
     "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
-    "cleanup_next_task": null,
+    "cleanup_next_task": 0,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close MinimumDegreeThree on its existing statement. Use each turtle's own essential restriction: with T=P2 union P3 union P4, EssentialCycleBounds gives |T|<=4 and |P0|+|P2|<=2, hence P0 and P2 are singletons. The degree-four endpoints miss X, so X=P3 and |T|=4, with two degree-three vertices p,q. This repeated structural calculation and the saturated low/core neighborhoods can be a Lean-closed helper if useful. In the first turtle label the low pair a,v, the endpoints u,w, and their external degree-two neighbors b,c respectively. The second turtle through b has an endpoint adjacent to b; it must be u because b has a degree-two neighbor and therefore at most one higher-degree neighbor. Its two degree-three core vertices must be p,q by N(u), and N(p) forces its other endpoint to be w. The other low vertex of the second turtle is c, not v, because v cannot be adjacent to b. Deduce b and c are distinct and their full neighborhoods are {u,c} and {w,b}. Delete b,c, use induced admissibility and minimality, and copy the surviving palettes of a,v onto b,c respectively. Verify the only edges incident to the deleted vertices using the surviving edges au, av, vw and the equal original degree-two demands. No global vertex enumeration or change to the coarse statement is needed.",
+    "comments": "Extract the common count and sum estimate for a vertex v in K, using the filtered subtype of vertices outside K for N so it matches both callers. In the helper, partition the neighborhood into K.erase v and the image of N, and use BaseCliqueThroughVertex to rule out minimum-degree vertices in N. Keep the Hall deficit in BaseCliqueListDeficit and the repeated-color intersection estimate in SwitchablePalettePositive. In particular, the latter must use the shared sum bound before subtracting the repeated mass; the ordinary list lower bound alone does not retain that credit.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 99,
+    "cycle": 101,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "MinimumDegreeThree",
-    "next_active_coarse": "MinimumDegreeThree",
-    "next_mode": "Local",
+    "must_close_active": false,
+    "next_active": null,
+    "next_active_coarse": null,
+    "next_mode": "Cleanup",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 808,
-        "reason": "Use the second turtle to identify the external degree-two pair and extend by copying two palettes.",
-        "start_line": 803
+        "end_line": 848,
+        "reason": "The common outside-neighbor palette bound and its use in the clique-list deficit.",
+        "start_line": 835
+      },
+      {
+        "end_line": 875,
+        "reason": "Reuse of the same estimate with a correction for repeated color.",
+        "start_line": 865
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper matches the two turtles around one endpoint and reuses the palettes on the first low pair after deleting the second pair. The decisive facts for the extension are the two deleted vertices' full neighborhoods and the equality of their demands to those of the original low pair.",
+      "basis_summary": "The paper first bounds the color seen outside a base clique using the outside-neighbor count and minimum outside-neighbor degree. The switchable-color proof explicitly reuses this estimate while subtracting the mass counted twice. The shared helper belongs before those distinct union-measure arguments.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "DegreeTwoInTurtle is Lean-closed. Its new closed boundary lemma supplies the separator for the skew case without subsuming the classification. MinimumDegreeThree is the remaining open coarse proof.",
-    "request_id": 251,
+    "reason": "Task 0 has the largest confirmed duplicated calculation among the unmeasured shared candidates. The two parents need the same outside-neighbor count and palette-mass bound, then use them for different conclusions.",
+    "request_id": 256,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -74,5 +85,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_251_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_256_decision.context.json"
 }
