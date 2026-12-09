@@ -1,17 +1,13 @@
 {
   "raw": {
     "outcome": "valid",
-    "summary": "Closed ExtractDangerousCycleBlowup and two new helpers for the strict palette overlap and the overweight clique in the modified graph.",
-    "comments": "The proof uses the original demand on the complement, compares the modified degrees to their old degrees, and takes the second part to be the intersection of the overweight clique with W. The active signature and TeX are unchanged. The helper correspondence and support audit is recorded in .trellis/scratch/Extraction-236-audit.md.",
-    "target_claim_updates": {
-      "ExtractionPaletteOverlap": [],
-      "ExtractionOverweightClique": []
-    },
-    "difficulty_updates": {},
-    "deleted_nodes": [],
-    "deviation_requests": {},
-    "node_deviation_claims": {},
-    "deviation_deletions": []
+    "summary": "Moved the overweight-clique construction into ExtractDangerousCycleBlowup, deleted its standalone node, and updated the tablet indexes.",
+    "comments": "The local proof uses ExtractionPaletteOverlap and TrimFractionalColoring directly. It establishes the degree comparison at every surviving vertex and excludes the palette of u from the overlap before obtaining R by minimality. The blowup assembly, theorem signature, and TeX are unchanged. The extraction passed the incremental check and managed Lean build.",
+    "deleted_nodes": [
+      "ExtractionOverweightClique"
+    ],
+    "target_claim_updates": {},
+    "difficulty_updates": {}
   },
   "response": {
     "acceptance_check_passed": true,
@@ -21,32 +17,23 @@
     "authored_citation_locator": "",
     "authored_claim_class": "",
     "authored_rust_justification": "",
-    "comments": "The proof uses the original demand on the complement, compares the modified degrees to their old degrees, and takes the second part to be the intersection of the overweight clique with W. The active signature and TeX are unchanged. The helper correspondence and support audit is recorded in .trellis/scratch/Extraction-236-audit.md.",
-    "cycle": 95,
-    "deleted_nodes": [],
+    "comments": "The local proof uses ExtractionPaletteOverlap and TrimFractionalColoring directly. It establishes the degree comparison at every surviving vertex and excludes the palette of u from the overlap before obtaining R by minimality. The blowup assembly, theorem signature, and TeX are unchanged. The extraction passed the incremental check and managed Lean build.",
+    "cycle": 96,
+    "deleted_nodes": [
+      "ExtractionOverweightClique"
+    ],
     "dep_updates": {
       "ExtractDangerousCycleBlowup": {
         "Set": [
           "BaseCliqueIncidences",
           "BaseCliqueThroughVertex",
           "DangerousCycleBlowup",
-          "ExtractionOverweightClique"
-        ]
-      },
-      "ExtractionOverweightClique": {
-        "Set": [
           "ExtractionPaletteOverlap",
           "TrimFractionalColoring"
         ]
       },
-      "ExtractionPaletteOverlap": {
-        "Set": [
-          "AvailablePaletteMeasure",
-          "BaseCliqueIncidences",
-          "GlueFractionalColoring",
-          "MeasurableHall",
-          "MinimumBrooksCounterexample"
-        ]
+      "ExtractionOverweightClique": {
+        "Set": []
       }
     },
     "deterministic_rejection_reasons": [],
@@ -60,7 +47,7 @@
         [
           "BaseCliqueStructuralBounds",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
             "active_decl_hash": "3561da09199e50298f2d869f01fff26e21166a82660b17d28ec430a90cad3646",
             "active_statement_hash": "684723b7e2dbd27a4df0a589e58b033a6d8456a2f2cb61e5227fa3c147ab5850",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -88,14 +75,14 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "1e7f3273b5daf748392a23177b19ed80ac3bbd52d1975a1e7e4600b002ce2612",
+                  "sha256": "a5e7596d6a3c81200abc55cd8e34e5533fac27e37304d641609186c6612de6e9",
                   "size_bytes": 34608
                 }
               ],
-              "artifact_bundle_root": "0462df623f38ec09ce5c2aac7bb2c1c830d4cb3910ff670ce2c3d2f76c24cbbc",
+              "artifact_bundle_root": "59fc36705e4ead40778963a8864e5a474e310f9d1ae57996e935b928fdd43ea5",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "9a65dd3854455b985940db5a163954336033d5d62c54e1830f0b435c64b960fb",
-              "certified_node_root": "6d957d2d7f6cdb59260d98825370cea23b9340c58aa1d01413d092da4d8af67b",
+              "build_root": "4f669ae523770786a8c02d39bc3ffc4790287c2c4b8f735419d65aed72c945ae",
+              "certified_node_root": "107a746a81c72c66048a5a6300f7b8f46a9bed3f985abe01e9c29a68c8d31414",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -114,7 +101,7 @@
                 "BaseCliqueSize": "a90cfadd7d1376c89869a3229639949489772f92941ba65778ae6f4c0043682b",
                 "DangerousCycleClassification": "a18e710514d98625b0262ffbd332572e087937ca6675b03819a6b1565b862d96",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractDangerousCycleBlowup": "410f3a4d5043779052502138a0ccf9f63b3d5ebe24c7d9de620ee5ce3ca8e200",
+                "ExtractDangerousCycleBlowup": "fa3b4a93e1ec704e72c49e49c1b2db590241a71c1901774795cae83be82d4d80",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
               "exact_use_witnesses": [
@@ -159,8 +146,8 @@
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "1c4aa87952306f00fd196880d53845229022637b242ea42b899503f7aedd77e9",
-              "logic_root": "b6737c786f3e9c573412bccfa1f54ef8ebf2ec4a6eb606588de4e4e33af4ab9c",
+              "local_module_root": "9e3ddcdffe60da414e1f4610928b98ffcadb3f9abea2a68bd075ba1f68716951",
+              "logic_root": "ca9158d97fa2a9cc63ec52f20fdff0af674375800a0ddb581ff3f1bf46d8564d",
               "module_name": "Tablet.BaseCliqueStructuralBounds",
               "module_owner": false,
               "node": "BaseCliqueStructuralBounds",
@@ -218,7 +205,7 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "1e7f3273b5daf748392a23177b19ed80ac3bbd52d1975a1e7e4600b002ce2612",
+                  "sha256": "a5e7596d6a3c81200abc55cd8e34e5533fac27e37304d641609186c6612de6e9",
                   "size_bytes": 34608
                 }
               ],
@@ -311,7 +298,7 @@
         [
           "DegreeTwoInTurtle",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
             "active_decl_hash": "1f98f5ad6742605611fb9f03c108d9be968f7e827e345fa53600ad4d88d573be",
             "active_statement_hash": "12f2990419d5cbff3de8677cce5ca447a7c84db75eb33faec98b53072a79b4d7",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -344,8 +331,8 @@
               ],
               "artifact_bundle_root": "b8183bf31a002569ccdd0169ab052f6f11db6797193378a4f092677d4d4cca8c",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "a45b777f13f4fc204c7563261c3bbc6b6222306f1b4cc41f811e897a6f6f72bb",
-              "certified_node_root": "89b9f1154a475643710932a137124cc6d0d17bc973f3787d0393c020f7dcd16a",
+              "build_root": "1afc5d33db6294c831d7f23d12f9911dc3865a5119abfab24f596e302fc6570d",
+              "certified_node_root": "634a5a73d31b6dbffcf45b7732c406176caca81fcc2d07bdeec92cc762f90624",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -357,7 +344,7 @@
                 "BaseCliqueOutsidePositive": "c08e3f5a73d38b897580b1a73d6aff01e0a10a45ba9caca01b8c108ccc3e87fd",
                 "DangerousCycleClassification": "a18e710514d98625b0262ffbd332572e087937ca6675b03819a6b1565b862d96",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractDangerousCycleBlowup": "410f3a4d5043779052502138a0ccf9f63b3d5ebe24c7d9de620ee5ce3ca8e200",
+                "ExtractDangerousCycleBlowup": "fa3b4a93e1ec704e72c49e49c1b2db590241a71c1901774795cae83be82d4d80",
                 "GlueColoringsOnClique": "1eae92e7f3d6b6ced2880813252ae304c8ff7cffd7ff4ba7bd1feeadca034cce",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
                 "Turtle": "8f39b8fbd0e645b89175f0909a9826c0cc7397ee48ab602768382048d4e573f9"
@@ -395,7 +382,7 @@
                 }
               ],
               "local_module_root": "5c091b4f3d9e63f514ef0c388d6ccec9eb768d5f2ce708c9716f4c494dc4dc4b",
-              "logic_root": "d9b872434f7b825ace86d7f078d090cc472cafb264a075035818620c83028dd4",
+              "logic_root": "8e16431f14977a829f2356efea24058adfd0614ede6a91f1beece0c441f2beec",
               "module_name": "Tablet.DegreeTwoInTurtle",
               "module_owner": false,
               "node": "DegreeTwoInTurtle",
@@ -517,8 +504,8 @@
         [
           "ExtractDangerousCycleBlowup",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
-            "active_decl_hash": "19679a87aed3b5d97678216ddf653437e8b5bfc757cdb5070ebb25995decad61",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
+            "active_decl_hash": "2dbed0e6f630b7838c0e102ce06ac9a03a6488ffa163a561cfa998dc2f02f669",
             "active_statement_hash": "e86cd85e9bec0291b50391015f7d340e1ffc71543980f2d7324a83b32d26dcbd",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
             "axcheck_status": "Agreed",
@@ -531,14 +518,17 @@
               "propext"
             ],
             "kernel_semantic_hashes": {
+              "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
               "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
               "BaseCliqueIncidences": "{\"own_tex\":\"96f1b7bbef3ddedddeb47b9a780d2525703142459d495cb85399c28f2bf534f1\",\"lean_semantic_closure\":\"efb49bf60743301bf15add7ccc3cb98739e4d9c794f1c81a7003f2209da5e0f8\",\"lean_relevant_definition_descendants\":{\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\"},\"lean_relevant_dependencies\":[\"BaseClique\",\"BaseCliqueNeighbors\"],\"preamble_tex\":\"\"}",
               "BaseCliqueNeighbors": "{\"own_tex\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"lean_semantic_closure\":\"a2fb138491e25fd58484f2cbd91e522620a77acf0be262bd46a3a94a8d657333\",\"preamble_tex\":\"\"}",
               "BaseCliqueThroughVertex": "{\"own_tex\":\"8776f60a61747121e1e16d4aeb4a732c70a7d1ca2959bb9e9a3f8b2faf849eb3\",\"lean_semantic_closure\":\"c28fc29fe388a72273c592ec81877b9c98b9737315dbff85fb61cdf7458ec3e4\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
               "DangerousCycleBlowup": "{\"own_tex\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"lean_semantic_closure\":\"ee031ce01462ae2e274550473b97d63ba9cfb410436c95243a947311737fa396\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
               "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "ExtractionOverweightClique": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"lean_semantic_closure\":\"01b4b879b4a38121775500bafcb1c61e75c85873c8b627f831d1666d685d0b22\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
+              "ExtractionPaletteOverlap": "{\"own_tex\":\"ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446\",\"lean_semantic_closure\":\"f51f5b086e3a54fd7c8d4e6e5573c658caee6575be9fc9af3d51a27b5d01d362\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
+              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
+              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
+              "TrimFractionalColoring": "{\"own_tex\":\"9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c\",\"lean_semantic_closure\":\"3c29c52b19c491d68e27f7dda813350f741ac6d3d603723f1294e58d0576535a\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
             },
             "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
             "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
@@ -548,14 +538,14 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "a8fe8b2acd5e0b14fc1cddb87f4536899fbca777592cd28e0f3e9cc3d88ee2fb",
-                  "size_bytes": 594352
+                  "sha256": "7c0f6729979f98267da40e242070eb2ff63265dba8de2f96739dc16164cd42fb",
+                  "size_bytes": 995784
                 }
               ],
-              "artifact_bundle_root": "505856dcf007caf20c168a1c2852aa9fe7be586be2423a3489c86cb0784460e8",
+              "artifact_bundle_root": "9c07524ebcf2f1c0731e5ca1d9ff7c96781e1a9f4933bec6d0cafc0f4a85625b",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "8cc6ba8343f5634e75c66dc5e7bba8315da19e8208ea62e19d697ccf12576933",
-              "certified_node_root": "410f3a4d5043779052502138a0ccf9f63b3d5ebe24c7d9de620ee5ce3ca8e200",
+              "build_root": "8b5211b29bab377dd1e2fd4e1b0fa812e66aaaba06307f7ada5d27e588be0558",
+              "certified_node_root": "fa3b4a93e1ec704e72c49e49c1b2db590241a71c1901774795cae83be82d4d80",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -563,7 +553,23 @@
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_4"
+                  "name": "ExtractDangerousCycleBlowup._proof_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_10"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_11"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_2"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_3"
                 },
                 {
                   "kind": "theorem",
@@ -571,19 +577,7 @@
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_8"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_3"
+                  "name": "ExtractDangerousCycleBlowup._simp_1_4"
                 },
                 {
                   "kind": "theorem",
@@ -594,22 +588,43 @@
                   "name": "ExtractDangerousCycleBlowup._simp_1_6"
                 },
                 {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_8"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_9"
+                },
+                {
                   "kind": "definition",
                   "name": "ExtractDangerousCycleBlowup.match_1"
                 }
               ],
-              "declaration_manifest_root": "65bc1fde790c3c31c8e1c63ae8cb25fa5e5c7776a96a38221a4e4a47e3468c0e",
+              "declaration_manifest_root": "ad0e5725810cc30d1b709e5284f7c082f62703416e1909d81c831318e5969723",
               "dependency_certificate_roots": {
+                "AdmissibleBrooksDemand": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
                 "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
                 "BaseCliqueIncidences": "56a3c9570157c0c822513d7e3c0fea67e85008fb052371ed50966bd5a44a371d",
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
                 "BaseCliqueThroughVertex": "8052c696c320d64938b0af40d868717830499b5f40a01f827a3c48fa87dc9c52",
                 "DangerousCycleBlowup": "4a64787e730df81424b11ee96691b6662ecbf90e0a601493dca4b81e81ea5a64",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractionOverweightClique": "553a2456b081965849ae9842cc8d12761be7990dc8f2ba1b569abf1d220226f4",
-                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
+                "ExtractionPaletteOverlap": "ce5d571e22ab292c88a7bd0dcdd50f7c1692e5e02f019de026d3b9e52a210240",
+                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
+                "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
               },
               "exact_use_witnesses": [
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "definition",
+                  "membership_witness": "293cc57237f45ce97d7922987a080e9ee1f65506c04d5df9d60800d2ca64d1fa",
+                  "owner": "AdmissibleBrooksDemand",
+                  "owner_root": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
+                  "reached_declaration": "AdmissibleBrooksDemand",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
                 {
                   "consumer": "ExtractDangerousCycleBlowup",
                   "declaration_kind": "inductive",
@@ -703,11 +718,71 @@
                 {
                   "consumer": "ExtractDangerousCycleBlowup",
                   "declaration_kind": "theorem",
-                  "membership_witness": "e88422662a873d6633fad5d4367ce3c03053e2d0e8e92bcd0a4d5c5395a29da9",
-                  "owner": "ExtractionOverweightClique",
-                  "owner_root": "553a2456b081965849ae9842cc8d12761be7990dc8f2ba1b569abf1d220226f4",
-                  "reached_declaration": "ExtractionOverweightClique",
+                  "membership_witness": "84a818567c4b85e6465e4ba1252f27f9442694fbd974372d62a7a7cda3c9b2c8",
+                  "owner": "ExtractionPaletteOverlap",
+                  "owner_root": "ce5d571e22ab292c88a7bd0dcdd50f7c1692e5e02f019de026d3b9e52a210240",
+                  "reached_declaration": "ExtractionPaletteOverlap",
                   "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "inductive",
+                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "46cae0b4914d90100e40069beb3761768021d8612a240a3e886f1bb10a2e710c",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.adj_disjoint",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "definition",
+                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "semantics": "semantic_definition_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.in_unit",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "9961f0101482777bd17a9d59306133574a5af9ba29dbe671c52eee9266f932a9",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.measurable",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "constructor",
+                  "membership_witness": "18b5c3130c07a5d5f1f686ecdb38d66367cd2834195aa837bc9a0ee2da6b224a",
+                  "owner": "FractionalColoring",
+                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
+                  "reached_declaration": "FractionalColoring.mk",
+                  "semantics": "semantic_definition_use",
                   "visibility": "exported"
                 },
                 {
@@ -729,14 +804,40 @@
                   "reached_declaration": "MinimumBrooksCounterexample.admissible",
                   "semantics": "certified_module_use",
                   "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "1cbea6b27378779154db98cfedb66f8c2ddf8e89d24e42ee5dcabd4bb7bbe04b",
+                  "owner": "MinimumBrooksCounterexample",
+                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
+                  "reached_declaration": "MinimumBrooksCounterexample.smaller",
+                  "semantics": "certified_module_use",
+                  "visibility": "exported"
+                },
+                {
+                  "consumer": "ExtractDangerousCycleBlowup",
+                  "declaration_kind": "theorem",
+                  "membership_witness": "1fe93f9cf9328ef0ec4376fdea666223390814fb368ee6941f12578c62e3dfbc",
+                  "owner": "TrimFractionalColoring",
+                  "owner_root": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196",
+                  "reached_declaration": "TrimFractionalColoring",
+                  "semantics": "principal_assumption",
+                  "visibility": "exported"
                 }
               ],
-              "local_module_root": "f4f8bc0ea351e1e43c3219574ce664bf5aebbb955b143069ffd536565ea7e9e4",
-              "logic_root": "771ee6c0c73a13a02c68f3b4d65344202ab0955e58d7c3cd33e49f2eefe0df62",
+              "local_module_root": "e769e6f5c05745299894b4d44d27e743303aab4aae3b39d35b482eeafcca7f2a",
+              "logic_root": "f96faa81fb43f5c445cdb053eafbd66a53a3aac0303bbfec39ea6ef9701eac71",
               "module_name": "Tablet.ExtractDangerousCycleBlowup",
               "module_owner": false,
               "node": "ExtractDangerousCycleBlowup",
               "observed_declaration_uses": [
+                {
+                  "declaration_kind": "definition",
+                  "owner": "AdmissibleBrooksDemand",
+                  "reached_declaration": "AdmissibleBrooksDemand",
+                  "visibility": "exported"
+                },
                 {
                   "declaration_kind": "theorem",
                   "owner": "BaseClique",
@@ -793,8 +894,44 @@
                 },
                 {
                   "declaration_kind": "theorem",
-                  "owner": "ExtractionOverweightClique",
-                  "reached_declaration": "ExtractionOverweightClique",
+                  "owner": "ExtractionPaletteOverlap",
+                  "reached_declaration": "ExtractionPaletteOverlap",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.adj_disjoint",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "definition",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.colors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.in_unit",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.measurable",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "constructor",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring.mk",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "FractionalColoring",
+                  "reached_declaration": "FractionalColoring",
                   "visibility": "exported"
                 },
                 {
@@ -804,19 +941,31 @@
                   "visibility": "exported"
                 },
                 {
+                  "declaration_kind": "theorem",
+                  "owner": "MinimumBrooksCounterexample",
+                  "reached_declaration": "MinimumBrooksCounterexample.smaller",
+                  "visibility": "exported"
+                },
+                {
                   "declaration_kind": "inductive",
                   "owner": "MinimumBrooksCounterexample",
                   "reached_declaration": "MinimumBrooksCounterexample",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "TrimFractionalColoring",
+                  "reached_declaration": "TrimFractionalColoring",
                   "visibility": "exported"
                 }
               ],
               "principal_declaration": "ExtractDangerousCycleBlowup",
               "semantic_root": "fbe797fa7132c2a62a040d96f7f7c1144572f65b6a4089fe473feaf480415e14",
-              "source_sha256": "19679a87aed3b5d97678216ddf653437e8b5bfc757cdb5070ebb25995decad61",
+              "source_sha256": "2dbed0e6f630b7838c0e102ce06ac9a03a6488ffa163a561cfa998dc2f02f669",
               "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
               "version": "node-certificate-v2",
               "visibility_manifest_roots": {
-                "exported": "a48ec9162bc84cec27a5bf7937a0eed36efcecd2276b9618f6f62bf663275d81"
+                "exported": "6892b57ea75d155d7e8a0b06045169b14b8e7010b57c8f99c2ccf5c1f2fe7e68"
               },
               "visibility_manifests": [
                 {
@@ -827,7 +976,23 @@
                     },
                     {
                       "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._proof_1_4"
+                      "name": "ExtractDangerousCycleBlowup._proof_1_1"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_10"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_11"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_2"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_3"
                     },
                     {
                       "kind": "theorem",
@@ -835,19 +1000,7 @@
                     },
                     {
                       "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._proof_1_8"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_3"
+                      "name": "ExtractDangerousCycleBlowup._simp_1_4"
                     },
                     {
                       "kind": "theorem",
@@ -856,6 +1009,14 @@
                     {
                       "kind": "theorem",
                       "name": "ExtractDangerousCycleBlowup._simp_1_6"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_8"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_9"
                     },
                     {
                       "kind": "definition",
@@ -870,8 +1031,8 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "a8fe8b2acd5e0b14fc1cddb87f4536899fbca777592cd28e0f3e9cc3d88ee2fb",
-                  "size_bytes": 594352
+                  "sha256": "7c0f6729979f98267da40e242070eb2ff63265dba8de2f96739dc16164cd42fb",
+                  "size_bytes": 995784
                 }
               ],
               "declaration_manifest": [
@@ -881,7 +1042,23 @@
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_4"
+                  "name": "ExtractDangerousCycleBlowup._proof_1_1"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_10"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_11"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_2"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_3"
                 },
                 {
                   "kind": "theorem",
@@ -889,19 +1066,7 @@
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_8"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_3"
+                  "name": "ExtractDangerousCycleBlowup._simp_1_4"
                 },
                 {
                   "kind": "theorem",
@@ -910,6 +1075,14 @@
                 {
                   "kind": "theorem",
                   "name": "ExtractDangerousCycleBlowup._simp_1_6"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_8"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_9"
                 },
                 {
                   "kind": "definition",
@@ -921,610 +1094,6 @@
                 "Tablet.BaseCliqueIncidences",
                 "Tablet.BaseCliqueThroughVertex",
                 "Tablet.DangerousCycleBlowup",
-                "Tablet.ExtractionOverweightClique"
-              ],
-              "exact_declaration_uses": [
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.clique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueThroughVertex",
-                  "reached_declaration": "BaseCliqueThroughVertex",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "constructor",
-                  "owner": "DangerousCycleBlowup",
-                  "reached_declaration": "DangerousCycleBlowup.mk",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "DangerousCycleBlowup",
-                  "reached_declaration": "DangerousCycleBlowup",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "ExtractionOverweightClique",
-                  "reached_declaration": "ExtractionOverweightClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample.admissible",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                }
-              ],
-              "premise_owners": [],
-              "principal_declaration": "ExtractDangerousCycleBlowup",
-              "replay_declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_4"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_7"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._proof_1_8"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractDangerousCycleBlowup._simp_1_6"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractDangerousCycleBlowup.match_1"
-                }
-              ],
-              "source_sha256": "19679a87aed3b5d97678216ddf653437e8b5bfc757cdb5070ebb25995decad61",
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._proof_1_4"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._proof_1_7"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._proof_1_8"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_3"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_5"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractDangerousCycleBlowup._simp_1_6"
-                    },
-                    {
-                      "kind": "definition",
-                      "name": "ExtractDangerousCycleBlowup.match_1"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
-            "seed_support_definition_deps": {},
-            "seed_support_evidence_root": null,
-            "seed_support_file_hashes": {},
-            "strict_definition_deps": {
-              "BaseClique": "d841fc2f2178d2b7",
-              "BaseCliqueNeighbors": "414ad08ca67206e1",
-              "DangerousCycleBlowup": "55c2d9afc4e1ce30",
-              "Demand": "851cbaa9a414efe0",
-              "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
-            },
-            "strict_theorem_deps": {
-              "BaseClique": "e6195c58709d29fe",
-              "BaseCliqueIncidences": "9e44f3a88e58ea01",
-              "BaseCliqueThroughVertex": "5ed35ffee47a2937",
-              "ExtractionOverweightClique": "23181dce2bad946a",
-              "MinimumBrooksCounterexample": "f7da596a9a9d1725"
-            },
-            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
-          }
-        ],
-        [
-          "ExtractionOverweightClique",
-          {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
-            "active_decl_hash": "1ced2ef6bf0053b1b02db35bd5a52d6a30147c1a73ffbe24f87d4ba038764120",
-            "active_statement_hash": "c3e44204d1609e2edf10dc0ee508e877d00af6f025a52ffac441f69452dd64ee",
-            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
-            "axcheck_status": "Agreed",
-            "boundary_theorems": {},
-            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
-            "closure_version": "patch_c_v1",
-            "kernel_axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ],
-            "kernel_semantic_hashes": {
-              "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
-              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
-              "BaseCliqueIncidences": "{\"own_tex\":\"96f1b7bbef3ddedddeb47b9a780d2525703142459d495cb85399c28f2bf534f1\",\"lean_semantic_closure\":\"efb49bf60743301bf15add7ccc3cb98739e4d9c794f1c81a7003f2209da5e0f8\",\"lean_relevant_definition_descendants\":{\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\"},\"lean_relevant_dependencies\":[\"BaseClique\",\"BaseCliqueNeighbors\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueNeighbors": "{\"own_tex\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"lean_semantic_closure\":\"a2fb138491e25fd58484f2cbd91e522620a77acf0be262bd46a3a94a8d657333\",\"preamble_tex\":\"\"}",
-              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "ExtractionPaletteOverlap": "{\"own_tex\":\"ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446\",\"lean_semantic_closure\":\"f51f5b086e3a54fd7c8d4e6e5573c658caee6575be9fc9af3d51a27b5d01d362\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
-              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "TrimFractionalColoring": "{\"own_tex\":\"9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c\",\"lean_semantic_closure\":\"3c29c52b19c491d68e27f7dda813350f741ac6d3d603723f1294e58d0576535a\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
-            },
-            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
-            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
-            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "ExtractionOverweightClique",
-            "node_certificate": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "c81427de6fd8b19f181230e275ca513b4e054a3db23d65dffa998f53d1b2c028",
-                  "size_bytes": 519392
-                }
-              ],
-              "artifact_bundle_root": "d53286536e1a8d613f16b0a60d85f12b3b4f450611bfb1161402543d9df581f4",
-              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "5942f7a32f33ecb3ac4db426624c39ccdaf286853e76ed95dd64a6cd21924ece",
-              "certified_node_root": "553a2456b081965849ae9842cc8d12761be7990dc8f2ba1b569abf1d220226f4",
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_2"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractionOverweightClique.match_1"
-                }
-              ],
-              "declaration_manifest_root": "27a9851719e3419604c79fe9f4971f20ecf5d157f7f31bfd8cff8d8e9ffe9f8f",
-              "dependency_certificate_roots": {
-                "AdmissibleBrooksDemand": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
-                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueIncidences": "56a3c9570157c0c822513d7e3c0fea67e85008fb052371ed50966bd5a44a371d",
-                "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "ExtractionPaletteOverlap": "ce5d571e22ab292c88a7bd0dcdd50f7c1692e5e02f019de026d3b9e52a210240",
-                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "TrimFractionalColoring": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196"
-              },
-              "exact_use_witnesses": [
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "definition",
-                  "membership_witness": "293cc57237f45ce97d7922987a080e9ee1f65506c04d5df9d60800d2ca64d1fa",
-                  "owner": "AdmissibleBrooksDemand",
-                  "owner_root": "f764a8e2b19ccca7d95b091fb5953c6fe6662fe92b0e686ad36519d978ee9293",
-                  "reached_declaration": "AdmissibleBrooksDemand",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "84fab68af8b93c1ed7f2e02f4555be319b3ab1db2a222aa55ed113d7d0599a20",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "6091d6a76946c385dc6d371f214f59ce78d83ff83f61f47c0d7015856d90e85f",
-                  "owner": "BaseCliqueIncidences",
-                  "owner_root": "56a3c9570157c0c822513d7e3c0fea67e85008fb052371ed50966bd5a44a371d",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "definition",
-                  "membership_witness": "a95324ac16aa4d12979d8b1458d3930504e81ecf9782c9fa5ae8e91d5adffa72",
-                  "owner": "BaseCliqueNeighbors",
-                  "owner_root": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "definition",
-                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
-                  "owner": "Demand",
-                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                  "reached_declaration": "Demand",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "84a818567c4b85e6465e4ba1252f27f9442694fbd974372d62a7a7cda3c9b2c8",
-                  "owner": "ExtractionPaletteOverlap",
-                  "owner_root": "ce5d571e22ab292c88a7bd0dcdd50f7c1692e5e02f019de026d3b9e52a210240",
-                  "reached_declaration": "ExtractionPaletteOverlap",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "46cae0b4914d90100e40069beb3761768021d8612a240a3e886f1bb10a2e710c",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.adj_disjoint",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "definition",
-                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "9961f0101482777bd17a9d59306133574a5af9ba29dbe671c52eee9266f932a9",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.measurable",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "constructor",
-                  "membership_witness": "18b5c3130c07a5d5f1f686ecdb38d66367cd2834195aa837bc9a0ee2da6b224a",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.mk",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "0b59672d1e84455a9dcb859dcca718c1a4190f7a0c853bec3916ffd5bf6014c0",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample.admissible",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "1cbea6b27378779154db98cfedb66f8c2ddf8e89d24e42ee5dcabd4bb7bbe04b",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample.smaller",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionOverweightClique",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "1fe93f9cf9328ef0ec4376fdea666223390814fb368ee6941f12578c62e3dfbc",
-                  "owner": "TrimFractionalColoring",
-                  "owner_root": "bc202d4cceaabf4a7e41df54dfccb8d0fe5e8e13dd57eb1fcddf59b2a33d6196",
-                  "reached_declaration": "TrimFractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                }
-              ],
-              "local_module_root": "f055d0661b68ee13a6c6581efd3cbcc18312609272945f0cf492230470e2e3cc",
-              "logic_root": "a02e0700ec7c06b00208ec6f7fd00ad97844db2e409294c24332a41518dbd3f4",
-              "module_name": "Tablet.ExtractionOverweightClique",
-              "module_owner": false,
-              "node": "ExtractionOverweightClique",
-              "observed_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AdmissibleBrooksDemand",
-                  "reached_declaration": "AdmissibleBrooksDemand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "ExtractionPaletteOverlap",
-                  "reached_declaration": "ExtractionPaletteOverlap",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.adj_disjoint",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.measurable",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "constructor",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.mk",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample.admissible",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample.smaller",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "TrimFractionalColoring",
-                  "reached_declaration": "TrimFractionalColoring",
-                  "visibility": "exported"
-                }
-              ],
-              "principal_declaration": "ExtractionOverweightClique",
-              "semantic_root": "443547b500340524d5677e658c89c29948c87a7937c1806c6ebb417cc92fabb1",
-              "source_sha256": "1ced2ef6bf0053b1b02db35bd5a52d6a30147c1a73ffbe24f87d4ba038764120",
-              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
-              "version": "node-certificate-v2",
-              "visibility_manifest_roots": {
-                "exported": "b6a45e7aa413f6ea0f4bc59faa312e1f805910ba8778fb9731aae9b867c75773"
-              },
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionOverweightClique"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionOverweightClique._proof_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionOverweightClique._proof_1_2"
-                    },
-                    {
-                      "kind": "definition",
-                      "name": "ExtractionOverweightClique.match_1"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "node_certificate_evidence": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "c81427de6fd8b19f181230e275ca513b4e054a3db23d65dffa998f53d1b2c028",
-                  "size_bytes": 519392
-                }
-              ],
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_2"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractionOverweightClique.match_1"
-                }
-              ],
-              "direct_imports": [
-                "Init",
                 "Tablet.ExtractionPaletteOverlap",
                 "Tablet.TrimFractionalColoring"
               ],
@@ -1538,6 +1107,12 @@
                 {
                   "declaration_kind": "theorem",
                   "owner": "BaseClique",
+                  "reached_declaration": "BaseClique.clique",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "BaseClique",
                   "reached_declaration": "BaseClique.degree_eq",
                   "visibility": "exported"
                 },
@@ -1557,6 +1132,24 @@
                   "declaration_kind": "definition",
                   "owner": "BaseCliqueNeighbors",
                   "reached_declaration": "BaseCliqueNeighbors",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "theorem",
+                  "owner": "BaseCliqueThroughVertex",
+                  "reached_declaration": "BaseCliqueThroughVertex",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "constructor",
+                  "owner": "DangerousCycleBlowup",
+                  "reached_declaration": "DangerousCycleBlowup.mk",
+                  "visibility": "exported"
+                },
+                {
+                  "declaration_kind": "inductive",
+                  "owner": "DangerousCycleBlowup",
+                  "reached_declaration": "DangerousCycleBlowup",
                   "visibility": "exported"
                 },
                 {
@@ -1633,44 +1226,116 @@
                 }
               ],
               "premise_owners": [],
-              "principal_declaration": "ExtractionOverweightClique",
+              "principal_declaration": "ExtractDangerousCycleBlowup",
               "replay_declaration_manifest": [
                 {
                   "kind": "theorem",
-                  "name": "ExtractionOverweightClique"
+                  "name": "ExtractDangerousCycleBlowup"
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_1"
+                  "name": "ExtractDangerousCycleBlowup._proof_1_1"
                 },
                 {
                   "kind": "theorem",
-                  "name": "ExtractionOverweightClique._proof_1_2"
+                  "name": "ExtractDangerousCycleBlowup._proof_1_10"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_11"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_2"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_3"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._proof_1_7"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_4"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_5"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_6"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_8"
+                },
+                {
+                  "kind": "theorem",
+                  "name": "ExtractDangerousCycleBlowup._simp_1_9"
                 },
                 {
                   "kind": "definition",
-                  "name": "ExtractionOverweightClique.match_1"
+                  "name": "ExtractDangerousCycleBlowup.match_1"
                 }
               ],
-              "source_sha256": "1ced2ef6bf0053b1b02db35bd5a52d6a30147c1a73ffbe24f87d4ba038764120",
+              "source_sha256": "2dbed0e6f630b7838c0e102ce06ac9a03a6488ffa163a561cfa998dc2f02f669",
               "visibility_manifests": [
                 {
                   "declarations": [
                     {
                       "kind": "theorem",
-                      "name": "ExtractionOverweightClique"
+                      "name": "ExtractDangerousCycleBlowup"
                     },
                     {
                       "kind": "theorem",
-                      "name": "ExtractionOverweightClique._proof_1_1"
+                      "name": "ExtractDangerousCycleBlowup._proof_1_1"
                     },
                     {
                       "kind": "theorem",
-                      "name": "ExtractionOverweightClique._proof_1_2"
+                      "name": "ExtractDangerousCycleBlowup._proof_1_10"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_11"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_2"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_3"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._proof_1_7"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_4"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_5"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_6"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_8"
+                    },
+                    {
+                      "kind": "theorem",
+                      "name": "ExtractDangerousCycleBlowup._simp_1_9"
                     },
                     {
                       "kind": "definition",
-                      "name": "ExtractionOverweightClique.match_1"
+                      "name": "ExtractDangerousCycleBlowup.match_1"
                     }
                   ],
                   "level": "exported"
@@ -1685,6 +1350,7 @@
               "AdmissibleBrooksDemand": "de175c198d467bb4",
               "BaseClique": "d841fc2f2178d2b7",
               "BaseCliqueNeighbors": "414ad08ca67206e1",
+              "DangerousCycleBlowup": "55c2d9afc4e1ce30",
               "Demand": "851cbaa9a414efe0",
               "FractionalColoring": "72061550c7a47918",
               "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
@@ -1692,8 +1358,9 @@
             "strict_theorem_deps": {
               "BaseClique": "e6195c58709d29fe",
               "BaseCliqueIncidences": "9e44f3a88e58ea01",
+              "BaseCliqueThroughVertex": "5ed35ffee47a2937",
               "ExtractionPaletteOverlap": "5e3f381ccaab9962",
-              "FractionalColoring": "e48aef0d8a3a73c9",
+              "FractionalColoring": "db5e115bc41f237a",
               "MinimumBrooksCounterexample": "04defc0a606091cb",
               "TrimFractionalColoring": "086bfe67e7f6cee9"
             },
@@ -1701,782 +1368,9 @@
           }
         ],
         [
-          "ExtractionPaletteOverlap",
-          {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
-            "active_decl_hash": "96d9e75e2e5022d2f5f3f8387a0ebd8c315178016a6305f7c89a34886c313816",
-            "active_statement_hash": "cab8c3c854891981ffda542b7c3d9d6e64b6fcc8ff8f73ce5a4758b8106b2d01",
-            "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
-            "axcheck_status": "Agreed",
-            "boundary_theorems": {},
-            "checker_script_hash": "c8e4a03273e23b9a8f2e141020652a4e0b7b0a8ab0883366ea9d031ca3f37aa1",
-            "closure_version": "patch_c_v1",
-            "kernel_axioms": [
-              "Classical.choice",
-              "Quot.sound",
-              "propext"
-            ],
-            "kernel_semantic_hashes": {
-              "AvailablePalette": "{\"own_tex\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"lean_semantic_closure\":\"07afdc71583f7431b18014c8379dcf645373353a0e4881ace63fff32c3b3eace\",\"lean_relevant_definition_descendants\":{\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "AvailablePaletteMeasure": "{\"own_tex\":\"a42781d98acdc6ac62574edbab66633871b9e4fe13c84d913069d27353f888c5\",\"lean_semantic_closure\":\"2121c8213af387c8c3bbabd7b783b033a6e7026adfd1f09c171bc8fc07d54d59\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "BaseClique": "{\"own_tex\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"lean_semantic_closure\":\"34ebfba130bf82cad9c9cb583b7f74f96dcb0354da54eecc35e0a152c288bdc1\",\"preamble_tex\":\"\"}",
-              "BaseCliqueIncidences": "{\"own_tex\":\"96f1b7bbef3ddedddeb47b9a780d2525703142459d495cb85399c28f2bf534f1\",\"lean_semantic_closure\":\"efb49bf60743301bf15add7ccc3cb98739e4d9c794f1c81a7003f2209da5e0f8\",\"lean_relevant_definition_descendants\":{\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\"},\"lean_relevant_dependencies\":[\"BaseClique\",\"BaseCliqueNeighbors\"],\"preamble_tex\":\"\"}",
-              "BaseCliqueNeighbors": "{\"own_tex\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"lean_semantic_closure\":\"a2fb138491e25fd58484f2cbd91e522620a77acf0be262bd46a3a94a8d657333\",\"preamble_tex\":\"\"}",
-              "Demand": "{\"own_tex\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"lean_semantic_closure\":\"39f9f4026deff487bc72d90ddd4f85a23e47ac1f2395843071afa152efe29e54\",\"preamble_tex\":\"\"}",
-              "FractionalColoring": "{\"own_tex\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"lean_semantic_closure\":\"fba5520c36fadd33e95a4719d95f5c05a760c2668574aaf1b0792b9bbaa83921\",\"preamble_tex\":\"\"}",
-              "GlueFractionalColoring": "{\"own_tex\":\"c147bc86559c9297e9f92848af3a9070e8c8f290d0734abb29c5c88153bcc84e\",\"lean_semantic_closure\":\"c02bd67e1dea36ef9c220c6d12c927ee972df99a0244f8b930f31e7b02902ec0\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"FractionalColoring\"],\"preamble_tex\":\"\"}",
-              "MeasurableHall": "{\"own_tex\":\"f44ebfd02aae4c4a1d138e57176c980b8ba35eda882ed2264d986039409e063e\",\"lean_semantic_closure\":\"53f38d45ca89ef05114e4cc2bee22645ff222c35a1fd5fb0b70f3c272bb57414\",\"preamble_tex\":\"\"}",
-              "MinimumBrooksCounterexample": "{\"own_tex\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\",\"lean_semantic_closure\":\"78ad7cf6245fe14225b2c5f87708ba9aff9597b6dc2cb4a5af9b9e06a5e6962c\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"Demand\",\"FractionalColoring\"],\"preamble_tex\":\"\"}"
-            },
-            "lake_executable_hash": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
-            "lake_manifest_hash": "4fdd7a6e1c7682fa953f455afd57a10bd36dc86744f743504f5d6add3370bee1",
-            "lean_executable_hash": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
-            "node": "ExtractionPaletteOverlap",
-            "node_certificate": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "2f029e4b6ec43e4d2bdc9408684b867f4c2054fd60dffe4df972b9331228b299",
-                  "size_bytes": 721144
-                }
-              ],
-              "artifact_bundle_root": "798c9539999eff69ec7efa8ec0a719a026baac362705f8b02773282e1a87a539",
-              "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "459d309bc45cf04f9e70f0b282241fb8c286c6e7f3f451564ef83e15040fb3c3",
-              "certified_node_root": "ce5d571e22ab292c88a7bd0dcdd50f7c1692e5e02f019de026d3b9e52a210240",
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_12"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_9"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_10"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_11"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_4"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_7"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_8"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractionPaletteOverlap.match_1"
-                }
-              ],
-              "declaration_manifest_root": "44326d818a632fe3384c401c8790cee8bdd7c8da05b831f3f34615a08eeec3df",
-              "dependency_certificate_roots": {
-                "AvailablePalette": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                "AvailablePaletteMeasure": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-                "BaseClique": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                "BaseCliqueIncidences": "56a3c9570157c0c822513d7e3c0fea67e85008fb052371ed50966bd5a44a371d",
-                "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "GlueFractionalColoring": "a9d3ad9c5c54ed202b1c4da385829928e0e43ffde06d8565862860d1d2a2b8fc",
-                "MeasurableHall": "887996eda1b91c09c58b48d2485fcdd767b116531d3a3a5116a05284f381c55d",
-                "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
-              },
-              "exact_use_witnesses": [
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "definition",
-                  "membership_witness": "aa58438f8d8a4138ed33eff28e21f21fba39731e73b2d51e3270b5cc5ee531f8",
-                  "owner": "AvailablePalette",
-                  "owner_root": "610119bfcc264c04e7f4782bf2f6aee872d7fc8ea8e1636d21741e333cfbea01",
-                  "reached_declaration": "AvailablePalette",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "b620b14340ef644682b2f5647feb8b2ee1990a7e5d39ff2fc70e0be9a039cb3d",
-                  "owner": "AvailablePaletteMeasure",
-                  "owner_root": "92a38d53dd33a94f4605ada512c473a8db1159a504db50bd2d2a9b83dadb9633",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "f184a9c9a619a822e2e825c71c33f0562cad187c65581d722915d23328b2f3d6",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "a98e18bef5f9d88edcb1d5b4de37ef541ca1dcee305cbb75b88840e9d94c5543",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique.clique",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "84fab68af8b93c1ed7f2e02f4555be319b3ab1db2a222aa55ed113d7d0599a20",
-                  "owner": "BaseClique",
-                  "owner_root": "fc3bc8aa04e53b33b875fe2783e90f8402a62fb1c160fd507f0eff01bce84512",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "6091d6a76946c385dc6d371f214f59ce78d83ff83f61f47c0d7015856d90e85f",
-                  "owner": "BaseCliqueIncidences",
-                  "owner_root": "56a3c9570157c0c822513d7e3c0fea67e85008fb052371ed50966bd5a44a371d",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "definition",
-                  "membership_witness": "a95324ac16aa4d12979d8b1458d3930504e81ecf9782c9fa5ae8e91d5adffa72",
-                  "owner": "BaseCliqueNeighbors",
-                  "owner_root": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "definition",
-                  "membership_witness": "6928c42bb77e41359c27fdab0625b5d8cc2f1af68359c8082e31e0fe1830354e",
-                  "owner": "Demand",
-                  "owner_root": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
-                  "reached_declaration": "Demand",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "2ff74dc47728b1e8fe2a1e7047ebcd821d2c0b505ce0d0e48076ceb32137ccca",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "definition",
-                  "membership_witness": "7e6ccdbd26ddc27f314d2ab24c23ce49cfa100874c8e72afbda5d8ce3988f880",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "4dd927fb684173334a8b399d4a19bca2ddc01de7f933b5d263188ce88fc8b5cd",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "constructor",
-                  "membership_witness": "18b5c3130c07a5d5f1f686ecdb38d66367cd2834195aa837bc9a0ee2da6b224a",
-                  "owner": "FractionalColoring",
-                  "owner_root": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                  "reached_declaration": "FractionalColoring.mk",
-                  "semantics": "semantic_definition_use",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "7a8bbfe02e936391b2bf9163065b2057c7061c8b146d86bb1eca21918cca09eb",
-                  "owner": "GlueFractionalColoring",
-                  "owner_root": "a9d3ad9c5c54ed202b1c4da385829928e0e43ffde06d8565862860d1d2a2b8fc",
-                  "reached_declaration": "GlueFractionalColoring",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "54cebc871f02a0676c194344c95d277e1d859cfe64b8636d2e1a52f2f177be16",
-                  "owner": "MeasurableHall",
-                  "owner_root": "887996eda1b91c09c58b48d2485fcdd767b116531d3a3a5116a05284f381c55d",
-                  "reached_declaration": "MeasurableHall",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "inductive",
-                  "membership_witness": "e64cf5be2577b67571c9653ded92a5ba64e089f3ea33bfd2310c9ec0858692ec",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "semantics": "principal_assumption",
-                  "visibility": "exported"
-                },
-                {
-                  "consumer": "ExtractionPaletteOverlap",
-                  "declaration_kind": "theorem",
-                  "membership_witness": "dda3ccd8f92bc09ac3de809357ecb1bb95bdfda500670cf860ddff358bd9ac50",
-                  "owner": "MinimumBrooksCounterexample",
-                  "owner_root": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                  "reached_declaration": "MinimumBrooksCounterexample.uncolorable",
-                  "semantics": "certified_module_use",
-                  "visibility": "exported"
-                }
-              ],
-              "local_module_root": "9173392c0572662a4cc1a00c711197b49aa5b2d1b0742cdd0843225c46d45494",
-              "logic_root": "04a2e90b5614dda79f8d3a576b8542d36e347a6db3560613b717c08a2566fea6",
-              "module_name": "Tablet.ExtractionPaletteOverlap",
-              "module_owner": false,
-              "node": "ExtractionPaletteOverlap",
-              "observed_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "AvailablePaletteMeasure",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.clique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "constructor",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.mk",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "GlueFractionalColoring",
-                  "reached_declaration": "GlueFractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MeasurableHall",
-                  "reached_declaration": "MeasurableHall",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample.uncolorable",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                }
-              ],
-              "principal_declaration": "ExtractionPaletteOverlap",
-              "semantic_root": "2dd4bf64855ddb54fdb84f6ae0bfbebbf06824a8ec73f0ecfa6755b3f67653a7",
-              "source_sha256": "96d9e75e2e5022d2f5f3f8387a0ebd8c315178016a6305f7c89a34886c313816",
-              "toolchain_root": "9eda88973ea185e38dc3afcde8dbc6b9858e023a525ddaf0016443d1e4532cef",
-              "version": "node-certificate-v2",
-              "visibility_manifest_roots": {
-                "exported": "6f33d510dfa5ae099595ce6d638f3e1f670b0229bb72132da5eb8cdbf8272d75"
-              },
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_12"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_3"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_9"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_10"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_11"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_4"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_5"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_6"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_7"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_8"
-                    },
-                    {
-                      "kind": "definition",
-                      "name": "ExtractionPaletteOverlap.match_1"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "node_certificate_evidence": {
-              "artifact_bundle": [
-                {
-                  "level": "exported",
-                  "sha256": "2f029e4b6ec43e4d2bdc9408684b867f4c2054fd60dffe4df972b9331228b299",
-                  "size_bytes": 721144
-                }
-              ],
-              "declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_12"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_9"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_10"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_11"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_4"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_7"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_8"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractionPaletteOverlap.match_1"
-                }
-              ],
-              "direct_imports": [
-                "Init",
-                "Tablet.AvailablePaletteMeasure",
-                "Tablet.BaseCliqueIncidences",
-                "Tablet.GlueFractionalColoring",
-                "Tablet.MeasurableHall",
-                "Tablet.MinimumBrooksCounterexample"
-              ],
-              "exact_declaration_uses": [
-                {
-                  "declaration_kind": "definition",
-                  "owner": "AvailablePalette",
-                  "reached_declaration": "AvailablePalette",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "AvailablePaletteMeasure",
-                  "reached_declaration": "AvailablePaletteMeasure",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.clique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique.degree_eq",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "BaseClique",
-                  "reached_declaration": "BaseClique",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "BaseCliqueIncidences",
-                  "reached_declaration": "BaseCliqueIncidences",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "BaseCliqueNeighbors",
-                  "reached_declaration": "BaseCliqueNeighbors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "Demand",
-                  "reached_declaration": "Demand",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "definition",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.colors",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.in_unit",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "constructor",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring.mk",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "FractionalColoring",
-                  "reached_declaration": "FractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "GlueFractionalColoring",
-                  "reached_declaration": "GlueFractionalColoring",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MeasurableHall",
-                  "reached_declaration": "MeasurableHall",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "theorem",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample.uncolorable",
-                  "visibility": "exported"
-                },
-                {
-                  "declaration_kind": "inductive",
-                  "owner": "MinimumBrooksCounterexample",
-                  "reached_declaration": "MinimumBrooksCounterexample",
-                  "visibility": "exported"
-                }
-              ],
-              "premise_owners": [],
-              "principal_declaration": "ExtractionPaletteOverlap",
-              "replay_declaration_manifest": [
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_1"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_12"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_2"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_3"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._proof_1_9"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_10"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_11"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_4"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_5"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_6"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_7"
-                },
-                {
-                  "kind": "theorem",
-                  "name": "ExtractionPaletteOverlap._simp_1_8"
-                },
-                {
-                  "kind": "definition",
-                  "name": "ExtractionPaletteOverlap.match_1"
-                }
-              ],
-              "source_sha256": "96d9e75e2e5022d2f5f3f8387a0ebd8c315178016a6305f7c89a34886c313816",
-              "visibility_manifests": [
-                {
-                  "declarations": [
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_1"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_12"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_2"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_3"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._proof_1_9"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_10"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_11"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_4"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_5"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_6"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_7"
-                    },
-                    {
-                      "kind": "theorem",
-                      "name": "ExtractionPaletteOverlap._simp_1_8"
-                    },
-                    {
-                      "kind": "definition",
-                      "name": "ExtractionPaletteOverlap.match_1"
-                    }
-                  ],
-                  "level": "exported"
-                }
-              ]
-            },
-            "preamble_hash": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
-            "seed_support_definition_deps": {},
-            "seed_support_evidence_root": null,
-            "seed_support_file_hashes": {},
-            "strict_definition_deps": {
-              "AvailablePalette": "7bd3608194f5e003",
-              "BaseClique": "d841fc2f2178d2b7",
-              "BaseCliqueNeighbors": "414ad08ca67206e1",
-              "Demand": "851cbaa9a414efe0",
-              "FractionalColoring": "fdba1f4b760bebc2",
-              "MinimumBrooksCounterexample": "ea0d4d07299a2c4a"
-            },
-            "strict_theorem_deps": {
-              "AvailablePaletteMeasure": "10fcd2b8f8c2019e",
-              "BaseClique": "c62995036880b6e9",
-              "BaseCliqueIncidences": "9e44f3a88e58ea01",
-              "FractionalColoring": "8766b1989c35ffa2",
-              "GlueFractionalColoring": "160eefa69161bca6",
-              "MeasurableHall": "5670879fbae3b99e",
-              "MinimumBrooksCounterexample": "0d89ed8f42eea3b3"
-            },
-            "toolchain_hash": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
-          }
-        ],
-        [
           "LocalFractionalBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
             "active_decl_hash": "581c87585be9caa2779b648019ccf806e290a26631ced53a28f8e65b67842de2",
             "active_statement_hash": "32aa3b5a8a99a7c4677ba1da237c92b06fc37dea95b6a601517c8b1c38c0d07f",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -2515,14 +1409,14 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "618aaa78ed13d29f96a0047c7ee404573c1c5303fc5c8c714755b9dda9e45233",
+                  "sha256": "7c722ad2948de1bcfc10b199edc88d59306da7d11d3f78138cc0bdb987c3bbb3",
                   "size_bytes": 316584
                 }
               ],
-              "artifact_bundle_root": "0cc296eb5e107a59843b0e7c944ee5bd37a9c83dd779ab1802a2311c5c301d36",
+              "artifact_bundle_root": "b8225823bba82ba44c2792c8b83d7f6dbab9d0b261306cde32b3c24fad0803e4",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "f64edc73e9e28514c547261c21af72023d8fde1305c763f2b50982751eeb4189",
-              "certified_node_root": "aa97323dd327880795f9e57d74f085d37bf7930f7e3cbb453945505026c633cb",
+              "build_root": "8f2f76b61049a05d93c99f7b3171d14270bbfda38e07fc7a0bdbcba8a04b0e63",
+              "certified_node_root": "ff702a37c39c7f143b38518e5208f0154f6f749fb42dbe733121b08a848150c2",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -2556,14 +1450,14 @@
                 "BaseCliqueNeighbors": "a2c8f359009702aa6c3412a9f4a5ed1e263031662ab623688edfadfd3a5f81fe",
                 "BaseCliqueOutsidePositive": "c08e3f5a73d38b897580b1a73d6aff01e0a10a45ba9caca01b8c108ccc3e87fd",
                 "BaseCliqueSize": "a90cfadd7d1376c89869a3229639949489772f92941ba65778ae6f4c0043682b",
-                "BaseCliqueStructuralBounds": "6d957d2d7f6cdb59260d98825370cea23b9340c58aa1d01413d092da4d8af67b",
+                "BaseCliqueStructuralBounds": "107a746a81c72c66048a5a6300f7b8f46a9bed3f985abe01e9c29a68c8d31414",
                 "BaseCliqueThroughVertex": "8052c696c320d64938b0af40d868717830499b5f40a01f827a3c48fa87dc9c52",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FinishingInequality": "74009cce8e6d12054c9b53f2a38caa7a17cf65a37d5cd1c0a8aaf7689867d459",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
                 "LostColorAverage": "81cc8a2c01dbb306bb0c650c320739a0762a286c788f8e0a0631140a7ad14357",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b",
-                "MinimumDegreeThree": "bfcb245556a0f25d1244869ee0305521d11cf6d6eaff7a6d33f57f0211d0080e",
+                "MinimumDegreeThree": "53376a7061ccf14252730ea6c60aefb1108895c80a7a64a5c2b51bbc1cd461fc",
                 "NoSimplicialVertex": "06985eb445fae5f35c45d24fe022b33928bdf71fdb6edcb5ba0c79ccbe80c139",
                 "SelectMinimumBrooksCounterexample": "c8dfcaf1f0415b02ae7d4f96c63fa3c411be92a6756c1cf2a959d2a8df8e4c5d",
                 "TightBrooksCounterexample": "d37470a4c58bb06511d7c6c558d624ac67e9f3c2acb90d5e3054dc15871a130f"
@@ -2642,9 +1536,9 @@
                 {
                   "consumer": "LocalFractionalBrooks",
                   "declaration_kind": "theorem",
-                  "membership_witness": "edf8ed70275d0cb8a6d479adb197e8956befb58eef89ac5d01dbf91be677eb34",
+                  "membership_witness": "6eba08e7b547c9b3b00e257c62edd9e36c18217efc1697466fde1c34ad4453a8",
                   "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "6d957d2d7f6cdb59260d98825370cea23b9340c58aa1d01413d092da4d8af67b",
+                  "owner_root": "107a746a81c72c66048a5a6300f7b8f46a9bed3f985abe01e9c29a68c8d31414",
                   "reached_declaration": "BaseCliqueStructuralBounds",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -2652,9 +1546,9 @@
                 {
                   "consumer": "LocalFractionalBrooks",
                   "declaration_kind": "definition",
-                  "membership_witness": "c13dfd18cc24fe2516a89e1a31b0ef43e379590dc81b3c2ecfc4e0bbedce6a00",
+                  "membership_witness": "af6ca33690aa8346403602e0c650085750aae9b2144b84852833ee6f74e9dbdf",
                   "owner": "BaseCliqueStructuralBounds",
-                  "owner_root": "6d957d2d7f6cdb59260d98825370cea23b9340c58aa1d01413d092da4d8af67b",
+                  "owner_root": "107a746a81c72c66048a5a6300f7b8f46a9bed3f985abe01e9c29a68c8d31414",
                   "reached_declaration": "BaseCliqueStructuralBounds.match_1",
                   "semantics": "semantic_definition_use",
                   "visibility": "exported"
@@ -2732,9 +1626,9 @@
                 {
                   "consumer": "LocalFractionalBrooks",
                   "declaration_kind": "theorem",
-                  "membership_witness": "0d39f684904951efdc5b339b84cc1388d26de590d6b4ad19948c0f3f5076b721",
+                  "membership_witness": "4de937a264f1139fc097c4f66904d13c592d861a99818633dc893f292db31944",
                   "owner": "MinimumDegreeThree",
-                  "owner_root": "bfcb245556a0f25d1244869ee0305521d11cf6d6eaff7a6d33f57f0211d0080e",
+                  "owner_root": "53376a7061ccf14252730ea6c60aefb1108895c80a7a64a5c2b51bbc1cd461fc",
                   "reached_declaration": "MinimumDegreeThree",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
@@ -2770,8 +1664,8 @@
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "0d13adb3a6e2c0f7b7a0ae059814a793ce78fdc6a51acc7208fb96a6036ad8fe",
-              "logic_root": "86e49ac62f0718fe354ba4856cae3d1fc3059ce1672a285f1a7f28e774eea484",
+              "local_module_root": "c39c3614256e33b9ca0cec6637788dec3e70931940ccf52a938cbcb09692ffa7",
+              "logic_root": "41d9c5d41c8459ae8ce9bf7880c8e3bb345469860e532ad86801c5f90f8c78e7",
               "module_name": "Tablet.LocalFractionalBrooks",
               "module_owner": false,
               "node": "LocalFractionalBrooks",
@@ -2941,7 +1835,7 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "618aaa78ed13d29f96a0047c7ee404573c1c5303fc5c8c714755b9dda9e45233",
+                  "sha256": "7c722ad2948de1bcfc10b199edc88d59306da7d11d3f78138cc0bdb987c3bbb3",
                   "size_bytes": 316584
                 }
               ],
@@ -3201,7 +2095,7 @@
         [
           "LocalIndependenceBrooks",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
             "active_decl_hash": "ccdebb12331bc9b9df8c2e34b38532a2716cf2cb5caed5ba22ea08be80135618",
             "active_statement_hash": "6271132c69eb0a3542fcae6053b6be633e5c0451a11b39091c5c9f51c7b5d646",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -3234,8 +2128,8 @@
               ],
               "artifact_bundle_root": "26362a467dd3548d83711ec78dddec2660154f5958b7b958c1f3030606e74b79",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "2905baebd97340cf31c992ae0b7558813919c679b2e715a99dc03fa42f3c4dc9",
-              "certified_node_root": "73209dc8a17373286453213b54299081879a53c52ba4386c9a5449a650006e01",
+              "build_root": "3cc3f63e1bfe44a6abbeb6d9f5cbfb86f913fc6b384476d9a055b6e1f5aa6675",
+              "certified_node_root": "4158b2d2dacc2da068dda1c1bdebff39d042d9024a67dfe3e6e2f3d5a784d219",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -3247,7 +2141,7 @@
                 "ColoringIndependentBound": "9fda959afc1d97c334b13d904eabb1dde0a5c47a4dbe151b42a9d0e8e1298d57",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "FractionalColoring": "030fcd7bd86d51f4fc2d6dfb785a3e4867883e8abcce5ce856188bccb4a3de63",
-                "LocalFractionalBrooks": "aa97323dd327880795f9e57d74f085d37bf7930f7e3cbb453945505026c633cb"
+                "LocalFractionalBrooks": "ff702a37c39c7f143b38518e5208f0154f6f749fb42dbe733121b08a848150c2"
               },
               "exact_use_witnesses": [
                 {
@@ -3293,16 +2187,16 @@
                 {
                   "consumer": "LocalIndependenceBrooks",
                   "declaration_kind": "theorem",
-                  "membership_witness": "b5900da8624413c32cee9077a75a4289a0fa6d6a5b04c7027733b93a14ba3273",
+                  "membership_witness": "db70df43305962daa2ab499d3e80c66c020139ff985fe167d6c91a9e7219abfb",
                   "owner": "LocalFractionalBrooks",
-                  "owner_root": "aa97323dd327880795f9e57d74f085d37bf7930f7e3cbb453945505026c633cb",
+                  "owner_root": "ff702a37c39c7f143b38518e5208f0154f6f749fb42dbe733121b08a848150c2",
                   "reached_declaration": "LocalFractionalBrooks",
                   "semantics": "principal_assumption",
                   "visibility": "exported"
                 }
               ],
               "local_module_root": "487b5cf8640726591001c57df0814d25b53aa8eb5f1fc39292546ac303b27e91",
-              "logic_root": "ee836f686341ac0e587dee84adcb2c55d527e7e2ff0db0128cd37ee4f3dd169c",
+              "logic_root": "6a3d2f6712ed8b3eba484df1c45fe1de14cee5176bcddc81db5e418bbf2cd17e",
               "module_name": "Tablet.LocalIndependenceBrooks",
               "module_owner": false,
               "node": "LocalIndependenceBrooks",
@@ -3449,7 +2343,7 @@
         [
           "MinimumDegreeThree",
           {
-            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-95",
+            "accepted_at_snapshot_id": "worker-result-local-closure-issuance-cycle-96",
             "active_decl_hash": "53b5f355f05c2bc032f9d6383d6852d745ae0e1cda6d8c9bb44de080eea0a150",
             "active_statement_hash": "47532e6312afa73bed3db3a8fa3721659489f3e6c6eab9197a355634fe7a5d89",
             "approved_axioms_hash": "a38d052bcea60ddba4763fcaadc9bafc21d26983f53dc8a52d64b26c36f67f27",
@@ -3475,14 +2369,14 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "8908666d097f6e5394fdc6aab377a65dc55c2bc381d302ab4e3bb85922460ae4",
+                  "sha256": "8cb6882b370dae0f0d6e9d8920b14ae5f6721e03d754dd7ee563f429c54c0518",
                   "size_bytes": 18712
                 }
               ],
-              "artifact_bundle_root": "cc3736f2e02655ab4b39dba8c911e0d0cd14f973dc4c2e155f93d2cdb3fa6276",
+              "artifact_bundle_root": "ee225ac27fa74bea63254a0d13af23a4b87af26e4badeec8508b629e3e9ba76b",
               "axiom_policy_root": "4444f88ca0d3ac4190f5456f3e05b7984582426224b3e6b699ce91f0d934f3f1",
-              "build_root": "2d7d9eaba1f8263d9c7c3c6e2119faf9694f30f72f4ba7575d2b613b8432ba92",
-              "certified_node_root": "bfcb245556a0f25d1244869ee0305521d11cf6d6eaff7a6d33f57f0211d0080e",
+              "build_root": "db35b89b4be8a45744f8a836dfc2d195fcfadd2fc40f2f136f9e06f060ba9c97",
+              "certified_node_root": "53376a7061ccf14252730ea6c60aefb1108895c80a7a64a5c2b51bbc1cd461fc",
               "declaration_manifest": [
                 {
                   "kind": "theorem",
@@ -3491,7 +2385,7 @@
               ],
               "declaration_manifest_root": "263e7c9fdae135c783e1cbc0aa78a6841310f1a4835d3071f1da96c4ecc4ef94",
               "dependency_certificate_roots": {
-                "DegreeTwoInTurtle": "89b9f1154a475643710932a137124cc6d0d17bc973f3787d0393c020f7dcd16a",
+                "DegreeTwoInTurtle": "634a5a73d31b6dbffcf45b7732c406176caca81fcc2d07bdeec92cc762f90624",
                 "Demand": "72baffd96bdf5dc497e0cdfe26dbc8d27eeac9ba1217d03a369f0b579b2af845",
                 "MinimumBrooksCounterexample": "8eab518d23acb6febf776bc0aacae13a9d788001530cee8ab4538973c18c7a0b"
               },
@@ -3517,8 +2411,8 @@
                   "visibility": "exported"
                 }
               ],
-              "local_module_root": "e2f3738b51c95d3b2191fd1ab227acaa836b3e281bde0bc396b57785af8b541c",
-              "logic_root": "f174b86cd472215c6a35bea4d57788eefbfcb5d72bfb6d8ec98e976cc609aaa6",
+              "local_module_root": "5dea682c7e8b39feb52fc62d78104f9d13cea949c018c8be9ccf2f9ae02318c6",
+              "logic_root": "e5e4fe3a08c7f260a1e12fdadc297fd9602f063cfaed4a31b9e0e3ea22325a9f",
               "module_name": "Tablet.MinimumDegreeThree",
               "module_owner": false,
               "node": "MinimumDegreeThree",
@@ -3560,7 +2454,7 @@
               "artifact_bundle": [
                 {
                   "level": "exported",
-                  "sha256": "8908666d097f6e5394fdc6aab377a65dc55c2bc381d302ab4e3bb85922460ae4",
+                  "sha256": "8cb6882b370dae0f0d6e9d8920b14ae5f6721e03d754dd7ee563f429c54c0518",
                   "size_bytes": 18712
                 }
               ],
@@ -3626,25 +2520,15 @@
     },
     "needs_restructure_suggested_nodes": [],
     "node_deviation_claims": {},
-    "node_kind_updates": {
-      "ExtractionOverweightClique": {
-        "Set": "Proof"
-      },
-      "ExtractionPaletteOverlap": {
-        "Set": "Proof"
-      }
-    },
+    "node_kind_updates": {},
     "outcome": "Valid",
     "proof_node_updates": {
       "ExtractionOverweightClique": {
-        "Set": true
-      },
-      "ExtractionPaletteOverlap": {
-        "Set": true
+        "Set": false
       }
     },
     "protected_semantic_change_nodes": [],
-    "request_id": 236,
+    "request_id": 240,
     "snapshot": {
       "corr_current_fingerprints": {
         "AdmissibleBrooksDemand": "{\"own_tex\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"lean_semantic_closure\":\"58cf523f35547ba78ceaa365895515f569ba2197e041b4d06c338ebe8ca86d56\",\"lean_relevant_definition_descendants\":{\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\"},\"lean_relevant_dependencies\":[\"Demand\"],\"preamble_tex\":\"\"}",
@@ -3675,7 +2559,6 @@
         "ExactPaletteSubset": "{\"own_tex\":\"397ce847cbf6e89ba9847895dd846639a754f4fbdf5d9bd490ea5c104b8a870b\",\"lean_semantic_closure\":\"562007c1de2928c743637c28c9ecc2d7005e9a0dd86d4f956c2fcaad01097b86\",\"preamble_tex\":\"\"}",
         "ExistsOptimizedReduction": "{\"own_tex\":\"908af92d455a3cf38756969632befecbbaf97d14b877c07136d51d8730b5c4a8\",\"lean_semantic_closure\":\"d14d6b46a2cf059bc390ff133045ab63511b13f1cfabb39e5a1f4017adb5a479\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"OptimizedReduction\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\",\"OptimizedReduction\"],\"preamble_tex\":\"\"}",
         "ExtractDangerousCycleBlowup": "{\"own_tex\":\"916db948e9c61d6bdf53b151acc1a903bbcdc554f25808ad05f4eed94d82127e\",\"lean_semantic_closure\":\"de156eb2745145101b0e1a832133156288a99382190bc807896de9f71a49cb8e\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"DangerousCycleBlowup\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-        "ExtractionOverweightClique": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"lean_semantic_closure\":\"01b4b879b4a38121775500bafcb1c61e75c85873c8b627f831d1666d685d0b22\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "ExtractionPaletteOverlap": "{\"own_tex\":\"ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446\",\"lean_semantic_closure\":\"f51f5b086e3a54fd7c8d4e6e5573c658caee6575be9fc9af3d51a27b5d01d362\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "FinishingInequality": "{\"own_tex\":\"322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328\",\"lean_semantic_closure\":\"70b5fd128c22c86cecb0fb0289db385b69a3305f81959d83a0acdd477bf2c6c2\",\"preamble_tex\":\"\"}",
         "FirstCycleEndpointList": "{\"own_tex\":\"dd1f25a2ac31c18b8ee44161c1ae162188d06d891bc02b6e77fdd4ea98bc8ef8\",\"lean_semantic_closure\":\"05d614a32ff4b058243a40e63403bd1602164644aea349d0e43db46a68b334dc\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
@@ -3772,7 +2655,6 @@
         "ExactPaletteSubset",
         "ExistsOptimizedReduction",
         "ExtractDangerousCycleBlowup",
-        "ExtractionOverweightClique",
         "ExtractionPaletteOverlap",
         "FinishingInequality",
         "FirstCycleEndpointList",
@@ -4133,20 +3015,6 @@
             "TrimFractionalColoring": "9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c"
           },
           "own_tex_hash": "525e21d639565e7d1f9cd9d3a0ccee310be51191e9a4fd42cad7702d9de08121"
-        },
-        "ExtractionOverweightClique": {
-          "combined_sound_fp": "sound-v2:c9063021acbac519e690223b3701b29b9e32386b0613371751b6f07cb34cfea6",
-          "dep_statement_hashes": {
-            "AdmissibleBrooksDemand": "35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9",
-            "BaseClique": "64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132",
-            "BaseCliqueIncidences": "96f1b7bbef3ddedddeb47b9a780d2525703142459d495cb85399c28f2bf534f1",
-            "BaseCliqueNeighbors": "183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5",
-            "ExtractionPaletteOverlap": "ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446",
-            "FractionalColoring": "0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849",
-            "MinimumBrooksCounterexample": "6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98",
-            "TrimFractionalColoring": "9eceb88535287dea3bbe4db2d8d6f94102c5a3e733d7efc8c2a19ac4c15bfc2c"
-          },
-          "own_tex_hash": "1084ff7fc367ebcb3c93f3edbb4443ae1974c006e8ab47ccda4980f8fe02a861"
         },
         "ExtractionPaletteOverlap": {
           "combined_sound_fp": "sound-v2:e4d4c2590bfba9687fbfaf448284b246585290e7745dca6981dcf8c23ff072f4",
@@ -4599,7 +3467,6 @@
         "ExactPaletteSubset": "sound-v2:32ae3d2ef1a926fbfb603faf0b71ae5d2a495f5f7c6492e943d3ed176c43f51e",
         "ExistsOptimizedReduction": "sound-v2:5a07112000c89073339527526977ade3dc60258af8d1355c872e641f32efabe4",
         "ExtractDangerousCycleBlowup": "sound-v2:29bf09fddfa9c869cbfc1223b9f7be803040c259a51543e98d8de9fb8a8634c4",
-        "ExtractionOverweightClique": "sound-v2:c9063021acbac519e690223b3701b29b9e32386b0613371751b6f07cb34cfea6",
         "ExtractionPaletteOverlap": "sound-v2:e4d4c2590bfba9687fbfaf448284b246585290e7745dca6981dcf8c23ff072f4",
         "FinishingInequality": "sound-v2:9d09a17c5cfc1a561b90759bd228c0f01a138b476863b308762033276ec7be06",
         "FirstCycleEndpointList": "sound-v2:0c066c519a3e20df88e23d656ccbb687b943644b0d793dac7272b38f03d0e5a3",
@@ -4675,7 +3542,6 @@
         "ExactPaletteSubset": "{\"own_tex\":\"397ce847cbf6e89ba9847895dd846639a754f4fbdf5d9bd490ea5c104b8a870b\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "ExistsOptimizedReduction": "{\"own_tex\":\"908af92d455a3cf38756969632befecbbaf97d14b877c07136d51d8730b5c4a8\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "ExtractDangerousCycleBlowup": "{\"own_tex\":\"916db948e9c61d6bdf53b151acc1a903bbcdc554f25808ad05f4eed94d82127e\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "ExtractionOverweightClique": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "ExtractionPaletteOverlap": "{\"own_tex\":\"ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "FinishingInequality": "{\"own_tex\":\"322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
         "FirstCycleEndpointList": "{\"own_tex\":\"dd1f25a2ac31c18b8ee44161c1ae162188d06d891bc02b6e77fdd4ea98bc8ef8\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
@@ -4752,7 +3618,6 @@
         "ExactPaletteSubset": "{\"own_tex\":\"397ce847cbf6e89ba9847895dd846639a754f4fbdf5d9bd490ea5c104b8a870b\",\"lean_semantic_closure\":\"562007c1de2928c743637c28c9ecc2d7005e9a0dd86d4f956c2fcaad01097b86\",\"preamble_tex\":\"\"}",
         "ExistsOptimizedReduction": "{\"own_tex\":\"908af92d455a3cf38756969632befecbbaf97d14b877c07136d51d8730b5c4a8\",\"lean_semantic_closure\":\"d14d6b46a2cf059bc390ff133045ab63511b13f1cfabb39e5a1f4017adb5a479\",\"lean_relevant_definition_descendants\":{\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"OptimizedReduction\":\"ba14d60a8301306fb416e359704060e73c611b81ad4f694f8f17ceb08f1dbe5b\"},\"lean_relevant_dependencies\":[\"AvailablePalette\",\"Demand\",\"FractionalColoring\",\"OptimizedReduction\"],\"preamble_tex\":\"\"}",
         "ExtractDangerousCycleBlowup": "{\"own_tex\":\"916db948e9c61d6bdf53b151acc1a903bbcdc554f25808ad05f4eed94d82127e\",\"lean_semantic_closure\":\"de156eb2745145101b0e1a832133156288a99382190bc807896de9f71a49cb8e\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"DangerousCycleBlowup\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-        "ExtractionOverweightClique": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"lean_semantic_closure\":\"01b4b879b4a38121775500bafcb1c61e75c85873c8b627f831d1666d685d0b22\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "ExtractionPaletteOverlap": "{\"own_tex\":\"ed8356f34dc953a58ae266e729644f082d79218a3094bc64daa4776038764446\",\"lean_semantic_closure\":\"f51f5b086e3a54fd7c8d4e6e5573c658caee6575be9fc9af3d51a27b5d01d362\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
         "FinishingInequality": "{\"own_tex\":\"322f32fe5197735c4498004f9ef773b8dee47de65787185b4f4d3d7e7929f328\",\"lean_semantic_closure\":\"70b5fd128c22c86cecb0fb0289db385b69a3305f81959d83a0acdd477bf2c6c2\",\"preamble_tex\":\"\"}",
         "FirstCycleEndpointList": "{\"own_tex\":\"dd1f25a2ac31c18b8ee44161c1ae162188d06d891bc02b6e77fdd4ea98bc8ef8\",\"lean_semantic_closure\":\"05d614a32ff4b058243a40e63403bd1602164644aea349d0e43db46a68b334dc\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"AvailablePalette\":\"7623e86cbdd14eb7258360b01c6d0519adcf0a9d0b8db2f4af7b20fafa738b4b\",\"DangerousCycleBlowup\":\"ef83220d65ce3a225dcc61ed679c5ac420f8779960acd82d7927e7d0e28085fd\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"EssentialCycleRestriction\":\"47f005cddd7f99125ae3196ed602ac6911f98a954f8f6357cde84ee4b09abbf9\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"AvailablePalette\",\"DangerousCycleBlowup\",\"Demand\",\"EssentialCycleRestriction\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
@@ -4804,15 +3669,8 @@
     "staged_assumption_lean_statement": "",
     "staged_assumption_nl_statement": "",
     "status": "Ok",
-    "summary": "Closed ExtractDangerousCycleBlowup and two new helpers for the strict palette overlap and the overweight clique in the modified graph.",
-    "target_claim_updates": {
-      "ExtractionOverweightClique": {
-        "Set": []
-      },
-      "ExtractionPaletteOverlap": {
-        "Set": []
-      }
-    },
+    "summary": "Moved the overweight-clique construction into ExtractDangerousCycleBlowup, deleted its standalone node, and updated the tablet indexes.",
+    "target_claim_updates": {},
     "transport_failure": false,
     "under_model_disproof": "",
     "under_model_reasoning": "",
@@ -4873,10 +3731,8 @@
     "ExactPaletteSubset.tex": "ba0b335b4b714ca84080f18b6add3974621a136ee326846c5a7dc54835f49717",
     "ExistsOptimizedReduction.lean": "8d77bcbd99fda94797479d891ffb8a711acc18c4f76ff0348a2d26e493934086",
     "ExistsOptimizedReduction.tex": "74530708e1afc59c3bc5d8534e8bd12a27b096ae9d1606ae2b2ad9016e9b1c32",
-    "ExtractDangerousCycleBlowup.lean": "19679a87aed3b5d97678216ddf653437e8b5bfc757cdb5070ebb25995decad61",
+    "ExtractDangerousCycleBlowup.lean": "2dbed0e6f630b7838c0e102ce06ac9a03a6488ffa163a561cfa998dc2f02f669",
     "ExtractDangerousCycleBlowup.tex": "525e21d639565e7d1f9cd9d3a0ccee310be51191e9a4fd42cad7702d9de08121",
-    "ExtractionOverweightClique.lean": "1ced2ef6bf0053b1b02db35bd5a52d6a30147c1a73ffbe24f87d4ba038764120",
-    "ExtractionOverweightClique.tex": "1084ff7fc367ebcb3c93f3edbb4443ae1974c006e8ab47ccda4980f8fe02a861",
     "ExtractionPaletteOverlap.lean": "96d9e75e2e5022d2f5f3f8387a0ebd8c315178016a6305f7c89a34886c313816",
     "ExtractionPaletteOverlap.tex": "c5acc1d5b722612df6256bdef13de20a801cbc21c32b6c07da218b9712ff313c",
     "FinishingInequality.lean": "c65aeb19615f0c691b19eef595181960331d25ee001321d9e505f571a18f2ee0",
@@ -4889,7 +3745,7 @@
     "GlueColoringsOnClique.tex": "49b65ab31de264b612df22e4fd619932b14b2e419432a7069c3d1163a4ac653e",
     "GlueFractionalColoring.lean": "5f058d2d440b8fb35afe057b412f82fb16e9b421071413bec888cd811f5879bb",
     "GlueFractionalColoring.tex": "2f5792918c789724dba3f015c133a85c6546564239893f7a052abc3f4b0fcfe1",
-    "INDEX.md": "a9758c154726d85e87e4b58c6809425f959bb3328c8f7b15ef4fc55a82859bf4",
+    "INDEX.md": "b1598e802fd037bedbd04059d160e3b412c8132acea4cb917bad3878c42c2a08",
     "IdentifiedEndpointPalette.lean": "024fd5c458baeb802ee890dc0721c11adc19921a0722d8d2f8e17da14a9dbc12",
     "IdentifiedEndpointPalette.tex": "a90fd9c3a48d7b5208f96bed6f51d629e2fd99458c28f65a6d7feb7ea7684d79",
     "InducedAdmissibleBrooksDemand.lean": "fc4951918edae0031cb15b067081a88fc820f2e10bc8a98837771aaa5b962db0",
@@ -4936,7 +3792,7 @@
     "PartTwoStrictDegreeCap.tex": "482abca3c8073f4d038ae913b09813860236df0f92d0b5c057289fb3ec1b98a2",
     "Preamble.lean": "973db9d46a3e9440d09937f4e8018e5d7bd5497ca5c41d0e8de0c5d7e5b7bb9d",
     "Preamble.tex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "README.md": "6a3b1834cdb124395f8950372d5f9b3e20ff3a559e88d99a176cc840e31132b1",
+    "README.md": "afad29d4c8f51a86b110f4f718d6a9569f78e2445231ed23dbfacd5471f501f8",
     "RealizeReductionMasses.lean": "32bb40fd546364ca675fd7d687eecd2a3a40785cd3fcb6d94622af3c3b64725f",
     "RealizeReductionMasses.tex": "e202cdec03f4fe8ba3375a36a327dc399c3693addaab4b7bd51687fcafb2bb31",
     "ReservedIndependentExtension.lean": "ffca88bb2b35c696f1fcf1d3c8b0ec4ab925a5ab15dd8e694bb21745e35df125",
@@ -5194,19 +4050,11 @@
       },
       "ExtractDangerousCycleBlowup.lean": {
         "kind": "file",
-        "sha256": "19679a87aed3b5d97678216ddf653437e8b5bfc757cdb5070ebb25995decad61"
+        "sha256": "2dbed0e6f630b7838c0e102ce06ac9a03a6488ffa163a561cfa998dc2f02f669"
       },
       "ExtractDangerousCycleBlowup.tex": {
         "kind": "file",
         "sha256": "525e21d639565e7d1f9cd9d3a0ccee310be51191e9a4fd42cad7702d9de08121"
-      },
-      "ExtractionOverweightClique.lean": {
-        "kind": "file",
-        "sha256": "1ced2ef6bf0053b1b02db35bd5a52d6a30147c1a73ffbe24f87d4ba038764120"
-      },
-      "ExtractionOverweightClique.tex": {
-        "kind": "file",
-        "sha256": "1084ff7fc367ebcb3c93f3edbb4443ae1974c006e8ab47ccda4980f8fe02a861"
       },
       "ExtractionPaletteOverlap.lean": {
         "kind": "file",
@@ -5258,7 +4106,7 @@
       },
       "INDEX.md": {
         "kind": "file",
-        "sha256": "a9758c154726d85e87e4b58c6809425f959bb3328c8f7b15ef4fc55a82859bf4"
+        "sha256": "b1598e802fd037bedbd04059d160e3b412c8132acea4cb917bad3878c42c2a08"
       },
       "IdentifiedEndpointPalette.lean": {
         "kind": "file",
@@ -5446,7 +4294,7 @@
       },
       "README.md": {
         "kind": "file",
-        "sha256": "6a3b1834cdb124395f8950372d5f9b3e20ff3a559e88d99a176cc840e31132b1"
+        "sha256": "afad29d4c8f51a86b110f4f718d6a9569f78e2445231ed23dbfacd5471f501f8"
       },
       "RealizeReductionMasses.lean": {
         "kind": "file",
@@ -5591,7 +4439,7 @@
     },
     "reference": {}
   },
-  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_236_result.acceptance.json",
+  "acceptance_context_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/private/trellis_worker_240_result.acceptance.json",
   "authoritative_repo_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/supervisor/repo",
   "errors": [],
   "validation_errors": [],

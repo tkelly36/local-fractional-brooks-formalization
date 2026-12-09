@@ -1,58 +1,45 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "The verifier's projection is valid: parts 2, 3, and 4 of the existing blowup supply the same overweight witness, with only the permitted u-to-W adjacencies potentially new. Preserve the construction inside the extraction proof and retain the distinct palette-overlap node.",
-    "comments": "Keep ExtractDangerousCycleBlowup's signature and TeX unchanged. Move the existing Lean construction of R from ExtractionOverweightClique into the extraction proof as a proved local claim, using the A, U, ell, Q, X, and W already in scope. Import ExtractionPaletteOverlap and TrimFractionalColoring directly for the moved proof. Preserve the comparison of the modified degrees to their original values and the exclusion of the u palette from the overlap; use the existing blowup assembly with V2 = R intersect W and V3 = R minus ({u} union V2). Delete both artifacts of ExtractionOverweightClique and update the tablet indexes. Leave ExtractionPaletteOverlap intact and keep the extraction mechanically closed.",
-    "task_blocker_ids": [
-      "nodecorr:node:ExtractionOverweightClique:{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"lean_semantic_closure\":\"01b4b879b4a38121775500bafcb1c61e75c85873c8b627f831d1666d685d0b22\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-      "substantiveness:node:ExtractionOverweightClique:{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}"
-    ],
+    "reason": "The extraction repair removed a redundant node without reopening the proof. BaseCliqueStructuralBounds can now close from its existing dependencies.",
+    "comments": "Close BaseCliqueStructuralBounds in place. Use BaseCliqueIncidences and BaseCliqueSize to bound 2*ell by delta+1 in Nat. For each u in U with at least ell neighbors in K, choose its nonneighbor v in K from BaseCliqueNeighbors. Apply ExtractDangerousCycleBlowup and DangerousCycleClassification to get 2*|V0| = delta = 2*|V2|. The inclusion of V2 in the ell partial neighbors of v yields ell <= |V0| = |V2| <= ell. Keep the resulting equality 2*ell = delta in this branch as well as the pointwise bound. To rule out ell=1, use nonemptiness of K and the uniform incidence count to produce a vertex of U, then use its positive K-neighbor count to enter the equality branch, contradicting delta >= 3. No new node is needed.",
+    "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "ExtractDangerousCycleBlowup",
-    "next_mode": "restructure",
+    "next_active": "BaseCliqueStructuralBounds",
+    "next_active_coarse": "BaseCliqueStructuralBounds",
+    "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
     "must_close_active": true,
-    "authorized_node_ids": [
-      "ExtractDangerousCycleBlowup",
-      "ExtractionOverweightClique"
-    ],
+    "authorized_node_ids": [],
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 768,
-        "end_line": 771,
-        "reason": "Shared definitions and the independent palette-overlap claim."
-      },
-      {
-        "start_line": 787,
-        "end_line": 790,
-        "reason": "Use the existing edge-addition and overweight-clique construction directly in the extraction proof."
+        "start_line": 810,
+        "end_line": 814,
+        "reason": "Combine the extraction and classification bounds and use the equality case to exclude ell=1."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper first isolates the strict palette overlap. It then proves an overweight clique exists in the modified graph and uses that clique immediately to construct parts 2, 3, and 4; their union recovers the intermediate clique witness."
+      "basis_summary": "The final Section 5 proof chains the three cardinalities to equality and reuses the equality at ell=1. The tablet assumes delta >= 3 here, so this proof need not wait for the separately staged MinimumDegreeThree."
     }
   },
   "response": {
     "allow_new_obligations": false,
     "assumption_authoring_request": false,
     "audit_request": null,
-    "authorized_nodes": [
-      "ExtractDangerousCycleBlowup",
-      "ExtractionOverweightClique"
-    ],
+    "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Keep ExtractDangerousCycleBlowup's signature and TeX unchanged. Move the existing Lean construction of R from ExtractionOverweightClique into the extraction proof as a proved local claim, using the A, U, ell, Q, X, and W already in scope. Import ExtractionPaletteOverlap and TrimFractionalColoring directly for the moved proof. Preserve the comparison of the modified degrees to their original values and the exclusion of the u palette from the overlap; use the existing blowup assembly with V2 = R intersect W and V3 = R minus ({u} union V2). Delete both artifacts of ExtractionOverweightClique and update the tablet indexes. Leave ExtractionPaletteOverlap intact and keep the extraction mechanically closed.",
+    "comments": "Close BaseCliqueStructuralBounds in place. Use BaseCliqueIncidences and BaseCliqueSize to bound 2*ell by delta+1 in Nat. For each u in U with at least ell neighbors in K, choose its nonneighbor v in K from BaseCliqueNeighbors. Apply ExtractDangerousCycleBlowup and DangerousCycleClassification to get 2*|V0| = delta = 2*|V2|. The inclusion of V2 in the ell partial neighbors of v yields ell <= |V0| = |V2| <= ell. Keep the resulting equality 2*ell = delta in this branch as well as the pointwise bound. To rule out ell=1, use nonemptiness of K and the uniform incidence count to produce a vertex of U, then use its positive K-neighbor count to enter the equality branch, contradicting delta >= 3. No new node is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 95,
+    "cycle": 96,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -60,56 +47,32 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "ExtractDangerousCycleBlowup",
-    "next_active_coarse": null,
-    "next_mode": "Restructure",
+    "next_active": "BaseCliqueStructuralBounds",
+    "next_active_coarse": "BaseCliqueStructuralBounds",
+    "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 771,
-        "reason": "Shared definitions and the independent palette-overlap claim.",
-        "start_line": 768
-      },
-      {
-        "end_line": 790,
-        "reason": "Use the existing edge-addition and overweight-clique construction directly in the extraction proof.",
-        "start_line": 787
+        "end_line": 814,
+        "reason": "Combine the extraction and classification bounds and use the equality case to exclude ell=1.",
+        "start_line": 810
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper first isolates the strict palette overlap. It then proves an overweight clique exists in the modified graph and uses that clique immediately to construct parts 2, 3, and 4; their union recovers the intermediate clique witness.",
+      "basis_summary": "The final Section 5 proof chains the three cardinalities to equality and reuses the equality at ell=1. The tablet assumes delta >= 3 here, so this proof need not wait for the separately staged MinimumDegreeThree.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "The verifier's projection is valid: parts 2, 3, and 4 of the existing blowup supply the same overweight witness, with only the permitted u-to-W adjacencies potentially new. Preserve the construction inside the extraction proof and retain the distinct palette-overlap node.",
-    "request_id": 239,
+    "reason": "The extraction repair removed a redundant node without reopening the proof. BaseCliqueStructuralBounds can now close from its existing dependencies.",
+    "request_id": 241,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
     "reset_node": null,
     "status": "Ok",
     "stuck_math_audit": null,
-    "task_blockers": [
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"lean_semantic_closure\":\"01b4b879b4a38121775500bafcb1c61e75c85873c8b627f831d1666d685d0b22\",\"lean_relevant_definition_descendants\":{\"AdmissibleBrooksDemand\":\"35a2158c283a2b18109a90747ae71a454f491e66b8b693646d046bf475cb3aa9\",\"BaseClique\":\"64754fa0dbf19c4d8bf0a73178a7d1187d1363b84c45555d902dc86f6a2f8132\",\"BaseCliqueNeighbors\":\"183cf7419c7dba5170e85d08074e5050d35b4f7d486ee18464f66beec23220e5\",\"Demand\":\"d8ee76fb64ad610dafe0bf61f987175f01ac7cd86e4e0852ec0eef09305ab7c2\",\"FractionalColoring\":\"0e435bedf24a3c6ed827b064ee322defaae74255d2d5b2c14113efb79aef7849\",\"MinimumBrooksCounterexample\":\"6274654f718987eca75353cbb86acdaa47f4199a75b4c413e52d5fbbffb35b98\"},\"lean_relevant_dependencies\":[\"AdmissibleBrooksDemand\",\"BaseClique\",\"BaseCliqueNeighbors\",\"Demand\",\"FractionalColoring\",\"MinimumBrooksCounterexample\"],\"preamble_tex\":\"\"}",
-        "kind": "NodeCorr",
-        "object": {
-          "node": "ExtractionOverweightClique",
-          "otype": "node"
-        }
-      },
-      {
-        "deferred": false,
-        "fingerprint": "{\"own_tex\":\"5f3fb6fa862e15192789e0e963d5305610f80458cb6207f7fbccfd7e8d96fc46\",\"paper_source_sha\":\"58b9bb1b3295e1332078b3d3abc0aea970f76c4a6c5bf68d2da7e74cc7d1276a\",\"node_kind\":\"proof\",\"claimed_deviation_fingerprints\":{}}",
-        "kind": "Substantiveness",
-        "object": {
-          "node": "ExtractionOverweightClique",
-          "otype": "node"
-        }
-      }
-    ],
+    "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_239_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_241_decision.context.json"
 }
