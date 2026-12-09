@@ -11,6 +11,7 @@
 | BaseCliqueIncidences | proof | Incidences at a base clique | closed |
 | BaseCliqueListDeficit | proof | Large individual lists and a deficient union | closed |
 | BaseCliqueNeighbors | definition | Two kinds of outside neighbors, Section 2 | closed |
+| BaseCliqueOutsideNeighborMass | proof | Total palette measure of outside neighbors | closed |
 | BaseCliqueOutsidePositive | proof | A base clique has a positive number of nondominating neighbors per vertex | closed |
 | BaseCliqueOvercoloring | proof | An exact overcoloring of the complement | closed |
 | BaseCliqueSize | proof | Lower bound on the base-clique size | closed |
@@ -82,4 +83,4 @@
 | Turtle | definition | Turtle | closed |
 | TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 77/77 closed
+**Summary:** 78/78 closed

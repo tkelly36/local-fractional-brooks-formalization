@@ -1,0 +1,20 @@
+\begin{lemma}[Total palette measure of outside neighbors]
+Let $(G,f)$ be a minimum counterexample with $f(w)=1/(d_G(w)+1/2)$ at every
+vertex, and write $\delta$ for the minimum degree of $G$. Let $K$ be a
+base clique and $\phi$ an exact $f|_{G-K}$-coloring of $G-K$. For $v\in K$,
+put $N=\{w\in V(G)\setminus K : vw\in E(G)\}$. Then
+\[
+  |N|+|K|=\delta+1,\qquad
+  \sum_{w\in N}\mu(\phi(w))\le\frac{|N|}{\delta+3/2}.
+\]
+\end{lemma}
+\begin{proof}
+By \noderef{BaseClique}, $v$ has degree $\delta$ and is adjacent to
+every vertex in $K\setminus\{v\}$. Thus its neighborhood is the disjoint
+union of $K\setminus\{v\}$ and the image of $N$ under inclusion in $V(G)$.
+Counting gives $\delta=(|K|-1)+|N|$. By \noderef{BaseCliqueThroughVertex},
+$K$ contains every minimum-degree neighbor of $v$. Consequently each
+$w\in N$ has degree at least $\delta+1$, and exactness gives
+$\mu(\phi(w))=1/(d_G(w)+1/2)\le 1/(\delta+3/2)$. Summing over $N$
+gives the asserted bound.
+\end{proof}

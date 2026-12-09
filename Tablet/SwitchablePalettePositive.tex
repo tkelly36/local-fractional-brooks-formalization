@@ -14,11 +14,9 @@ Let $W$ be the union of the palettes of $v$'s other outside neighbors,
 and $r=\mu(\phi(u)\cap W)$. The union of $\phi(u)$ with $W$ has mass
 $\mu(\phi(u))+\mu(W)-r$, so by subadditivity on $W$ the total mass seen
 at $v$ is at most the sum of its outside-neighbor demands minus $r$.
-Since $K$ is a clique and $v$ has degree $\delta$ by \noderef{BaseClique},
-$v$ has $\delta+1-k$ outside neighbors. None has degree $\delta$:
-\noderef{BaseCliqueThroughVertex} puts all minimum-degree neighbors of
-$v$ in $K$. Thus each outside neighbor has degree at least $\delta+1$
-and demand at most $1/(\delta+3/2)$.
+By \noderef{BaseCliqueOutsideNeighborMass}, $v$ has $\delta+1-k$ outside
+neighbors and the sum of their palette measures is at most
+$(\delta+1-k)/(\delta+3/2)$. The mass seen is thus at most this bound minus $r$.
 Consequently $\mu(L_\phi(v))\ge(k+1/2)/(\delta+3/2)+r\ge(k-1/2)a+r$;
 the second inequality follows since the difference without $r$ is
 $(\delta+1-k)/((\delta+3/2)(\delta+1/2))\ge0$.

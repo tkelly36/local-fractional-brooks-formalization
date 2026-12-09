@@ -7,8 +7,9 @@
 | AvailablePaletteMeasure | lemma | proof | closed | - | Measure of an available palette | AvailablePalette |
 | BaseClique | definition | definition | closed | - | Base clique, Section 2 | Preamble |
 | BaseCliqueIncidences | lemma | proof | closed | - | Incidences at a base clique | BaseClique, BaseCliqueNeighbors |
-| BaseCliqueListDeficit | lemma | proof | closed | - | Large individual lists and a deficient union | BaseCliqueThroughVertex, MeasurableHall |
+| BaseCliqueListDeficit | lemma | proof | closed | - | Large individual lists and a deficient union | BaseCliqueOutsideNeighborMass, MeasurableHall |
 | BaseCliqueNeighbors | definition | definition | closed | - | Two kinds of outside neighbors, Section 2 | Preamble |
+| BaseCliqueOutsideNeighborMass | lemma | proof | closed | - | Total palette measure of outside neighbors | BaseCliqueThroughVertex |
 | BaseCliqueOutsidePositive | lemma | proof | closed | - | A base clique has a positive number of nondominating neighbors per vertex | BaseCliqueIncidences, BaseCliqueSize, BaseCliqueThroughVertex, IdentifiedEndpointPalette, MinimumNeighborDegree, SinkCliqueOverlap, SmallLowDegreePalette |
 | BaseCliqueOvercoloring | lemma | proof | closed | - | An exact overcoloring of the complement | BaseClique, NoSimplicialVertex, OvercoloringDemand, TrimFractionalColoring |
 | BaseCliqueSize | lemma | proof | closed | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
@@ -74,11 +75,11 @@
 | SmallLowDegreePalette | lemma | proof | closed | - | Available color with a small low-degree set | Preamble |
 | SpecialPalette | definition | definition | closed | - | Special palette, Section 6 | AvailablePalette |
 | SwitchablePalette | definition | definition | closed | - | Switchable palette, Section 6 | AvailablePalette |
-| SwitchablePalettePositive | lemma | proof | closed | - | Positive switchable measure | BaseCliqueListDeficit, BaseCliqueThroughVertex, MinimumNeighborDegree, SwitchablePalette |
+| SwitchablePalettePositive | lemma | proof | closed | - | Positive switchable measure | BaseCliqueListDeficit, BaseCliqueOutsideNeighborMass, MinimumNeighborDegree, SwitchablePalette |
 | ThreeVertexListExtension | lemma | proof | closed | - | List extension on a three-vertex path | ExactPaletteSubset, MeasurableHall |
 | TightBrooksCounterexample | lemma | proof | closed | - | Tighten a minimum counterexample's demands | NoSimplicialVertex |
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 | TurtleNeighborhoods | lemma | proof | closed | - | Neighborhoods in a turtle | EssentialCycleBounds, Turtle |
 
-**Total:** 77 nodes | **Closed:** 77 | **Open:** 0
+**Total:** 78 nodes | **Closed:** 78 | **Open:** 0

@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Task 0 has the largest confirmed duplicated calculation among the unmeasured shared candidates. The two parents need the same outside-neighbor count and palette-mass bound, then use them for different conclusions.",
-    "comments": "Extract the common count and sum estimate for a vertex v in K, using the filtered subtype of vertices outside K for N so it matches both callers. In the helper, partition the neighborhood into K.erase v and the image of N, and use BaseCliqueThroughVertex to rule out minimum-degree vertices in N. Keep the Hall deficit in BaseCliqueListDeficit and the repeated-color intersection estimate in SwitchablePalettePositive. In particular, the latter must use the shared sum bound before subtracting the repeated mass; the ordinary list lower bound alone does not retain that credit.",
+    "reason": "Task 1 removes the larger remaining duplicated block: transporting two colorings into an induced union and checking cross-side availability. Both reserved-extension proofs use it after choosing palettes in different ways.",
+    "comments": "Use an ambient set D with a proof D = S union A so callers keep their existing union order. Reindex the two input colorings along the partition of D into the old side S and its complement A. Prove the available-list equality via the two inclusions of colored-neighbor unions, then use GlueFractionalColoring and return pointwise palette equalities indexed by the original S and A. Leave palette selection, exact masses, and reserve containment or avoidance in the respective parents.",
     "next_active": "",
     "next_mode": "cleanup",
     "reset": "none",
@@ -13,24 +13,24 @@
     "allow_new_obligations": true,
     "must_close_active": false,
     "authorized_nodes": [],
-    "cleanup_next_task": 0,
+    "cleanup_next_task": 1,
     "cleanup_dismiss_tasks": [],
     "cleanup_request_reaudit": false,
     "paper_focus_ranges": [
       {
-        "start_line": 835,
-        "end_line": 848,
-        "reason": "The common outside-neighbor palette bound and its use in the clique-list deficit."
+        "start_line": 205,
+        "end_line": 221,
+        "reason": "The formula for lists and the extension principle used after identifying the induced domains."
       },
       {
-        "start_line": 865,
-        "end_line": 875,
-        "reason": "Reuse of the same estimate with a correction for repeated color."
+        "start_line": 680,
+        "end_line": 690,
+        "reason": "Successive induced-subgraph extensions with different requirements on the same reserve."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper first bounds the color seen outside a base clique using the outside-neighbor count and minimum outside-neighbor degree. The switchable-color proof explicitly reuses this estimate while subtracting the mass counted twice. The shared helper belongs before those distinct union-measure arguments."
+      "basis_summary": "The available list is the complement of the union of the palettes of neighbors in the old domain. Passing to the induced union leaves exactly those old neighbors and palettes unchanged. The paper first requires the reserve in a new palette, then avoids it when adding a clique; gluing preserves the literal palettes selected by each argument."
     }
   },
   "response": {
@@ -39,13 +39,13 @@
     "audit_request": null,
     "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
-    "cleanup_next_task": 0,
+    "cleanup_next_task": 1,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Extract the common count and sum estimate for a vertex v in K, using the filtered subtype of vertices outside K for N so it matches both callers. In the helper, partition the neighborhood into K.erase v and the image of N, and use BaseCliqueThroughVertex to rule out minimum-degree vertices in N. Keep the Hall deficit in BaseCliqueListDeficit and the repeated-color intersection estimate in SwitchablePalettePositive. In particular, the latter must use the shared sum bound before subtracting the repeated mass; the ordinary list lower bound alone does not retain that credit.",
+    "comments": "Use an ambient set D with a proof D = S union A so callers keep their existing union order. Reindex the two input colorings along the partition of D into the old side S and its complement A. Prove the available-list equality via the two inclusions of colored-neighbor unions, then use GlueFractionalColoring and return pointwise palette equalities indexed by the original S and A. Leave palette selection, exact masses, and reserve containment or avoidance in the respective parents.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 101,
+    "cycle": 102,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -59,23 +59,23 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 848,
-        "reason": "The common outside-neighbor palette bound and its use in the clique-list deficit.",
-        "start_line": 835
+        "end_line": 221,
+        "reason": "The formula for lists and the extension principle used after identifying the induced domains.",
+        "start_line": 205
       },
       {
-        "end_line": 875,
-        "reason": "Reuse of the same estimate with a correction for repeated color.",
-        "start_line": 865
+        "end_line": 690,
+        "reason": "Successive induced-subgraph extensions with different requirements on the same reserve.",
+        "start_line": 680
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper first bounds the color seen outside a base clique using the outside-neighbor count and minimum outside-neighbor degree. The switchable-color proof explicitly reuses this estimate while subtracting the mass counted twice. The shared helper belongs before those distinct union-measure arguments.",
+      "basis_summary": "The available list is the complement of the union of the palettes of neighbors in the old domain. Passing to the induced union leaves exactly those old neighbors and palettes unchanged. The paper first requires the reserve in a new palette, then avoids it when adding a clique; gluing preserves the literal palettes selected by each argument.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Task 0 has the largest confirmed duplicated calculation among the unmeasured shared candidates. The two parents need the same outside-neighbor count and palette-mass bound, then use them for different conclusions.",
-    "request_id": 256,
+    "reason": "Task 1 removes the larger remaining duplicated block: transporting two colorings into an induced union and checking cross-side availability. Both reserved-extension proofs use it after choosing palettes in different ways.",
+    "request_id": 259,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -85,5 +85,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_256_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_259_decision.context.json"
 }

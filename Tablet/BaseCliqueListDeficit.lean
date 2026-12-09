@@ -1,4 +1,4 @@
-import Tablet.BaseCliqueThroughVertex
+import Tablet.BaseCliqueOutsideNeighborMass
 import Tablet.MeasurableHall
 
 open MeasureTheory
@@ -18,33 +18,7 @@ theorem BaseCliqueListDeficit {V : Type*} [Fintype V] {G : SimpleGraph V} {f : D
   classical
   let S : Set V := (K : Set V)ᶜ
   let N (v : V) := Finset.univ.filter (fun u : S ↦ G.Adj v u.val)
-  let e : S ↪ V := Function.Embedding.subtype (· ∈ S)
-  have hcount (v : V) (hv : v ∈ K) :
-      (N v).card + K.card = G.minDegree + 1 := by
-    have hd : Disjoint ((N v).map e) (K.erase v) := by
-      apply Finset.disjoint_left.mpr
-      intro u hu hK'
-      obtain ⟨w, _, rfl⟩ := Finset.mem_map.mp hu
-      exact w.property (Finset.mem_erase.mp hK').2
-    have heq : (N v).map e ∪ K.erase v = G.neighborFinset v := by
-      ext u
-      rw [Finset.mem_union, G.mem_neighborFinset]
-      constructor
-      · rintro (hu | hu)
-        · obtain ⟨w, hw, rfl⟩ := Finset.mem_map.mp hu
-          exact (Finset.mem_filter.mp hw).2
-        · obtain ⟨hne, hmem⟩ := Finset.mem_erase.mp hu
-          exact hK.clique hv hmem hne.symm
-      · intro hadj
-        by_cases hu : u ∈ K
-        · exact Or.inr (Finset.mem_erase.mpr ⟨hadj.ne.symm, hu⟩)
-        · exact Or.inl (Finset.mem_map.mpr ⟨⟨u, hu⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, hadj⟩, rfl⟩)
-    have hc := congrArg Finset.card heq
-    rw [Finset.card_union_of_disjoint hd, Finset.card_map,
-      G.card_neighborFinset_eq_degree, hK.degree_eq v hv] at hc
-    have he := Finset.card_erase_add_one hv
-    omega
+  have hout (v : V) (hv : v ∈ K) := BaseCliqueOutsideNeighborMass h ht hK φ hφ hv
   have hf (v : V) : (f.val v : ℝ) = 1 / ((G.degree v : ℝ) + 1 / 2) := by
     rw [ht]
     push_cast
@@ -54,30 +28,11 @@ theorem BaseCliqueListDeficit {V : Type*} [Fintype V] {G : SimpleGraph V} {f : D
   have hlist (v : V) (hv : v ∈ K) :
       ((K.card : ℝ) + 1 / 2) / ((G.minDegree : ℝ) + 3 / 2) ≤
         volume.real (AvailablePalette φ v) := by
-    have hbig (u : S) (hu : u ∈ N v) : G.minDegree + 1 ≤ G.degree u.val := by
-      have hadj : G.Adj v u.val := (Finset.mem_filter.mp hu).2
-      have hne : G.degree u.val ≠ G.minDegree := by
-        intro he
-        have hcanon := (BaseCliqueThroughVertex h (hK.degree_eq v hv)).2 K hK hv
-        apply u.property
-        change u.val ∈ K
-        rw [hcanon]
-        exact Finset.mem_insert_of_mem
-          (Finset.mem_filter.mpr ⟨(G.mem_neighborFinset v _).mpr hadj, he⟩)
-      have := G.minDegree_le_degree u.val
-      omega
-    have hsum : (N v).sum (fun u ↦ volume.real (φ.colors u)) ≤
-        (N v).card * (1 / ((G.minDegree : ℝ) + 3 / 2)) := by
-      apply (Finset.sum_le_card_nsmul (N v) _ _ ?_).trans_eq (nsmul_eq_mul ..)
-      intro u hu
-      rw [hφ, hf]
-      apply one_div_le_one_div_of_le hden
-      have hdeg : (G.minDegree : ℝ) + 1 ≤ (G.degree u.val : ℝ) := by exact_mod_cast hbig u hu
-      linarith only [hdeg]
-    have hc : ((N v).card : ℝ) + K.card = (G.minDegree : ℝ) + 1 := by exact_mod_cast hcount v hv
+    obtain ⟨hcount, hsum⟩ := hout v hv
+    have hc : ((N v).card : ℝ) + K.card = (G.minDegree : ℝ) + 1 := by exact_mod_cast hcount
     calc
-      _ = 1 - (N v).card * (1 / ((G.minDegree : ℝ) + 3 / 2)) := by
-        rw [mul_one_div, eq_sub_iff_add_eq, ← add_div, div_eq_iff hden.ne']
+      _ = 1 - (N v).card / ((G.minDegree : ℝ) + 3 / 2) := by
+        rw [eq_sub_iff_add_eq, ← add_div, div_eq_iff hden.ne']
         linarith only [hc]
       _ ≤ 1 - (N v).sum (fun u ↦ volume.real (φ.colors u)) := sub_le_sub_left hsum _
       _ ≤ _ := (AvailablePaletteMeasure φ v).2
@@ -101,7 +56,7 @@ theorem BaseCliqueListDeficit {V : Type*} [Fintype V] {G : SimpleGraph V} {f : D
     have htcard : T.card + 1 ≤ K.card := by
       simpa only [Fintype.card_coe] using Nat.succ_le_of_lt (T.card_lt_iff_ne_univ.mpr htall)
     have hsmall : (T.card : ℝ) + 1 ≤ K.card := by exact_mod_cast htcard
-    have hkNat : K.card ≤ G.minDegree + 1 := by have := hcount v v.property; omega
+    have hkNat : K.card ≤ G.minDegree + 1 := (Nat.le_add_left ..).trans_eq (hout v v.property).1
     have hk : (K.card : ℝ) ≤ (G.minDegree : ℝ) + 1 := by exact_mod_cast hkNat
     have hfin : volume (⋃ w ∈ T, L w) ≠ ⊤ := measure_ne_top_of_subset
       (Set.iUnion_subset fun w ↦ Set.iUnion_subset fun _ ↦ hunit w)

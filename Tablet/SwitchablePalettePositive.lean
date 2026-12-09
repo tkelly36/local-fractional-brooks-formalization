@@ -1,6 +1,6 @@
 import Tablet.SwitchablePalette
 import Tablet.BaseCliqueListDeficit
-import Tablet.BaseCliqueThroughVertex
+import Tablet.BaseCliqueOutsideNeighborMass
 import Tablet.MinimumNeighborDegree
 
 open MeasureTheory
@@ -46,55 +46,13 @@ theorem SwitchablePalettePositive {V : Type*} [Fintype V] {G : SimpleGraph V} {f
     NullMeasurableSet.iUnion fun _ ↦ (AvailablePaletteMeasure φ w).1
   have hUunit : U ⊆ Set.Icc 0 1 := Set.iUnion_subset fun w ↦
     Set.iUnion_subset fun _ ↦ (show AvailablePalette φ w ⊆ _ from fun _ hx ↦ hx.1)
-  have hcount : N.card + K.card = G.minDegree + 1 := by
-    let e : S ↪ V := Function.Embedding.subtype (· ∈ S)
-    have hd : Disjoint (N.map e) (K.erase v) := by
-      apply Finset.disjoint_left.mpr
-      intro w hw hwK
-      obtain ⟨z, _, rfl⟩ := Finset.mem_map.mp hw
-      exact z.property (Finset.mem_erase.mp hwK).2
-    have heq : N.map e ∪ K.erase v = G.neighborFinset v := by
-      ext w
-      rw [Finset.mem_union, G.mem_neighborFinset]
-      constructor
-      · rintro (hw | hw)
-        · obtain ⟨z, hz, rfl⟩ := Finset.mem_map.mp hw
-          exact (Finset.mem_filter.mp hz).2
-        · obtain ⟨hne, hmem⟩ := Finset.mem_erase.mp hw
-          exact hK.clique hv hmem hne.symm
-      · intro hw
-        by_cases hwK : w ∈ K
-        · exact Or.inr (Finset.mem_erase.mpr ⟨hw.ne.symm, hwK⟩)
-        · exact Or.inl (Finset.mem_map.mpr ⟨⟨w, hwK⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw⟩, rfl⟩)
-    have hc := congrArg Finset.card heq
-    rw [Finset.card_union_of_disjoint hd, Finset.card_map,
-      G.card_neighborFinset_eq_degree, hK.degree_eq v hv] at hc
-    have he := Finset.card_erase_add_one hv
-    omega
+  obtain ⟨hcount, hsum⟩ := BaseCliqueOutsideNeighborMass h ht hK φ hφ hv
   have hf (w : V) : (f.val w : ℝ) = 1 / ((G.degree w : ℝ) + 1 / 2) := by
     rw [ht]
     push_cast
     rfl
   have hden : 0 < d + 3 / 2 := by dsimp [d]; positivity
   have hbase : 0 < d + 1 / 2 := by dsimp [d]; positivity
-  have hsum : N.sum (fun w ↦ volume.real (φ.colors w)) ≤ N.card * (1 / (d + 3 / 2)) := by
-    apply (Finset.sum_le_card_nsmul N _ _ ?_).trans_eq (nsmul_eq_mul ..)
-    intro w hw
-    have hne : G.degree w.val ≠ G.minDegree := by
-      intro he
-      have hcanon := (BaseCliqueThroughVertex h (hK.degree_eq v hv)).2 K hK hv
-      apply w.property
-      change w.val ∈ K
-      rw [hcanon]
-      exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr
-        ⟨(G.mem_neighborFinset v _).mpr (Finset.mem_filter.mp hw).2, he⟩)
-    have hdeg : G.minDegree + 1 ≤ G.degree w.val :=
-      lt_of_le_of_ne (G.minDegree_le_degree _) hne.symm
-    have hreal : d + 1 ≤ (G.degree w.val : ℝ) := by dsimp [d]; exact_mod_cast hdeg
-    rw [hφ, hf]
-    apply one_div_le_one_div_of_le hden
-    linarith only [hreal]
   -- The palette union counts A ∩ W only once, unlike the neighbor sum.
   have hseenMass : volume.real (A ∪ W) + r ≤ N.sum (fun w ↦ volume.real (φ.colors w)) := by
     calc
@@ -111,8 +69,8 @@ theorem SwitchablePalettePositive {V : Type*} [Fintype V] {G : SimpleGraph V} {f
       apply (div_le_div_iff₀ hbase hden).mpr
       nlinarith only [hk]
     have hrat : ((K.card : ℝ) + 1 / 2) / (d + 3 / 2) =
-        1 - N.card * (1 / (d + 3 / 2)) := by
-      rw [mul_one_div, eq_sub_iff_add_eq, ← add_div, div_eq_iff hden.ne']
+        1 - N.card / (d + 3 / 2) := by
+      rw [eq_sub_iff_add_eq, ← add_div, div_eq_iff hden.ne']
       linarith only [hc]
     have hsplit := measureReal_inter_add_sdiff₀ ((φ.measurable u).union hWm)
       (hfin (Set.Subset.rfl (s := Set.Icc (0 : ℝ) 1)))

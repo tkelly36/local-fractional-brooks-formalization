@@ -10,13 +10,9 @@ degree. For any exact $f|_{G-K}$-coloring $\phi$ of $G-K$, the lists of
 \]
 \end{lemma}
 \begin{proof}
-Fix $v\in K$. By \noderef{BaseClique}, $d_G(v)=\delta$ and exactly $k-1$
-of its neighbors lie in $K$. If a neighbor $u$ outside $K$ also had
-degree $\delta$, it would belong to the base clique through $v$, which
-is $K$ by \noderef{BaseCliqueThroughVertex}. Thus each of the
-$\delta+1-k$ outside neighbors has degree at least $\delta+1$ and, by
-exactness and the demand formula, has palette measure at most
-$1/(\delta+3/2)$. By \noderef{AvailablePaletteMeasure}, $L_\phi(v)$ is
+Fix $v\in K$. By \noderef{BaseCliqueOutsideNeighborMass}, $v$ has
+$\delta+1-k$ outside neighbors and the sum of their palette measures is
+at most $(\delta+1-k)/(\delta+3/2)$. By \noderef{AvailablePaletteMeasure}, $L_\phi(v)$ is
 Lebesgue-measurable and
 $\mu(L_\phi(v))\ge 1-(\delta+1-k)/(\delta+3/2)=(k+1/2)/(\delta+3/2)$.
 Moreover
