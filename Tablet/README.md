@@ -18,6 +18,7 @@
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | closed |
 | ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
+| CycleBlowupInternalNeighbors | proof | Prescribed internal neighbors in a dangerous blowup | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
 | CyclePartTwoList | proof | List bound on the low-degree vertices of the third part | closed |
 | DangerousCycleBlowup | definition | Dangerous minimum-degree-based five-cycle blowup | closed |
@@ -30,12 +31,13 @@
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | closed |
 | ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | open |
 | FinishingInequality | proof | Corrected finishing inequality | closed |
-| FirstCycleEndpointList | proof | List bound before coloring the first endpoint | open |
+| FirstCycleEndpointList | proof | List bound before coloring the first endpoint | closed |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
 | GlueFractionalColoring | proof | Gluing across the available lists | closed |
 | IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
+| LargeLowDegreePalette | proof | Large low-degree set, first endpoint | closed |
 | LocalFractionalBrooks | proof | Local fractional Brooks' theorem | closed |
 | LocalIndependenceBrooks | proof | Local independence Brooks bound | closed |
 | LostColorAverage | proof | Corrected strict lost-color average | closed |
@@ -70,4 +72,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 57/65 closed
+**Summary:** 60/67 closed

@@ -1,0 +1,30 @@
+\begin{lemma}[Large low-degree set, first endpoint]
+Let $\delta,n,m,d$ be nonnegative integers with $m\ge\delta$,
+$n\ge\max\{m+1,\delta+2\}$, and $n\le d\le 2\delta$. Then
+\[
+ 0\le 1-\frac{n-m-1}{n+1/2}-\frac{d+1-n}{\delta+1/2}
+       -\frac{1}{d+1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Lowering $m$ to $\delta$ can only decrease the right-hand side.
+Write $Q(n,d)$ for the resulting expression and put
+$a=\delta+1/2$, $n_0=\delta+2$, $D=2\delta$.
+The size bounds give $2\le\delta$. Direct subtraction gives
+\[
+ Q(n,d)-Q(n_0,d)=(n-n_0)\left(\frac1a-
+ \frac{\delta+3/2}{(n+1/2)(n_0+1/2)}\right)\ge0:
+\]
+indeed $n+1/2\ge\delta+3/2$, $n_0+1/2\ge a$, and all denominators
+are positive. Likewise
+\[
+ Q(n_0,d)-Q(n_0,D)=(D-d)\left(\frac1a-
+ \frac{1}{(d+1/2)(D+1/2)}\right)\ge0
+\]
+since $d+1/2\ge a$ and $D+1/2\ge1$. Finally, putting the three
+fractions over their common denominator yields
+\[
+ Q(n_0,D)=1-\frac1{n_0+1/2}-\frac{\delta-1}{a}-\frac1{D+1/2}
+ =\frac{15\delta/4+3/8}{a(n_0+1/2)(D+1/2)}>0.
+\]
+\end{proof}

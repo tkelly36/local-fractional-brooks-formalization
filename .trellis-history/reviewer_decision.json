@@ -1,34 +1,39 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "CyclePartTwoList closed directly without new obligations. Advance to FirstCycleEndpointList, whose existing prerequisites are closed and whose estimate is needed for the first extension in DangerousCycleClassification.",
-    "comments": "Close FirstCycleEndpointList on its existing statement. Separate colored neighbors inside T from those outside the five parts. For an endpoint in X, use its degree n-1 to turn the prescribed neighborhood inclusion into equality. For an endpoint outside X, count the n-1 prescribed neighbors inside the blowup before casting; the colored high-part count is at most n-m-1 because the endpoint itself is omitted. Use SmallLowDegreePalette when m <= delta-1. For the large-m branch, lower m to delta and prove the endpoint reduction from the tablet with rational differences rather than calculus: the n difference for Q1 from n0 = delta+2 is (n-n0)*(1/a-(delta+3/2)/((n+1/2)*(n0+1/2))); the difference Q1(d)-Q1(D) for D = 2*delta is (D-d)*(1/a-1/((d+1/2)*(D+1/2))). The brackets are nonnegative by the degree and size bounds and positivity. Keep the endpoint evaluation exact.",
+    "reason": "FirstCycleEndpointList and both substantive helpers are Lean-closed. Advance to SecondCycleEndpointList, the remaining endpoint list bound needed for DangerousCycleClassification.",
+    "comments": "Keep the signature and TeX of SecondCycleEndpointList unchanged. Reuse CycleBlowupInternalNeighbors for degree >= n-1 on T, hence degree >= n on T minus X. In the u-in-X case use equality of neighbor cardinalities to identify N(u) with P0 union P3, then omit the nonneighbor w from the T count. When both endpoints are outside X, count at least n-2 actual neighbors in T but at most n-m-2 colored ones: y is colored but nonadjacent to x. This produces Q2, not the first-endpoint Q1. After lowering m to delta, reuse the factored rational difference method with the n-comparison coefficient delta+5/2; keep the two endpoint evaluations (delta+3,2*delta) and (delta+2,2*delta-1) separate. In the exceptional delta=2 case, use the actual restriction: both endpoints have degree four and T minus the endpoints is exactly X. Apply the no-turtle and tie hypotheses to show x has only one degree-two neighbor, then bound the remaining demand with exact fractions. Aim to close the node. If assembly needs another burst, prove and integrate a closed lemma for a distinct paper case, such as u in X with w outside X, without introducing an open placeholder.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "FirstCycleEndpointList",
-    "next_active_coarse": "FirstCycleEndpointList",
+    "next_active": "SecondCycleEndpointList",
+    "next_active_coarse": "SecondCycleEndpointList",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
     "difficulty_updates": {},
     "allow_new_obligations": false,
-    "must_close_active": true,
+    "must_close_active": false,
     "authorized_node_ids": [],
     "paper_focus_ranges": [
       {
-        "start_line": 477,
-        "end_line": 493,
-        "reason": "First endpoint list bound and its two colored-neighbor classes."
+        "start_line": 528,
+        "end_line": 550,
+        "reason": "Colored-neighbor count and small-set arithmetic when both endpoints are outside X."
       },
       {
-        "start_line": 495,
-        "end_line": 523,
-        "reason": "The small and large low-degree-set arithmetic branches."
+        "start_line": 552,
+        "end_line": 585,
+        "reason": "Large-set estimates, sharper degree bound, and the exceptional no-turtle case."
+      },
+      {
+        "start_line": 588,
+        "end_line": 603,
+        "reason": "The distinct case where the second endpoint lies in X."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper counts colored neighbors separately inside and outside the high parts, then splits the arithmetic at m = delta. The tablet's rational endpoint reduction supplies the large-m calculation."
+      "basis_summary": "The paper has two second-endpoint lemmas. The tablet combines them, retaining the two-endpoint exclusion in the neighbor sum and the ordering and no-turtle hypotheses for the exceptional degree-four case."
     }
   },
   "response": {
@@ -40,40 +45,45 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close FirstCycleEndpointList on its existing statement. Separate colored neighbors inside T from those outside the five parts. For an endpoint in X, use its degree n-1 to turn the prescribed neighborhood inclusion into equality. For an endpoint outside X, count the n-1 prescribed neighbors inside the blowup before casting; the colored high-part count is at most n-m-1 because the endpoint itself is omitted. Use SmallLowDegreePalette when m <= delta-1. For the large-m branch, lower m to delta and prove the endpoint reduction from the tablet with rational differences rather than calculus: the n difference for Q1 from n0 = delta+2 is (n-n0)*(1/a-(delta+3/2)/((n+1/2)*(n0+1/2))); the difference Q1(d)-Q1(D) for D = 2*delta is (D-d)*(1/a-1/((d+1/2)*(D+1/2))). The brackets are nonnegative by the degree and size bounds and positivity. Keep the endpoint evaluation exact.",
+    "comments": "Keep the signature and TeX of SecondCycleEndpointList unchanged. Reuse CycleBlowupInternalNeighbors for degree >= n-1 on T, hence degree >= n on T minus X. In the u-in-X case use equality of neighbor cardinalities to identify N(u) with P0 union P3, then omit the nonneighbor w from the T count. When both endpoints are outside X, count at least n-2 actual neighbors in T but at most n-m-2 colored ones: y is colored but nonadjacent to x. This produces Q2, not the first-endpoint Q1. After lowering m to delta, reuse the factored rational difference method with the n-comparison coefficient delta+5/2; keep the two endpoint evaluations (delta+3,2*delta) and (delta+2,2*delta-1) separate. In the exceptional delta=2 case, use the actual restriction: both endpoints have degree four and T minus the endpoints is exactly X. Apply the no-turtle and tie hypotheses to show x has only one degree-two neighbor, then bound the remaining demand with exact fractions. Aim to close the node. If assembly needs another burst, prove and integrate a closed lemma for a distinct paper case, such as u in X with w outside X, without introducing an open placeholder.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 89,
+    "cycle": 90,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
     "dismissed_tasks": [],
     "global_repair_request": null,
     "kind": "review",
-    "must_close_active": true,
-    "next_active": "FirstCycleEndpointList",
-    "next_active_coarse": "FirstCycleEndpointList",
+    "must_close_active": false,
+    "next_active": "SecondCycleEndpointList",
+    "next_active_coarse": "SecondCycleEndpointList",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 493,
-        "reason": "First endpoint list bound and its two colored-neighbor classes.",
-        "start_line": 477
+        "end_line": 550,
+        "reason": "Colored-neighbor count and small-set arithmetic when both endpoints are outside X.",
+        "start_line": 528
       },
       {
-        "end_line": 523,
-        "reason": "The small and large low-degree-set arithmetic branches.",
-        "start_line": 495
+        "end_line": 585,
+        "reason": "Large-set estimates, sharper degree bound, and the exceptional no-turtle case.",
+        "start_line": 552
+      },
+      {
+        "end_line": 603,
+        "reason": "The distinct case where the second endpoint lies in X.",
+        "start_line": 588
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper counts colored neighbors separately inside and outside the high parts, then splits the arithmetic at m = delta. The tablet's rational endpoint reduction supplies the large-m calculation.",
+      "basis_summary": "The paper has two second-endpoint lemmas. The tablet combines them, retaining the two-endpoint exclusion in the neighbor sum and the ordering and no-turtle hypotheses for the exceptional degree-four case.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "CyclePartTwoList closed directly without new obligations. Advance to FirstCycleEndpointList, whose existing prerequisites are closed and whose estimate is needed for the first extension in DangerousCycleClassification.",
-    "request_id": 217,
+    "reason": "FirstCycleEndpointList and both substantive helpers are Lean-closed. Advance to SecondCycleEndpointList, the remaining endpoint list bound needed for DangerousCycleClassification.",
+    "request_id": 221,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -83,5 +93,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_217_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_221_decision.context.json"
 }
