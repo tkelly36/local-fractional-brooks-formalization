@@ -20,12 +20,9 @@ difference of mass $f(a)-\mu(C)$. The union $Q_a=C\cup B_a$ lies in $L$,
 is measurable, and has mass $f(a)$ by disjointness of its two pieces.
 By independence there are no edges within $A$ on which disjointness needs
 to be checked, so these palettes define a \noderef{FractionalColoring} on $G[A]$.
-In the graph induced on $A\cup S$, the neighbors of $a$ on the old
-domain $S$ are exactly its neighbors in $S$ in $G$, with the same
-palettes. Thus the list defined by \noderef{AvailablePalette} in the
-enlarged domain is still $L_\phi(a)$ and contains $Q_a$.
-Apply \noderef{GlueFractionalColoring} there with old domain $S$ and
-complement $A$. Its coloring agrees with $\phi$ on $S$ and assigns
+Since $A$ and $S$ are disjoint and $Q_a\subseteq L_\phi(a)$, apply
+\noderef{GlueColoringsOnInducedUnion} on $A\cup S$.
+Its coloring agrees with $\phi$ on $S$ and assigns
 $Q_a$ to each $a\in A$, giving exact masses and retaining the same
 set $C$ at every new vertex.
 \end{proof}

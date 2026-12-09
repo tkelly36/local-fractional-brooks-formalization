@@ -1,0 +1,23 @@
+\begin{lemma}[Gluing colorings on an induced union]
+Let $G$ be a simple graph, let $S,A\subseteq V(G)$ be disjoint, and
+let $D=S\cup A$. Let $\phi$ and $\psi$ be fractional colorings of
+$G[S]$ and $G[A]$, respectively, as in \noderef{FractionalColoring}.
+If $\psi(a)\subseteq L_\phi(a)$ for every $a\in A$, with lists computed
+in $G$ by \noderef{AvailablePalette}, then $G[D]$ has a fractional
+coloring $\theta$ with $\theta(s)=\phi(s)$ for every $s\in S$ and
+$\theta(a)=\psi(a)$ for every $a\in A$.
+\end{lemma}
+\begin{proof}
+Inside $G[D]$, take the old side to be the vertices in $S$.
+Its complement in $D$ consists exactly of the vertices in $A$, by
+disjointness and the union hypothesis. Give each side its original
+palettes: adjacency on either side is still adjacency in $G$, so
+these are fractional colorings. For $v\in D$, each old neighbor in
+$G[D]$ is a neighbor in $G$ lying in $S$. Conversely, every neighbor
+of $v$ in $G$ lying in $S$ belongs to $D$ and is still adjacent to
+$v$ in $G[D]$. The palettes in the two neighbor unions are therefore
+identical. Taking complements in $[0,1]$ gives the same available
+list in either graph. Thus the new coloring respects the old lists
+inside $G[D]$. Applying \noderef{GlueFractionalColoring} there gives
+a coloring that agrees pointwise with the prescribed coloring on each side.
+\end{proof}

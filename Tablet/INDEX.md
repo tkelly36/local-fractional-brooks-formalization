@@ -38,6 +38,7 @@
 | FirstCycleEndpointList | lemma | proof | closed | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeLowDegreePalette, NoSimplicialVertex, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
 | GlueColoringsOnClique | lemma | proof | closed | - | Gluing exact fractional colorings across a common clique | CliquePaletteTraceMasses, CouplePaletteTraceMasses, Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
+| GlueColoringsOnInducedUnion | lemma | proof | closed | - | Gluing colorings on an induced union | GlueFractionalColoring |
 | GlueFractionalColoring | lemma | proof | closed | - | Gluing across the available lists | AvailablePalette |
 | IdentifiedEndpointPalette | lemma | proof | closed | - | - | AvailablePalette, MinimumBrooksCounterexample, TrimFractionalColoring |
 | InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
@@ -63,8 +64,8 @@
 | PartTwoStrictDegreeCap | lemma | proof | closed | - | - | DangerousCycleBlowup, MinimumNeighborDegree |
 | Preamble | preamble | preamble | closed | - | - | - |
 | RealizeReductionMasses | lemma | proof | closed | - | Realization of joint palette-cell masses | Demand, FractionalColoring, MeasurableHall |
-| ReservedIndependentExtension | lemma | proof | closed | - | Extending an independent set with a common reserve | AvailablePaletteMeasure, Demand, ExactPaletteSubset, GlueFractionalColoring |
-| ReservedMinimumCliqueExtension | lemma | proof | closed | - | - | AvailablePaletteMeasure, Demand, GlueFractionalColoring, MeasurableHall |
+| ReservedIndependentExtension | lemma | proof | closed | - | Extending an independent set with a common reserve | AvailablePaletteMeasure, Demand, ExactPaletteSubset, GlueColoringsOnInducedUnion |
+| ReservedMinimumCliqueExtension | lemma | proof | closed | - | - | AvailablePaletteMeasure, Demand, GlueColoringsOnInducedUnion, MeasurableHall |
 | SecondCycleEndpointList | lemma | proof | closed | - | List bound at the second endpoint outside the third-part low-degree case | AvailablePaletteMeasure, CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeLowDegreePalette, NoSimplicialVertex, NonTurtleTiedNeighborCount, PartTwoStrictDegreeCap, SmallLowDegreePalette, Turtle |
 | SelectMinimumBrooksCounterexample | lemma | proof | closed | - | Minimum-order selection | MinimumBrooksCounterexample |
 | SinkCliqueArithmetic | lemma | proof | closed | - | Sink-clique arithmetic, Appendix A | Preamble |
@@ -82,4 +83,4 @@
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 | TurtleNeighborhoods | lemma | proof | closed | - | Neighborhoods in a turtle | EssentialCycleBounds, Turtle |
 
-**Total:** 78 nodes | **Closed:** 78 | **Open:** 0
+**Total:** 79 nodes | **Closed:** 79 | **Open:** 0

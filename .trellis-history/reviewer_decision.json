@@ -1,8 +1,8 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "Task 1 removes the larger remaining duplicated block: transporting two colorings into an induced union and checking cross-side availability. Both reserved-extension proofs use it after choosing palettes in different ways.",
-    "comments": "Use an ambient set D with a proof D = S union A so callers keep their existing union order. Reindex the two input colorings along the partition of D into the old side S and its complement A. Prove the available-list equality via the two inclusions of colored-neighbor unions, then use GlueFractionalColoring and return pointwise palette equalities indexed by the original S and A. Leave palette selection, exact masses, and reserve containment or avoidance in the respective parents.",
+    "reason": "Task 2 is the remaining shared extraction. All three cycle-list proofs use the same mapped-neighbor rational budget to obtain list sufficiency, a common step explicitly identified in the paper.",
+    "comments": "Aim to convert all three parents: the shared block is short, so converting only two is unlikely to pay for the helper. State the budget using the same mapped finset M = N.map (Function.Embedding.subtype ...) as the callers, so each can apply the helper directly. Inside the helper, use Finset.sum_map, cast the budget once, and use exact palette masses in AvailablePaletteMeasure. Keep the count estimates and case-specific arithmetic in the parents.",
     "next_active": "",
     "next_mode": "cleanup",
     "reset": "none",
@@ -13,24 +13,24 @@
     "allow_new_obligations": true,
     "must_close_active": false,
     "authorized_nodes": [],
-    "cleanup_next_task": 1,
+    "cleanup_next_task": 2,
     "cleanup_dismiss_tasks": [],
     "cleanup_request_reaudit": false,
     "paper_focus_ranges": [
       {
-        "start_line": 205,
-        "end_line": 221,
-        "reason": "The formula for lists and the extension principle used after identifying the induced domains."
+        "start_line": 212,
+        "end_line": 213,
+        "reason": "Exact palette masses bound the color seen from the old domain."
       },
       {
-        "start_line": 680,
-        "end_line": 690,
-        "reason": "Successive induced-subgraph extensions with different requirements on the same reserve."
+        "start_line": 1176,
+        "end_line": 1176,
+        "reason": "The demand-budget argument is common to the blowup list lemmas."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The available list is the complement of the union of the palettes of neighbors in the old domain. Passing to the induced union leaves exactly those old neighbors and palettes unchanged. The paper first requires the reserve in a new palette, then avoids it when adding a clique; gluing preserves the literal palettes selected by each argument."
+      "basis_summary": "With exact color masses, the seen-color union is bounded by the sum of demands over neighbors in the colored domain. The appendix identifies the common proof step: if that sum plus the vertex demand is at most one, its available list meets its demand. The case-specific proofs establish the budget, not this implication."
     }
   },
   "response": {
@@ -39,13 +39,13 @@
     "audit_request": null,
     "authorized_nodes": [],
     "cleanup_dismiss_tasks": [],
-    "cleanup_next_task": 1,
+    "cleanup_next_task": 2,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Use an ambient set D with a proof D = S union A so callers keep their existing union order. Reindex the two input colorings along the partition of D into the old side S and its complement A. Prove the available-list equality via the two inclusions of colored-neighbor unions, then use GlueFractionalColoring and return pointwise palette equalities indexed by the original S and A. Leave palette selection, exact masses, and reserve containment or avoidance in the respective parents.",
+    "comments": "Aim to convert all three parents: the shared block is short, so converting only two is unlikely to pay for the helper. State the budget using the same mapped finset M = N.map (Function.Embedding.subtype ...) as the callers, so each can apply the helper directly. Inside the helper, use Finset.sum_map, cast the budget once, and use exact palette masses in AvailablePaletteMeasure. Keep the count estimates and case-specific arithmetic in the parents.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 102,
+    "cycle": 103,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -59,23 +59,23 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 221,
-        "reason": "The formula for lists and the extension principle used after identifying the induced domains.",
-        "start_line": 205
+        "end_line": 213,
+        "reason": "Exact palette masses bound the color seen from the old domain.",
+        "start_line": 212
       },
       {
-        "end_line": 690,
-        "reason": "Successive induced-subgraph extensions with different requirements on the same reserve.",
-        "start_line": 680
+        "end_line": 1176,
+        "reason": "The demand-budget argument is common to the blowup list lemmas.",
+        "start_line": 1176
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The available list is the complement of the union of the palettes of neighbors in the old domain. Passing to the induced union leaves exactly those old neighbors and palettes unchanged. The paper first requires the reserve in a new palette, then avoids it when adding a clique; gluing preserves the literal palettes selected by each argument.",
+      "basis_summary": "With exact color masses, the seen-color union is bounded by the sum of demands over neighbors in the colored domain. The appendix identifies the common proof step: if that sum plus the vertex demand is at most one, its available list meets its demand. The case-specific proofs establish the budget, not this implication.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "Task 1 removes the larger remaining duplicated block: transporting two colorings into an induced union and checking cross-side availability. Both reserved-extension proofs use it after choosing palettes in different ways.",
-    "request_id": 259,
+    "reason": "Task 2 is the remaining shared extraction. All three cycle-list proofs use the same mapped-neighbor rational budget to obtain list sufficiency, a common step explicitly identified in the paper.",
+    "request_id": 262,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -85,5 +85,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_259_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_262_decision.context.json"
 }

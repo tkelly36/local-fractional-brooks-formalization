@@ -1,7 +1,7 @@
 import Tablet.AvailablePaletteMeasure
 import Tablet.Demand
 import Tablet.ExactPaletteSubset
-import Tablet.GlueFractionalColoring
+import Tablet.GlueColoringsOnInducedUnion
 
 open MeasureTheory
 
@@ -38,35 +38,11 @@ theorem ReservedIndependentExtension {V : Type*} [Fintype V] {G : SimpleGraph V}
       (finiteMass (hB.trans (Set.sdiff_subset.trans unit))), hmass]
     ring
   choose Q hCQ hLQ hmQ heQ using pick
-  let D := A ∪ S
-  let T : Set D := {v | v.val ∈ S}
-  let old (v : T) : S := ⟨v.val.val, v.property⟩
-  let back (v : S) : T := ⟨⟨v.val, Or.inr v.property⟩, v.property⟩
-  let newV (v : (Tᶜ : Set D)) : A := ⟨v.val.val, v.val.property.resolve_right v.property⟩
-  let φ₀ : FractionalColoring ((G.induce D).induce T) :=
-    { colors := fun v ↦ φ.colors (old v)
-      in_unit := fun v ↦ φ.in_unit (old v)
-      measurable := fun v ↦ φ.measurable (old v)
-      adj_disjoint := fun {a b} hab ↦ φ.adj_disjoint (u := old a) (v := old b) hab }
-  have same (v : D) : AvailablePalette φ₀ v = AvailablePalette φ v.val := by
-    unfold AvailablePalette
-    congr 1
-    apply Set.Subset.antisymm
-    · exact Set.iUnion_subset fun z ↦ Set.subset_iUnion_of_subset (old z) fun _ hz ↦ hz
-    · exact Set.iUnion_subset fun z ↦ Set.subset_iUnion_of_subset (back z) fun _ hz ↦ hz
-  let ψ : FractionalColoring ((G.induce D).induce Tᶜ) :=
-    { colors := fun v ↦ Q (newV v)
-      in_unit := fun v ↦ (hLQ (newV v)).trans Set.sdiff_subset
-      measurable := fun v ↦ hmQ (newV v)
-      adj_disjoint := fun {a b} hab ↦ False.elim (hA (newV a).property (newV b).property
-        (show G.Adj a.val.val b.val.val from hab).ne hab) }
-  obtain ⟨θ, ho, hn⟩ := GlueFractionalColoring φ₀ ψ (fun v ↦ same v.val ▸ hLQ (newV v))
-  refine ⟨θ, ?_, fun v ↦ ho (back v), ?_⟩
-  · intro v
-    by_cases hv : v ∈ T
-    · rw [ho ⟨v, hv⟩]; exact hφ (old ⟨v, hv⟩)
-    · rw [hn ⟨v, hv⟩]; exact heQ (newV ⟨v, hv⟩)
-  · intro a
-    have ha : (⟨a.val, Or.inl a.property⟩ : D) ∉ T := Set.disjoint_left.mp hdis a.property
-    rw [hn ⟨_, ha⟩]
-    exact hCQ a
+  let ψ : FractionalColoring (G.induce A) :=
+    ⟨Q, fun a ↦ (hLQ a).trans Set.sdiff_subset, hmQ, fun {a b} hab ↦
+      False.elim (hA a.property b.property (show G.Adj a.val b.val from hab).ne hab)⟩
+  obtain ⟨θ, ho, hn⟩ := GlueColoringsOnInducedUnion (Set.union_comm A S) hdis φ ψ hLQ
+  refine ⟨θ, ?_, ho, fun a ↦ hn a ▸ hCQ a⟩
+  rintro ⟨v, ha | hs⟩
+  · exact (congrArg volume.real (hn ⟨v, ha⟩)).trans (heQ ⟨v, ha⟩)
+  · exact (congrArg volume.real (ho ⟨v, hs⟩)).trans (hφ ⟨v, hs⟩)

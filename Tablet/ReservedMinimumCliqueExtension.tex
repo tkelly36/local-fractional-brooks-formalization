@@ -25,10 +25,9 @@ $1/d$, this proves the Hall inequality for $K$; the empty set requests
 zero. By \noderef{MeasurableHall} choose pairwise disjoint measurable
 palettes of measure $1/d$ in the respective lists. They give a
 fractional coloring of $G[J]$ by \noderef{FractionalColoring}.
-In $G[S\cup J]$, the neighbors in $S$ of each vertex of $J$ and
-their palettes are unchanged. By \noderef{AvailablePalette} its list
-against the coloring on $S$ is therefore still $L_\phi(a)$.
-Apply \noderef{GlueFractionalColoring} in $G[S\cup J]$: the new
-palettes lie in these lists, and hence the glued coloring preserves
-both families. Its new palettes avoid $C$ by construction.
+Since $J$ is disjoint from $S$ and each chosen palette lies in
+$L(a)\subseteq L_\phi(a)$, \noderef{GlueColoringsOnInducedUnion}
+gives a coloring of $G[S\cup J]$ preserving both families.
+The old masses are unchanged; each new vertex has demand $1/d$
+by its minimum degree, and its palette avoids $C$ by construction.
 \end{proof}

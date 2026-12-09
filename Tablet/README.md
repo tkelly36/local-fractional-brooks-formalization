@@ -40,6 +40,7 @@
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | closed |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
 | GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | closed |
+| GlueColoringsOnInducedUnion | proof | Gluing colorings on an induced union | closed |
 | GlueFractionalColoring | proof | Gluing across the available lists | closed |
 | IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
@@ -83,4 +84,4 @@
 | Turtle | definition | Turtle | closed |
 | TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 78/78 closed
+**Summary:** 79/79 closed

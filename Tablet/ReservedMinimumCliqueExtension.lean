@@ -1,6 +1,6 @@
 import Tablet.AvailablePaletteMeasure
 import Tablet.MeasurableHall
-import Tablet.GlueFractionalColoring
+import Tablet.GlueColoringsOnInducedUnion
 import Tablet.Demand
 
 open MeasureTheory
@@ -104,37 +104,17 @@ theorem ReservedMinimumCliqueExtension {V : Type*} [Fintype V] {G : SimpleGraph 
       simpa [div_eq_mul_inv] using lower.trans upper
   obtain ⟨Q, hpair, hQ⟩ := MeasurableHall L Lmeas Lunit (fun _ ↦ 1 / d)
     (fun _ ↦ by positivity) hall
-  let D := S ∪ (J : Set V)
-  let T : Set D := {v | v.val ∈ S}
-  let old (v : T) : S := ⟨v.val.val, v.property⟩
-  let back (v : S) : T := ⟨⟨v.val, Or.inl v.property⟩, v.property⟩
-  let fresh (v : (Tᶜ : Set D)) : J := ⟨v.val.val, v.val.property.resolve_left v.property⟩
-  let φ₀ : FractionalColoring ((G.induce D).induce T) :=
-    { colors := fun v ↦ φ.colors (old v)
-      in_unit := fun v ↦ φ.in_unit (old v)
-      measurable := fun v ↦ φ.measurable (old v)
-      adj_disjoint := fun {a b} hab ↦ φ.adj_disjoint (u := old a) (v := old b) hab }
-  have same (v : D) : AvailablePalette φ₀ v = AvailablePalette φ v.val := by
-    unfold AvailablePalette
-    congr 1
-    apply Set.Subset.antisymm
-    · exact Set.iUnion_subset fun z ↦ Set.subset_iUnion_of_subset (old z) fun _ hz ↦ hz
-    · exact Set.iUnion_subset fun z ↦ Set.subset_iUnion_of_subset (back z) fun _ hz ↦ hz
-  let ψ : FractionalColoring ((G.induce D).induce Tᶜ) :=
-    { colors := fun v ↦ Q (fresh v)
-      in_unit := fun v ↦ (hQ _).1.trans (Lunit _)
-      measurable := fun v ↦ (hQ _).2.1
-      adj_disjoint := fun {a b} hab ↦ hpair (fun eq : fresh a = fresh b ↦
-        (show G.Adj a.val.val b.val.val from hab).ne (congrArg (fun t : J ↦ t.val) eq)) }
-  obtain ⟨θ, ho, hn⟩ := GlueFractionalColoring φ₀ ψ (fun v ↦ by
-    rw [same]; exact (hQ (fresh v)).1.trans Set.sdiff_subset)
-  refine ⟨θ, ?_, fun v ↦ ho (back v), ?_⟩
-  · intro v
-    by_cases hv : v ∈ T
-    · rw [ho ⟨v, hv⟩]; exact hφ (old ⟨v, hv⟩)
-    · rw [hn ⟨v, hv⟩, ht, hd _ (fresh ⟨v, hv⟩).property]
+  let ψ : FractionalColoring (G.induce (J : Set V)) :=
+    ⟨Q, fun a ↦ (hQ a).1.trans (Lunit a), fun a ↦ (hQ a).2.1, fun {_ _} hab ↦ hpair hab.ne⟩
+  have hJS : Disjoint (J : Set V) S := Set.disjoint_left.mpr fun {a} ha ↦ hdis a ha
+  obtain ⟨θ, ho, hn⟩ := GlueColoringsOnInducedUnion rfl hJS φ ψ
+    (fun a ↦ (hQ a).1.trans Set.sdiff_subset)
+  refine ⟨θ, ?_, ho, ?_⟩
+  · rintro ⟨v, hs | hj⟩
+    · exact (congrArg volume.real (ho ⟨v, hs⟩)).trans (hφ ⟨v, hs⟩)
+    · rw [hn ⟨v, hj⟩, ht, hd v hj]
       push_cast
-      exact (hQ (fresh ⟨v, hv⟩)).2.2
-  · intro v
-    rw [hn ⟨⟨v.val, Or.inr v.property⟩, hdis _ v.property⟩]
-    exact Set.disjoint_left.mpr fun _ hb ↦ ((hQ v).1 hb).2
+      exact (hQ ⟨v, hj⟩).2.2
+  · intro a
+    rw [hn a]
+    exact Set.disjoint_left.mpr fun _ hb ↦ ((hQ a).1 hb).2
