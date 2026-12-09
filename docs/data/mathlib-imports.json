@@ -1,0 +1,508 @@
+{
+  "description": "For each node, direct Mathlib.* imports appearing in the node's recursive Tablet.* import closure. Mathlib's own transitive imports are not expanded.",
+  "generated_at": "2026-12-09T11:36:06.300500+00:00",
+  "kind": "tablet_recursive_mathlib_imports",
+  "nodes": {
+    "AdmissibleBrooksDemand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "AvailablePalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "AvailablePaletteMeasure": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "BaseClique": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "BaseCliqueIncidences": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "BaseCliqueListDeficit": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueNeighbors": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "BaseCliqueOutsideNeighborMass": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueOutsidePositive": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueOvercoloring": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueSize": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueStructuralBounds": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "BaseCliqueThroughVertex": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "CliquePaletteTraceMasses": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "ClosedNeighborhoodDemand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ColoringIndependentBound": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "CouplePaletteTraceMasses": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "CycleBlowupInternalNeighbors": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "CycleCommonPalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "CycleLowPartCompletion": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "CyclePartTwoDemandBudget": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "CyclePartTwoList": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "CycleSinkNeighborhood": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "DangerousCycleBlowup": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "DangerousCycleClassification": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "DegreeTwoInTurtle": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "Demand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "EssentialCycleBounds": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "EssentialCycleRestriction": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "ExactPaletteSubset": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ExceptionalEndpointOutsideDemand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ExistsOptimizedReduction": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ExtractDangerousCycleBlowup": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ExtractionPaletteOverlap": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "FinishingInequality": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "FirstCycleEndpointList": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "FractionalColoring": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "GlueColoringsOnClique": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "GlueColoringsOnInducedUnion": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "GlueFractionalColoring": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "IdentifiedEndpointPalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "InducedAdmissibleBrooksDemand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "LargeLowDegreePalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "LocalFractionalBrooks": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "LocalIndependenceBrooks": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "LostColorAverage": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "LostMassListBound": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "LostPaletteSpecial": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "LostPalettesDisjoint": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "MeasurableHall": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "MinimumBrooksCounterexample": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "MinimumDegreeThree": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Logic.Embedding.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "MinimumNeighborCount": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "MinimumNeighborDegree": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "NeighborDemandPaletteBound": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "NoSimplicialVertex": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "NonTurtleTiedNeighborCount": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "OptimizedReduction": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "OvercoloringDemand": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "OverweightSetDegreeBound": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "PaletteCell": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "PaletteCellPartition": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "PartTwoStrictDegreeCap": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "Preamble": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "RealizeReductionMasses": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ReservedIndependentExtension": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ReservedMinimumCliqueExtension": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "SecondCycleEndpointList": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "SecondEndpointLargeLowDegreePalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SelectMinimumBrooksCounterexample": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SinkCliqueArithmetic": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SinkCliqueListEstimate": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SinkCliqueOverlap": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "SkewTurtle": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SkewTurtleBoundary": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "SmallLowDegreePalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SpecialPalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SwitchablePalette": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "SwitchablePalettePositive": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "ThreeVertexListExtension": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Order.Preorder.Finite",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "TightBrooksCounterexample": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "TrimFractionalColoring": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "Turtle": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real"
+    ],
+    "TurtleNeighborhoods": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Real",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ]
+  },
+  "schema_version": 1,
+  "source_repo": "/home/tkelly36/trellis/publication/local-fractional-brooks/repository"
+}
