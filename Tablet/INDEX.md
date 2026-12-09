@@ -14,8 +14,10 @@
 | BaseCliqueSize | lemma | proof | closed | - | Lower bound on the base-clique size | BaseCliqueThroughVertex, MinimumNeighborCount |
 | BaseCliqueStructuralBounds | lemma | proof | closed | - | Structural bounds at a base clique | BaseCliqueIncidences, BaseCliqueSize, DangerousCycleClassification, ExtractDangerousCycleBlowup |
 | BaseCliqueThroughVertex | lemma | proof | closed | - | Base cliques through minimum-degree vertices | AvailablePaletteMeasure, BaseClique, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, ThreeVertexListExtension, TrimFractionalColoring |
+| CliquePaletteTraceMasses | lemma | proof | closed | - | Masses of clique traces of palette cells | FractionalColoring, PaletteCell, PaletteCellPartition |
 | ClosedNeighborhoodDemand | lemma | proof | closed | - | Strict closed-neighborhood demand | AvailablePaletteMeasure, GlueFractionalColoring, InducedAdmissibleBrooksDemand, MinimumBrooksCounterexample, TrimFractionalColoring |
 | ColoringIndependentBound | lemma | proof | closed | - | Counting independent palettes | FractionalColoring, PaletteCellPartition |
+| CouplePaletteTraceMasses | lemma | proof | closed | - | Coupling finite cell masses with matching traces | Preamble |
 | CycleBlowupInternalNeighbors | lemma | proof | closed | - | Prescribed internal neighbors in a dangerous blowup | DangerousCycleBlowup |
 | CycleCommonPalette | lemma | proof | closed | - | Common available color after identifying the endpoints | EssentialCycleBounds, IdentifiedEndpointPalette |
 | CycleLowPartCompletion | lemma | proof | closed | - | - | CyclePartTwoList, ReservedIndependentExtension |
@@ -34,7 +36,7 @@
 | FinishingInequality | lemma | proof | closed | - | Corrected finishing inequality | Preamble |
 | FirstCycleEndpointList | lemma | proof | closed | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeLowDegreePalette, NoSimplicialVertex, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
-| GlueColoringsOnClique | lemma | proof | open | - | Gluing exact fractional colorings across a common clique | Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
+| GlueColoringsOnClique | lemma | proof | closed | - | Gluing exact fractional colorings across a common clique | CliquePaletteTraceMasses, CouplePaletteTraceMasses, Demand, FractionalColoring, MeasurableHall, PaletteCellPartition |
 | GlueFractionalColoring | lemma | proof | closed | - | Gluing across the available lists | AvailablePalette |
 | IdentifiedEndpointPalette | lemma | proof | closed | - | - | AvailablePalette, MinimumBrooksCounterexample, TrimFractionalColoring |
 | InducedAdmissibleBrooksDemand | lemma | proof | closed | - | Admissible demands restrict to induced subgraphs | AdmissibleBrooksDemand |
@@ -77,4 +79,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 73 nodes | **Closed:** 70 | **Open:** 3
+**Total:** 75 nodes | **Closed:** 73 | **Open:** 2

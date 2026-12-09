@@ -1,12 +1,12 @@
 {
   "raw": {
     "decision": "continue",
-    "reason": "BaseCliqueStructuralBounds closed using its existing support. GlueColoringsOnClique is the remaining open prerequisite of DegreeTwoInTurtle.",
-    "comments": "Close GlueColoringsOnClique in place using the cell-mass proof in its TeX. For each side use PaletteCellPartition; compare traces by mapping the two subtype patterns to the same vertex type on J = S intersect T. The total for each singleton trace is its vertex demand on both sides, the empty trace gets the complement, and any larger trace has only empty cells because J is a clique. Couple compatible pairs of cells using the product of their masses divided by the common trace total, with explicit zero weights for zero totals and incompatible pairs. Prove row and column marginals before constructing palettes. Apply MeasurableHall to the finite pair type with all lists [0,1], then replace zero-weight pieces by the empty set so that disjointness is literal. For a shared vertex, trace agreement means either pattern gives the same membership test on positive pieces; for an edge, use independence within a side and hsep across the exclusive sides. Keep the signature and TeX unchanged.",
+    "reason": "GlueColoringsOnClique is closed. Its trace-mass and coupling lemmas support distinct steps and add no open obligations, so DegreeTwoInTurtle can now be closed from the existing proof structure.",
+    "comments": "Close DegreeTwoInTurtle on its existing signature. At delta=2, use BaseCliqueSize, BaseCliqueOutsidePositive and BaseCliqueIncidences together to obtain |K|=2, A empty, and ell=1. Choose the unique partial neighbor of each member of K and apply extraction with the original degree-two vertex in part 1. In the skew branch take the essential restriction provided by SkewTurtle and identify its endpoints using the singleton parts. For T=P2 union P3 union P4 and n=|T|, use EssentialCycleBounds and |X|=2 for n<=4. If n<=3, the degree-three endpoints lie outside X, so X cannot fit in P3 of size at most one. Hence n=4 and the endpoints exhaust X. Each of the two P3 vertices then has degree at least four: it has the other P3 vertex and the two endpoints as neighbors, but does not have degree three. Use inclusion plus equal cardinality to identify the full neighbor finsets of the four vertices outside P3 in the blowup, proving separation and that P3 has an outside neighbor. Apply the smaller-order clause on the blowup and the complement of its four exclusive vertices, with InducedAdmissibleBrooksDemand and exact trimming. GlueColoringsOnClique supplies alignment on their intersection P3; no prior equality of the palettes is needed.",
     "task_blocker_ids": [],
     "reset_blocker_ids": [],
-    "next_active": "GlueColoringsOnClique",
-    "next_active_coarse": "GlueColoringsOnClique",
+    "next_active": "DegreeTwoInTurtle",
+    "next_active_coarse": "DegreeTwoInTurtle",
     "next_mode": "local",
     "reset": "none",
     "reset_node": "",
@@ -17,14 +17,14 @@
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "start_line": 798,
-        "end_line": 800,
-        "reason": "Section 5 uses clique gluing to align the two exact colorings in the skew-turtle case."
+        "start_line": 794,
+        "end_line": 801,
+        "reason": "Extract the blowup through the degree-two vertex and exclude the skew-turtle by gluing across its third-indexed part."
       }
     ],
     "paper_grounding": {
       "consulted_cited_ranges": true,
-      "basis_summary": "The paper aligns palettes at the two adjacent shared vertices before combining the induced colorings. Coupling the two membership-cell mass tables by their shared clique trace formalizes that alignment while preserving exact demands and literal disjointness."
+      "basis_summary": "The paper gets a turtle or skew-turtle from a base clique of size two. It excludes the skew case by coloring two proper induced graphs that meet only in the adjacent pair in V3, and gluing the colorings on that pair."
     }
   },
   "response": {
@@ -36,10 +36,10 @@
     "cleanup_next_task": null,
     "cleanup_request_reaudit": false,
     "clear_human_input": false,
-    "comments": "Close GlueColoringsOnClique in place using the cell-mass proof in its TeX. For each side use PaletteCellPartition; compare traces by mapping the two subtype patterns to the same vertex type on J = S intersect T. The total for each singleton trace is its vertex demand on both sides, the empty trace gets the complement, and any larger trace has only empty cells because J is a clique. Couple compatible pairs of cells using the product of their masses divided by the common trace total, with explicit zero weights for zero totals and incompatible pairs. Prove row and column marginals before constructing palettes. Apply MeasurableHall to the finite pair type with all lists [0,1], then replace zero-weight pieces by the empty set so that disjointness is literal. For a shared vertex, trace agreement means either pattern gives the same membership test on positive pieces; for an edge, use independence within a side and hsep across the exclusive sides. Keep the signature and TeX unchanged.",
+    "comments": "Close DegreeTwoInTurtle on its existing signature. At delta=2, use BaseCliqueSize, BaseCliqueOutsidePositive and BaseCliqueIncidences together to obtain |K|=2, A empty, and ell=1. Choose the unique partial neighbor of each member of K and apply extraction with the original degree-two vertex in part 1. In the skew branch take the essential restriction provided by SkewTurtle and identify its endpoints using the singleton parts. For T=P2 union P3 union P4 and n=|T|, use EssentialCycleBounds and |X|=2 for n<=4. If n<=3, the degree-three endpoints lie outside X, so X cannot fit in P3 of size at most one. Hence n=4 and the endpoints exhaust X. Each of the two P3 vertices then has degree at least four: it has the other P3 vertex and the two endpoints as neighbors, but does not have degree three. Use inclusion plus equal cardinality to identify the full neighbor finsets of the four vertices outside P3 in the blowup, proving separation and that P3 has an outside neighbor. Apply the smaller-order clause on the blowup and the complement of its four exclusive vertices, with InducedAdmissibleBrooksDemand and exact trimming. GlueColoringsOnClique supplies alignment on their intersection P3; no prior equality of the palettes is needed.",
     "confirm_protected_semantic_change_scope": false,
     "consume_global_repair_grant": false,
-    "cycle": 97,
+    "cycle": 98,
     "decision": "Continue",
     "difficulty_updates": {},
     "dismiss_audit_plan": false,
@@ -47,24 +47,24 @@
     "global_repair_request": null,
     "kind": "review",
     "must_close_active": true,
-    "next_active": "GlueColoringsOnClique",
-    "next_active_coarse": "GlueColoringsOnClique",
+    "next_active": "DegreeTwoInTurtle",
+    "next_active_coarse": "DegreeTwoInTurtle",
     "next_mode": "Local",
     "next_worker_context_mode": "resume",
     "paper_focus_ranges": [
       {
-        "end_line": 800,
-        "reason": "Section 5 uses clique gluing to align the two exact colorings in the skew-turtle case.",
-        "start_line": 798
+        "end_line": 801,
+        "reason": "Extract the blowup through the degree-two vertex and exclude the skew-turtle by gluing across its third-indexed part.",
+        "start_line": 794
       }
     ],
     "paper_grounding": {
-      "basis_summary": "The paper aligns palettes at the two adjacent shared vertices before combining the induced colorings. Coupling the two membership-cell mass tables by their shared clique trace formalizes that alignment while preserving exact demands and literal disjointness.",
+      "basis_summary": "The paper gets a turtle or skew-turtle from a base clique of size two. It excludes the skew case by coloring two proper induced graphs that meet only in the adjacent pair in V3, and gluing the colorings on that pair.",
       "consulted_cited_ranges": true
     },
     "protected_semantic_change_nodes": [],
-    "reason": "BaseCliqueStructuralBounds closed using its existing support. GlueColoringsOnClique is the remaining open prerequisite of DegreeTwoInTurtle.",
-    "request_id": 243,
+    "reason": "GlueColoringsOnClique is closed. Its trace-mass and coupling lemmas support distinct steps and add no open obligations, so DegreeTwoInTurtle can now be closed from the existing proof structure.",
+    "request_id": 247,
     "request_sound_verifier_nodes": [],
     "reset": "None",
     "reset_blockers": [],
@@ -74,5 +74,5 @@
     "task_blockers": [],
     "work_style_hint": "none"
   },
-  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_243_decision.context.json"
+  "context_json_path": "/home/tkelly36/trellis/local-fractional-brooks/.trellis/runtime/local-fractional-brooks-runtime/staging/trellis_review_247_decision.context.json"
 }

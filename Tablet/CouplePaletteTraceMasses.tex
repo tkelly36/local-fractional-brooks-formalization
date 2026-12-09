@@ -1,0 +1,6 @@
+\begin{lemma}[Coupling finite cell masses with matching traces]
+Suppose two finite families have nonnegative real masses $a_i$ and $b_j$ and trace labels $s(i)$ and $t(j)$ in the same set. If the total mass at each label is the same for both families, there are nonnegative weights $w_{ij}$ with row sums $a_i$ and column sums $b_j$. A nonzero weight requires $s(i)=t(j)$ and both $a_i$ and $b_j$ nonzero.
+\end{lemma}
+\begin{proof}
+Write $M_k$ for the common mass at label $k$. Give a pair weight zero if its labels differ or if their common label has zero mass. Otherwise put $w_{ij}=a_i b_j/M_{s(i)}$. This is nonnegative and has the required support. Fix a row $i$ and write $k=s(i)$. If $M_k=0$, then $0\le a_i\le M_k=0$ and all entries in that row vanish. If $M_k>0$, summing the formula over the columns with $t(j)=k$ gives $a_i M_k/M_k=a_i$. For a column $j$ with label $k=t(j)$, likewise $0\le b_j\le M_k$; the sum vanishes when $M_k=0$, and otherwise sums the terms $b_j a_i/M_k$ over $s(i)=k$ to obtain $b_j$.
+\end{proof}

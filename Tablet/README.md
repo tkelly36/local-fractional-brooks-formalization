@@ -16,8 +16,10 @@
 | BaseCliqueSize | proof | Lower bound on the base-clique size | closed |
 | BaseCliqueStructuralBounds | proof | Structural bounds at a base clique | closed |
 | BaseCliqueThroughVertex | proof | Base cliques through minimum-degree vertices | closed |
+| CliquePaletteTraceMasses | proof | Masses of clique traces of palette cells | closed |
 | ClosedNeighborhoodDemand | proof | Strict closed-neighborhood demand | closed |
 | ColoringIndependentBound | proof | Counting independent palettes | closed |
+| CouplePaletteTraceMasses | proof | Coupling finite cell masses with matching traces | closed |
 | CycleBlowupInternalNeighbors | proof | Prescribed internal neighbors in a dangerous blowup | closed |
 | CycleCommonPalette | proof | Common available color after identifying the endpoints | closed |
 | CycleLowPartCompletion | proof | - | closed |
@@ -36,7 +38,7 @@
 | FinishingInequality | proof | Corrected finishing inequality | closed |
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | closed |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
-| GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | open |
+| GlueColoringsOnClique | proof | Gluing exact fractional colorings across a common clique | closed |
 | GlueFractionalColoring | proof | Gluing across the available lists | closed |
 | IdentifiedEndpointPalette | proof | - | closed |
 | InducedAdmissibleBrooksDemand | proof | Admissible demands restrict to induced subgraphs | closed |
@@ -78,4 +80,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 70/73 closed
+**Summary:** 73/75 closed
