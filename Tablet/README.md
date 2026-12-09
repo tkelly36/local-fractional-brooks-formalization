@@ -31,7 +31,9 @@
 | EssentialCycleRestriction | definition | Essential restriction of a five-cycle blowup | closed |
 | ExactPaletteSubset | proof | Exact measurable selection | closed |
 | ExistsOptimizedReduction | proof | Attainment of palette optimization | closed |
-| ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | open |
+| ExtractDangerousCycleBlowup | proof | An overweight new clique forces a dangerous blowup | closed |
+| ExtractionOverweightClique | proof | Overweight clique after joining the partial neighbors | closed |
+| ExtractionPaletteOverlap | proof | Strict overlap before adding the missing edges | closed |
 | FinishingInequality | proof | Corrected finishing inequality | closed |
 | FirstCycleEndpointList | proof | List bound before coloring the first endpoint | closed |
 | FractionalColoring | definition | Fractional coloring, Definition 1.1 | closed |
@@ -77,4 +79,4 @@
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
 
-**Summary:** 67/72 closed
+**Summary:** 70/74 closed

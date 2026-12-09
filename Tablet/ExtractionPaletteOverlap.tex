@@ -1,0 +1,46 @@
+\begin{lemma}[Strict overlap before adding the missing edges]
+Let $(G,f)$ be a minimum counterexample in the sense of
+\noderef{MinimumBrooksCounterexample}, with $f(y)=1/(d_G(y)+1/2)$
+for every vertex. Let $K$ be a base clique, $(A,U)$ its outside sets
+from \noderef{BaseCliqueNeighbors}, and $\ell=\delta+1-|K|-|A|$,
+where $\delta$ is the minimum degree. Suppose $u\in U$, $v\in K$,
+$uv\notin E(G)$ and $\ell\le |Q|$ for $Q=K\cap N(u)$. Put
+$X=\{v\}\cup Q$ and fix $z\in Q$. For every fractional coloring
+$\phi$ of $G-X$ with $\mu(\phi(y))=f(y)$ there, put
+$C_x=\bigcup_{y\in U\cap N(x)}\phi(y)$ (all such $y$ are outside $X$).
+Then $\mu(C_v\cap C_z)>(\ell-1/2)f(v)$.
+\end{lemma}
+\begin{proof}
+Put $a=1/(\delta+1/2)$. By \noderef{BaseClique}, $X\subseteq K$
+is a clique of minimum-degree vertices. Thus $f=a$ on $X$, and
+$f(y)\le a$ everywhere since $d_G(y)\ge\delta$. Each $x\in X$ has
+$|X|-1$ neighbors inside $X$, leaving $\delta+1-|X|$ outside.
+By exactness and \noderef{AvailablePaletteMeasure} its available list
+$L_x$ is measurable and has measure at least
+$1-(\delta+1-|X|)a=(|X|-1/2)a$.
+For each nonempty proper $T\subset X$, one such list already has
+measure at least $|T|a$; the Hall inequality for the empty set is
+automatic. If the full list union had measure at least $|X|a$,
+\noderef{MeasurableHall} would supply disjoint measurable sublists of
+mass $a$ on $X$. These form a fractional coloring there by
+\noderef{FractionalColoring}. By
+\noderef{GlueFractionalColoring} they would extend $\phi$ to a coloring
+meeting $f$ everywhere, contrary to \noderef{MinimumBrooksCounterexample}.
+In particular $\mu(L_v\cup L_z)<|X|a$.
+
+Let $D=(A\cup K)\setminus X$ and $B=\bigcup_{y\in D}\phi(y)$.
+For $x=v,z$, every vertex of $D$ is adjacent to $x$ by the clique
+property and the definition of $A$. Every other outside neighbor
+of $x$ belongs to $U$ by \noderef{BaseCliqueNeighbors}. Thus the
+seen color at $x$ is exactly $B\cup C_x$, and by
+\noderef{AvailablePalette} the union $L_v\cup L_z$ is the complement
+in $[0,1]$ of $B\cup(C_v\cap C_z)$. Since $A$ is outside $K$ and
+$X\subseteq K$, \noderef{BaseCliqueIncidences} gives
+$|D|=|A|+|K|-|X|=\delta+1-\ell-|X|$. Subadditivity and exactness
+give $\mu(B)\le |D|a$. Hence
+\[
+  |X|a>\mu(L_v\cup L_z)\ge 1-|D|a-\mu(C_v\cap C_z).
+\]
+Substituting $|D|$ and $1=(\delta+1/2)a$ yields the claimed strict
+inequality.
+\end{proof}

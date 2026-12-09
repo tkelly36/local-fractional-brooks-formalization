@@ -29,7 +29,9 @@
 | EssentialCycleRestriction | definition | definition | closed | - | Essential restriction of a five-cycle blowup | DangerousCycleBlowup |
 | ExactPaletteSubset | lemma | proof | closed | - | Exact measurable selection | Preamble |
 | ExistsOptimizedReduction | lemma | proof | closed | - | Attainment of palette optimization | AvailablePaletteMeasure, MeasurableHall, OptimizedReduction, PaletteCellPartition, RealizeReductionMasses, TrimFractionalColoring |
-| ExtractDangerousCycleBlowup | lemma | proof | open | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, MeasurableHall |
+| ExtractDangerousCycleBlowup | lemma | proof | closed | - | An overweight new clique forces a dangerous blowup | BaseCliqueIncidences, BaseCliqueThroughVertex, DangerousCycleBlowup, ExtractionOverweightClique |
+| ExtractionOverweightClique | lemma | proof | closed | - | Overweight clique after joining the partial neighbors | ExtractionPaletteOverlap, TrimFractionalColoring |
+| ExtractionPaletteOverlap | lemma | proof | closed | - | Strict overlap before adding the missing edges | AvailablePaletteMeasure, BaseCliqueIncidences, GlueFractionalColoring, MeasurableHall, MinimumBrooksCounterexample |
 | FinishingInequality | lemma | proof | closed | - | Corrected finishing inequality | Preamble |
 | FirstCycleEndpointList | lemma | proof | closed | - | List bound before coloring the first endpoint | AvailablePaletteMeasure, CycleBlowupInternalNeighbors, EssentialCycleBounds, LargeLowDegreePalette, NoSimplicialVertex, SmallLowDegreePalette |
 | FractionalColoring | definition | definition | closed | - | Fractional coloring, Definition 1.1 | Preamble |
@@ -76,4 +78,4 @@
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
 
-**Total:** 72 nodes | **Closed:** 67 | **Open:** 5
+**Total:** 74 nodes | **Closed:** 70 | **Open:** 4
