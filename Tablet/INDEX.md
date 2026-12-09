@@ -49,7 +49,7 @@
 | LostPalettesDisjoint | lemma | proof | closed | - | Lost colors intersect only in measure zero | LostPaletteSpecial |
 | MeasurableHall | lemma | proof | closed | - | Fractional Hall selection on measurable lists | ExactPaletteSubset, PaletteCellPartition |
 | MinimumBrooksCounterexample | definition | definition | closed | - | Minimum counterexample, Section 3.2 | AdmissibleBrooksDemand, FractionalColoring |
-| MinimumDegreeThree | lemma | proof | open | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle |
+| MinimumDegreeThree | lemma | proof | closed | - | No degree-two vertices in the minimum counterexample | DegreeTwoInTurtle, TurtleNeighborhoods |
 | MinimumNeighborCount | lemma | proof | closed | - | Number of higher-degree neighbors | ClosedNeighborhoodDemand |
 | MinimumNeighborDegree | lemma | proof | closed | - | Degree of a neighbor of a minimum-degree vertex | ClosedNeighborhoodDemand, OverweightSetDegreeBound |
 | NoSimplicialVertex | lemma | proof | closed | - | No simplicial vertex | ClosedNeighborhoodDemand |
@@ -79,5 +79,6 @@
 | TightBrooksCounterexample | lemma | proof | closed | - | Tighten a minimum counterexample's demands | NoSimplicialVertex |
 | TrimFractionalColoring | lemma | proof | closed | - | Exact demand convention | Demand, ExactPaletteSubset, FractionalColoring |
 | Turtle | definition | definition | closed | - | Turtle | EssentialCycleRestriction |
+| TurtleNeighborhoods | lemma | proof | closed | - | Neighborhoods in a turtle | EssentialCycleBounds, Turtle |
 
-**Total:** 76 nodes | **Closed:** 75 | **Open:** 1
+**Total:** 77 nodes | **Closed:** 77 | **Open:** 0

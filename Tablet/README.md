@@ -51,7 +51,7 @@
 | LostPalettesDisjoint | proof | Lost colors intersect only in measure zero | closed |
 | MeasurableHall | proof | Fractional Hall selection on measurable lists | closed |
 | MinimumBrooksCounterexample | definition | Minimum counterexample, Section 3.2 | closed |
-| MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | open |
+| MinimumDegreeThree | proof | No degree-two vertices in the minimum counterexample | closed |
 | MinimumNeighborCount | proof | Number of higher-degree neighbors | closed |
 | MinimumNeighborDegree | proof | Degree of a neighbor of a minimum-degree vertex | closed |
 | NoSimplicialVertex | proof | No simplicial vertex | closed |
@@ -80,5 +80,6 @@
 | TightBrooksCounterexample | proof | Tighten a minimum counterexample's demands | closed |
 | TrimFractionalColoring | proof | Exact demand convention | closed |
 | Turtle | definition | Turtle | closed |
+| TurtleNeighborhoods | proof | Neighborhoods in a turtle | closed |
 
-**Summary:** 75/76 closed
+**Summary:** 77/77 closed
