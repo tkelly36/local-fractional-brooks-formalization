@@ -15,3 +15,13 @@
 .DS_Store
 *.swp
 *~
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Viewer export scratch file
+.trellis-viewer-print-axioms.lean
+
+# Ignore local dependency-cache symlinks as well as directories
+.lake

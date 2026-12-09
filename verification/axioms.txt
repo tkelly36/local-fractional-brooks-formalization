@@ -1,0 +1,4 @@
+warning: mathlib: repository '/home/tkelly36/trellis/local-fractional-brooks/.lake/packages/mathlib' has local changes
+warning: batteries: repository '/home/tkelly36/trellis/local-fractional-brooks/.lake/packages/batteries' has local changes
+'LocalFractionalBrooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalIndependenceBrooks' depends on axioms: [propext, Classical.choice, Quot.sound]
